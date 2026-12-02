@@ -58,6 +58,7 @@ inline u32 gstrlen(u32 p) { u32 n = 0; while (rd8(p + n)) n++; return n; }
 u32 heap_alloc(u32 n, bool zero = false);
 void heap_free(u32 p);
 u32 heap_size(u32 p);
+void heap_stats(const char *donde);
 u32 heap_realloc(u32 p, u32 n, bool zero = false);
 
 // Registro de diagnóstico (stderr). `once` evita repetir el mismo aviso.

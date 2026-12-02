@@ -580,6 +580,22 @@ int cls(u32 cap) { int c = 0; u32 s = 16; while (s < cap && c < 20) { s <<= 1; c
 u32 cls_size(int c) { return 16u << c; }
 }  // namespace
 
+// Bloques vivos del montículo agrupados por tamaño pedido (los 12 que más ocupan). Se llama con hmx tomado.
+static void heap_desglose() {
+    std::map<u32, std::pair<u32, u64>> by;
+    for (u32 q = (mm::HEAP_LO + 15u) & ~15u; q + HDR < htop;) {
+        u32 c = rd32(q), req = rd32(q + 4);
+        if (rd32(q + 8) == MAGIC) { auto &e = by[req]; e.first++; e.second += c; }
+        if (!c) break;
+        q = (q + HDR + c + 15u) & ~15u;
+    }
+    std::vector<std::pair<u64, u32>> top;
+    for (auto &[req, e] : by) top.push_back({e.second, req});
+    std::sort(top.rbegin(), top.rend());
+    for (size_t i = 0; i < top.size() && i < 12; i++)
+        plog("  vivos de %u B: %u bloques, %llu KB", top[i].second, by[top[i].second].first, (unsigned long long)(top[i].first >> 10));
+}
+
 u32 heap_alloc(u32 n, bool zero) {
     std::lock_guard<std::mutex> lk(hmx);
     if (!n) n = 1;
@@ -614,21 +630,7 @@ u32 heap_alloc(u32 n, bool zero) {
         if ((u64)h + HDR + cap > mm::HEAP_HI) {
             plog("montículo agotado (%u B)", n);
             static bool once = false;
-            if (!once) {   // qué ocupa el montículo: bloques vivos por tamaño pedido
-                once = true;
-                std::map<u32, std::pair<u32, u64>> by;
-                for (u32 q = (mm::HEAP_LO + 15u) & ~15u; q + HDR < htop;) {
-                    u32 c = rd32(q), req = rd32(q + 4);
-                    if (rd32(q + 8) == MAGIC) { auto &e = by[req]; e.first++; e.second += c; }
-                    if (!c) break;
-                    q = (q + HDR + c + 15u) & ~15u;
-                }
-                std::vector<std::pair<u64, u32>> top;
-                for (auto &[req, e] : by) top.push_back({e.second, req});
-                std::sort(top.rbegin(), top.rend());
-                for (size_t i = 0; i < top.size() && i < 12; i++)
-                    plog("  vivos de %u B: %u bloques, %llu KB", top[i].second, by[top[i].second].first, (unsigned long long)(top[i].first >> 10));
-            }
+            if (!once) { once = true; heap_desglose(); }
             return 0;
         }
         p = h + HDR;
@@ -665,6 +667,20 @@ void heap_free(u32 p) {
 }
 
 u32 heap_size(u32 p) { return valid_block(p) ? rd32(p - HDR + 4) : 0; }
+
+// Diagnóstico (PCF7_HEAPSTAT): cuánto montículo se ha estrenado, cuánto está vivo y cuánto espera en las listas libres.
+void heap_stats(const char *donde) {
+    static const bool on = std::getenv("PCF7_HEAPSTAT") != nullptr;
+    if (!on) return;
+    std::lock_guard<std::mutex> lk(hmx);
+    u64 libre = 0;
+    for (int c = 0; c < 21; c++) libre += (u64)freelist[c].size() * cls_size(c);
+    for (u32 q : bigfree) libre += rd32(q - HDR);
+    u64 usado = htop - mm::HEAP_LO;
+    plog("montículo (%s): estrenado %llu KB, vivo %llu KB, en listas libres %llu KB", donde, (unsigned long long)(usado >> 10),
+         (unsigned long long)((usado - libre) >> 10), (unsigned long long)(libre >> 10));
+    heap_desglose();
+}
 
 u32 heap_realloc(u32 p, u32 n, bool zero) {
     if (!p) return heap_alloc(n, zero);

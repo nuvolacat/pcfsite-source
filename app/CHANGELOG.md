@@ -3,6 +3,27 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1202.1249 — 2-dic-2026
+
+- **PC Fútbol 5.0: ya no se queda sin memoria al cabo de unos partidos** (foro t/526, julifos: tras un rato, al
+  empezar un partido salía «montículo agotado» y el juego se cerraba; saliendo y volviendo a entrar aguantaba). Eran
+  dos fugas de la plataforma, medidas jugando partidos sin ventana con `PCF7_HEAPSTAT=1` (nuevo: al cambiar de modo de
+  vídeo anota cuánto montículo está vivo y en qué bloques):
+  - **La pila de cada hilo no se liberaba al terminar.** El 5.0 crea un hilo por cada comentario del partido (casi
+    100 por partido) y cada uno se llevaba 1 MB del montículo para siempre. Ahora `thread_exit` libera la pila y las
+    copias de TLS estático del hilo (`threads.cpp`).
+  - **Los objetos COM de las superficies de DirectDraw no se reutilizaban nunca** (para que un puntero colgante del
+    juego no apuntase a otra superficie). La pantalla del descanso crea y suelta una superficie en cada vuelta de su
+    bucle: cientos de miles por minuto, y bastaba con quedarse en el descanso para agotar los 448 MB. Ahora pasan una
+    cuarentena de 4.096 superficies antes de liberarse (`ddraw.cpp`).
+  Con los dos arreglos, el montículo se queda en ~35 MB durante el partido y el descanso (antes, ~250 MB tras un
+  partido y creciendo).
+- **PC Fútbol 5.0: las flechas en «Redefinir teclas»** (foro t/526). El juego toma como código de tecla los bits
+  16-24 del lParam y busca su nombre en una tabla sin teclas extendidas: las flechas (y Inicio, Fin, RePág, AvPág,
+  Insert, Supr) llegaban con el bit de extendida y la casilla se quedaba en blanco. Para el 5.0 (y su Oro y su
+  edición argentina) ese bloque de teclas llega ahora como el del teclado numérico, con el mismo código que las
+  teclas por defecto del juego.
+
 ## 1.26.1124.1529 — 24-nov-2026
 
 - **PC Fútbol 2000: una partida con jugadores que ya no existen en la plantilla se carga sin huecos** (foro t/626,

@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <deque>
 #include <map>
 #include <vector>
 
@@ -137,7 +138,15 @@ void present_if_primary(const Surface *s) {
 void m_AddRef() { RET(addref(arg(0)), 1); }
 // Al soltar la última referencia de una superficie se libera su memoria (el simulador crea y destruye
 // texturas en cada fotograma: sin esto el montículo se agota en un par de minutos de partido). El objeto
-// COM (16 B) no se reutiliza, para que un puntero colgante del juego no apunte a otra superficie.
+// COM (16 B) pasa una cuarentena antes de reutilizarse, para que un puntero colgante del juego no apunte enseguida a
+// otra superficie; sin soltarlo nunca, el descanso del 5.0 (crea y suelta una superficie en cada vuelta de su
+// bucle) dejaba ~80 MB de objetos por partido (foro t/526).
+static void com_cuarentena(u32 o) {
+    static std::deque<u32> q;
+    wr32(o + 4, 0);
+    q.push_back(o);
+    if (q.size() > 4096) { heap_free(q.front()); q.pop_front(); }
+}
 u32 surface_release(u32 o) {
     u32 n = release(o);
     auto it = g_surf.find(o);
@@ -151,6 +160,7 @@ u32 surface_release(u32 o) {
     u32 z = s.zbuf;
     d3d_surface_gone(o);
     g_surf.erase(it);
+    com_cuarentena(o);
     if (z) surface_release(z);
     return n;
 }
@@ -306,6 +316,7 @@ void dd_SetCooperativeLevel() {
 
 void set_mode(int w, int h, int bpp) {
     plog("SetDisplayMode(%d, %d, %d)", w, h, bpp);
+    heap_stats("SetDisplayMode");
     set_display_mode(w, h, bpp);
     if (g_coop_full) user32_fullscreen_window(g_coop_hwnd);
     if (Surface *p = surf(g_primary)) { p->w = w; p->h = h; p->bpp = bpp; p->mem = display().screen.fb; p->pitch = display().screen.pitch; }

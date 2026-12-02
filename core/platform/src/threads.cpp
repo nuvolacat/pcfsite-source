@@ -40,6 +40,7 @@ struct GThread {
     u32 wake = 0;                    // ≠ 0: duerme (Sleep) hasta ese ticks_ms(); mientras, no se le pasa el testigo
     Cpu cpu{};
     std::vector<u8> teb;
+    std::vector<u32> tls_copias;     // bloques de TLS estático propios (se liberan al terminar)
     std::condition_variable cv;
 };
 
@@ -180,6 +181,15 @@ void thread_exit(u32 code) {
     me->done = true;
     me->exit_code = code;
     plog("hilo 0x%x terminado (%u)", me->id, code);
+    // Su pila (1 MB del montículo) y sus copias de TLS estático ya no las usa nadie: el código del juego de este hilo
+    // ha terminado y aún tiene el testigo. El 5.0 crea un hilo por cada comentario del partido: sin esto se perdían
+    // ~100 MB por partido y el montículo se agotaba al cuarto o quinto (foro t/526).
+    if (me->stack_lo && heap_size(me->stack_lo)) {
+        for (u32 copia : me->tls_copias) heap_free(copia);
+        me->tls_copias.clear();
+        heap_free(me->stack_lo);
+        me->stack_lo = me->stack_hi = 0;
+    }
     switch_from(me, lk);
     lk.unlock();
     plat_thread_exit();
@@ -225,6 +235,7 @@ STUB(ext_kernel32_dll_CreateThread) {
         u32 copy = heap_alloc(n ? n : 16, true);
         std::memcpy(MEM + copy, MEM + static_tls, n);
         put(0xE10 + 4 * i, copy);
+        t->tls_copias.push_back(copy);
     }
     auto kt = std::make_shared<KThread>();
     {

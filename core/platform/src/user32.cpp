@@ -12,6 +12,7 @@
 
 #include <algorithm>
 #include <cstdarg>
+#include <cstring>
 #include <map>
 #include <vector>
 
@@ -429,7 +430,12 @@ void pump_input(bool wait, u32 timeout_ms) {
                 static bool tr = std::getenv("PCF7_TRACE_KEYS") != nullptr;
                 if (tr) plog("tecla %s vk 0x%x -> ventana 0x%x (foco 0x%x, activa 0x%x)", e.kind == InKind::KeyDown ? "abajo" : "arriba", e.vk, target, g_focus, g_active);
                 if (!target) break;
-                u32 lp = 1 | (e.scan << 16) | (e.ext ? 0x01000000u : 0);
+                // El 5.0 guarda como código de tecla los bits 16-24 del lParam y busca su nombre en una tabla sin
+                // teclas extendidas: con el bit de extendida, las flechas (y Inicio, Fin, RePág…) se quedaban en blanco
+                // en «Redefinir teclas» (foro t/526). Para él, el bloque de cursores llega como el del teclado numérico.
+                static const bool sin_extendidas = std::strncmp(JUEGO_ID, "pcf5", 4) == 0;
+                bool ext = e.ext && !(sin_extendidas && e.scan >= 0x47 && e.scan <= 0x53);
+                u32 lp = 1 | (e.scan << 16) | (ext ? 0x01000000u : 0);
                 if (e.kind == InKind::KeyUp) lp |= 0xC0000000u;
                 else if (e.repeat) lp |= 0x40000000u;
                 bool alt = d.keys[0x12];
