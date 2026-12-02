@@ -85,10 +85,21 @@
     if (que !== "error") tAviso = setTimeout(() => el.classList.remove("ver"), que === "guardando" ? 15000 : 6000);
   }
   window.PCF7Partidas.estado = avisoPartida;
+  // avance de la bajada de partidas de la cuenta: web.cpp sigue esperando mientras avance
+  window.PCF7Partidas.alProgreso = (hechos, total) => {
+    window.Module.pcf7PartidasAvance = hechos;
+    if (total > 3 && hechos < total) document.getElementById("carga-texto").textContent = "Trayendo tus partidas de la cuenta: " + hechos + " de " + total + "…";
+    else if (total > 3) document.getElementById("carga-texto").textContent = "Cargando " + document.title + "…";
+  };
+  // El programa del juego espera a las partidas como mucho 30 s (web.cpp, en los .wasm ya publicados): si hay muchas que
+  // traer de la cuenta, no se arranca hasta tenerlas (si son pocas, se arranca ya y llegan a tiempo)
+  let partidasListas;
+  const esperaPartidas = new Promise((ok) => { partidasListas = ok; });
+  window.PCF7Partidas.alListado = (n) => { if (n <= 3) partidasListas(); };
   window.PCF7Partidas.cargar()
     .then((lista) => { window.Module.pcf7Restaurar = lista; if (lista.length) log("partidas: " + lista.length + " ficheros guardados"); })
     .catch((e) => avisoPartida("error", e))
-    .finally(() => { window.Module.pcf7PartidasListas = true; });
+    .finally(() => { window.Module.pcf7PartidasListas = true; partidasListas(); });
   const principal = document.documentElement.dataset.principal || "manager";
   // estadísticas de source (Admin › Source): un aviso al arrancar el programa principal y un latido por minuto
   // mientras se juega (servicio/partidas.py: /partidas/hit y /partidas/beat; sin datos personales, solo juego e id
@@ -114,7 +125,7 @@
   }
   const js = document.createElement("script");
   js.src = conVer(PROG ? "juego-" + PROG + ".js" : "juego.js");
-  document.body.appendChild(js);
+  esperaPartidas.then(() => document.body.appendChild(js));
   precargar(window.Module.pcf7Datos);
   tactil();
 

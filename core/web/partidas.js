@@ -94,21 +94,36 @@
       if (r.ok) {
         const servidor = (await r.json()).ficheros;
         const enServidor = new Set();
+        const traer = [];   // los de la cuenta más nuevos que los del navegador (otro ordenador)
         for (const s of servidor) {
           enServidor.add(s.ruta);
           const l = local.get(s.ruta);
-          if (!l || s.fecha > l.fecha) {   // la de la cuenta es más nueva (otro ordenador): se trae
-            let reg = { ruta: s.ruta, fecha: s.fecha, datos: null, subido: true };
+          if (!l || s.fecha > l.fecha) traer.push(s);
+          else if (l.fecha > s.fecha && !l.subido) cola.push(l.ruta);
+          else if (l.fecha === s.fecha && !l.subido) { l.subido = true; await pon(l); }
+        }
+        // De cuatro en cuatro y avisando del avance: el juego espera a que acaben antes de arrancar (web.cpp), y una
+        // carrera larga del 7 Plus son ~30 ficheros y 20 MB (foro t/706: de uno en uno, desde Argentina no llegaba).
+        // Un fichero que no se puede traer se deja como esté en el navegador (sin cortar los demás).
+        try { if (P.alListado) P.alListado(traer.length); } catch (e) {}
+        let hechos = 0;
+        const avisa = () => { try { if (P.alProgreso) P.alProgreso(hechos, traer.length); } catch (e) {} };
+        avisa();
+        const uno = async (s) => {
+          try {
+            const reg = { ruta: s.ruta, fecha: s.fecha, datos: null, subido: true };
             if (!s.borrado) {
-              const f = await conTiempo(fetch(API + "f/" + encodeURI(s.ruta), { cache: "no-store" }), 30000);
-              if (!f.ok) continue;
+              const f = await conTiempo(fetch(API + "f/" + encodeURI(s.ruta), { cache: "no-store" }), 60000);
+              if (!f.ok) return;
               reg.datos = await descomprime(new Uint8Array(await f.arrayBuffer()));
             }
             await pon(reg);
             local.set(s.ruta, reg);
-          } else if (l.fecha > s.fecha && !l.subido) cola.push(l.ruta);
-          else if (l.fecha === s.fecha && !l.subido) { l.subido = true; await pon(l); }
-        }
+          } catch (e) { /* se queda la del navegador; se vuelve a intentar al abrir otra vez */ }
+          finally { hechos++; avisa(); }
+        };
+        const pendientes = traer.slice();
+        await Promise.all([0, 1, 2, 3].map(async () => { while (pendientes.length) await uno(pendientes.shift()); }));
         for (const l of local.values()) if (!enServidor.has(l.ruta) && l.datos) { l.subido = false; cola.push(l.ruta); }
       }
     } catch (e) {

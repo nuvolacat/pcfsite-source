@@ -38,8 +38,15 @@ std::map<std::string, int> g_abiertos;    // ruta del host → handles escribien
 
 // Las partidas guardadas (Module.pcf7Restaurar, las prepara inicio.js antes de arrancar) a /pcf7/rw.
 void restaura() {
-    // inicio.js las lee del navegador y de la cuenta mientras se carga el programa; se espera a que acabe
-    for (int i = 0; i < 3000 && !MAIN_THREAD_EM_ASM_INT({ return Module.pcf7PartidasListas ? 1 : 0; }); i++) ::usleep(10000);
+    // inicio.js las lee del navegador y de la cuenta mientras se carga el programa; se espera a que acabe mientras la
+    // bajada avance (Module.pcf7PartidasAvance: ficheros traídos). Antes eran 30 s en total y con muchas partidas o una
+    // conexión lenta el juego arrancaba sin ellas: parecían perdidas (foro t/706, 20 MB del 7 Plus desde Argentina).
+    int avance = -1, quieto = 0;
+    while (!MAIN_THREAD_EM_ASM_INT({ return Module.pcf7PartidasListas ? 1 : 0; }) && quieto < 9000) {   // 90 s sin avanzar
+        int a = MAIN_THREAD_EM_ASM_INT({ return Module.pcf7PartidasAvance | 0; });
+        if (a != avance) { avance = a; quieto = 0; } else quieto++;
+        ::usleep(10000);
+    }
     int n = MAIN_THREAD_EM_ASM_INT({ return (Module.pcf7Restaurar || []).length; });
     unsigned bien = 0;
     for (int i = 0; i < n; i++) {
