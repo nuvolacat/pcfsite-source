@@ -43,6 +43,8 @@ def baja(url, rango=None):
 def trozos(nombre, tam, base):
     d = os.path.join(base, nombre.replace("/", "_"))
     os.makedirs(d, exist_ok=True)
+    if os.path.islink(d) or os.path.dirname(os.path.realpath(d)) != os.path.realpath(base):
+        raise SystemExit(f"{d}: no es una carpeta propia de {base} (¿enlace simbólico?)")
     n = (tam + TROZO - 1) // TROZO
     if nombre.endswith(".bin"):
         token = json.load(open(TOKENS)).get("cur", "")
@@ -50,16 +52,28 @@ def trozos(nombre, tam, base):
         quitados = set()
     else:
         meta = baja(R2 + nombre + "/sockdrive.metaj")
-        open(os.path.join(d, "sockdrive.metaj"), "wb").write(meta)
+        _escribe(os.path.join(d, "sockdrive.metaj"), meta)
         quitados = set(json.loads(meta).get("dropped_ranges", []))
     for i in range(n):
         f = os.path.join(d, "%d.raw" % i)
         if os.path.exists(f) or i in quitados:
             continue
         buf = baja(url, (i * TROZO, min(tam, (i + 1) * TROZO) - 1)) if nombre.endswith(".bin") else baja(R2 + nombre + "/%d.raw" % i)
-        open(f + ".tmp", "wb").write(buf)
+        _escribe(f + ".tmp", buf)
         os.replace(f + ".tmp", f)
     return d, n
+
+
+def _escribe(ruta, datos):
+    """Escribe sin seguir enlaces simbólicos: la carpeta es del usuario del servicio y este guion puede correr como root
+    (auditoría 03-dic-2026: un enlace dejado ahí hacía que root machacara cualquier fichero)."""
+    try:
+        os.unlink(ruta) if os.path.islink(ruta) else None
+    except OSError:
+        pass
+    fd = os.open(ruta, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o644)
+    with os.fdopen(fd, "wb") as fh:
+        fh.write(datos)
 
 
 def suma(d, n, tam):
