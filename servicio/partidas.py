@@ -70,6 +70,24 @@ FICHAS = ["pcf4", "pcf5", "pcf6", "pcf7", "pcf2000", "pcf2001", "pcf5arg", "pcf6
 RUTA_OK = re.compile(r"^[A-Za-z0-9_\-][A-Za-z0-9_.\- /]{0,199}$")
 MAX_FICHERO = 16 << 20         # comprimido; una partida de PC Fútbol 7 son ~1,2 MB
 MAX_TOTAL = 300 << 20          # por usuario y juego
+MAX_CUENTA = 4 << 30           # en disco por usuario, todos los juegos, CON el historial (auditoría 03-dic-2026: el
+                               # historial y lo borrado no contaban y una cuenta podía llenar el disco; la mayor, 1,9 GB)
+
+
+def ocupado(carpeta):
+    """Bytes en disco bajo una carpeta (actual + historial + meta)."""
+    total, pila = 0, [carpeta]
+    while pila:
+        try:
+            with os.scandir(pila.pop()) as it:
+                for e in it:
+                    if e.is_dir(follow_symlinks=False):
+                        pila.append(e.path)
+                    elif e.is_file(follow_symlinks=False):
+                        total += e.stat(follow_symlinks=False).st_size
+        except OSError:
+            pass
+    return total
 MAX_FICHEROS = 2000
 HISTORIAL = 10
 MAX_PCFSAVE = 128 << 20        # .pcfsave de juegos.pcfsite.com (sectores del disco de Windows 98: hasta ~100 MB)
@@ -552,8 +570,6 @@ class H(http.server.BaseHTTPRequestHandler):
                                  cabeceras={"Cache-Control": "public, max-age=20"})
         if ruta == "/salud":
             return self.responde(200, {"ok": True, "activos": len(activos()), "jugando": len({q for q, _j in jugando()})})
-        if ruta == "/interno/acceso" and self.local():   # el Admin anterior al 25-oct-2026; se quita cuando ya no lo use
-            return self.responde(200, dict(acceso(), activos=activos(), ventana_s=ACTIVO_S))
         return self.responde(404, {"error": "no existe"})
 
     def marca(self, que):
@@ -718,14 +734,6 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_PUT(self):
         if self.path.startswith("/internal/v1/"):
             return self.interno()
-        if urllib.parse.urlsplit(self.path).path == "/interno/acceso":   # el Admin anterior al 25-oct-2026
-            if not self.local():
-                return self.responde(403, {"error": "solo local"})
-            try:
-                a = json.loads(self.cuerpo() or b"{}")
-            except ValueError:
-                return self.responde(400, {"error": "json"})
-            return self.responde(200, guarda_acceso(a))
         d = self.destino()
         if not d:
             return
@@ -749,6 +757,8 @@ class H(http.server.BaseHTTPRequestHandler):
                 return self.responde(200, {"ok": True, "igual": True})
             total = sum(v["tam"] for r, v in m.items() if r != ruta and not v.get("borrado")) + len(datos)
             if total > MAX_TOTAL or len(m) >= MAX_FICHEROS and ruta not in m:
+                return self.responde(507, {"error": "sin espacio en la cuenta"})
+            if ocupado(os.path.dirname(j.base)) + len(datos) > MAX_CUENTA:
                 return self.responde(507, {"error": "sin espacio en la cuenta"})
             if ya:
                 j.al_historial(ruta, ya["fecha"])
