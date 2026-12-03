@@ -10,8 +10,8 @@
 # - La anterior no se borra hasta que la nueva está entera.
 set -euo pipefail
 cd /
-SRC=/var/lib/source-partidas
-DEST=/var/backups/foro-cifradas
+SRC=$(readlink -f /var/lib/source-partidas)   # ruta REAL: con el enlace, tar guardaba solo el enlace (copias vacías del 06-nov al 03-dic-2026)
+DEST=$(readlink -f /var/backups/foro-cifradas)   # ruta real: find no entra en un enlace
 FPR=7BB42A47580B3BAB5E965EBB1CBCA426683B0811
 [ -d "$DEST" ] && [ -f /etc/foro/copias-pub.asc ] || { echo "falta $DEST o la clave de copias" >&2; exit 1; }
 N=source-partidas-$(date +%F).tar.gz.gpg
