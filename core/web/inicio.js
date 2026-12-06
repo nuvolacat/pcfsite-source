@@ -69,6 +69,80 @@
       };
       window.PCF7Partidas.pendientes().then(sigue, sigue);
     },
+    // Páginas HTML del juego (la «Historia» de PC Real Madrid 2000 y PC Atlético de Madrid 2000): el juego las enseña
+    // con el control WebBrowser del sistema, y aquí las pinta el propio navegador, en un marco encima de la zona del
+    // control (platform/src/webbrowser.cpp). Las páginas están en paginas/ (tools/web_paginas.py). x, y, w, h en
+    // píxeles de la pantalla del juego (sw × sh); el marco se escala con el lienzo.
+    pcfNavegador: (() => {
+      let marco = null, caja = null, reloj = 0;
+      // historial propio (Atrás / Adelante del visor): fotos de qué página tiene cada marco. No se usa el del
+      // navegador, que es común con la página del juego y podría salirse de ella.
+      let pila = [], pos = -1, objetivo = null;
+      const coloca = () => {
+        if (!marco) return;
+        const c = canvas.getBoundingClientRect(), p = marco.parentNode.getBoundingClientRect();
+        const ex = c.width / caja.sw, ey = c.height / caja.sh;
+        marco.style.left = (c.left - p.left + caja.x * ex) + "px";
+        marco.style.top = (c.top - p.top + caja.y * ey) + "px";
+        marco.style.transform = "scale(" + ex + "," + ey + ")";
+      };
+      window.addEventListener("resize", coloca);
+      const foto = (v, clave, f) => {   // null si algún marco está a medio cargar
+        if (v.document.readyState !== "complete" || v.location.href === "about:blank") return null;
+        f[clave] = v.location.href;
+        for (let i = 0; i < v.frames.length; i++) if (!foto(v.frames[i], clave + "/" + i, f)) return null;
+        return f;
+      };
+      const ventana = (clave) => clave.split("/").slice(1).reduce((v, i) => v && v.frames[+i], marco.contentWindow);
+      const vigila = () => {
+        if (!marco) return;
+        let f = null;
+        try { f = foto(marco.contentWindow, "", {}); } catch (e) {}
+        if (!f) return;
+        if (objetivo) {   // volviendo a una foto: de fuera adentro, lo que aún no coincide
+          const mal = Object.keys(objetivo).sort().filter((k) => f[k] !== objetivo[k]);
+          const fuera = mal.filter((k) => !mal.some((o) => o !== k && k.startsWith(o + "/")));
+          if (!fuera.length || !fuera.some((k) => ventana(k))) { objetivo = null; return; }
+          fuera.forEach((k) => { const v = ventana(k); if (v) v.location.replace(objetivo[k]); });
+          return;
+        }
+        const t = JSON.stringify(f);
+        if (pos < 0 || JSON.stringify(pila[pos]) !== t) { pila = pila.slice(0, pos + 1); pila.push(f); pos = pila.length - 1; }
+      };
+      const ir = (n) => { if (pos + n >= 0 && pos + n < pila.length) { pos += n; objetivo = pila[pos]; vigila(); } };
+      return {
+        abrir(rel, x, y, w, h, sw, sh) {
+          const x0 = Math.max(0, x), y0 = Math.max(0, y), x1 = Math.min(sw, x + w), y1 = Math.min(sh, y + h);
+          if (x1 <= x0 || y1 <= y0 || /[^a-z0-9_.\/ -]|\.\./.test(rel)) return 0;
+          caja = { x: x0, y: y0, w: x1 - x0, h: y1 - y0, sw, sh };
+          const url = new URL("paginas/" + rel.split("/").map(encodeURIComponent).join("/"), location.href).href;
+          if (!marco) {
+            marco = document.createElement("iframe");
+            marco.id = "navegador";
+            marco.style.cssText = "position:absolute;border:0;background:#fff;transform-origin:0 0;";
+            document.getElementById("pantalla").appendChild(marco);
+            pila = []; pos = -1; objetivo = null;
+            reloj = setInterval(vigila, 250);
+            marco.src = url;
+          } else if (!(pos >= 0 && Object.keys(pila[pos]).length === 1 && pila[pos][""] === url)) {
+            objetivo = null;
+            marco.contentWindow.location.replace(url);   // (el botón Inicio del visor)
+          }
+          marco.style.width = caja.w + "px";
+          marco.style.height = caja.h + "px";
+          coloca();
+          return 1;
+        },
+        orden(que) {
+          if (!marco) return;
+          if (que === "cerrar") { clearInterval(reloj); marco.remove(); marco = null; canvas.focus(); }
+          else if (que === "atras") ir(-1);
+          else if (que === "adelante") ir(1);
+          else if (que === "recargar") { try { marco.contentWindow.location.reload(); } catch (e) {} }
+          else if (que === "imprimir") { try { const v = marco.contentWindow; (v.frames.main || v).focus(); (v.frames.main || v).print(); } catch (e) {} }
+        },
+      };
+    })(),
     pcf7Terminado: (codigo) => {
       // 0 o 1 = salir del juego (los apartados del menú van por pcf7Lanzar)
       { carga.classList.remove("fuera"); document.getElementById("carga-texto").textContent = "Has salido de " + document.title + "."; document.querySelector("#carga .barra").style.display = "none"; }

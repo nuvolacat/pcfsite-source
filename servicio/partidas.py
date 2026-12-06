@@ -60,7 +60,7 @@ PUERTO = int(os.environ.get("PARTIDAS_PUERTO", "8870"))
 FORO = ("127.0.0.1", int(os.environ.get("PARTIDAS_FORO_PUERTO", "8850")))
 ORIGEN = "https://source.pcfsite.com"
 AUD = "source"   # audiencia de los tokens del Admin
-JUEGOS = {"pcf7", "pcf7plus", "pcf6", "pcf6oro", "pcf5", "pcf5oro", "pcf5arg", "pcf6arg", "pcf4", "pcf2000", "pcf2001", "pcf2001act", "pcbasket45", "pcbasket6", "pcbasket65", "pcsel96", "pcsel98", "pcsel98act", "pcsel2000"}   # los ids de juegos/<id> de core/ que están en el navegador (JUEGOS_WEB de deploy.sh)
+JUEGOS = {"pcf7", "pcf7plus", "pcf6", "pcf6oro", "pcf5", "pcf5oro", "pcf5arg", "pcf6arg", "pcf4", "pcf2000", "pcf2001", "pcf2001act", "pcbasket45", "pcbasket6", "pcbasket65", "pcsel96", "pcsel98", "pcsel98act", "pcsel2000", "pcbarca99", "pcbarca99cat", "pcbarca", "pcbarcacat", "pcbarcabasket99", "pcbarcabasket99cat", "pcrm", "pcrmbasket99", "pcrm2000", "pcatm2000"}   # los ids de juegos/<id> de core/ que están en el navegador (JUEGOS_WEB de deploy.sh)
 NOMBRES = {"pcf4": "PC Fútbol 4.0", "pcf5": "PC Fútbol 5.0", "pcf5oro": "PC Fútbol 5.0 Edición de Oro",
            "pcf5arg": "PC Fútbol 5.0 Apertura 97", "pcf6arg": "PC Fútbol 6.0 Apertura 98", "pcf6": "PC Fútbol 6.0",
            "pcf6oro": "PC Fútbol 6.0 Edición de Oro", "pcf7": "PC Fútbol 7", "pcf7plus": "PC Fútbol 7 Plus",
@@ -68,8 +68,13 @@ NOMBRES = {"pcf4": "PC Fútbol 4.0", "pcf5": "PC Fútbol 5.0", "pcf5oro": "PC F�
            "pcf2001act": "PC Fútbol 2001 · Actualización 26/27", "pcbasket45": "PC Basket 4.5", "pcbasket6": "PC Basket 6.0",
            "pcbasket65": "PC Basket 6.5", "pcsel96": "PC Selección Española · Eurocopa '96",
            "pcsel98": "PC Fútbol Selección Española · Mundial '98", "pcsel2000": "PC Fútbol Selección Española · Europa 2000",
-           "pcsel98act": "PC Fútbol Selección Española · Mundial '98 · Era Camacho"}
-FICHAS = ["pcf4", "pcf5", "pcf6", "pcf7", "pcf2000", "pcf2001", "pcf5arg", "pcf6arg", "pcbasket45", "pcbasket6", "pcsel96", "pcsel98", "pcsel2000"]   # las tarjetas de la portada (data/juegos.json); las ediciones van dentro
+           "pcsel98act": "PC Fútbol Selección Española · Mundial '98 · Era Camacho",
+           "pcbarca": "PC Barça", "pcbarcacat": "PC Barça · Català",
+           "pcbarcabasket99": "PC Barça Basket '99", "pcbarcabasket99cat": "PC Barça Basket '99 · Català",
+           "pcrm": "PC Real Madrid '99", "pcrmbasket99": "PC Real Madrid Basket '99",
+           "pcrm2000": "PC Real Madrid 2000", "pcatm2000": "PC Atlético de Madrid 2000",
+           "pcbarca99": "PC Barça '99", "pcbarca99cat": "PC Barça '99 · Català"}
+FICHAS = ["pcf4", "pcf5", "pcf6", "pcf7", "pcf2000", "pcf2001", "pcf5arg", "pcf6arg", "pcbasket45", "pcbasket6", "pcsel96", "pcsel98", "pcsel2000", "pcbarca", "pcbarca99", "pcbarcabasket99", "pcrm", "pcrmbasket99", "pcrm2000", "pcatm2000"]   # las tarjetas de la portada (data/juegos.json); las ediciones van dentro
 RUTA_OK = re.compile(r"^[A-Za-z0-9_\-][A-Za-z0-9_.\- /]{0,199}$")
 MAX_FICHERO = 16 << 20         # comprimido; una partida de PC Fútbol 7 son ~1,2 MB
 MAX_TOTAL = 300 << 20          # por usuario y juego
@@ -569,7 +574,12 @@ class H(http.server.BaseHTTPRequestHandler):
             return self.responde(403, pagina_cerrada(False), "text/html; charset=utf-8")
         if ruta == "/estado.json":
             a = ajustes()
-            return self.responde(200, {"ok": True, "catalogo": a["catalogo"], "aviso": a["aviso"], "mantenimiento": a["mantenimiento"]},
+            vivos, por = jugando(), {}
+            for _q, _j in vivos:
+                por[_j] = por.get(_j, 0) + 1
+            # jugadores en línea: en total (la cifra de la portada) y por juego (el contador de cada tarjeta)
+            return self.responde(200, {"ok": True, "catalogo": a["catalogo"], "aviso": a["aviso"], "mantenimiento": a["mantenimiento"],
+                                       "jugando": len({q for q, _j in vivos}), "jugando_por": por},
                                  cabeceras={"Cache-Control": "public, max-age=20"})
         if ruta == "/salud":
             return self.responde(200, {"ok": True, "activos": len(activos()), "jugando": len({q for q, _j in jugando()})})

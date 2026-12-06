@@ -101,6 +101,8 @@ ETIQUETAS = {"completado": ("tag-ok", "Completado"), "en-curso": ("tag-curso", "
 
 
 def etiqueta(j):
+    if j["estado"] == "completado":   # lo normal: sin etiqueta (solo se marcan «En curso» y «Próximamente»)
+        return ""
     clase, texto = ETIQUETAS[j["estado"]]
     return f'<span class="tag {clase}">{texto}</span>'
 
@@ -116,15 +118,18 @@ def tarjeta(j):
     else:
         cover = f'<span class="ver">{e(j["nombre"].split()[-1])}</span>'
     tag = etiqueta(j)
-    return (f'<a class="card-g blueprint{" prox" if prox else ""}" href="/{j["id"]}">{CORNERS}'
-            f'<div class="cover">{cover}<div class="tags">{tag}</div></div>'
+    # jugadores en línea de este juego (todas sus versiones): lo rellena site/pcf/estado.js con /estado.json
+    ids = " ".join(dict.fromkeys([j["id"]] + [v["id"] for v in j.get("versiones", []) if v.get("id")]))
+    enlinea = "" if prox else '<span class="enlinea" title="Jugadores en línea ahora"><i></i><b>0</b></span>'
+    return (f'<a class="card-g blueprint{" prox" if prox else ""}" href="/{j["id"]}" data-ids="{e(ids)}">{CORNERS}'
+            f'<div class="cover">{cover}<div class="tags">{tag}</div>{enlinea}</div>'
             f'<div class="body"><span class="name">{e(j["nombre"])}</span>'
             f'<span class="meta">Temporada {e(j["temporada"])} · {j["anio"]}</span>'
             f'<p class="meta resumen">{e(j["resumen"])}</p></div></a>')
 
 
 # los apartados de la portada («grupo» en data/juegos.json; sin él, España)
-GRUPOS = [("seleccion", "Selección Española"), ("pcbasket", "PC Basket"), ("espana", "España"), ("internacional", "Internacional")]
+GRUPOS = [("pcbasket", "PC Basket"), ("espana", "España"), ("seleccion", "Selección Española"), ("internacional", "Internacional"), ("clubes", "Clubes")]
 
 
 def grupo(titulo, juegos):
@@ -151,7 +156,8 @@ def collage(juegos):
 def portada(datos, v):
     juegos = datos["juegos"]
     destacado = next((j for j in juegos if j.get("destacado")), next(j for j in juegos if j["estado"] != "proximamente"))
-    cifras = "".join(f'<div><span class="big num">{e(c["valor"])}</span><span class="label">{e(c["texto"])}</span></div>'
+    # «vivo»: la cifra la pone site/pcf/estado.js con lo que diga /estado.json (jugando = jugadores en línea ahora)
+    cifras = "".join(f'<div><span class="big num"{" data-vivo=" + chr(34) + e(c["vivo"]) + chr(34) if c.get("vivo") else ""}>{e(c["valor"])}</span><span class="label">{e(c["texto"])}</span></div>'
                      for c in datos["cifras"])
     cuerpo = f"""
 <section class="hero blueprint">{CORNERS}

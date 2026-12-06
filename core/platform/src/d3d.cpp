@@ -16,6 +16,10 @@
 #include <map>
 #include <vector>
 
+#ifndef PCF_D3D_RGB_PRIMERO
+#define PCF_D3D_RGB_PRIMERO 0
+#endif
+
 namespace {
 
 constexpr u32 D3D_OK = 0, DDERR_INVALIDPARAMS = 0x80070057u, E_NOINTERFACE = 0x80004002u,
@@ -1514,7 +1518,10 @@ void d3d_EnumDevices() { trace(__func__);
     gstrcpy(name, "Direct3D HAL");
     wr32(hw, 0xFC); fill_d3d_desc(hw);
     wr32(hel, 0xFC); fill_d3d_desc(hel);
-    guest_call(cb, {guid, desc, name, hw, hel, ctx});
+    // orden: por defecto el acelerado primero; con PCF_D3D_RGB_PRIMERO (juego.json «d3d_rgb_primero») va antes el de
+    // software, como en DirectX real (PC Real Madrid 2000 / PC Atlético 2000 se quedan con el último de la lista)
+    static const bool rgb_primero = std::getenv("PCF7_D3D_RGB_PRIMERO") ? std::atoi(std::getenv("PCF7_D3D_RGB_PRIMERO")) != 0 : PCF_D3D_RGB_PRIMERO;
+    if (!rgb_primero) guest_call(cb, {guid, desc, name, hw, hel, ctx});
     // DX3 (IDirect3D1-3): la callback también recibe el dispositivo RGB por software con el descriptor HAL vacío;
     // dcsfx solo registra el dispositivo cuyo hardware (hw) no tiene modelo de color (PC Fútbol 2000 base).
     u32 buf2 = heap_alloc(0x300, true);
@@ -1527,6 +1534,7 @@ void d3d_EnumDevices() { trace(__func__);
     std::memset(MEM + hw2, 0, 0xFC); wr32(hw2, 0xFC);
     wr32(hel2, 0xFC); fill_d3d_desc(hel2);
     guest_call(cb, {guid2, desc2, name2, hw2, hel2, ctx});
+    if (rgb_primero) guest_call(cb, {guid, desc, name, hw, hel, ctx});
     heap_free(buf2);
     heap_free(buf);
     RET(D3D_OK, 3);

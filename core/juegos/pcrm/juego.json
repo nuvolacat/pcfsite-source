@@ -1,0 +1,129 @@
+{
+  "id": "pcrm",
+  "nombre": "PC Real Madrid",
+  "carpeta": "PCRM99",
+  "trabajo": "~/rm-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x631dd0",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02280000"
+    ]
+  ],
+  "programas": {
+    "dbasewin.exe": {},
+    "infosurf.exe": {},
+    "inforeal.exe": {}
+  },
+  "lanzador": {
+    "2": [
+      "infosurf",
+      "2"
+    ],
+    "3": [
+      "inforeal",
+      "1"
+    ],
+    "4": [
+      "dbasewin",
+      "1"
+    ],
+    "5": [
+      "dbasewin",
+      "2"
+    ],
+    "6": [
+      "dbasewin",
+      "3"
+    ],
+    "7": [
+      "inforeal",
+      "1"
+    ],
+    "8": [
+      "infosurf",
+      "0"
+    ],
+    "11": [
+      "inforeal",
+      "4"
+    ],
+    "12": [
+      "inforeal",
+      "5"
+    ],
+    "13": [
+      "dbasewin",
+      "4"
+    ],
+    "14": [
+      "dbasewin",
+      "5"
+    ],
+    "15": [
+      "manager",
+      "F"
+    ]
+  },
+  "lanzador_notas": "tabla de PCM6.EXE (el manager lo arranca con «PCF6%X»; índice = carácter − '2'): la del PC Barça '99 con InfoReal en lugar de InfoBarc; actwin no viene en el CD",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "Aviso022.022",
+      "CURSORES",
+      "Dat.pkf",
+      "DBDat",
+      "disk.id",
+      "Fondo.bmp",
+      "himnorm.wav",
+      "historia.pkf",
+      "Img.pkf",
+      "Infofut",
+      "inforeal",
+      "inforeal.cfg",
+      "infosurf",
+      "infosurf.cfg",
+      "intropcm.mpg",
+      "longitud.dat",
+      "MUSICAS.pkf",
+      "Rc_dbase.pkf",
+      "Recursos.pkf",
+      "Sfx",
+      "siete.mpg",
+      "simuldat.pkf",
+      "SONIDOS",
+      "Texto.txt",
+      "videos",
+      "WINFONTS"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX, demos de otros juegos) ni sus vídeos de promoción",
+    "precarga_no": [
+      "HISTORIA/",
+      "INFOREAL/",
+      "INFOSURF/",
+      "INFOFUT/",
+      "PCM6.EXE"
+    ],
+    "precarga_notas": "las páginas de la historia y de Infofútbol se piden al leerlas"
+  },
+  "estado_notas": "2026-12-06: empezado.",
+  "sha256": {
+    "MFC42.DLL": "924742218abfe2e9cad746ab738709b5cb50413631e93342acc941524ba6c7f6",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+    "dbasewin.exe": "beac6ceadd438d5532c4d76b695bc0a8b38a239e2256690ff1bc9471b9d11db6",
+    "inforeal.exe": "8a6c492dc4bc87dfecf1b08ee36c02d4c69a6a3a37762941d86afcd70a15e61d",
+    "infosurf.exe": "fdf3a293fdc0c69cf919aee2267f36c7e20da1e9fde02f93e391e450b300d2f7",
+    "manager.exe": "3b9c8c55f9564978655a4417556557789eae2d0bb9da6da0089aee8f5110818d"
+  }
+}

@@ -1,0 +1,28 @@
+{
+ "name": "Barça Basket '99",
+ "short_name": "Barça Basket '99",
+ "lang": "es",
+ "start_url": "/jugar/pcbarcabasket99/",
+ "scope": "/jugar/pcbarcabasket99/",
+ "id": "/jugar/pcbarcabasket99/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "icons": [
+  {
+   "src": "/pcf/pwa/pcbarcabasket99-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/pcf/pwa/pcbarcabasket99-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

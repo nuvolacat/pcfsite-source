@@ -1,0 +1,116 @@
+{
+  "id": "pcrmbasket99",
+  "nombre": "PC Real Madrid Basket '99",
+  "carpeta": "PCRMB99",
+  "trabajo": "~/rmbasket99-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x644cf0",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02280000"
+    ]
+  ],
+  "programas": {
+    "dbasewin.exe": {},
+    "infosurf.exe": {}
+  },
+  "lanzador": {
+    "2": [
+      "infosurf",
+      "-1"
+    ],
+    "3": [
+      "infosurf",
+      "0"
+    ],
+    "4": [
+      "dbasewin",
+      "1"
+    ],
+    "5": [
+      "dbasewin",
+      "2"
+    ],
+    "6": [
+      "dbasewin",
+      "3"
+    ],
+    "7": [
+      "infosurf",
+      "1"
+    ],
+    "8": [
+      "infosurf",
+      "0"
+    ],
+    "11": [
+      "infosurf",
+      "4"
+    ],
+    "12": [
+      "infosurf",
+      "5"
+    ],
+    "13": [
+      "dbasewin",
+      "4"
+    ]
+  },
+  "lanzador_notas": "tabla de PCBMAD.EXE (el manager lo arranca con «PCB6%X»; índice = carácter − '2'): la del PC Barça Basket '99 en castellano; actwin y ProQuinielas no vienen en el CD",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "3D",
+      "AUTORUN.INF",
+      "AYUDA.PKF",
+      "CAMARAS.DAT",
+      "CAMCHEERS.DAT",
+      "CURSORES",
+      "DAT.PKF",
+      "DBASE.INI",
+      "Dbdat",
+      "FONDO.BMP",
+      "FONDOL.BMP",
+      "GRAFICOS.PKF",
+      "IMG.PKF",
+      "infosurf",
+      "INFOSURF.CFG",
+      "LONGITUD.DAT",
+      "MANAGER.INI",
+      "MUSICAS",
+      "MUSICAS.PKF",
+      "Notas",
+      "Players",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "tactics",
+      "WINFONTS"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX, demos de otros juegos) ni sus vídeos de promoción",
+    "precarga_no": [
+      "PLAYVID.EXE",
+      "PCBMAD.EXE"
+    ],
+    "precarga_notas": "las páginas de la historia y de Infofútbol se piden al leerlas"
+  },
+  "estado_notas": "2026-12-06: empezado.",
+  "sha256": {
+    "MFC42.DLL": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+    "dbasewin.exe": "e168517f9c1fcaa5a3e069b0ed63baa1d2ec02562ff4868e4b39397760adcc64",
+    "infosurf.exe": "65417067f4facdb96c57f7233289b33fc984a8a558f02f763f4ffc3ac1c7718b",
+    "manager.exe": "dd915703ab65af950d9de79417ae4790f06e5dbbea8e1373d9c40332e7d2112f"
+  }
+}

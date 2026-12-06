@@ -24,7 +24,16 @@ JUEGOS_WEB=("pcf7|build/web|PC Fútbol 7" "pcf7plus|build/web-pcf7plus|PC Fútbo
             "pcsel96|build/web-pcsel96|PC Selección Española · Eurocopa '96|dbase"
             "pcsel98|build/web-pcsel98|PC Fútbol Selección Española · Mundial '98|managsel"
             "pcsel98act|build/web-pcsel98act|PC Fútbol Selección Española · Mundial '98 · Era Camacho|managsel"
-            "pcsel2000|build/web-pcsel2000|PC Fútbol Selección Española · Europa 2000|manager")
+            "pcsel2000|build/web-pcsel2000|PC Fútbol Selección Española · Europa 2000|manager"
+            "pcbarca|build/web-pcbarca|PC Barça|manager"
+            "pcbarcacat|build/web-pcbarcacat|PC Barça · Català|managcat"
+            "pcbarca99|build/web-pcbarca99|PC Barça '99|manager"
+            "pcbarca99cat|build/web-pcbarca99cat|PC Barça '99 · Català|managcat"
+            "pcbarcabasket99|build/web-pcbarcabasket99|PC Barça Basket '99|managesp"
+            "pcbarcabasket99cat|build/web-pcbarcabasket99cat|PC Barça Basket '99 · Català|managcat"
+            "pcrm|build/web-pcrm|PC Real Madrid '99|manager"
+            "pcrmbasket99|build/web-pcrmbasket99|PC Real Madrid Basket '99|manager"
+            "pcrm2000|build/web-pcrm2000|PC Real Madrid 2000|manager" "pcatm2000|build/web-pcatm2000|PC Atlético de Madrid 2000|manager")
 # --jugar=<id>[,<id>…]: solo esos juegos (los demás se quedan como estén en el servidor)
 SOLO=""
 for a in "$@"; do case "$a" in --nginx) NG=1 ;; --jugar) JUGAR=1 ;; --jugar=*) JUGAR=1; SOLO=",${a#--jugar=}," ;; *) echo "opción desconocida: $a"; exit 1 ;; esac; done
@@ -46,6 +55,8 @@ if [ "$JUGAR" = 1 ]; then
     mkdir -p "$T/jugar/$id"
     cp "$P7/$web"/juego*.js "$P7/$web"/juego*.wasm "$P7/web/inicio.js" "$P7/web/partidas.js" "$T/jugar/$id/"
     rm -f "$T/jugar/$id/juego-proquini."*   # ProQuinielas está desfasado
+    # páginas HTML del juego que pinta el navegador (la «Historia» de los PC Real Madrid / Atlético 2000: core/tools/web_paginas.py)
+    if [ -d "$P7/build/$id/web-site/paginas" ]; then cp -R "$P7/build/$id/web-site/paginas" "$T/jugar/$id/"; fi
     # versión de esta compilación: los .js y .wasm se piden con ?v=<versión>, así el navegador nunca mezcla un
     # juego.js guardado de un despliegue anterior con el .wasm nuevo
     ver=$(cat "$T/jugar/$id"/juego*.js "$T/jugar/$id"/juego*.wasm "$T/jugar/$id"/inicio.js "$T/jugar/$id"/partidas.js | shasum | cut -c1-12)

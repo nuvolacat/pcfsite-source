@@ -1,19 +1,637 @@
 {
  "cifras": [
   {
-   "valor": "13",
+   "valor": "20",
    "texto": "juegos traducidos"
   },
   {
-   "valor": "20",
+   "valor": "30",
    "texto": "versiones jugables en el navegador"
   },
   {
    "valor": "0",
-   "texto": "emuladores: todo recompilado"
+   "texto": "jugadores en línea ahora",
+   "vivo": "jugando"
   }
  ],
  "juegos": [
+  {
+   "id": "pcbarca",
+   "nombre": "PC Barça",
+   "temporada": "97/98",
+   "anio": 1997,
+   "estado": "completado",
+   "estado_texto": "Completado",
+   "grupo": "clubes",
+   "resumen": "PC Barça, la primera edición del PC Fútbol dedicada al F.C. Barcelona (1997), traducida desde los programas originales de Windows, de la familia del PC Fútbol 5.0: la Liga Barça, partido amistoso con el simulador 3D, la historia del club y la base de datos. En castellano y en catalán, como el CD original. Se juega en el navegador, sin instalar nada.",
+   "portada": "menu",
+   "versiones": [
+    {
+     "id": "pcbarca",
+     "nombre": "Castellano",
+     "jugar": "/jugar/pcbarca/"
+    },
+    {
+     "id": "pcbarcacat",
+     "nombre": "Català",
+     "jugar": "/jugar/pcbarcacat/"
+    }
+   ],
+   "capturas": [
+    {
+     "id": "menu",
+     "texto": "Menú principal"
+    },
+    {
+     "id": "partido",
+     "texto": "Simulador 3D: Barça – Deportivo"
+    },
+    {
+     "id": "partido-2",
+     "texto": "Simulador 3D: saque de puerta"
+    },
+    {
+     "id": "partido-3",
+     "texto": "Simulador 3D: el juego"
+    },
+    {
+     "id": "alineaciones",
+     "texto": "Alineaciones"
+    },
+    {
+     "id": "opciones",
+     "texto": "Opciones de partido"
+    },
+    {
+     "id": "manager",
+     "texto": "El menú de mánager"
+    },
+    {
+     "id": "amistoso",
+     "texto": "Partido amistoso: elección de equipos"
+    },
+    {
+     "id": "liga",
+     "texto": "Liga Barça"
+    },
+    {
+     "id": "basedatos",
+     "texto": "Base de datos: el club"
+    },
+    {
+     "id": "historia",
+     "texto": "La Historia del Barça"
+    },
+    {
+     "id": "menu-cat",
+     "texto": "El menú en catalán"
+    },
+    {
+     "id": "lliga-cat",
+     "texto": "Lliga Barça, en catalán"
+    },
+    {
+     "id": "instrucciones",
+     "texto": "Instrucciones"
+    },
+    {
+     "id": "infofutbol",
+     "texto": "Infofútbol"
+    }
+   ],
+   "funciona": [
+    "Menú principal: Instrucciones, Historia del Barça, Base de datos, Partido amistoso, Liga Barça, Infofútbol e Info",
+    "Partido amistoso con el simulador 3D original",
+    "Liga Barça: alta del entrenador y menú de mánager",
+    "Las dos lenguas del CD, cada una como versión aparte: castellano y catalán",
+    "En el navegador (WebAssembly), sin instalar nada"
+   ],
+   "notas": [
+    "Antes del primer partido hay que elegir las Opciones de partido: lleva el puntero al borde superior de la pantalla y pulsa el icono del ordenador de la barra que aparece.",
+    "Cada apartado es un programa aparte, como en el original: al salir se vuelve al menú.",
+    "Recién traducido: se ha probado el menú, un amistoso en 3D y el arranque de la Liga Barça, no una temporada entera."
+   ],
+   "hitos": [
+    {
+     "fecha": "2026-12-06",
+     "texto": "Empieza el PC Barça de 1997: el gestor y simulador MANAGER / MANAGCAT, la base de datos DBASEWIN / DBASECAT y los visores InfoSurf e InfoBarc, con las MFC42, MSVCRT y MSVCIRT del PC Fútbol 5.0. Menú, apartados, Liga Barça y un Barça – Deportivo en 3D el mismo día, en castellano y en catalán, también en el navegador. El simulador llama por puntero a 119 rutinas de dibujo que el análisis no veía como funciones: localizadas y traducidas."
+    }
+   ]
+  },
+  {
+   "id": "pcbarca99",
+   "nombre": "PC Barça '99",
+   "temporada": "98/99",
+   "anio": 1998,
+   "estado": "completado",
+   "estado_texto": "Completado",
+   "grupo": "clubes",
+   "resumen": "PC Barça '99, la edición del PC Fútbol dedicada al F.C. Barcelona en su centenario, traducida desde los programas originales de Windows (de la familia del PC Fútbol 6.0): la Liga Barça 98/99, partido amistoso con el simulador 3D, la historia del club, la base de datos y los vídeos. En castellano y en catalán, como el CD original. Se juega en el navegador, sin instalar nada.",
+   "portada": "menu",
+   "versiones": [
+    {
+     "id": "pcbarca99",
+     "nombre": "Castellano",
+     "jugar": "/jugar/pcbarca99/"
+    },
+    {
+     "id": "pcbarca99cat",
+     "nombre": "Català",
+     "jugar": "/jugar/pcbarca99cat/"
+    }
+   ],
+   "capturas": [
+    {
+     "id": "menu",
+     "texto": "Menú principal"
+    },
+    {
+     "id": "partido",
+     "texto": "Simulador 3D: Barça – Athletic"
+    },
+    {
+     "id": "partido-2",
+     "texto": "Simulador 3D: la portería"
+    },
+    {
+     "id": "manager",
+     "texto": "Liga Barça: el menú de mánager"
+    },
+    {
+     "id": "competiciones",
+     "texto": "Liga Barça: equipos en competiciones"
+    },
+    {
+     "id": "amistoso",
+     "texto": "Partido amistoso: elección de equipos"
+    },
+    {
+     "id": "alineaciones",
+     "texto": "Alineaciones en el Camp Nou"
+    },
+    {
+     "id": "basedatos",
+     "texto": "Barça 98-99: la base de datos"
+    },
+    {
+     "id": "historia",
+     "texto": "La Historia del Barça"
+    },
+    {
+     "id": "videos",
+     "texto": "Los vídeos del Barça"
+    },
+    {
+     "id": "menu-cat",
+     "texto": "El menú en catalán"
+    },
+    {
+     "id": "lliga-cat",
+     "texto": "Lliga Barça, en catalán"
+    },
+    {
+     "id": "instrucciones",
+     "texto": "Instrucciones"
+    },
+    {
+     "id": "infofutbol",
+     "texto": "Infofútbol"
+    }
+   ],
+   "funciona": [
+    "Menú principal: Historia del Barça, Barça 98-99, Los vídeos del Barça, Partido amistoso, Liga Barça, Instrucciones, Infofútbol y Créditos",
+    "Partido amistoso con el simulador 3D original",
+    "Liga Barça 98/99: alta del entrenador, competiciones y menú de mánager",
+    "Las dos lenguas del CD, cada una como versión aparte: castellano y catalán",
+    "En el navegador (WebAssembly), sin instalar nada"
+   ],
+   "notas": [
+    "Cada apartado es un programa aparte, como en el original: al salir se vuelve al menú.",
+    "Recién traducido: se ha probado el menú, un amistoso en 3D y el arranque de la Liga Barça, no una temporada entera."
+   ],
+   "hitos": [
+    {
+     "fecha": "2026-12-06",
+     "texto": "Empieza el PC Barça '99: cuatro programas de Windows por idioma (el gestor y simulador MANAGER / MANAGCAT, la base de datos DBASEWIN / DBASECAT y los visores InfoSurf e InfoBarc) con las mismas MFC42, MSVCRT y MSVCIRT que el PC Fútbol 5.0 Edición de Oro. Menú, los nueve apartados, un Barça – Athletic en 3D y la Liga Barça funcionando el mismo día, en castellano y en catalán, también en el navegador."
+    }
+   ]
+  },
+  {
+   "id": "pcbarcabasket99",
+   "nombre": "PC Barça Basket '99",
+   "temporada": "98/99",
+   "anio": 1998,
+   "estado": "completado",
+   "estado_texto": "Completado",
+   "grupo": "clubes",
+   "resumen": "PC Barça Basket '99, la edición del PC Basket dedicada a la sección de baloncesto del F.C. Barcelona, traducida desde los programas originales de Windows (de la familia del PC Basket 6.0): la Liga Barça 98/99, partido amistoso con el simulador 3D en el Palau Blaugrana, la historia de la sección, la base de datos y el Barça All-Stars. En castellano y en catalán, como el CD original. Se juega en el navegador, sin instalar nada.",
+   "portada": "menu",
+   "versiones": [
+    {
+     "id": "pcbarcabasket99",
+     "nombre": "Castellano",
+     "jugar": "/jugar/pcbarcabasket99/"
+    },
+    {
+     "id": "pcbarcabasket99cat",
+     "nombre": "Català",
+     "jugar": "/jugar/pcbarcabasket99cat/"
+    }
+   ],
+   "capturas": [
+    {
+     "id": "menu",
+     "texto": "Menú principal"
+    },
+    {
+     "id": "partido",
+     "texto": "Simulador 3D: el salto inicial en el Palau"
+    },
+    {
+     "id": "partido-2",
+     "texto": "Simulador 3D: tiro libre"
+    },
+    {
+     "id": "partido-3",
+     "texto": "Simulador 3D: tapón"
+    },
+    {
+     "id": "previo",
+     "texto": "Antes del partido"
+    },
+    {
+     "id": "amistoso",
+     "texto": "Partido amistoso: elección de equipos"
+    },
+    {
+     "id": "liga",
+     "texto": "Liga Barça"
+    },
+    {
+     "id": "basedatos",
+     "texto": "Barça 98-99: el club"
+    },
+    {
+     "id": "allstars",
+     "texto": "Barça All-Stars: Selección USA – Selección Europea"
+    },
+    {
+     "id": "historia",
+     "texto": "La Historia"
+    },
+    {
+     "id": "creditos",
+     "texto": "Créditos"
+    },
+    {
+     "id": "menu-cat",
+     "texto": "El menú en catalán"
+    },
+    {
+     "id": "lliga-cat",
+     "texto": "Lliga Barça, en catalán"
+    },
+    {
+     "id": "historia-cat",
+     "texto": "La Història, en catalán"
+    }
+   ],
+   "funciona": [
+    "Menú principal: Historia, Barça 98-99, Liga Barça, Partido amistoso, Barça All-Stars y Créditos",
+    "Partido amistoso con el simulador 3D original",
+    "Liga Barça 98/99: alta del entrenador",
+    "Las dos lenguas del CD, cada una como versión aparte: castellano y catalán",
+    "En el navegador (WebAssembly), sin instalar nada"
+   ],
+   "notas": [
+    "Cada apartado es un programa aparte, como en el original: al salir se vuelve al menú.",
+    "Recién traducido: se ha probado el menú, sus apartados y un amistoso en 3D, no una temporada entera."
+   ],
+   "hitos": [
+    {
+     "fecha": "2026-12-06",
+     "texto": "Empieza el PC Barça Basket '99: el gestor y simulador MANAGESP / MANAGCAT, la base de datos DBASEESP / DBASECAT y los visores InfoSurf e InfoBarc, con las mismas MFC42 y MSVCRT que el PC Basket 6.0. Arranca a la primera: menú, apartados y un Barça – TDK Manresa en 3D el mismo día, en castellano y en catalán, también en el navegador."
+    }
+   ]
+  },
+  {
+   "id": "pcrm",
+   "nombre": "PC Real Madrid '99",
+   "temporada": "98/99",
+   "anio": 1998,
+   "estado": "completado",
+   "estado_texto": "Completado",
+   "grupo": "clubes",
+   "resumen": "PC Real Madrid '99, la edición del PC Fútbol dedicada al Real Madrid, traducida desde los programas originales de Windows (de la familia del PC Fútbol 6.0): la Liga Real Madrid 98/99, partido amistoso con el simulador 3D, la historia del club, la base de datos y «Real Madrid, Rey de Europa». Se juega en el navegador, sin instalar nada.",
+   "portada": "menu",
+   "versiones": [
+    {
+     "id": "pcrm",
+     "nombre": "PC Real Madrid '99",
+     "jugar": "/jugar/pcrm/"
+    }
+   ],
+   "capturas": [
+    {
+     "id": "menu",
+     "texto": "Menú principal"
+    },
+    {
+     "id": "partido",
+     "texto": "Simulador 3D: gol de Morientes"
+    },
+    {
+     "id": "partido-2",
+     "texto": "Simulador 3D: Real Madrid – Real Sociedad"
+    },
+    {
+     "id": "partido-3",
+     "texto": "Simulador 3D: el juego"
+    },
+    {
+     "id": "eventos",
+     "texto": "El partido, minuto a minuto"
+    },
+    {
+     "id": "manager",
+     "texto": "Partido amistoso: el menú de entrenador"
+    },
+    {
+     "id": "amistoso",
+     "texto": "Partido amistoso: elección de equipos"
+    },
+    {
+     "id": "liga",
+     "texto": "Liga Real Madrid 98/99"
+    },
+    {
+     "id": "basedatos",
+     "texto": "Real Madrid 98-99: el club"
+    },
+    {
+     "id": "reyeuropa",
+     "texto": "Real Madrid, Rey de Europa"
+    },
+    {
+     "id": "historia",
+     "texto": "Historia del Real Madrid"
+    },
+    {
+     "id": "instrucciones",
+     "texto": "Instrucciones"
+    },
+    {
+     "id": "infofutbol",
+     "texto": "Infofútbol"
+    }
+   ],
+   "funciona": [
+    "Menú principal: Historia del Real Madrid, Real Madrid 98-99, Real Madrid Rey de Europa, Partido amistoso, Liga Real Madrid, Instrucciones, Infofútbol y Créditos",
+    "Partido amistoso con el simulador 3D original",
+    "Liga Real Madrid 98/99: alta del entrenador",
+    "En el navegador (WebAssembly), sin instalar nada"
+   ],
+   "notas": [
+    "Cada apartado es un programa aparte, como en el original: al salir se vuelve al menú.",
+    "Recién traducido: se ha probado el menú, sus apartados y un amistoso en 3D, no una temporada entera."
+   ],
+   "hitos": [
+    {
+     "fecha": "2026-12-06",
+     "texto": "Empieza el PC Real Madrid '99: el gestor y simulador MANAGER, la base de datos DBASEWIN y los visores InfoSurf e InfoReal, hermano del PC Barça '99. Arranca a la primera: menú, apartados y un Real Madrid – Real Sociedad en 3D el mismo día, también en el navegador."
+    }
+   ]
+  },
+  {
+   "id": "pcrmbasket99",
+   "nombre": "PC Real Madrid Basket '99",
+   "temporada": "98/99",
+   "anio": 1998,
+   "estado": "completado",
+   "estado_texto": "Completado",
+   "grupo": "clubes",
+   "resumen": "PC Real Madrid Basket '99, la edición del PC Basket dedicada a la sección de baloncesto del Real Madrid, traducida desde los programas originales de Windows (de la familia del PC Basket 6.0): la Liga Real Madrid 98/99, partido amistoso con el simulador 3D, la historia de la sección, la base de datos y el Real Madrid All-Stars. Se juega en el navegador, sin instalar nada.",
+   "portada": "menu",
+   "versiones": [
+    {
+     "id": "pcrmbasket99",
+     "nombre": "PC Real Madrid Basket '99",
+     "jugar": "/jugar/pcrmbasket99/"
+    }
+   ],
+   "capturas": [
+    {
+     "id": "menu",
+     "texto": "Menú principal"
+    },
+    {
+     "id": "partido",
+     "texto": "Simulador 3D: Real Madrid – TDK Manresa"
+    },
+    {
+     "id": "partido-2",
+     "texto": "Simulador 3D: el juego"
+    },
+    {
+     "id": "partido-3",
+     "texto": "Simulador 3D: en la zona"
+    },
+    {
+     "id": "liga",
+     "texto": "Liga Real Madrid"
+    },
+    {
+     "id": "basedatos",
+     "texto": "Real Madrid 98-99: el club"
+    },
+    {
+     "id": "allstars",
+     "texto": "Real Madrid All-Stars: Selección USA – Selección Europea"
+    },
+    {
+     "id": "historia",
+     "texto": "La Historia"
+    },
+    {
+     "id": "creditos",
+     "texto": "Créditos"
+    }
+   ],
+   "funciona": [
+    "Menú principal: Historia, Real Madrid 98-99, Liga Real Madrid, Partido amistoso, Real Madrid All-Stars y Créditos",
+    "Partido amistoso con el simulador 3D original",
+    "Liga Real Madrid 98/99: alta del entrenador",
+    "En el navegador (WebAssembly), sin instalar nada"
+   ],
+   "notas": [
+    "Cada apartado es un programa aparte, como en el original: al salir se vuelve al menú.",
+    "Recién traducido: se ha probado el menú, sus apartados y un amistoso en 3D, no una temporada entera."
+   ],
+   "hitos": [
+    {
+     "fecha": "2026-12-06",
+     "texto": "Empieza el PC Real Madrid Basket '99: el gestor y simulador MANAGER, la base de datos DBASEWIN y el visor InfoSurf, hermano del PC Barça Basket '99. Arranca a la primera: menú, apartados y un Real Madrid – TDK Manresa en 3D el mismo día, también en el navegador."
+    }
+   ]
+  },
+  {
+   "id": "pcrm2000",
+   "nombre": "PC Real Madrid 2000",
+   "temporada": "99/00",
+   "anio": 1999,
+   "estado": "completado",
+   "estado_texto": "Completado",
+   "grupo": "clubes",
+   "resumen": "PC Real Madrid 2000, la edición del PC Fútbol dedicada al Real Madrid, traducida desde los programas originales de Windows (de la familia del PC Fútbol 7): la Historia del club, la base de datos de la temporada 1999-2000, los vídeos, el Trofeo Santiago Bernabéu y la Liga Real Madrid, con el simulador 3D. Se juega en el navegador, sin instalar nada.",
+   "portada": "menu",
+   "versiones": [
+    {
+     "id": "pcrm2000",
+     "nombre": "PC Real Madrid 2000",
+     "jugar": "/jugar/pcrm2000/"
+    }
+   ],
+   "capturas": [
+    {
+     "id": "menu",
+     "texto": "Menú principal"
+    },
+    {
+     "id": "partido",
+     "texto": "Simulador 3D: Real Madrid – Barcelona"
+    },
+    {
+     "id": "partido-2",
+     "texto": "Simulador 3D: una falta"
+    },
+    {
+     "id": "partido-3",
+     "texto": "Simulador 3D: el juego"
+    },
+    {
+     "id": "trofeo",
+     "texto": "Trofeo Santiago Bernabéu"
+    },
+    {
+     "id": "rival",
+     "texto": "Trofeo: elección del rival"
+    },
+    {
+     "id": "manager",
+     "texto": "El menú de entrenador"
+    },
+    {
+     "id": "config",
+     "texto": "Opciones del partido"
+    },
+    {
+     "id": "basedatos",
+     "texto": "Real Madrid 1999-2000: el club"
+    },
+    {
+     "id": "historia",
+     "texto": "La Historia del Real Madrid"
+    },
+    {
+     "id": "historia-2",
+     "texto": "Historia: las etapas"
+    }
+   ],
+   "funciona": [
+    "Menú principal: Historia, Real Madrid 1999-2000, Los vídeos, Trofeo Santiago Bernabéu, Liga Real Madrid, Guía rápida y Créditos",
+    "Trofeo Santiago Bernabéu: elección del rival y partido con el simulador 3D original",
+    "Historia del club: las páginas originales, con sus secciones, fotos y los botones de atrás, adelante e inicio",
+    "En el navegador (WebAssembly), sin instalar nada"
+   ],
+   "notas": [
+    "Cada apartado es un programa aparte, como en el original: al salir se vuelve al menú.",
+    "En el menú principal cada apartado se abre pinchando en su icono.",
+    "Recién traducido: se ha probado el menú, sus apartados y un partido del trofeo en 3D, no una temporada entera."
+   ],
+   "hitos": [
+    {
+     "fecha": "2026-12-06",
+     "texto": "Empieza el PC Real Madrid 2000: el gestor y simulador MANAGER, la base de datos DBASEWIN y el visor HISTORIA, de la familia del PC Fútbol 7. El mismo día: menú, apartados, la Historia del club con sus páginas originales y un Real Madrid – Barcelona en 3D, también en el navegador."
+    }
+   ]
+  },
+  {
+   "id": "pcatm2000",
+   "nombre": "PC Atlético de Madrid 2000",
+   "temporada": "99/00",
+   "anio": 1999,
+   "estado": "completado",
+   "estado_texto": "Completado",
+   "grupo": "clubes",
+   "resumen": "PC Atlético de Madrid 2000, la edición del PC Fútbol dedicada al Atlético de Madrid, traducida desde los programas originales de Windows (de la familia del PC Fútbol 7): la Historia del club, la base de datos de la temporada 1999-2000, los vídeos, el Trofeo Villa de Madrid y la Liga Atlético de Madrid, con el simulador 3D. Se juega en el navegador, sin instalar nada.",
+   "portada": "menu",
+   "versiones": [
+    {
+     "id": "pcatm2000",
+     "nombre": "PC Atlético de Madrid 2000",
+     "jugar": "/jugar/pcatm2000/"
+    }
+   ],
+   "capturas": [
+    {
+     "id": "menu",
+     "texto": "Menú principal"
+    },
+    {
+     "id": "partido",
+     "texto": "Simulador 3D: Atlético de Madrid – Barcelona"
+    },
+    {
+     "id": "partido-2",
+     "texto": "Simulador 3D: el Vicente Calderón"
+    },
+    {
+     "id": "partido-3",
+     "texto": "Simulador 3D: saque de puerta"
+    },
+    {
+     "id": "partido-4",
+     "texto": "Simulador 3D: el juego"
+    },
+    {
+     "id": "rival",
+     "texto": "Trofeo Villa de Madrid: elección del rival"
+    },
+    {
+     "id": "manager",
+     "texto": "El menú de entrenador"
+    },
+    {
+     "id": "tipo",
+     "texto": "Tipo de partido"
+    },
+    {
+     "id": "historia",
+     "texto": "La Historia del Atlético de Madrid"
+    },
+    {
+     "id": "historia-2",
+     "texto": "Historia: las etapas"
+    }
+   ],
+   "funciona": [
+    "Menú principal: Historia, Atlético de Madrid 1999-2000, Los vídeos, Trofeo Villa de Madrid, Liga Atlético de Madrid, Guía rápida y Créditos",
+    "Trofeo Villa de Madrid: elección del rival y partido con el simulador 3D original",
+    "Historia del club: las páginas originales, con sus secciones, fotos y los botones de atrás, adelante e inicio",
+    "En el navegador (WebAssembly), sin instalar nada"
+   ],
+   "notas": [
+    "Cada apartado es un programa aparte, como en el original: al salir se vuelve al menú.",
+    "En el menú principal cada apartado se abre pinchando en su icono.",
+    "Recién traducido: se ha probado el menú, sus apartados y un partido del trofeo en 3D, no una temporada entera."
+   ],
+   "hitos": [
+    {
+     "fecha": "2026-12-06",
+     "texto": "Empieza el PC Atlético de Madrid 2000, hermano del PC Real Madrid 2000: menú, apartados, la Historia del club con sus páginas originales y un Atlético de Madrid – Barcelona en 3D el mismo día, también en el navegador."
+    }
+   ]
+  },
   {
    "id": "pcf4",
    "nombre": "PC Fútbol 4.0",

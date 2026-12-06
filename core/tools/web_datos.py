@@ -96,6 +96,9 @@ def main():
         fh.write("\n".join(lineas) + "\n")
     print(f"{OUT}: {nf} ficheros en datos/indice.txt")
     precarga(lineas)
+    if J.CFG.get("web", {}).get("paginas"):   # páginas HTML que pinta el navegador (tools/web_paginas.py)
+        import web_paginas
+        web_paginas.main(os.path.join(OUT, "paginas"))
 
 
 # Lo que la página descarga en segundo plano a la caché del navegador (web/inicio.js): primero lo que el juego pide

@@ -111,6 +111,16 @@ color y desplaza los pasos siguientes), `ifpx x y RRGGBB` (el paso siguiente sol
 | `pcsel98` | PC Fútbol Selección Española Mundial '98 (Windows) | Como `pcf6`: `MANAGSEL.EXE` + `DBASESEL.EXE` + `INFOSURF.EXE` encadenados por el lanzador, mismas DLL; del CD solo se publican los datos (`web.cd`) |
 | `pcsel98act` | Mundial '98 + Actualización Era Camacho | Igual que `pcsel98` con los siete ficheros de `DBDAT` del RTPatch oficial (aplicado con `pcfpatch`) |
 | `pcsel2000` | PC Fútbol Selección Española Europa 2000 (Windows) | Como `pcf2000`: un solo `manager.exe` con las DLL del motor (utils, gfxwin, d2s2, dcsf, dcsfx, dcd3d) |
+| `pcbarca` | PC Barça (Windows, 1997) | Como `pcf5oro`: `MANAGER.EXE` + `DBASEWIN.EXE` + `INFOSURF.EXE` + `INFOBARC.EXE` encadenados por el lanzador (`FUT5WIN.EXE`); `unresolved.txt` con las 119 rutinas de dibujo del simulador que se llaman por puntero |
+| `pcbarcacat` | PC Barça en catalán | Igual que `pcbarca` con `MANAGCAT.EXE` y `DBASECAT.EXE` (lanzador `FUT5CAT.EXE`), sobre la misma instalación |
+| `pcbarca99` | PC Barça '99 (Windows) | Como `pcf6`: `MANAGER.EXE` + `DBASEWIN.EXE` + `INFOSURF.EXE` + `INFOBARC.EXE` encadenados por el lanzador (`PCB6.EXE`), con las DLL del 5.0 Oro; del CD solo se publican los datos (`web.cd`) |
+| `pcbarca99cat` | PC Barça '99 en catalán | Igual que `pcbarca99` con `MANAGCAT.EXE` y `DBASECAT.EXE` (lanzador `PCB6CAT.EXE`), sobre la misma instalación |
+| `pcbarcabasket99` | PC Barça Basket '99 (Windows) | Como `pcbasket6`: `MANAGESP.EXE` + `DBASEESP.EXE` + `INFOSURF.EXE` encadenados por el lanzador (`PCBESP.EXE`) |
+| `pcbarcabasket99cat` | PC Barça Basket '99 en catalán | Igual con `MANAGCAT.EXE`, `DBASECAT.EXE` e `INFOBARC.EXE` (lanzador `PCBCAT.EXE`), sobre la misma instalación |
+| `pcrm` | PC Real Madrid '99 (Windows) | Como `pcbarca99`, con `INFOREAL.EXE` y el lanzador `PCM6.EXE` |
+| `pcrmbasket99` | PC Real Madrid Basket '99 (Windows) | Como `pcbarcabasket99` en castellano, con el lanzador `PCBMAD.EXE` |
+| `pcrm2000` | PC Real Madrid 2000 (Windows) | Familia PCF7. `pila` alta (la imagen llega a 0x11f5000), `d3d_rgb_primero` (se queda con el último dispositivo Direct3D de la lista), `unresolved.txt` con el rasterizador del simulador y `web.paginas` (la Historia: HTML de `historia.pkf`, `tools/web_paginas.py`) |
+| `pcatm2000` | PC Atlético de Madrid 2000 (Windows) | Como `pcrm2000` |
 
 La tabla con el estado de cada uno y las notas de instalación están en [`juegos/README.md`](juegos/README.md).
 

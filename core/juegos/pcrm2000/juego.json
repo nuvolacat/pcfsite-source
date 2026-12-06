@@ -1,0 +1,110 @@
+{
+  "id": "pcrm2000",
+  "nombre": "PC Real Madrid 2000",
+  "carpeta": "PCRM2000",
+  "trabajo": "~/rm2000-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x8b8648",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ]
+  ],
+  "programas": {
+    "dbasewin.exe": {},
+    "historia.exe": {}
+  },
+  "lanzador": {
+    "3": [
+      "historia",
+      "1"
+    ],
+    "4": [
+      "dbasewin",
+      "1"
+    ],
+    "5": [
+      "dbasewin",
+      "2"
+    ],
+    "6": [
+      "dbasewin",
+      "3"
+    ],
+    "7": [
+      "historia",
+      "1"
+    ],
+    "11": [
+      "historia",
+      "4"
+    ],
+    "12": [
+      "historia",
+      "5"
+    ],
+    "13": [
+      "dbasewin",
+      "4"
+    ],
+    "14": [
+      "historia",
+      "5"
+    ],
+    "15": [
+      "manager",
+      "F"
+    ],
+    "2": [
+      "historia",
+      "2"
+    ]
+  },
+  "lanzador_notas": "tabla del lanzador (el manager lo arranca con «PCF5%X»; índice = carácter − '2'); infosurf y actwin no vienen en el CD",
+  "instalacion_notas": "los guiones del CD dejan EXE.CPR y RECURSOS.CPR en la carpeta y el instalador los desempaqueta allí (tools/cpr.py): manager.exe, DbaseWin.exe, historia.exe y los .pkf",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "AVISO022.022",
+      "AYUDA.PKF",
+      "CURSORES",
+      "DBDAT",
+      "DISK.ID",
+      "FONDO.BMP",
+      "LONGITUD.DAT",
+      "SFX",
+      "SIMULDAT",
+      "SONIDOS",
+      "TACTICS",
+      "TEXTO.TXT",
+      "VIDEOS",
+      "WINFONTS",
+      "HIMNORM.WAV",
+      "DRSCROLL.DRT",
+      "PCRM2000.MPG"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX, Internet Explorer) ni los ficheros señuelo de la protección",
+    "paginas": {
+      "historia.pkf": "historia"
+    },
+    "precarga_no": [
+      "SFX/"
+    ]
+  },
+  "estado_notas": "2026-12-06: empezado.",
+  "sha256": {
+    "MFC42.DLL": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+    "MSVCRT.DLL": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+    "dbasewin.exe": "ecb4c569d835e394715a08e0e155edb87699bcd116d6d1348b2c51ca46a6ca20",
+    "historia.exe": "d7cce7301e54c7868646b96932d7b98a1e3c27f17c44a80a59db6e882a614473",
+    "manager.exe": "02859cf4fe885b297294eae27a796ec38fc5a36952dc73dd3f2ff8cb12c8b770"
+  },
+  "pila": "0x01300000",
+  "d3d_rgb_primero": true
+}

@@ -73,6 +73,16 @@ guardadas) en nativo y en el navegador. Cada arreglo se anota en el Diario de la
 | `pcsel98` | PC Fútbol Selección Española · Mundial '98 | 1998 | `MANAGSEL.EXE`, `DBASESEL.EXE` e `INFOSURF.EXE` (Windows, MFC42) | de la familia del PC Fútbol 6.0: mismas MFC42, MSVCRT y MSVCIRT; simulador 3D por DirectDraw; «Historia de la Selección» (proyector de Director) sin traducir |
 | `pcsel98act` | Mundial '98 con la Actualización Era Camacho | 1999 | los mismos programas | el RTPatch oficial de datos (`PCFSel.rtp`, siete ficheros de `DBDAT`) aplicado con la `patchw32.dll` traducida (`pcfpatch`) |
 | `pcsel2000` | PC Fútbol Selección Española · Europa 2000 | 2000 | `manager.exe` + 8 DLL | el motor del PC Fútbol 2000 (gfxwin/d2s2) con sus bibliotecas |
+| `pcbarca` | PC Barça | 1997 | `MANAGER.EXE`, `DBASEWIN.EXE`, `INFOSURF.EXE` e `INFOBARC.EXE` (Windows, MFC42) | de la familia del PC Fútbol 5.0, dedicado al F.C. Barcelona; simulador 3D por DirectDraw; del CD solo se publican los datos |
+| `pcbarcacat` | PC Barça en catalán | 1997 | `MANAGCAT.EXE` y `DBASECAT.EXE`, con los mismos visores | la otra lengua del mismo CD, sobre la misma instalación |
+| `pcbarca99` | PC Barça '99 | 1998 | `MANAGER.EXE`, `DBASEWIN.EXE`, `INFOSURF.EXE` e `INFOBARC.EXE` (Windows, MFC42) | de la familia del PC Fútbol 6.0, dedicado al F.C. Barcelona; simulador 3D por DirectDraw; del CD solo se publican los datos |
+| `pcbarca99cat` | PC Barça '99 en catalán | 1998 | `MANAGCAT.EXE` y `DBASECAT.EXE`, con los mismos visores | la otra lengua del mismo CD, sobre la misma instalación |
+| `pcbarcabasket99` | PC Barça Basket '99 | 1998 | `MANAGESP.EXE`, `DBASEESP.EXE` e `INFOSURF.EXE` (Windows, MFC42) | de la familia del PC Basket 6.0, dedicado al Barça de baloncesto; simulador 3D por DirectDraw |
+| `pcbarcabasket99cat` | PC Barça Basket '99 en catalán | 1998 | `MANAGCAT.EXE`, `DBASECAT.EXE`, `INFOSURF.EXE` e `INFOBARC.EXE` | la otra lengua del mismo CD, sobre la misma instalación |
+| `pcrm` | PC Real Madrid '99 | 1998 | `MANAGER.EXE`, `DBASEWIN.EXE`, `INFOSURF.EXE` e `INFOREAL.EXE` (Windows, MFC42) | hermano del PC Barça '99, dedicado al Real Madrid |
+| `pcrmbasket99` | PC Real Madrid Basket '99 | 1998 | `MANAGER.EXE`, `DBASEWIN.EXE` e `INFOSURF.EXE` | hermano del PC Barça Basket '99, dedicado al Real Madrid de baloncesto |
+| `pcrm2000` | PC Real Madrid 2000 | 1999 | `MANAGER.EXE`, `DBASEWIN.EXE` e `HISTORIA.EXE` (Windows, MFC42) | de la familia del PC Fútbol 7; la Historia del club son páginas HTML que en la web pinta el navegador |
+| `pcatm2000` | PC Atlético de Madrid 2000 | 1999 | `MANAGER.EXE`, `DBASEWIN.EXE` e `HISTORIA.EXE` | hermano del PC Real Madrid 2000, dedicado al Atlético de Madrid |
 
 Las DLL de Microsoft del CD (MFC42, MSVCRT, MSVCP60, MSVCIRT) se traducen igual que las del juego, porque el juego las
 llama de verdad. La ficha técnica de cada uno (binarios, bases de carga, lanzador, parches, notas de instalación) está en

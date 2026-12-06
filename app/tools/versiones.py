@@ -113,6 +113,14 @@ VERSIONES = [
                        discos=[dict(rol="cd", nombre="CD de PC Fútbol Selección Española Europa 2000", iso="sel2000-work/iso",
                                     instalar=[["is6", "Program DLLs", ""], ["is6", "Program Executable Files", ""], ["is6", "Help Files", "AYUDA"]],
                                     sistema_is6="Shared DLLs")])),
+    ("pcbarca", dict(detalle="PC Barça (1997), en castellano", anio=1997, corto="PC BARÇA", sigla="FCB", etiqueta="Castellano",
+                     discos=[dict(rol="cd", nombre="CD de PC Barça", iso="barca-work/iso", instalar="nfo")])),
+    ("pcbarcacat", dict(detalle="PC Barça (1997), en catalán", anio=1997, corto="PC BARÇA", sigla="FCB", etiqueta="Català",
+                        discos=[dict(rol="cd", nombre="CD de PC Barça", iso="barca-work/iso", instalar="nfo")])),
+    ("pcbarca99", dict(detalle="PC Barça '99, en castellano", anio=1998, corto="PC BARÇA 99", sigla="FCB", etiqueta="Castellano",
+                       discos=[dict(rol="cd", nombre="CD de PC Barça '99", iso="barca99-work/iso", instalar="nfo")])),
+    ("pcbarca99cat", dict(detalle="PC Barça '99, en catalán", anio=1998, corto="PC BARÇA 99", sigla="FCB", etiqueta="Català",
+                          discos=[dict(rol="cd", nombre="CD de PC Barça '99", iso="barca99-work/iso", instalar="nfo")])),
 ]
 NO_SE_INSTALA = {"proquini"}   # programas que la app no lanza (ProQuinielas: el lanzador del juego no lo abre)
 

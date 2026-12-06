@@ -42,7 +42,17 @@ JUEGOS = {
     "pcsel96": ("game/PCSEL96/PCSEL96.ICO", "Eurocopa '96"),
     "pcsel98": ("game/PCSEL98/MANAGSEL.EXE", "Mundial '98"),
     "pcsel98act": ("game/PCSEL98/MANAGSEL.EXE", "Mundial '98 Camacho"),
-    "pcsel2000": ("game/PCSE2000/manager.exe", "Europa 2000"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
+    "pcsel2000": ("game/PCSE2000/manager.exe", "Europa 2000"),
+    "pcbarca": ("game/PCFCB/FUT5WIN.EXE", "PC Barça"),
+    "pcbarcacat": ("game/PCFCB/FUT5CAT.EXE", "PC Barça català"),
+    "pcbarcabasket99": ("game/PCBB99/PCBB.ICO", "Barça Basket '99"),
+    "pcbarcabasket99cat": ("game/PCBB99/PCBB.ICO", "Barça Basket '99 català"),
+    "pcrm": ("game/PCRM99/PCM6.ICO", "Real Madrid '99"),
+    "pcrmbasket99": ("game/PCRMB99/PCBM.ICO", "R. Madrid Basket '99"),
+    "pcrm2000": ("game/PCRM2000/PCRM2000.ICO", "Real Madrid 2000"),
+    "pcatm2000": ("game/PCATMA/PCAT2000.ICO", "Atlético 2000"),
+    "pcbarca99": ("game/PCBAR/PCB6.ICO", "PC Barça '99"),
+    "pcbarca99cat": ("game/PCBAR/PCB6.ICO", "PC Barça '99 català"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }
 # tamaño del PNG → aumento entero del icono de 32 px (el resto, fondo negro alrededor)
 TAMANOS = {180: 4, 192: 5, 512: 12}

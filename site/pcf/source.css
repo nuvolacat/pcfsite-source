@@ -25,6 +25,10 @@
 /* tarjetas de los juegos: la portada es una captura (o el número del juego si aún no la hay) */
 .card-g .cover{height:150px;background:var(--color-surface)}
 .card-g .cover img.shot{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover;filter:none}
+/* jugadores en línea del juego, en la esquina de la captura (estado.js): punto verde si hay alguien */
+.card-g .cover .enlinea{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;align-items:center;gap:6px;padding:2px 8px 2px 7px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:600;line-height:18px;font-variant-numeric:tabular-nums}
+.card-g .cover .enlinea i{width:8px;height:8px;border-radius:50%;background:#6b7280}
+.card-g .cover .enlinea.hay i{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
 .card-g .cover .ver{font-family:var(--font-heading);font-weight:600;font-size:64px;line-height:1;color:var(--color-accent-700);opacity:.35;letter-spacing:-.02em}
 .tag-curso{background:var(--color-accent);color:#fff}
 .tag-prox{background:var(--color-bg);color:var(--color-text);border:1px solid var(--color-divider)}

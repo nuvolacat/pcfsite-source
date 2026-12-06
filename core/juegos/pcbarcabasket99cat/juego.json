@@ -1,0 +1,124 @@
+{
+  "id": "pcbarcabasket99cat",
+  "nombre": "PC Barça Basket '99",
+  "carpeta": "PCBB99",
+  "trabajo": "~/barcabasket99cat-work",
+  "principal": "managcat.exe",
+  "salida_menu": "0x655508",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02280000"
+    ]
+  ],
+  "programas": {
+    "dbasecat.exe": {},
+    "infosurf.exe": {},
+    "infobarc.exe": {}
+  },
+  "lanzador": {
+    "2": [
+      "infosurf",
+      "2"
+    ],
+    "3": [
+      "infobarc",
+      "2"
+    ],
+    "4": [
+      "dbasecat",
+      "1"
+    ],
+    "5": [
+      "dbasecat",
+      "2"
+    ],
+    "6": [
+      "dbasecat",
+      "3"
+    ],
+    "7": [
+      "infosurf",
+      "3"
+    ],
+    "8": [
+      "infobarc",
+      "0"
+    ],
+    "11": [
+      "infosurf",
+      "4"
+    ],
+    "12": [
+      "infosurf",
+      "5"
+    ],
+    "13": [
+      "dbasecat",
+      "4"
+    ]
+  },
+  "lanzador_notas": "tabla de PCBESP.EXE / PCBCAT.EXE (el manager lo arranca con «PCB6%X»; carácter 5 del argumento, índice = carácter − '2'); actwin y ProQuinielas no vienen en el CD",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "3D",
+      "AUTORUN.INF",
+      "AYUDA.PKF",
+      "AYUDACAT.PKF",
+      "CAMARAS.DAT",
+      "CAMCHEERS.DAT",
+      "CURSORES",
+      "DAT.PKF",
+      "DBASE.INI",
+      "Dbdat",
+      "FONDO.BMP",
+      "FONDOL.BMP",
+      "GRAFICOS.PKF",
+      "GRAFICOSCAT.PKF",
+      "IMG.PKF",
+      "INFOBARC.CFG",
+      "INFOSURF",
+      "INFOSURF.CFG",
+      "LONGITUD.DAT",
+      "MANAGER.INI",
+      "MUSICAS",
+      "MUSICAS.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "WINFONTS"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX, demos de otros juegos) ni sus vídeos",
+    "precarga_no": [
+      "SFX/COMBK6ESP/",
+      "INFOSURF/HISBAR.PKF",
+      "MANAGESP.EXE",
+      "DBASEESP.EXE",
+      "PCBESP.EXE",
+      "AYUDA.PKF",
+      "GRAFICOS.PKF",
+      "PLAYVID.EXE"
+    ],
+    "precarga_notas": "lo del otro idioma se pide al leerlo"
+  },
+  "sha256": {
+    "MFC42.DLL": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+    "dbasecat.exe": "7edb1622bd1ba10d61817fbd9ef1872abedfb53cfd84b8ea0943b05a8ac8a530",
+    "infobarc.exe": "07931466f58d7bfeb04131013d0bcff603c2552fb9a1b04b9425ab80b17fbdcc",
+    "infosurf.exe": "65417067f4facdb96c57f7233289b33fc984a8a558f02f763f4ffc3ac1c7718b",
+    "managcat.exe": "a24a5f706bc5c2209dc2f69d3d807f66473d55976ea628635551a7586009028a"
+  },
+  "estado_notas": "2026-12-06: empezado."
+}

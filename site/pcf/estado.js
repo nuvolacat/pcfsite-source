@@ -15,7 +15,7 @@
       + (a.enlace ? '<a href="' + esc(a.enlace) + '">' + esc(a.texto) + "</a>" : esc(a.texto));
     main.insertBefore(box, main.firstChild);
   }
-  // cada apartado de la portada (Selección Española, PC Basket, España, Internacional): sus tarjetas, ordenadas y contadas por separado
+  // cada apartado de la portada (PC Basket, España, Selección Española, Internacional, Clubes): sus tarjetas, ordenadas y contadas por separado
   function catalogo(c) {
     if (!c) return;
     Array.prototype.forEach.call(document.querySelectorAll(".cat-juegos"), function (sec) { apartado(sec, c); });
@@ -46,8 +46,23 @@
     if (cnt && visibles !== cards.length) cnt.textContent = visibles + " en el proyecto";
     if (!visibles) sec.hidden = true;
   }
-  fetch("/estado.json", { credentials: "same-origin" })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (e) { if (e) { aviso(e.aviso); catalogo(e.catalogo); } })
-    .catch(function () {});
+  // las cifras vivas de la portada (data-vivo="jugando": jugadores en línea ahora), al día cada medio minuto
+  function vivas(e) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-vivo]"), function (n) {
+      var v = e[n.getAttribute("data-vivo")];
+      if (typeof v === "number") n.textContent = v;
+    });
+    // el contador de cada tarjeta: los de todas las versiones del juego (data-ids)
+    var por = e.jugando_por || {};
+    Array.prototype.forEach.call(document.querySelectorAll(".card-g[data-ids] .enlinea"), function (n) {
+      var t = 0;
+      n.closest(".card-g").getAttribute("data-ids").split(" ").forEach(function (id) { t += +por[id] || 0; });
+      n.querySelector("b").textContent = t;
+      n.classList.toggle("hay", t > 0);
+    });
+  }
+  function pide() { return fetch("/estado.json", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }); }
+  pide().then(function (e) { if (e) { aviso(e.aviso); catalogo(e.catalogo); vivas(e); } }).catch(function () {});
+  if (document.querySelector("[data-vivo], .enlinea"))
+    setInterval(function () { if (!document.hidden) pide().then(function (e) { if (e) vivas(e); }).catch(function () {}); }, 30000);
 })();

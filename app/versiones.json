@@ -3646,6 +3646,1000 @@
      ]
     ]
    }
+  },
+  {
+   "id": "pcbarca",
+   "nombre": "PC Barça",
+   "detalle": "PC Barça (1997), en castellano",
+   "anio": 1997,
+   "corto": "PC BARÇA",
+   "portada": "",
+   "etiqueta": "Castellano",
+   "sigla": "FCB",
+   "carpeta": "PCFCB",
+   "programas": [
+    "pcbarca",
+    "pcbarca-dbasewin",
+    "pcbarca-infobarc",
+    "pcbarca-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Barça",
+     "firmas": [
+      [
+       "manager.exe",
+       "a82969ed031458297ba6d463cbb9de76cca63f2c07ad3d64e808b60020165ff6",
+       1960960
+      ],
+      [
+       "AUTORUN.INF",
+       "74ce25eead5a06e7bc055e6cee9710cbfc845676bb9b4ced5f5386984543815e",
+       52
+      ],
+      [
+       "INST_100.NFO",
+       "92de31cce58a9816dd1bcf5aeaf0feed966207dd58e5b948cbef893a2829b056",
+       208
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_103.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_104.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_105.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_106.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_107.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_108.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_109.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_110.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_111.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_112.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_113.nfo"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "GFX.DAT",
+      "IMG.PKF",
+      "Pcf5dat.pkf",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "MUSICAS.PKF",
+      "Dbdat",
+      "SFX",
+      "SONIDOS",
+      "CURSORES",
+      "WINFONTS",
+      "TACTICS",
+      "PLAYERS",
+      "SPORT",
+      "agfa",
+      "NOTAS",
+      "Infofut",
+      "infocat",
+      "infosurf",
+      "infobarc",
+      "historia",
+      "HISTOCAT",
+      "himno.wav",
+      "FUT5WIN.BMP",
+      "INFOSURF.POW",
+      "INFOSURF.WCF",
+      "TEXTO.TXT"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 1960960,
+     "sha256": "a82969ed031458297ba6d463cbb9de76cca63f2c07ad3d64e808b60020165ff6",
+     "origen": [
+      [
+       "cd",
+       "manager.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 654336,
+     "sha256": "248bda841d9e7bde039a7c03f4d324f47b7dfcea2a5d77fecc8faace1255dfe9",
+     "origen": [
+      [
+       "cd",
+       "DBASEWIN.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infobarc.exe",
+     "tam": 333312,
+     "sha256": "269781a5b7adb8054d3888cd58beed06996dda6b35224c86c40c18bf5d333355",
+     "origen": [
+      [
+       "cd",
+       "infobarc.exe"
+      ],
+      [
+       "instalacion",
+       "INFOBARC.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 537088,
+     "sha256": "4ed9512ef14dfd9fd3fc12690faab408cdada50b5af9abcd571f8b855c936182",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 940304,
+     "sha256": "924742218abfe2e9cad746ab738709b5cb50413631e93342acc941524ba6c7f6",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 280576,
+     "sha256": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "a82969ed031458297ba6d463cbb9de76cca63f2c07ad3d64e808b60020165ff6",
+      1960960
+     ],
+     [
+      "DBASEWIN.EXE",
+      "248bda841d9e7bde039a7c03f4d324f47b7dfcea2a5d77fecc8faace1255dfe9",
+      654336
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcbarcacat",
+   "nombre": "PC Barça (català)",
+   "detalle": "PC Barça (1997), en catalán",
+   "anio": 1997,
+   "corto": "PC BARÇA",
+   "portada": "",
+   "etiqueta": "Català",
+   "sigla": "FCB",
+   "carpeta": "PCFCB",
+   "programas": [
+    "pcbarcacat",
+    "pcbarcacat-dbasecat",
+    "pcbarcacat-infobarc",
+    "pcbarcacat-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Barça",
+     "firmas": [
+      [
+       "MANAGCAT.EXE",
+       "1fadb5eda2289c7c652d37652cc80299e011c3bc84db66e0ec73f5da14e4648e",
+       1959424
+      ],
+      [
+       "AUTORUN.INF",
+       "74ce25eead5a06e7bc055e6cee9710cbfc845676bb9b4ced5f5386984543815e",
+       52
+      ],
+      [
+       "INST_100.NFO",
+       "92de31cce58a9816dd1bcf5aeaf0feed966207dd58e5b948cbef893a2829b056",
+       208
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_103.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_104.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_105.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_106.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_107.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_108.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_109.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_110.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_111.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_112.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_113.nfo"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "GFX.DAT",
+      "IMG.PKF",
+      "Pcf5dat.pkf",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "MUSICAS.PKF",
+      "Dbdat",
+      "SFX",
+      "SONIDOS",
+      "CURSORES",
+      "WINFONTS",
+      "TACTICS",
+      "PLAYERS",
+      "SPORT",
+      "agfa",
+      "NOTAS",
+      "Infofut",
+      "infocat",
+      "infosurf",
+      "infobarc",
+      "historia",
+      "HISTOCAT",
+      "himno.wav",
+      "FUT5WIN.BMP",
+      "INFOSURF.POW",
+      "INFOSURF.WCF",
+      "TEXTO.TXT"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managcat.exe",
+     "tam": 1959424,
+     "sha256": "1fadb5eda2289c7c652d37652cc80299e011c3bc84db66e0ec73f5da14e4648e",
+     "origen": [
+      [
+       "cd",
+       "MANAGCAT.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGCAT.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecat.exe",
+     "tam": 654336,
+     "sha256": "6b7e5acef88c8898fcb2c1623acdab96d442cb3a34c9df07c5ee742d4be87bd4",
+     "origen": [
+      [
+       "cd",
+       "DBASECAT.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASECAT.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infobarc.exe",
+     "tam": 333312,
+     "sha256": "269781a5b7adb8054d3888cd58beed06996dda6b35224c86c40c18bf5d333355",
+     "origen": [
+      [
+       "cd",
+       "infobarc.exe"
+      ],
+      [
+       "instalacion",
+       "INFOBARC.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 537088,
+     "sha256": "4ed9512ef14dfd9fd3fc12690faab408cdada50b5af9abcd571f8b855c936182",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 940304,
+     "sha256": "924742218abfe2e9cad746ab738709b5cb50413631e93342acc941524ba6c7f6",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 280576,
+     "sha256": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGCAT.EXE",
+      "1fadb5eda2289c7c652d37652cc80299e011c3bc84db66e0ec73f5da14e4648e",
+      1959424
+     ],
+     [
+      "DBASECAT.EXE",
+      "6b7e5acef88c8898fcb2c1623acdab96d442cb3a34c9df07c5ee742d4be87bd4",
+      654336
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcbarca99",
+   "nombre": "PC Barça '99",
+   "detalle": "PC Barça '99, en castellano",
+   "anio": 1998,
+   "corto": "PC BARÇA 99",
+   "portada": "",
+   "etiqueta": "Castellano",
+   "sigla": "FCB",
+   "carpeta": "PCBAR",
+   "programas": [
+    "pcbarca99",
+    "pcbarca99-dbasewin",
+    "pcbarca99-infobarc",
+    "pcbarca99-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Barça '99",
+     "firmas": [
+      [
+       "disk.id",
+       "28ebfda48503f506e3806ad6edd3b49bbf5ef8b797ea18ddccbc08e0ac2723ea",
+       7
+      ],
+      [
+       "Manager.exe",
+       "0793a0adca2d457927a9c6a87bb6b232630ab57b71c5e5f4fb18e39964d51c2a",
+       2283520
+      ],
+      [
+       "AUTORUN.INF",
+       "28edc09a6906cdb6327225ef700fadf647cd104db9e1483053f9b7573289c81a",
+       49
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "ICat_100.nfo"
+      ],
+      [
+       "nfo",
+       "ICat_103.nfo"
+      ],
+      [
+       "nfo",
+       "IEsp_100.nfo"
+      ],
+      [
+       "nfo",
+       "IEsp_103.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_102.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_103.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_104.nfo"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "disk.id",
+      "Dat.pkf",
+      "Img.pkf",
+      "RC_DBASE.PKF",
+      "Recursos.pkf",
+      "MUSICAS.pkf",
+      "simuldat.pkf",
+      "DBDat",
+      "Sfx",
+      "SONIDOS",
+      "CURSORES",
+      "WINFONTS",
+      "Infofut",
+      "Infocat",
+      "infosurf",
+      "infobarc",
+      "Historia",
+      "Histocat",
+      "Videos",
+      "7.MPG",
+      "intropcb.mpg",
+      "himno.wav",
+      "Fondo.bmp",
+      "longitud.dat",
+      "Aviso022.022",
+      "Aviso022.116",
+      "infobarc.cfg",
+      "infosurf.cfg",
+      "v1022022.dbc",
+      "v1022116.dbc",
+      "V2022022.dbc",
+      "V2022116.dbc",
+      "V3022022.dbc",
+      "V3022116.dbc"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2283520,
+     "sha256": "0793a0adca2d457927a9c6a87bb6b232630ab57b71c5e5f4fb18e39964d51c2a",
+     "origen": [
+      [
+       "cd",
+       "Manager.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 782336,
+     "sha256": "1a36bcd5e8ecab666c4218581d9df790904204b04008398dafc5f4ca80345d6c",
+     "origen": [
+      [
+       "cd",
+       "dbasewin.exe"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infobarc.exe",
+     "tam": 451584,
+     "sha256": "c415199aee53c5fc11d19bcf8ead21f05f7e65b9dc84e8885b539e59f72db228",
+     "origen": [
+      [
+       "cd",
+       "Infobarc.exe"
+      ],
+      [
+       "instalacion",
+       "INFOBARC.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 451584,
+     "sha256": "fdf3a293fdc0c69cf919aee2267f36c7e20da1e9fde02f93e391e450b300d2f7",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 940304,
+     "sha256": "924742218abfe2e9cad746ab738709b5cb50413631e93342acc941524ba6c7f6",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 280576,
+     "sha256": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "0793a0adca2d457927a9c6a87bb6b232630ab57b71c5e5f4fb18e39964d51c2a",
+      2283520
+     ],
+     [
+      "DBASEWIN.EXE",
+      "1a36bcd5e8ecab666c4218581d9df790904204b04008398dafc5f4ca80345d6c",
+      782336
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcbarca99cat",
+   "nombre": "PC Barça '99 (català)",
+   "detalle": "PC Barça '99, en catalán",
+   "anio": 1998,
+   "corto": "PC BARÇA 99",
+   "portada": "",
+   "etiqueta": "Català",
+   "sigla": "FCB",
+   "carpeta": "PCBAR",
+   "programas": [
+    "pcbarca99cat",
+    "pcbarca99cat-dbasecat",
+    "pcbarca99cat-infobarc",
+    "pcbarca99cat-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Barça '99",
+     "firmas": [
+      [
+       "disk.id",
+       "28ebfda48503f506e3806ad6edd3b49bbf5ef8b797ea18ddccbc08e0ac2723ea",
+       7
+      ],
+      [
+       "Managcat.exe",
+       "9c38c4a4377a82153de314376f79ff4a3ea100cbe047a55fa7b1937dbeb238c0",
+       2277376
+      ],
+      [
+       "AUTORUN.INF",
+       "28edc09a6906cdb6327225ef700fadf647cd104db9e1483053f9b7573289c81a",
+       49
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "ICat_100.nfo"
+      ],
+      [
+       "nfo",
+       "ICat_103.nfo"
+      ],
+      [
+       "nfo",
+       "IEsp_100.nfo"
+      ],
+      [
+       "nfo",
+       "IEsp_103.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_102.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_103.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_104.nfo"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "disk.id",
+      "Dat.pkf",
+      "Img.pkf",
+      "RC_DBASE.PKF",
+      "Recursos.pkf",
+      "MUSICAS.pkf",
+      "simuldat.pkf",
+      "DBDat",
+      "Sfx",
+      "SONIDOS",
+      "CURSORES",
+      "WINFONTS",
+      "Infofut",
+      "Infocat",
+      "infosurf",
+      "infobarc",
+      "Historia",
+      "Histocat",
+      "Videos",
+      "7.MPG",
+      "intropcb.mpg",
+      "himno.wav",
+      "Fondo.bmp",
+      "longitud.dat",
+      "Aviso022.022",
+      "Aviso022.116",
+      "infobarc.cfg",
+      "infosurf.cfg",
+      "v1022022.dbc",
+      "v1022116.dbc",
+      "V2022022.dbc",
+      "V2022116.dbc",
+      "V3022022.dbc",
+      "V3022116.dbc"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managcat.exe",
+     "tam": 2277376,
+     "sha256": "9c38c4a4377a82153de314376f79ff4a3ea100cbe047a55fa7b1937dbeb238c0",
+     "origen": [
+      [
+       "cd",
+       "Managcat.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGCAT.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecat.exe",
+     "tam": 781824,
+     "sha256": "edf6fef759e51cbf69dbe3b4051a65a11fe0f205925b2f3bf90143ac3626b5c5",
+     "origen": [
+      [
+       "cd",
+       "dbasecat.exe"
+      ],
+      [
+       "instalacion",
+       "DBASECAT.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infobarc.exe",
+     "tam": 451584,
+     "sha256": "c415199aee53c5fc11d19bcf8ead21f05f7e65b9dc84e8885b539e59f72db228",
+     "origen": [
+      [
+       "cd",
+       "Infobarc.exe"
+      ],
+      [
+       "instalacion",
+       "INFOBARC.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 451584,
+     "sha256": "fdf3a293fdc0c69cf919aee2267f36c7e20da1e9fde02f93e391e450b300d2f7",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 940304,
+     "sha256": "924742218abfe2e9cad746ab738709b5cb50413631e93342acc941524ba6c7f6",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 280576,
+     "sha256": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGCAT.EXE",
+      "9c38c4a4377a82153de314376f79ff4a3ea100cbe047a55fa7b1937dbeb238c0",
+      2277376
+     ],
+     [
+      "DBASECAT.EXE",
+      "edf6fef759e51cbf69dbe3b4051a65a11fe0f205925b2f3bf90143ac3626b5c5",
+      781824
+     ]
+    ]
+   }
   }
  ]
 }

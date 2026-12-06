@@ -7,12 +7,17 @@
 // IDispatch/IWebBrowser2.
 #include "com.h"
 #include "ctlutil.h"
+#include "display.h"
 
 #include <algorithm>
 #include <fstream>
 #include <map>
 #include <set>
 #include <vector>
+
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
 
 namespace {
 
@@ -40,7 +45,7 @@ const ComGuid IID_IWebBrowser2 = {0xD30C1661, 0xCDAF, 0x11D0, {0x8A, 0x3E, 0x00,
 enum Face { F_OLEOBJECT, F_INPLACE, F_ACTIVE, F_CONTROL, F_PERSIST, F_CPC, F_BROWSER, F_N };
 struct Run { std::string texto; bool negrita = false; };
 struct Parrafo { std::vector<Run> runs; bool centrado = false, negrita = false; };   // negrita: todo el párrafo (títulos)
-struct Browser { u32 obj[F_N] = {}; u32 refs = 1, site = 0, hwnd = 0, cp = 0; bool ip_activo = false, ui_activo = false; std::vector<Parrafo> pagina; int scroll = 0, alto_total = 0; u32 ext_w = 2646, ext_h = 2646; };
+struct Browser { u32 obj[F_N] = {}; u32 refs = 1, site = 0, hwnd = 0, cp = 0; bool ip_activo = false, ui_activo = false; std::vector<Parrafo> pagina; bool web = false; int scroll = 0, alto_total = 0; u32 ext_w = 2646, ext_h = 2646; };
 std::map<u32, Browser *> g_by_hwnd;
 u32 g_font = 0, g_font_bold = 0;
 std::map<u32, Browser *> g_by_obj;
@@ -132,10 +137,42 @@ std::vector<Parrafo> parse_html(const std::string &h) {
     cerrar();
     return out;
 }
+// En el navegador, las páginas que no están en el disco del juego (la «Historia» de PC Real Madrid 2000 y PC Atlético
+// de Madrid 2000: HTML con marcos, tablas e imágenes dentro de un PKF) las pinta el propio navegador encima de la
+// zona del control: web/inicio.js (pcfNavegador) con las páginas que deja tools/web_paginas.py en <sitio>/paginas/.
+#ifdef __EMSCRIPTEN__
+EM_JS_DEPS(pcf_navegador, "$UTF8ToString");
+bool web_abrir(Browser &b, const std::string &winpath) {
+    // C:\<carpeta del juego>\historia\pagina.htm -> historia/pagina.htm
+    std::string rel;
+    size_t i = winpath.size() > 2 && winpath[1] == ':' ? 2 : 0;
+    while (i < winpath.size() && (winpath[i] == '\\' || winpath[i] == '/')) i++;
+    i = winpath.find_first_of("\\/", i);
+    if (i == std::string::npos) return false;
+    for (i++; i < winpath.size(); i++) rel += winpath[i] == '\\' ? '/' : (char)std::tolower((unsigned char)winpath[i]);
+    Rect r = b.hwnd ? wm_screen(b.hwnd, true) : Rect{};
+    int sw, sh;
+    { Display &d = display(); std::lock_guard<std::mutex> lk(d.mx); sw = d.screen.w; sh = d.screen.h; }
+    return MAIN_THREAD_EM_ASM_INT({ return Module.pcfNavegador ? Module.pcfNavegador.abrir(UTF8ToString($0), $1, $2, $3, $4, $5, $6) : 0; },
+                                  rel.c_str(), r.l, r.t, r.w(), r.h(), sw, sh) != 0;
+}
+void web_orden(Browser *b, const char *que) {
+    if (b && b->web) MAIN_THREAD_EM_ASM({ if (Module.pcfNavegador) Module.pcfNavegador.orden(UTF8ToString($0)); }, que);
+}
+#else
+bool web_abrir(Browser &, const std::string &) { return false; }
+void web_orden(Browser *, const char *) {}
+#endif
+void web_cerrar(Browser *b) { if (b && b->web) { web_orden(b, "cerrar"); b->web = false; } }
 void cargar_pagina(Browser &b, const std::string &winpath) {
     b.pagina.clear(); b.scroll = 0;
     std::ifstream in(host_path(winpath), std::ios::binary);
-    if (!in) { plog("WebBrowser: no se encuentra %s", winpath.c_str()); return; }
+    if (!in) {
+        b.web = web_abrir(b, winpath);
+        if (!b.web) plog("WebBrowser: no se encuentra %s", winpath.c_str());
+        return;
+    }
+    web_cerrar(&b);
     std::string h((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
     b.pagina = parse_html(h);
     if (b.hwnd) wm_invalidate(b.hwnd, true);
@@ -330,13 +367,14 @@ void o_DoVerb() {   // (verb, msg, site, index, hwndParent, rect)
     // COleControlContainer::m_pSiteUIActive y, al activar el panel de la pantalla siguiente, llama a UIDeactivate
     // a través de la vista ya destruida: basura y salto a 0 en la segunda o tercera pantalla con ayuda);
     // SHOW (-1), OPEN (-2), INPLACEACTIVATE (-5) y UIACTIVATE (-4) la vuelven a enseñar
-    if (b && verb == -3) ui_desactivar(*b);
+    if (b && verb == -3) { ui_desactivar(*b); web_cerrar(b); }
     if (b && b->hwnd) call_stub(ext_user32_dll_ShowWindow, {b->hwnd, verb == -3 ? 0u : 5u});
     plog("WebBrowser: DoVerb(%d)", verb);
     RET(S_OK, 7);
 }
 void o_Close() {   // (flags): el control se destruye con su vista → fuera la ventana (avisando al sitio antes)
     Browser *b = self();
+    web_cerrar(b);
     if (b) ip_desactivar(*b);
     if (b && b->hwnd) { call_stub(ext_user32_dll_DestroyWindow, {b->hwnd}); g_by_hwnd.erase(b->hwnd); b->hwnd = 0; }
     RET(S_OK, 2);
@@ -352,7 +390,7 @@ void o_GetMiscStatus() {   // RECOMPOSEONRESIZE | CANTLINKINSIDE | INSIDEOUT | A
 }
 
 // ---------------------------------------------------------------- IOleInPlaceObject / IOleInPlaceActiveObject
-void ip_InPlaceDeactivate() { Browser *b = self(); if (b) { ip_desactivar(*b); if (b->hwnd) call_stub(ext_user32_dll_ShowWindow, {b->hwnd, 0}); } RET(S_OK, 1); }
+void ip_InPlaceDeactivate() { Browser *b = self(); web_cerrar(b); if (b) { ip_desactivar(*b); if (b->hwnd) call_stub(ext_user32_dll_ShowWindow, {b->hwnd, 0}); } RET(S_OK, 1); }
 void ip_UIDeactivate() { Browser *b = self(); if (b) ui_desactivar(*b); RET(S_OK, 1); }
 void ip_SetObjectRects() {   // (pos, clip): la ventana del control sigue al área del panel
     Browser *b = self();
@@ -404,8 +442,12 @@ void w_Navigate2() {   // (VARIANT *url, …): url VT_BSTR en +8
     if (Browser *b = self()) cargar_pagina(*b, u);
     RET(S_OK, 6);
 }
+void w_GoBack() { web_orden(self(), "atras"); RET(S_OK, 1); }
+void w_GoForward() { web_orden(self(), "adelante"); RET(S_OK, 1); }
+void w_Refresh() { web_orden(self(), "recargar"); RET(S_OK, 1); }
 void w_QueryStatusWB() { if (arg(2)) wr32(arg(2), 1); RET(S_OK, 3); }   // OLECMDF_SUPPORTED
-void w_ExecWB() { if (arg(4)) std::memset(MEM + arg(4), 0, 16); RET(S_OK, 5); }
+void w_ExecWB() { if (arg(1) == 6) web_orden(self(), "imprimir");   // OLECMDID_PRINT
+                  if (arg(4)) std::memset(MEM + arg(4), 0, 16); RET(S_OK, 5); }
 
 void init() {
     if (g_vt_cf) return;
@@ -456,8 +498,8 @@ void init() {
     // IDispatch (7) + IWebBrowser (25) + IWebBrowserApp (20) + IWebBrowser2 (19)
     g_vt[F_BROWSER] = com_vtbl({b_QueryInterface, b_AddRef, b_Release, d_GetTypeInfoCount, m_NotImpl<4> /*GetTypeInfo*/, d_GetIDsOfNames, d_Invoke,
                                 // IWebBrowser
-                                m_Ok<1> /*GoBack*/, m_Ok<1> /*GoForward*/, m_Ok<1> /*GoHome*/, m_Ok<1> /*GoSearch*/, w_Navigate,
-                                m_Ok<1> /*Refresh*/, m_Ok<2> /*Refresh2*/, m_Ok<1> /*Stop*/, m_Get0<2> /*get_Application*/,
+                                w_GoBack, w_GoForward, m_Ok<1> /*GoHome*/, m_Ok<1> /*GoSearch*/, w_Navigate,
+                                w_Refresh, m_Ok<2> /*Refresh2*/, m_Ok<1> /*Stop*/, m_Get0<2> /*get_Application*/,
                                 m_Get0<2> /*get_Parent*/, m_Get0<2> /*get_Container*/, m_Get0<2> /*get_Document*/,
                                 m_Get0<2> /*get_TopLevelContainer*/, w_get_Type, m_Get0<2> /*get_Left*/, m_Ok<2> /*put_Left*/,
                                 m_Get0<2> /*get_Top*/, m_Ok<2>, m_Get0<2> /*get_Width*/, m_Ok<2>, m_Get0<2> /*get_Height*/, m_Ok<2>,

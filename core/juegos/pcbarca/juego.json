@@ -1,0 +1,122 @@
+{
+  "id": "pcbarca",
+  "nombre": "PC Barça",
+  "carpeta": "PCFCB",
+  "trabajo": "~/barca-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x5f715c",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02280000"
+    ]
+  ],
+  "programas": {
+    "dbasewin.exe": {},
+    "infosurf.exe": {},
+    "infobarc.exe": {}
+  },
+  "lanzador": {
+    "2": [
+      "infobarc",
+      "2"
+    ],
+    "3": [
+      "dbasewin",
+      "0"
+    ],
+    "4": [
+      "dbasewin",
+      "1"
+    ],
+    "5": [
+      "dbasewin",
+      "2"
+    ],
+    "6": [
+      "dbasewin",
+      "3"
+    ],
+    "7": [
+      "infobarc",
+      "1"
+    ],
+    "8": [
+      "infosurf",
+      "0"
+    ],
+    "11": [
+      "infobarc",
+      "4"
+    ],
+    "12": [
+      "infobarc",
+      "5"
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "GFX.DAT",
+      "IMG.PKF",
+      "Pcf5dat.pkf",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "MUSICAS.PKF",
+      "Dbdat",
+      "SFX",
+      "SONIDOS",
+      "CURSORES",
+      "WINFONTS",
+      "TACTICS",
+      "PLAYERS",
+      "SPORT",
+      "agfa",
+      "NOTAS",
+      "Infofut",
+      "infocat",
+      "infosurf",
+      "infobarc",
+      "historia",
+      "HISTOCAT",
+      "himno.wav",
+      "FUT5WIN.BMP",
+      "INFOSURF.POW",
+      "INFOSURF.WCF",
+      "TEXTO.TXT"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX) ni las DLL del sistema",
+    "precarga_no": [
+      "HISTORIA/",
+      "HISTOCAT/",
+      "INFOCAT/",
+      "MANAGCAT.EXE",
+      "DBASECAT.EXE",
+      "FUT5CAT.EXE"
+    ],
+    "precarga_notas": "las páginas de la Historia y de Infofútbol y lo del otro idioma se piden al leerlos"
+  },
+  "lanzador_notas": "tabla de FUT5WIN.EXE / FUT5CAT.EXE (el manager lo arranca con «PCF5%X»; carácter 5 del argumento): 2 infobarc 2 (catalán 6), 3-6 dbase 0-3, 7 infobarc 1 (catalán 3), 8 infosurf 0, A actwin (no viene en el CD), B infobarc 4, C infobarc 5; cualquier otro, el manager.",
+  "instalacion_notas": "CD «PC Barça» (sep-1997, C:\\PCFCB): motor del PC Fútbol 5.0 en castellano (MANAGER.EXE, DBASEWIN.EXE) y en catalán (MANAGCAT.EXE, DBASECAT.EXE). tools/instalar_nfo.py con Inst_100 a Inst_113 (instalación completa, los dos idiomas). MFC42, MSVCRT y MSVCIRT son las mismas DLL que las del PC Fútbol 5.0 Edición de Oro.",
+  "estado_notas": "2026-12-06: empezado.",
+  "sha256": {
+    "MFC42.DLL": "924742218abfe2e9cad746ab738709b5cb50413631e93342acc941524ba6c7f6",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+    "dbasewin.exe": "248bda841d9e7bde039a7c03f4d324f47b7dfcea2a5d77fecc8faace1255dfe9",
+    "infobarc.exe": "269781a5b7adb8054d3888cd58beed06996dda6b35224c86c40c18bf5d333355",
+    "infosurf.exe": "4ed9512ef14dfd9fd3fc12690faab408cdada50b5af9abcd571f8b855c936182",
+    "manager.exe": "a82969ed031458297ba6d463cbb9de76cca63f2c07ad3d64e808b60020165ff6"
+  }
+}
