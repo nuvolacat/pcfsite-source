@@ -1,0 +1,100 @@
+{
+  "id": "pcsel98",
+  "nombre": "PC Fútbol Selección Española Mundial 98",
+  "carpeta": "PCSEL98",
+  "trabajo": "~/sel98-work",
+  "principal": "managsel.exe",
+  "salida_menu": "0x52a9ac",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02250000"
+    ]
+  ],
+  "programas": {
+    "dbasesel.exe": {},
+    "infosurf.exe": {}
+  },
+  "lanzador": {
+    "2": [
+      "infosurf",
+      "2"
+    ],
+    "3": [
+      "dbasesel",
+      "0"
+    ],
+    "4": [
+      "dbasesel",
+      "1"
+    ],
+    "5": [
+      "dbasesel",
+      "2"
+    ],
+    "6": [
+      "dbasesel",
+      "3"
+    ],
+    "7": [
+      "infosurf",
+      "1"
+    ],
+    "8": [
+      "infosurf",
+      "0"
+    ],
+    "12": [
+      "infosurf",
+      "3"
+    ],
+    "13": [
+      "infosurf",
+      "4"
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "disk.id",
+      "Dat.pkf",
+      "img.pkf",
+      "Rc_dbase.pkf",
+      "RECURSOS.pkf",
+      "MUSICAS.PKF",
+      "Simuldat.pkf",
+      "DBDAT",
+      "SFX",
+      "SONIDOS",
+      "CURSORES",
+      "WINFONTS",
+      "INFOFUT",
+      "infosurf",
+      "vid",
+      "nri.dat",
+      "longitud.dat"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX, PC Fútbol 6.5, demos de otros juegos) ni sus vídeos de promoción"
+  },
+  "instalacion_notas": "CD «PC Fútbol Selección Española Mundial 98» (may-1998, C:\\PCSEL98): tools/instalar_nfo.py con Inst_100, 101, 102 y 103 (instalación completa). MFC42, MSVCRT y MSVCIRT son las mismas DLL que las del PC Fútbol 6.0. HISTSEL.EXE (Historia de la Selección) es un proyector de Macromedia Director 6 y RFEF.EXE un programa de 16 bits: no se traducen.",
+  "estado_notas": "2026-12-06: empezado.",
+  "sha256": {
+    "MFC42.DLL": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+    "managsel.exe": "917c28b86d308336e9b4624edafe2aad8f96dfd61eeb44e6f166d6b9b93e5f42",
+    "dbasesel.exe": "edafcf665ccda400f86c71fa9717fc886471d6b54650fc40620252e5d6d9ea7d",
+    "infosurf.exe": "2edcad7c41a156f61d427c62062893dcc72eaa0830b6a7ba6ed0f6b8872b9f9c"
+  },
+  "lanzador_notas": "tabla de PCSEL98.EXE (el menú lo arranca con «PCSEL98.EXE PCF5<n>», n en 0x52a9ac): 2 infosurf 2, 3-6 dbasesel 0-3, 7 infosurf 1, 8 infosurf 0, 9 ProQuinielas y A actwin (no vienen en el CD), B RFEF.EXE, C infosurf 3, D infosurf 4; cualquier otro, managsel.exe",
+  "dlls_notas": "MANAGSEL.EXE usa además MSVCIRT.DLL (ifstream), que se traduce con él; DBASESEL e INFOSURF no la importan."
+}

@@ -16,7 +16,15 @@ JUEGOS_WEB=("pcf7|build/web|PC Fútbol 7" "pcf7plus|build/web-pcf7plus|PC Fútbo
             "pcf4|build/web-pcf4|PC Fútbol 4.0|pcfutbol"
             "pcf2000|build/web-pcf2000|PC Fútbol 2000|manager"
             "pcf2001|build/web-pcf2001|PC Fútbol 2001|manager"
-            "pcf2001act|build/web-pcf2001act|PC Fútbol 2001 · Actualización 26/27|manager")
+            "pcf2001act|build/web-pcf2001act|PC Fútbol 2001 · Actualización 26/27|manager"
+            "pcf2000base|build/web-pcf2000base|PC Fútbol 2000 (base)|manager"
+            "pcbasket45|build/web-pcbasket45|PC Basket 4.5|basket4"
+            "pcbasket6|build/web-pcbasket6|PC Basket 6.0|manager"
+            "pcbasket65|build/web-pcbasket65|PC Basket 6.5|manager"
+            "pcsel96|build/web-pcsel96|PC Selección Española · Eurocopa '96|dbase"
+            "pcsel98|build/web-pcsel98|PC Fútbol Selección Española · Mundial '98|managsel"
+            "pcsel98act|build/web-pcsel98act|PC Fútbol Selección Española · Mundial '98 · Era Camacho|managsel"
+            "pcsel2000|build/web-pcsel2000|PC Fútbol Selección Española · Europa 2000|manager")
 # --jugar=<id>[,<id>…]: solo esos juegos (los demás se quedan como estén en el servidor)
 SOLO=""
 for a in "$@"; do case "$a" in --nginx) NG=1 ;; --jugar) JUGAR=1 ;; --jugar=*) JUGAR=1; SOLO=",${a#--jugar=}," ;; *) echo "opción desconocida: $a"; exit 1 ;; esac; done

@@ -1,0 +1,61 @@
+{
+  "id": "pcbasket45",
+  "nombre": "PC Basket 4.5",
+  "carpeta": "BASKET4",
+  "trabajo": "~/pcbasket45-work",
+  "principal": "basket4.exe",
+  "dos": true,
+  "dlls": [],
+  "argumentos": "C:",
+  "programas": {
+    "manager.exe": {}
+  },
+  "lanzador": {
+    "0": [
+      "basket4",
+      null
+    ],
+    "1": [
+      "basket4",
+      null
+    ],
+    "2": [
+      "manager",
+      null
+    ],
+    "3": [
+      "basket4",
+      null
+    ],
+    "4": [
+      "manager",
+      null
+    ],
+    "5": [
+      "",
+      null
+    ],
+    "7": [
+      "",
+      null
+    ]
+  },
+  "lanzador_borra": [
+    "COMFILE.DAT",
+    "BACKFILE.TMP"
+  ],
+  "lanzador_notas": "BASKET45.EXE (16 bits, Borland C++) hace lo mismo que FUTBOL4.EXE: lee el estado de COMFILE.DAT (palabra en 0x50; lo deja cada programa al salir) y con su tabla (cs:036B, 8 entradas) lanza 0/1/3 BASKET4.DAT (menú principal y base de datos), 2/4 MANAGER.DAT (el juego), 6 COMMBASK.EXE (configurar el módem: no viene en el CD, vuelve al menú); 5 y 8 o más terminan con «LoaderFlag erróneo» y 7 termina. Aquí lo hace la plataforma (dos.cpp: dos_siguiente). Cada programa recibe un solo argumento: la unidad («%c:», C: con la instalación completa), que usa de prefijo para abrir sus ficheros. Al arrancar, BASKET45.EXE borra COMFILE.DAT y BACKFILE.TMP (`lanzador_borra`).",
+  "instalacion_notas": "El CD trae la instalación completa sin comprimir en BASKET4\\; INSBKCOM.NFO (instalación completa) dice qué se copia a C:\\BASKET4 (tools/instalar_nfo.py con el CD = iso/BASKET4).",
+  "estado_notas": "2026-12-04: PC Basket 4.5, edición para usuarios registrados (ene-1997). MS-DOS con DOS4GW, como PC Fútbol 4.0: los programas LE de Watcom (BASKET4.DAT, MANAGER.DAT) se convierten en PE con tools/le2pe.py (~/pcbasket45-work/bin/*.exe). En marcha.",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF"
+    ]
+  },
+  "sha256": {
+    "basket4.exe": "a192aebaf39653ce8aaa3840ac9c8cf5ba4bd26cd1ceeb10ffec7ad787f9655f",
+    "basket45.exe": "3e23f1fabe0b72437ff647bd2969d9881d958f5486bbd612d03a90322c2e004e",
+    "manager.exe": "f945f016ff4bf1302df49cc4c8288f6aa860f468d3a4d30d6011acadf5b3ed93"
+  }
+}

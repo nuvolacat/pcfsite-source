@@ -62,6 +62,8 @@ Las rutas se pueden cambiar sin tocar `juego.json`: `PCF7_WORK` (toda la carpeta
 | `programas` | los demás programas del CD que se traducen (`PCF7_TARGET=<programa>`): `{}` si usan las mismas DLL que el principal, o `{"carpeta", "apiladas": [...]}` si traen las suyas (ProQuinielas del 7, en Visual Basic) |
 | `salida_menu` | dirección donde el menú deja el apartado elegido al salir: el lanzador la lee y arranca el programa que toque |
 | `lanzador` | `{apartado: [programa, argumento]}`: la tabla del lanzador original (`PCF7.EXE`, `FUTBOL4.EXE`…); `""` termina |
+| `argumentos` | (MS-DOS) los argumentos con que el lanzador original arranca cada programa; por defecto `0 C C` (PC Fútbol 4.0) |
+| `lanzador_borra` | (MS-DOS) ficheros de la instalación que el lanzador original borra al arrancar (el estado de la sesión anterior) |
 | `entorno` | variables de entorno propias del juego, además de las de un Windows 98 recién instalado |
 | `pila` | (hex, opcional) tamaño de la pila del hilo principal si el juego necesita más |
 | `parches` | `{binario: [[dirección, bytes hex, motivo]]}`: parches de bytes al binario antes de traducir (lo mínimo: anticopia) |

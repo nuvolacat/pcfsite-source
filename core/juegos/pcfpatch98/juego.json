@@ -1,0 +1,20 @@
+{
+  "id": "pcfpatch98",
+  "nombre": "Actualización Era Camacho del PC Fútbol Selección Española Mundial '98",
+  "carpeta": "PCSEL98",
+  "trabajo": "~/pcfpatch98-work",
+  "principal": "Patch.exe",
+  "dlls": [
+    [
+      "patchw32.dll",
+      "0x02000000"
+    ]
+  ],
+  "programas": {},
+  "origen_notas": "No es un juego: es el parcheador RTPatch (Pocket Soft) del CD «Actualización Era Camacho» (abril de 1999: Patch.exe + patchw32.dll + PCFSel.rtp). patchw32.dll (164.864 B, de diciembre de 1998, anterior a la de las actualizaciones del 2001 y con los mismos exports) aplica PCFSel.rtp, que modifica siete ficheros de DBDAT; Patch.exe es el diálogo de Dinamic que la llama. Como con juegos/pcfpatch, la app traduce la DLL y llama a RTPatchApply32 desde la plataforma (PCF7_RTPATCH, platform/src/pcfpatch.cpp), con el directorio actual en C:\\PCSEL98.",
+  "instalacion_notas": "~/pcfpatch98-work: bin/ = Patch.exe y patchw32.dll del CD; decomp/ = Ghidra.",
+  "sha256": {
+    "patchw32.dll": "6b741e1010aff419b5d0572c029e109a04d509a17f569ebe2c1eacc47973d738",
+    "Patch.exe": "c90fde0d744f194ee86156e20acca1f04596bdf47dfdd78001f4e55fbfbeb41e"
+  }
+}

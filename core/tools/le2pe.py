@@ -144,7 +144,9 @@ def main():
         if off < 0 or off >= len(o["img"]):
             continue   # cae en la parte sin datos (bss): no hay nada que reparar
         if st == 7:
-            v = BASE + objs[to - 1]["rva"] + tg
+            v = (BASE + objs[to - 1]["rva"] + tg) & 0xFFFFFFFF   # el destino puede ir por debajo del objeto (tabla - n)
+            if tg >= 0x80000000:
+                print(f"  aviso: reparación con destino negativo en objeto {so}+{off:#x}: {tg - (1 << 32)}")
             if off + 4 <= len(o["img"]):
                 struct.pack_into("<I", o["img"], off, v)
                 relocs.append(o["rva"] + off)

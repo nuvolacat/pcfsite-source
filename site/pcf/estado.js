@@ -15,7 +15,7 @@
       + (a.enlace ? '<a href="' + esc(a.enlace) + '">' + esc(a.texto) + "</a>" : esc(a.texto));
     main.insertBefore(box, main.firstChild);
   }
-  // cada apartado de la portada (España, Internacional): sus tarjetas, ordenadas y contadas por separado
+  // cada apartado de la portada (Selección Española, PC Basket, España, Internacional): sus tarjetas, ordenadas y contadas por separado
   function catalogo(c) {
     if (!c) return;
     Array.prototype.forEach.call(document.querySelectorAll(".cat-juegos"), function (sec) { apartado(sec, c); });

@@ -41,6 +41,8 @@ def main():
                     pg.mouse.click(int(g[2]) * 2, int(g[3]) * 2)
                 elif g[1] == "move":
                     pg.mouse.move(int(g[2]) * 2, int(g[3]) * 2)
+                elif g[1] == "leave":   # el puntero sale del recuadro del juego
+                    pg.evaluate("document.querySelector('canvas').dispatchEvent(new PointerEvent('pointerleave', {bubbles: false, pointerType: 'mouse', pointerId: 1}))")
                 elif g[1] == "key":
                     pg.keyboard.press(g[2])
                 i += 1

@@ -85,7 +85,7 @@ bool Versiones::cargar(const std::string &path, std::string &error) {
         const Json &x = vs[i];
         Version v;
         v.id = x["id"].str(); v.nombre = x["nombre"].str(); v.detalle = x["detalle"].str(); v.carpeta = x["carpeta"].str();
-        v.corto = x["corto"].str(); v.anio = (int)x["anio"].num(); v.portada = x["portada"].str(); v.etiqueta = x["etiqueta"].str();
+        v.corto = x["corto"].str(); for (size_t k = 0; k < x["omitir"].size(); k++) v.omitir.push_back(x["omitir"][k].str()); if (x.tiene("sigla") && !x["sigla"].str().empty()) v.sigla = x["sigla"].str(); v.anio = (int)x["anio"].num(); v.portada = x["portada"].str(); v.etiqueta = x["etiqueta"].str();
         v.nota = x["nota"].str(); v.extra = x["extra"].str();
         for (size_t k = 0; k < x["extra_copias"].size(); k++) v.extra_copias.emplace_back(x["extra_copias"][k][0].str(), x["extra_copias"][k][1].str());
         v.dos = x["dos"].bul(); v.necesita_cd = x["necesita_cd"].bul(true); v.solo_instalada = x["solo_instalada"].bul();
@@ -130,6 +130,8 @@ bool Versiones::cargar(const std::string &path, std::string &error) {
                 v.parches.ficheros.push_back(pa);
             }
             for (size_t k = 0; k < pj["escribe"].size(); k++) v.parches.escribe.emplace_back(pj["escribe"][k][0].str(), pj["escribe"][k][1].str());
+            if (pj.tiene("programa") && !pj["programa"].str().empty()) v.parches.programa = pj["programa"].str();
+            for (size_t k = 0; k < pj["parcheador"].size(); k++) v.parches.parcheador.push_back(pj["parcheador"][k].str());
         }
         lista.push_back(v);
     }

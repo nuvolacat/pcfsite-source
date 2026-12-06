@@ -35,6 +35,14 @@ JUEGOS = {
     "pcf2000": ("game/PCF2000/manager.exe", "PC Fútbol 2000"),
     "pcf2001": ("game/PCF2001/manager.exe", "PC Fútbol 2001"),
     "pcf2001act": ("game/PCF2001/manager.exe", "PC Fútbol 2001 26/27"),
+    "pcf2000base": ("game/PCF2000/manager.exe", "PC Fútbol 2000 base"),
+    "pcbasket45": ("game/BASKET4/basket4.ico", "PC Basket 4.5"),
+    "pcbasket6": ("game/PCB6/MANAGER.EXE", "PC Basket 6.0"),
+    "pcbasket65": ("game/PCB6/MANAGER.EXE", "PC Basket 6.5"),
+    "pcsel96": ("game/PCSEL96/PCSEL96.ICO", "Eurocopa '96"),
+    "pcsel98": ("game/PCSEL98/MANAGSEL.EXE", "Mundial '98"),
+    "pcsel98act": ("game/PCSEL98/MANAGSEL.EXE", "Mundial '98 Camacho"),
+    "pcsel2000": ("game/PCSE2000/manager.exe", "Europa 2000"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }
 # tamaño del PNG → aumento entero del icono de 32 px (el resto, fondo negro alrededor)
 TAMANOS = {180: 4, 192: 5, 512: 12}
@@ -42,6 +50,10 @@ TAMANOS = {180: 4, 192: 5, 512: 12}
 
 def icono(exe):
     """La imagen de 32x32 con más bits por píxel del primer grupo de iconos (RT_GROUP_ICON) del ejecutable."""
+    if exe[:4] == b"\0\0\1\0":   # un .ico suelto (PC Basket 4.5): su imagen de 32x32
+        im = Image.open(io.BytesIO(exe))
+        im.size = (32, 32) if (32, 32) in im.info.get("sizes", {(32, 32)}) else max(im.info["sizes"])
+        return im.convert("RGBA")
     pe = pefile.PE(data=exe)
     rec = {}
     for t in getattr(pe, "DIRECTORY_ENTRY_RESOURCE", type("", (), {"entries": []})).entries:

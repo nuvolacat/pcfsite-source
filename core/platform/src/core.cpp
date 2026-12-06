@@ -1,3 +1,4 @@
+#include <chrono>
 // PCF7 — núcleo de la capa de plataforma: memoria y CPU del invitado, llamadas host→invitado,
 // montículo, diagnóstico.
 #include "plat.h"
@@ -124,7 +125,7 @@ static void traza(u32 fn) {
 int g_watch = [] {
     const char *w = std::getenv("PCF7_WATCH"), *m = std::getenv("PCF7_MEMWATCH"), *r = std::getenv("PCF7_TRACE_RANGE");
     if (const char *t = std::getenv("PCF7_TRAZA")) std::sscanf(t, "%u:%u:%u", &g_traza_paso, &g_traza_desde, &g_traza_cuantas);
-    return (w && *w) || (m && *m) || (r && *r) || g_traza_paso || std::getenv("PCF7_SEHCHECK") || std::getenv("PCF7_MEMWATCH_REL") ? 1 : 0;
+    return (w && *w) || (m && *m) || (r && *r) || g_traza_paso || std::getenv("PCF7_COBERTURA") || std::getenv("PCF7_SEHCHECK") || std::getenv("PCF7_MEMWATCH_REL") ? 1 : 0;
 }();
 // PCF7_TRACE_RANGE=inicio-fin (hex): anota cada entrada a una función de ese rango (hasta PCF7_TRACE_MAX, 400000), con su
 // dirección de retorno y los dos primeros argumentos
@@ -342,8 +343,34 @@ static void seh_check(u32 fn) {
     dump_ring();
 }
 
+// PCF7_COBERTURA=fichero[:desde_s]: las funciones en las que se entra (a partir del segundo `desde_s`), con su cuenta,
+// volcadas al salir. Para comparar dos partidas (una opción puesta y quitada) y ver qué código cambia.
+static void cobertura(u32 fn) {
+    static const char *e = std::getenv("PCF7_COBERTURA");
+    if (!e) return;
+    static std::map<u32, u32> *m = nullptr;
+    static std::string fich;
+    static double desde = 0;
+    static auto t0 = std::chrono::steady_clock::now();
+    if (!m) {
+        m = new std::map<u32, u32>;
+        fich = e;
+        size_t c = fich.rfind(':');
+        if (c != std::string::npos) { desde = std::atof(fich.c_str() + c + 1); fich.resize(c); }
+        std::atexit([] { if (FILE *f = std::fopen(fich.c_str(), "w")) { for (auto &kv : *m) std::fprintf(f, "%x %u\n", kv.first, kv.second); std::fclose(f); } });
+    }
+    static u32 n = 0; static bool ya = false; static double ult = 0;
+    if ((n++ & 0xfff) == 0) {   // el fin por tiempo agotado no pasa por atexit: se vuelca también cada 3 s
+        double t = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+        ya = t >= desde;
+        if (ya && t - ult > 3) { ult = t; if (FILE *f = std::fopen(fich.c_str(), "w")) { for (auto &kv : *m) std::fprintf(f, "%x %u\n", kv.first, kv.second); std::fclose(f); } }
+    }
+    if (ya) (*m)[fn]++;
+}
+
 void fn_watch(u32 fn) {
     seh_check(fn);
+    cobertura(fn);
     if (g_traza_paso) traza(fn);
     mem_watch(fn);
     range_trace(fn);

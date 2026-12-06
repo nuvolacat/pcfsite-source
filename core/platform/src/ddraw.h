@@ -11,6 +11,7 @@ struct Surface {
     u32 rmask = 0, gmask = 0, bmask = 0, amask = 0;
     bool primary = false;
     u32 back = 0;                // primaria: objeto del búfer trasero
+    bool flip_copia = false;     // primaria: Flip copia el trasero al frente (cadena en memoria de sistema)
     u32 zbuf = 0;                // z-buffer adjunto (AddAttachedSurface)
     u32 palette = 0;             // objeto IDirectDrawPalette
     u32 clipper = 0;

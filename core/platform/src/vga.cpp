@@ -252,6 +252,8 @@ void vga_present() {
         for (int i = 0; i < 256; i++) dz += dac[i][0] | dac[i][1] | dac[i][2] ? 1 : 0;
         plog("VGA: modo %02xh seq4 %02x mapa %x gc5 %02x gc6 %02x crtc inicio %02x%02x offset %02x alto %02x; planos %u %u %u %u; DAC no negros %u",
              modo, seq[4], seq[2], gc[5], gc[6], crtc[0x0C], crtc[0x0D], crtc[0x13], crtc[0x12], nz[0], nz[1], nz[2], nz[3], dz);
+        plog("VGA: crtc 07 %02x 09 %02x 14 %02x 17 %02x 18 %02x (comparación de línea %u); ac 10 %02x 13 %02x; misc %02x", crtc[7], crtc[9], crtc[0x14], crtc[0x17], crtc[0x18],
+             (u32)crtc[0x18] | ((crtc[7] & 0x10) ? 0x100u : 0u) | ((crtc[9] & 0x40) ? 0x200u : 0u), ac[0x10], ac[0x13], misc);
     }
     if (!sucio.exchange(false)) return;
     Display &d = display();

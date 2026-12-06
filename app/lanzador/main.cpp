@@ -820,7 +820,8 @@ void pantalla_biblioteca() {
             std::string corto = v ? v->corto : "";
             float hp = ui::alto(ui::PORTADA) + (corto.empty() ? 0 : ui::alto(ui::PORTADA_SUB));
             float py = yy + (h_portada - hp) / 2;
-            ui::texto(x + (wt - ui::ancho("PCF", ui::PORTADA, -0.9f)) / 2, py, "PCF", ui::PORTADA, ui::FONDO, -0.9f);
+            std::string sigla = v ? v->sigla : "PCF";
+            ui::texto(x + (wt - ui::ancho(sigla, ui::PORTADA, -0.9f)) / 2, py, sigla, ui::PORTADA, ui::FONDO, -0.9f);
             if (!corto.empty()) ui::texto(x + (wt - ui::ancho(corto, ui::PORTADA_SUB, 1.5f)) / 2, py + ui::alto(ui::PORTADA), corto, ui::PORTADA_SUB, ui::alfa(ui::FONDO, 200), 1.5f);
         }
         ui::linea(x, yy + h_portada, x + wt, yy + h_portada, ui::DIVISOR);
@@ -1170,13 +1171,13 @@ void pantalla_actualizar() {
 
 void pantalla_acerca() {
     const float W = 560, w = W - 2 * MARGEN;
-    std::string t1 = "Los PC Fútbol del 4.0 al 2001 traducidos desde su código original a C y compilados como programas nativos. "
+    std::string t1 = "Los PC Fútbol del 4.0 al 2001, los PC Basket y los PC Fútbol Selección Española, traducidos desde su código original a C y compilados como programas nativos. "
                      "Sin emulador ni máquina virtual: cada juego corre tal cual, con sus partidas guardadas, sobre una capa que imita lo que les daba Windows 98.";
     std::string t2 = "Esta app no incluye ningún fichero de los juegos. Todo sale de tu CD original (la ISO o la carpeta) o de tu instalación: "
                      "con eso se prepara la carpeta del juego y se reconstruyen en memoria sus programas.";
     std::string t3 = "Acepta: " + lista_versiones() + ".";
     std::string t4 = "Software libre (GPL-3.0), hecho por aficionados. Sin afiliación con Dinamic Multimedia ni con los titulares de los derechos de los "
-                     "juegos. PC Fútbol es una marca de sus propietarios.";
+                     "juegos. PC Fútbol y PC Basket son marcas de sus propietarios.";
     std::string version = std::string("Versión ") + PCF_VERSION + "  ·  versiones de los juegos del " + A.versiones.generado;
     std::string estado_act;   // lo que ha dicho la consulta pedida con el botón
     if (A.act_manual || A.act.fase == actualizar::AL_DIA) switch ((int)A.act.fase) {

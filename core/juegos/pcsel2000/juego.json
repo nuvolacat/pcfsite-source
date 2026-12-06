@@ -1,0 +1,81 @@
+{
+  "id": "pcsel2000",
+  "nombre": "PC Fútbol Selección Española Europa 2000",
+  "carpeta": "PCSE2000",
+  "trabajo": "~/sel2000-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x8312e4",
+  "dlls": [
+    [
+      "utils.dll",
+      "0x02000000"
+    ],
+    [
+      "gfxwin.dll",
+      "0x02070000"
+    ],
+    [
+      "d2s2.dll",
+      "0x021d0000"
+    ],
+    [
+      "dcsf.dll",
+      "0x02240000"
+    ],
+    [
+      "dcsfx.dll",
+      "0x02260000"
+    ],
+    [
+      "dcd3d.dll",
+      "0x02280000"
+    ],
+    [
+      "MFC42.DLL",
+      "0x02290000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02390000"
+    ]
+  ],
+  "lanzador": {},
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "DISK.ID",
+      "GRAFICOS.PAK",
+      "NGI.PAK",
+      "IMG.PAK",
+      "RC_DBASE.PAK",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX",
+      "3DFX",
+      "PARTIDO",
+      "GRAFX",
+      "IENAHASE.YIX",
+      "SENAJIRE.GIP",
+      "DIITEAM.ST",
+      "BPLAYER._X0",
+      "GOOAL._X0",
+      "DOORSHO.UPD"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni el instalador, ni DirectX, ni IE5, ni INTROSEL.MPG (lo pasa el DM Loader, no el manager)"
+  },
+  "instalacion_notas": "CD «PC Fútbol Selección Española Europa 2000» (may-2000, C:\\PCSE2000) instalado con unshield (InstallShield 5) como el PC Fútbol 2000: Program DLLs y Program Executable Files → raíz (DbDat→DBDAT, Tactics, Simuldat, CURSORES), Help Files → AYUDA, Shared DLLs → drive_c/WINDOWS/SYSTEM. Utils.dll es ya la versión MMX. d2s2.dll es la misma que la de la Extensión del 2000; MFC42 y MSVCRT, las del 2000.",
+  "estado_notas": "2026-12-06: empezado.",
+  "sha256": {
+    "MFC42.DLL": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+    "MSVCRT.DLL": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+    "d2s2.dll": "3e34486809e4e37f83dfc6cdde16be91b6860e54ce02a644fc049fac0b2b6e81",
+    "dcd3d.dll": "908a50e7d53ac7abd6336410a81fb68db466ea1c0add6ba5ffad409050dc86cd",
+    "dcsf.dll": "9262086b0c0507b92ee9f47e64481627eb7153b5836d88f265894277a6d086d3",
+    "dcsfx.dll": "86b42f6fb36cef3221ab65781e5acabf2365aa638bdb379d894eb7b69389ba20",
+    "gfxwin.dll": "52e28fec068589f2d5423f10ec4e071771f4b7832243b7f55ac29976f17f62ec",
+    "manager.exe": "eefcd83249956cc825337118acaf731911e736adde3776c3f57964f535086036",
+    "utils.dll": "60f175376868e782ae025a72e221945c546bda95818323dac3af3ce8e4d9f5b7"
+  },
+  "lanzador_notas": "El DM Loader (pcse2000.exe) comprueba DISK.ID («PCS8 00») en el CD, pasa INTROSEL.MPG con playvid.exe y arranca MANAGER.EXE. El menú deja el apartado en 0x8312e4 y relanza «PCSE2000.EXE PCF5%X». La tabla del cargador es la heredada (dbasewin, infosurf, actwin, ProQuinielas, RFEF.EXE), pero en este CD no viene ninguno de esos programas: solo MANAGER.EXE. «Historia de la Selección» (%c:\\histsel.exe) es un proyector de Macromedia Director que va en un CD aparte y no se traduce."
+}

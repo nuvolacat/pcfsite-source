@@ -104,6 +104,13 @@ color y desplaza los pasos siguientes), `ifpx x y RRGGBB` (el paso siguiente sol
 | `pcf7`, `pcf7plus` | PC Fútbol 7 y 7 Plus | la línea base; el Plus usa DirectInput en el partido |
 | `pcf2000` | PC Fútbol 2000 + Extensión | motor nuevo (gfxwin/d2s2): todo por Direct3D 7, música MIDI por DirectMusic, panel de ayuda (WebBrowser) |
 | `pcf2001` | PC Fútbol 2001 + 13 actualizaciones | el mismo motor; música MP3 por DirectShow (`dshow.cpp`), MSVCP60/MSVCIRT traducidas, online fuera |
+| `pcbasket45` | PC Basket 4.5 (MS-DOS) | Como el 4.0: LE de Watcom a PE; menú (`BASKET4`) y simulador (`MANAGER`) encadenados por `COMFILE.DAT`; argumento de la unidad (`argumentos`) y estado que borra el lanzador (`lanzador_borra`) |
+| `pcbasket6` | PC Basket 6.0 (Windows) | Como `pcf6`: `MANAGER.EXE` + `DBASEWIN.EXE` encadenados por el lanzador (`PCB6.EXE PCB6<n>`), mismas DLL; del CD solo se publican los datos (`web.cd`) |
+| `pcbasket65` | PC Basket 6.5 (Windows) | Igual que `pcbasket6` con los programas de la Extensión; `PCB6.EXE` y `PLAYVID.EXE` de este CD no se usan ni se publican |
+| `pcsel96` | PC Selección Española Eurocopa '96 (MS-DOS) | Como `pcf4`: cinco programas LE de Watcom a PE (`dbase` principal, `seguim`, `manager`, `historia`, `infofut`) encadenados por el estado de `COMFILE.DAT`; parches: protección del manual y el encadenado del temporizador (`_chain_intr`) de `seguim` e `infofut` |
+| `pcsel98` | PC Fútbol Selección Española Mundial '98 (Windows) | Como `pcf6`: `MANAGSEL.EXE` + `DBASESEL.EXE` + `INFOSURF.EXE` encadenados por el lanzador, mismas DLL; del CD solo se publican los datos (`web.cd`) |
+| `pcsel98act` | Mundial '98 + Actualización Era Camacho | Igual que `pcsel98` con los siete ficheros de `DBDAT` del RTPatch oficial (aplicado con `pcfpatch`) |
+| `pcsel2000` | PC Fútbol Selección Española Europa 2000 (Windows) | Como `pcf2000`: un solo `manager.exe` con las DLL del motor (utils, gfxwin, d2s2, dcsf, dcsfx, dcd3d) |
 
 La tabla con el estado de cada uno y las notas de instalación están en [`juegos/README.md`](juegos/README.md).
 

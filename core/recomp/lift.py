@@ -422,6 +422,11 @@ def _falls_through(ins):
     return not (m in _TERMINAL or m.startswith("jmp") or m.startswith("ret"))
 
 
+def _tabla_cs(ins, d):
+    """`jmp cs:[reg + tabla]` (Watcom, PC Basket 4.5): tabla de saltos con el índice ya multiplicado por 4."""
+    return DOS and ins.prefix[1] == 0x2E and d.mem.base and not d.mem.index and d.mem.disp > 0x1000
+
+
 def _branch_targets(ins, base, img, lo, hi):
     """Destinos (dentro de [lo, hi)) de un salto directo o de una tabla de saltos `jmp [t + r*4]`."""
     out = []
@@ -433,7 +438,7 @@ def _branch_targets(ins, base, img, lo, hi):
     if (m.startswith("j") or m.startswith("loop")) and d.type == X86_OP_IMM:
         if lo <= d.imm < hi:
             out.append(d.imm)
-    elif m == "jmp" and d.type == X86_OP_MEM and d.mem.index and not d.mem.base and d.mem.scale == 4:
+    elif m == "jmp" and d.type == X86_OP_MEM and (_tabla_cs(ins, d) or (d.mem.index and not d.mem.base and d.mem.scale == 4)):
         miss = 0
         for k in range(512):
             off = d.mem.disp - base + 4 * k
@@ -796,6 +801,8 @@ def _emit(va, insns, pe_path, head):
                     out += ["{i32 dv=(i32)" + rd(d, d.size) + "; if(!dv) js_div0(0x" + f"{ins.address:x}" + "u); else {i64 n=((i64)(i32)edx<<32)|(u32)eax; eax=(u32)(i32)(n/dv); edx=(u32)(i32)(n%dv);} }"]
             elif m == "cdq":
                 out += ["edx = (eax & 0x80000000) ? 0xFFFFFFFFu : 0u;"]
+            elif m == "cwd":   # 66 99: DX = signo de AX (PC Basket 4.5)
+                out += ["edx = (edx & 0xFFFF0000u) | ((eax & 0x8000) ? 0xFFFFu : 0u);"]
             elif m == "cwde":
                 out += ["eax = (u32)(i32)(i16)(eax & 0xFFFF);"]
             elif m == "cbw":
@@ -874,8 +881,8 @@ def _emit(va, insns, pe_path, head):
                         out += [f"{IAT[d.mem.disp]}(); return;"]
                     else:
                         out += [f"icall(rd32({d.mem.disp})); return;"]
-                elif d.type == X86_OP_MEM and d.mem.index and not d.mem.base and d.mem.scale == 4:
-                    # salto por tabla: jmp [tabla + reg*escala]. Leer las ENTRADAS reales
+                elif d.type == X86_OP_MEM and (_tabla_cs(ins, d) or (d.mem.index and not d.mem.base and d.mem.scale == 4)):
+                    # salto por tabla: jmp [tabla + reg*escala] (o cs:[reg + tabla]). Leer las ENTRADAS reales
                     # (punteros absolutos) de la imagen
                     tbl = d.mem.disp
                     cases, seen = [], set()
@@ -1250,6 +1257,10 @@ def _emit(va, insns, pe_path, head):
                     out += ["/* lcall: no-op */"]
             elif m == "aaa":
                 out += ["{u32 _al=eax&0xFF; if((_al&0x0F)>9){eax+=6;} if(_al>0x99){eax+=0x100; CF=1;} else CF=0; eax=(eax&0xFFFFFFF0)|((eax&0xFF)&0x0F);}"]
+            elif m == "aam":   # AH = AL / base, AL = AL % base
+                out += ["{u32 _b=" + (str(d.imm & 0xFF) if d is not None and d.type == X86_OP_IMM else "10") + "u; if(!_b) js_div0(0x" + f"{ins.address:x}" + "u); else {u32 _al=eax&0xFF; u32 _q=_al/_b, _r=_al%_b; eax=(eax&0xFFFF0000u)|(_q<<8)|_r; ZF=(_r==0); SF=(_r>>7)&1; PF=(__builtin_parity(_r)^1);} }"]
+            elif m == "daa":   # (sin acarreo auxiliar: se deduce del dígito bajo)
+                out += ["{u32 _o=eax&0xFF, _al=_o; u32 _cf=CF; if((_al&0x0F)>9){_al+=6;} if(_o>0x99||_cf){_al+=0x60; CF=1;} else CF=0; _al&=0xFF; eax=(eax&0xFFFFFF00u)|_al; ZF=(_al==0); SF=(_al>>7)&1; PF=(__builtin_parity(_al)^1);}"]
             elif m == "aad":
                 out += ["{u32 _al=((eax>>8)&0xFF)*10u+(eax&0xFF); eax=(eax&0xFFFF0000)|(_al&0xFF); ZF=(_al==0); SF=0; CF=0; OF=0; PF=(__builtin_parity((u32)(_al&0xFF))^1);}"]
             elif m == "aas":
@@ -1257,7 +1268,12 @@ def _emit(va, insns, pe_path, head):
             elif m == "das":
                 out += ["{u32 _al=eax&0xFF; u32 _cf=CF; if((_al&0x0F)>9||CF){_al-=6; _cf=1;} if(((eax&0xFF)>0x99)||CF){_al-=0x60; _cf=1;} eax=(eax&0xFFFFFF00)|(_al&0x0F); CF=_cf;}"]
             elif m == "xlatb":
-                out += ["eax = (eax & 0xFFFFFF00u) | rd8(ebx + (eax & 0xFF));"]
+                # AL = seg:[(E)BX + AL]: con prefijo de segmento (GS en la tabla de mezcla de PC Basket 4.5) y, con el de
+                # tamaño de dirección (67), BX de 16 bits y la suma sin pasar de 64 KiB
+                _xs = {0x26: 0, 0x2E: 1, 0x36: 2, 0x3E: 3, 0x64: 4, 0x65: 5}.get(ins.prefix[1], 3)
+                _xa = "((ebx + (eax & 0xFF)) & 0xFFFFu)" if ins.prefix[3] == 0x67 else "ebx + (eax & 0xFF)"
+                _xb = f"sbase[{_xs}] + " if DOS else ""
+                out += [f"eax = (eax & 0xFFFFFF00u) | rd8({_xb}{_xa});"]
             elif m == "iretd":
                 out += ["esp += 12; return;"]
             elif m in ("lds", "les", "lfs", "lgs", "lss"):

@@ -91,6 +91,8 @@ extern "C" const char JUEGO_ID[], JUEGO_NOMBRE[], JUEGO_CARPETA[], JUEGO_TRABAJO
 extern "C" const unsigned JUEGO_SALIDA_MENU;
 struct JuegoLanza { unsigned apartado; const char *programa, *arg; };
 extern "C" const JuegoLanza JUEGO_LANZADOR[];   // termina en {0, nullptr, nullptr}
+extern "C" const char JUEGO_ARGUMENTOS[];       // MS-DOS: argumentos de cada programa («0 C C» en PC Fútbol 4.0)
+extern "C" const char *const JUEGO_BORRAR[];    // MS-DOS: lo que el lanzador original borra al arrancar (termina en nullptr)
 extern "C" const char *const JUEGO_ENTORNO[];   // "NOMBRE=valor" propias del juego; termina en nullptr
 std::string juego_trabajo();             // $HOME/<JUEGO_TRABAJO>
 void dinput_key(u32 dik, bool down);     // dinput.cpp: tecla pulsada/soltada (código DIK = scan | 0x80 si extendida)

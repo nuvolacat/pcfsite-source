@@ -88,6 +88,31 @@ VERSIONES = [
                                          ("PCFACT12.exe", "PCFACT12.RTP")],
                                   copias={"PCFPATCH.EXE": [["UtilsMMX.dll", "Utils.dll"]]},
                                   escribe=[["update.ini", "V3.6\r\n"]]))),
+    # ---- PC Basket
+    ("pcbasket45", dict(detalle="edición para usuarios registrados (MS-DOS)", anio=1996, corto="4.5", sigla="PCB", necesita_cd=False,
+                        discos=[dict(rol="cd", nombre="CD de PC Basket 4.5", iso="pcbasket45-work/iso", instalar=[["arbol", "BASKET4", ""]])])),
+    ("pcbasket6", dict(detalle="temporada 97/98", anio=1998, corto="6.0", sigla="PCB",
+                       discos=[dict(rol="cd", nombre="CD de PC Basket 6.0", iso="pcbasket6-work/iso", instalar="nfo")])),
+    ("pcbasket65", dict(detalle="con la Extensión, febrero de 1999", anio=1999, corto="6.5", sigla="PCB",
+                        # el lanzador y el reproductor de vídeo del CD no se usan (los sustituye la plataforma):
+                        # no se copian
+                        omitir=["PCB6.EXE", "PLAYVID.EXE"],
+                        discos=[dict(rol="cd", nombre="CD de PC Basket 6.5", iso="pcbasket65-work/iso", instalar="nfo")])),
+    # ---- PC Fútbol Selección Española
+    ("pcsel96", dict(detalle="Eurocopa '96 (MS-DOS)", anio=1996, corto="EURO 96", sigla="SEL", necesita_cd=False,
+                     discos=[dict(rol="cd", nombre="CD de PC Selección Española de Fútbol Eurocopa '96", iso="sel96-work/iso", instalar=[["arbol", "FILES", ""]])])),
+    ("pcsel98", dict(detalle="Mundial '98", anio=1998, corto="MUNDIAL 98", sigla="SEL",
+                     discos=[dict(rol="cd", nombre="CD de PC Fútbol Selección Española Mundial '98", iso="sel98-work/iso", instalar="nfo")])),
+    ("pcsel98act", dict(detalle="Mundial '98 con la Actualización Era Camacho (abril de 1999)", anio=1999, corto="MUNDIAL 98", sigla="SEL", etiqueta="Era Camacho", instalacion_base="sel98-work/game/PCSEL98",
+                        nota="Hacen falta el CD de PC Fútbol Selección Española Mundial '98 y el de la Actualización Era Camacho (valen sus ISO). "
+                             "La app instala el juego y aplica la actualización con el parcheador original (RTPatch) traducido.",
+                        discos=[dict(rol="cd", nombre="CD de PC Fútbol Selección Española Mundial '98", iso="sel98-work/iso", instalar="nfo")],
+                        parches=dict(nombre="el CD de la Actualización Era Camacho (o su ISO)", carpeta="sel98act-work/camacho",
+                                     orden=[("PCFSel.rtp", "PCFSel.rtp")], programa="pcfpatch98", parcheador=["Patch.exe", "patchw32.dll"]))),
+    ("pcsel2000", dict(detalle="Europa 2000 (InstallShield)", anio=2000, corto="EUROPA 2000", sigla="SEL",
+                       discos=[dict(rol="cd", nombre="CD de PC Fútbol Selección Española Europa 2000", iso="sel2000-work/iso",
+                                    instalar=[["is6", "Program DLLs", ""], ["is6", "Program Executable Files", ""], ["is6", "Help Files", "AYUDA"]],
+                                    sistema_is6="Shared DLLs")])),
 ]
 NO_SE_INSTALA = {"proquini"}   # programas que la app no lanza (ProQuinielas: el lanzador del juego no lo abre)
 
@@ -197,7 +222,7 @@ def simula_guion(cd, path):
 
 def guiones_del_cd(cd):
     """los guiones del instalador en la raíz del CD (INST_1xx, Ins6_1xx, InsF_…: por edición), en orden de nombre"""
-    return sorted((n for n in os.listdir(cd) if n.lower().endswith((".nfo", ".nfc")) and "_" in n), key=str.lower)
+    return sorted((n for n in os.listdir(cd) if n.lower().endswith((".nfo", ".nfc"))), key=str.lower)
 
 
 # ---------------------------------------------------------------- por versión
@@ -205,6 +230,9 @@ def version(jid, cfg):
     J = json.load(open(os.path.join(CORE, "juegos", jid, "juego.json"), encoding="utf-8"))
     W = os.path.join(H, os.path.basename(os.path.expanduser(J["trabajo"])))
     game = os.path.join(W, "game", J["carpeta"])
+    if cfg.get("instalacion_base"):   # con actualizaciones: los guiones se comparan con la instalación sin actualizar
+        game = os.path.join(H, cfg["instalacion_base"])
+    omitir = [o.lower() for o in cfg.get("omitir", [])]
     gf = ficheros(game)
     gl = {k.lower(): k for k in gf}
     principal = J["principal"].lower()
@@ -214,11 +242,13 @@ def version(jid, cfg):
                    and n[4:] not in NO_SE_INSTALA)
     programas = [jid] + [f"{jid}-{p}" for p in otros]
     v = dict(id=jid, nombre=J["nombre"], detalle=cfg.get("detalle", ""), anio=cfg.get("anio", 0), corto=cfg.get("corto", ""),
-             portada=cfg.get("portada", ""), etiqueta=cfg.get("etiqueta", ""),
+             portada=cfg.get("portada", ""), etiqueta=cfg.get("etiqueta", ""), sigla=cfg.get("sigla", "PCF"),
              carpeta=J["carpeta"], programas=programas,
              dos=bool(J.get("dos")), necesita_cd=cfg.get("necesita_cd", True), solo_instalada=cfg.get("solo_instalada", False))
     if cfg.get("nota"):
         v["nota"] = cfg["nota"]
+    if omitir:
+        v["omitir"] = omitir
     if cfg.get("extra"):
         v["extra"] = cfg["extra"]
         v["extra_copias"] = cfg.get("extra_copias", [])   # (origen, destino) dentro de la instalación, tras copiar extra
@@ -242,7 +272,7 @@ def version(jid, cfg):
         if d.get("instalar") in ("nfo", "nfc"):
             for g in guiones_del_cd(cds[di]):
                 if g.lower().endswith("." + d["instalar"]):
-                    sim = simula_guion(cds[di], os.path.join(cds[di], g))
+                    sim = {k: val for k, val in simula_guion(cds[di], os.path.join(cds[di], g)).items() if k not in omitir}
                     if sim and not all("proquini" in k for k in sim):
                         todos.append((di, g, sim))
     final = {}   # destino → (cd, (origen, miembro)) tras los guiones elegidos, en orden
@@ -337,6 +367,9 @@ def version(jid, cfg):
                 continue
             lista_p.append(dict(nombre=exe, sha256=sha(r), tam=os.path.getsize(r), rtp=rtp, copias=pc.get("copias", {}).get(exe, [])))
         v["parches"] = dict(nombre=pc["nombre"], ficheros=lista_p, escribe=pc.get("escribe", []))
+        if pc.get("programa"):   # otro parcheador traducido (por defecto, pcfpatch) y, si las actualizaciones vienen sueltas, sus ficheros
+            v["parches"]["programa"] = pc["programa"]
+            v["parches"]["parcheador"] = pc.get("parcheador", [])
     # binarios que deja la instalación (o que vienen en ella) y los de WINDOWS\SYSTEM
     gpor_tam = {}
     for rel, tam in gf.items():

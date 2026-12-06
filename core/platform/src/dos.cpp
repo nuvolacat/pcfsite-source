@@ -12,6 +12,9 @@
 //     saltos hacia atrás de sus bucles (DOS_POLL) llamando a los manejadores que instaló, como haría la CPU.
 // Memoria baja: PSP en 0x8000 (selector 0x18), entorno en 0x8100 (0x20), memoria DOS (DPMI 0100h) desde 0x20000.
 #ifdef PCF_DOS
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
 #include "display.h"
 #include "plat.h"
 
@@ -855,6 +858,18 @@ void dos_int(u32 n) {
 
 // Arranque: PSP, entorno y registros como los deja DOS/4GW, y salto al punto de entrada del LE
 int run_game_dos() {
+    // Arranque de verdad (no la vuelta de otro programa del lanzador): el lanzador original borra antes el estado de la
+    // sesión anterior (BASKET45.EXE: COMFILE.DAT y BACKFILE.TMP; si no, un partido a medias se retomaría al arrancar)
+#ifdef __EMSCRIPTEN__
+    bool encadenado = MAIN_THREAD_EM_ASM_INT({ return Module.pcf7Encadenado ? 1 : 0; }) != 0;   // el juego corre en un hilo: la marca está en la página
+#else
+    bool encadenado = std::getenv("PCF7_RELAUNCHED") != nullptr;
+#endif
+    if (!encadenado)
+        for (u32 i = 0; JUEGO_BORRAR[i]; i++) {
+            std::string r = host_path_w(std::string("C:\\") + JUEGO_CARPETA + "\\" + JUEGO_BORRAR[i]);
+            if (std::remove(r.c_str()) == 0) plog("lanzador: borrado %s", r.c_str());
+        }
     g_desc[1] = {0, 0xFFFFFFFFu, true};
     g_desc[2] = {0, 0xFFFFFFFFu, true};
     g_desc[3] = {PSP, 0xFF, true};
@@ -868,8 +883,9 @@ int run_game_dos() {
     wr16(PSP + 2, 0x9FFF);
     wr16(PSP + 0x2C, SEL_ENV);
     wr32(PSP + 0x5C, 0x00100000);   // (DOS/4GW) tamaño del programa: Watcom lo redondea a páginas
-    // argumentos de FUTBOL4.EXE: «0», la unidad de la instalación y la del CD (aquí la misma: la instalación completa)
-    std::string args = std::getenv("PCF7_ARGS") ? std::getenv("PCF7_ARGS") : "0 C C";
+    // argumentos del lanzador original («argumentos» de juego.json). FUTBOL4.EXE: «0», la unidad de la instalación y
+    // la del CD (aquí la misma: la instalación completa); BASKET45.EXE: solo la unidad, «C:»
+    std::string args = std::getenv("PCF7_ARGS") ? std::getenv("PCF7_ARGS") : JUEGO_ARGUMENTOS;
     if (!args.empty()) args = " " + args;
     wr8(PSP + 0x80, (u32)std::min<size_t>(args.size(), 126));
     gstrcpy(PSP + 0x81, args.substr(0, 126) + "\r", 127);

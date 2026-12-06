@@ -237,6 +237,10 @@ void dd_CreateSurface() {
         if ((flags & 0x20) && rd32(desc + 20) >= 1) {   // DDSD_BACKBUFFERCOUNT: cadena de flip
             u32 b = new_surface(sc.w, sc.h, sc.bpp, 0x4 | 0x4000 | (caps & 0x2000));   // BACKBUFFER | VIDEOMEMORY | 3DDEVICE
             surf(o)->back = b;
+            // Con DDSCAPS_SYSTEMMEMORY el búfer trasero no puede pasar a ser la pantalla: DirectDraw emula Flip copiándolo
+            // a la primaria y el trasero conserva su contenido. El motor de PC Fútbol 2000 cuenta con ello: compone
+            // siempre en el trasero (solo las zonas sucias) y las transiciones hacen Flip tras pintar un trozo.
+            surf(o)->flip_copia = (caps & 0x800) != 0;
             surf(o)->caps |= 0x10 | 0x8;                // FLIP | COMPLEX
             surf(b)->caps |= 0x10 | 0x8;
         }
@@ -454,6 +458,15 @@ void s_Flip() {
     Surface *p = surf(arg(0));
     if (!p || !p->back) { present_if_primary(p); RET(DD_OK, 3); }
     Surface *b = surf(p->back);
+    if (p->flip_copia && b->w == p->w && b->h == p->h && b->bpp == p->bpp) {
+        {
+            std::lock_guard<std::mutex> lk(display().mx);
+            for (int y = 0; y < p->h; y++)
+                std::memcpy(MEM + p->mem + (u32)y * (u32)p->pitch, MEM + b->mem + (u32)y * (u32)b->pitch, (size_t)p->w * (size_t)(p->bpp / 8));
+        }
+        present_if_primary(p);
+        RET(DD_OK, 3);
+    }
     std::swap(p->mem, b->mem);
     std::lock_guard<std::mutex> lk(display().mx);
     if (p->primary) set_visible_fb(p->mem);

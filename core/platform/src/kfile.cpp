@@ -263,22 +263,49 @@ STUB(ext_kernel32_dll_SetCurrentDirectoryA) {
     else if (!w.empty() && w[0] == '\\') g_cwd = g_cwd.substr(0, 2) + w;
     else g_cwd = g_cwd + "\\" + w;
     while (g_cwd.size() > 3 && (g_cwd.back() == '\\' || g_cwd.back() == '/')) g_cwd.pop_back();
+    TK("SetCurrentDirectoryA(%s) -> %s", w.c_str(), g_cwd.c_str());
     RET(1, 1);
 }
 STUB(ext_kernel32_dll_GetFullPathNameA) {
     std::string w = gstr(arg(0));
     u32 cap = arg(1), buf = arg(2), pfile = arg(3);
     std::string full;
-    if (w.size() >= 2 && w[1] == ':') full = w;
-    else if (!w.empty() && (w[0] == '\\' || w[0] == '/')) full = g_cwd.substr(0, 2) + w;
+    for (auto &c : w) if (c == '/') c = '\\';
+    if (w.size() >= 2 && w[1] == ':' && (w.size() == 2 || w[2] != '\\')) {
+        // «X:relativa»: relativa a la carpeta actual de esa unidad (la del proceso si es la suya; la raíz en las demás).
+        // InfoSurf pide «C:.» para saber dónde está y le añade «\infofut\…»
+        bool misma = std::toupper((unsigned char)w[0]) == std::toupper((unsigned char)g_cwd[0]);
+        std::string base = misma ? g_cwd : w.substr(0, 2) + "\\";
+        full = base + (base.back() == '\\' ? "" : "\\") + w.substr(2);
+    } else if (w.size() >= 2 && w[1] == ':') full = w;
+    else if (!w.empty() && w[0] == '\\') full = g_cwd.substr(0, 2) + w;
     else full = g_cwd + (g_cwd.back() == '\\' ? "" : "\\") + w;
-    for (auto &c : full) if (c == '/') c = '\\';
+    {   // «.» y «..» fuera, como hace Windows
+        std::vector<std::string> partes;
+        size_t i = 3;
+        std::string raiz = full.size() >= 3 ? full.substr(0, 3) : full;
+        while (i <= full.size() && full.size() > 3) {
+            size_t j = full.find('\\', i);
+            if (j == std::string::npos) j = full.size();
+            std::string c = full.substr(i, j - i);
+            if (c == "..") { if (!partes.empty()) partes.pop_back(); }
+            else if (!c.empty() && c != ".") partes.push_back(c);
+            i = j + 1;
+        }
+        if (full.size() > 3) {
+            bool barra = full.back() == '\\';
+            full = raiz;
+            for (size_t k = 0; k < partes.size(); k++) full += (k ? "\\" : "") + partes[k];
+            if (barra && !partes.empty()) full += "\\";
+        }
+    }
     if (cap < full.size() + 1) RET(full.size() + 1, 4);
     gstrcpy(buf, full, cap);
     if (pfile) {
         size_t s = full.find_last_of('\\');
         wr32(pfile, buf + (u32)(s == std::string::npos ? 0 : s + 1));
     }
+    TK("GetFullPathNameA(%s) -> %s", w.c_str(), full.c_str());
     RET(full.size(), 4);
 }
 STUB(ext_kernel32_dll_GetShortPathNameA) { u32 n = gstrcpy(arg(1), gstr(arg(0)), arg(2)); RET(n, 3); }
@@ -343,6 +370,13 @@ STUB(ext_kernel32_dll_FindFirstFileA) {
             f->entries.push_back({e->d_name, attrs_of(st, e->d_name), (u64)st.st_size, (i64)st.st_mtime});
         }
         closedir(d);
+    }
+    if (f->entries.empty() && !pat.empty() && pat.find_first_of("*?") == std::string::npos) {
+        // un nombre sin comodines que no sale en el listado de su carpeta pero existe: la carpeta del juego, que cuelga de
+        // C:\ sin estar en drive_c (InfoSurf pregunta así si «C:\PCSEL98» es una carpeta para tomarla como base)
+        struct stat st;
+        std::string hp = host_path(w);
+        if (!hp.empty() && ::stat(hp.c_str(), &st) == 0) f->entries.push_back({pat, attrs_of(st, pat.c_str()), (u64)st.st_size, (i64)st.st_mtime});
     }
     if (f->entries.empty()) { set_last_error(2); RET(0xFFFFFFFFu, 2); }
     // orden alfabético sin mayúsculas, como en NTFS: así no depende del sistema de ficheros del host (APFS, WasmFS…)

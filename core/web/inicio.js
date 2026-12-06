@@ -27,6 +27,16 @@
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
   canvas.addEventListener("click", () => canvas.focus());
   // programa del CD que toca (el lanzador navega con ?p=<programa>&a=<argumento>; sin p, el principal)
+  // Solo el lanzador pone ?p= (deja una marca en la sesión al navegar): al recargar la página (F5) o al abrir un enlace
+  // con ?p= no hay marca y se arranca por el principio, como al encender el juego.
+  let encadenado = false;
+  try { encadenado = sessionStorage.getItem("pcf7-lanzado") === "1"; sessionStorage.removeItem("pcf7-lanzado"); } catch (e) {}
+  if (q.get("p") && !encadenado) {
+    q.delete("p"); q.delete("a");
+    const s0 = q.toString();
+    location.replace(location.pathname + (s0 ? "?" + s0 : ""));
+    return;
+  }
   const PROG = (q.get("p") || "").replace(/[^a-z0-9]/g, "");
   // versión de la compilación (la pone el despliegue): juego.js y su .wasm se piden con ?v=, así el navegador
   // nunca junta un juego.js guardado de antes con un .wasm nuevo (no casan y el juego se detiene)
@@ -39,6 +49,7 @@
     print: log,
     printErr: log,
     setStatus: (t) => { if (t) log(t); },
+    pcf7Encadenado: encadenado,        // viene del lanzador (otro programa acaba de terminar): no es un arranque
     pcf7Datos: document.documentElement.dataset.datos || q.get("datos") || "datos",
     pcf7Traza: q.get("traza") || "",   // diagnóstico: ver platform/src/core.cpp
     pcf7Reloj: q.has("reloj"),         // diagnóstico: reloj virtual (kernel32.cpp)
@@ -53,6 +64,7 @@
         if (prog && prog !== principal) u.set("p", prog);
         if (prog && prog !== principal && arg) u.set("a", arg);
         const s = u.toString();
+        try { sessionStorage.setItem("pcf7-lanzado", "1"); } catch (e) {}
         location.replace(location.pathname + (s ? "?" + s : ""));
       };
       window.PCF7Partidas.pendientes().then(sigue, sigue);

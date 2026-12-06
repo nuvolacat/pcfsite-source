@@ -1,0 +1,80 @@
+{
+  "id": "pcbasket6",
+  "nombre": "PC Basket 6.0",
+  "carpeta": "PCB6",
+  "trabajo": "~/pcbasket6-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x666128",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ]
+  ],
+  "lanzador": {
+    "3": [
+      "dbasewin",
+      "0"
+    ],
+    "4": [
+      "dbasewin",
+      "1"
+    ],
+    "5": [
+      "dbasewin",
+      "2"
+    ],
+    "6": [
+      "dbasewin",
+      "3"
+    ],
+    "13": [
+      "dbasewin",
+      "4"
+    ]
+  },
+  "lanzador_notas": "tabla de PCB6.EXE (el menú lo arranca con «PCB6.EXE PCB6<n>», n en 0x666128): la misma que PCF7.EXE; en este CD solo está DBASEWIN (3 Historia, 4 Base de datos, 5/6 Seguimiento, 13); infosurf, actwin y ProQuinielas no vienen",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "3D",
+      "AUTORUN.INF",
+      "CAMARAS.DAT",
+      "CAMCHEERS.DAT",
+      "CURSORES",
+      "DAT.pkf",
+      "DBDAT",
+      "GRAFICOS.PKF",
+      "IMG.PKF",
+      "Longitud.dat",
+      "MANAGER.INI",
+      "MUSICAS.PKF",
+      "PCBINTRO.MPG",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "TACTICS",
+      "WINFONTS",
+      "ayuda.pkf",
+      "fondo.bmp",
+      "fondol.bmp",
+      "notas",
+      "players"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX, demos de otros juegos) ni sus vídeos"
+  },
+  "instalacion_notas": "CD «PCBASKET 6.0 Liga 97-98» (jul-1998, C:\\PCB6): tools/instalar_nfo.py con pcb6comn, pcb6grbd, pcb6grmg, pcb6sfx, pcb6coma y pcb6grsi. MFC42, MSVCRT y MSVCIRT son las mismas DLL que las del PC Fútbol 6.0.",
+  "estado_notas": "2026-12-04: empezado.",
+  "sha256": {
+    "MFC42.DLL": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+    "dbasewin.exe": "a84cd89e56e21eb17baa84c876bc5215af95efca5e3aab7c2cfb9746eb3b5627",
+    "manager.exe": "6bf5bb2b945a46b0a69e215a07efe8b6e753a9c333076affdc07c8ca11433da7"
+  }
+}

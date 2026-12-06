@@ -1,0 +1,88 @@
+{
+  "id": "pcbasket65",
+  "nombre": "PC Basket 6.5",
+  "carpeta": "PCB6",
+  "trabajo": "~/pcbasket65-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x65ba78",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ]
+  ],
+  "lanzador": {
+    "3": [
+      "dbasewin",
+      "0"
+    ],
+    "4": [
+      "dbasewin",
+      "1"
+    ],
+    "5": [
+      "dbasewin",
+      "2"
+    ],
+    "6": [
+      "dbasewin",
+      "3"
+    ],
+    "13": [
+      "dbasewin",
+      "4"
+    ]
+  },
+  "lanzador_notas": "tabla de PCB6.EXE (el menú lo arranca con «PCB6.EXE PCB6<n>», n en 0x65ba78): la misma que PCF7.EXE; en este CD solo está DBASEWIN (3 Historia, 4 Base de datos, 5/6 Seguimiento, 13); infosurf, actwin y ProQuinielas no vienen",
+  "web": {
+    "excluir": [
+      "cd/PCB6.EXE",
+      "cd/PLAYVID.EXE"
+    ],
+    "cd": [
+      "3D",
+      "AUTORUN.INF",
+      "AYUDA.PKF",
+      "CAMARAS.DAT",
+      "CAMCHEERS.DAT",
+      "COLEC.BMP",
+      "CURSORES",
+      "DAT.PKF",
+      "DBDAT",
+      "ESCENAR.PKF",
+      "FONDO.BMP",
+      "FONDOL.BMP",
+      "GRAFICOS.PKF",
+      "INTROR.PKF",
+      "LONGITUD.DAT",
+      "MANAGER.INI",
+      "MUSICAS.PKF",
+      "NOTAS",
+      "PCBINTRO.MPG",
+      "PLAYERS",
+      "PROGR.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "RES",
+      "SCREEN.PKF",
+      "SFX",
+      "SONIDOS",
+      "TACTICS",
+      "WINFONTS"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX, demos de otros juegos) ni sus vídeos"
+  },
+  "instalacion_notas": "CD «PC Basket 6.5 Liga 97-98» (feb-1999; el instalador lo llama PC Basket 6.0, C:\\PCB6): tools/instalar_nfo.py con PCB6COMN, PCB6GRBD, PCB6GRMG, PCB6SFX, PCB6COMA y PCB6GRSI. MFC42, MSVCRT y MSVCIRT son las mismas DLL que las del PC Fútbol 6.0. PCB6.EXE (el lanzador) y PLAYVID.EXE no se traducen, no se instalan y no se publican: la plataforma no los usa.",
+  "estado_notas": "2026-12-04: empezado. Carpeta de trabajo e instalación hechas; análisis de Ghidra en marcha.",
+  "sha256": {
+    "MFC42.DLL": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+    "dbasewin.exe": "3912559db95b7744ba726d5d32ba6f9917c42c3be8e62b4f04e81940df27a0bd",
+    "manager.exe": "b90d13c075c3433610f4a564c0bb7c23c74024555dc5560177e119bd56637c84"
+  }
+}

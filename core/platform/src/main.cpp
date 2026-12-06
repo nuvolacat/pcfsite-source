@@ -557,6 +557,20 @@ bool host_frame() {
                 d.push(e);
                 break;
             }
+            case SDL_EVENT_WINDOW_MOUSE_LEAVE: {
+                // El puntero sale de la ventana (en la web, del recuadro del juego): los juegos son de pantalla completa,
+                // donde el puntero no puede salir y se queda en el borde. Sin esto el juego lo sigue viendo en el último
+                // sitio por el que pasó (un icono del menú pegado al borde se quedaba encendido: PC Basket 6.0).
+                int x, y;
+                { std::lock_guard<std::mutex> lk(d.mx); x = d.mouse_x; y = d.mouse_y; }
+                int dl = x, dr = H.tex_w - 1 - x, dt = y, db = H.tex_h - 1 - y, m = std::min(std::min(dl, dr), std::min(dt, db));
+                if (m == dl) x = 0; else if (m == dr) x = H.tex_w - 1; else if (m == dt) y = 0; else y = H.tex_h - 1;
+                InEvent e{InKind::MouseMove};
+                e.x = x; e.y = y;
+                { std::lock_guard<std::mutex> lk(d.mx); d.mouse_x = x; d.mouse_y = y; }
+                d.push(e);
+                break;
+            }
             case SDL_EVENT_MOUSE_WHEEL: {
                 InEvent e{InKind::Wheel};
                 e.delta = ev.wheel.y > 0 ? 1 : -1;

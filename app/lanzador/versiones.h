@@ -27,6 +27,10 @@ struct Parches {
     std::string nombre;                                             // "la carpeta ACTUALIZ con las 13 actualizaciones…"
     std::vector<Parche> ficheros;                                   // en el orden en que se aplican
     std::vector<std::pair<std::string, std::string>> escribe;       // ficheros que quedan al final (update.ini → "V3.6")
+    std::string programa = "pcfpatch";                              // el parcheador traducido que las aplica
+    // si no está vacío, las actualizaciones vienen sueltas (el .RTP tal cual, no dentro de un paquete) y el parcheador
+    // original son estos ficheros de la misma carpeta (Actualización Era Camacho: Patch.exe y patchw32.dll)
+    std::vector<std::string> parcheador;
 };
 
 // un mod con programa propio (1-nov-2026): su EXE cambia código, no solo datos e inmediatos, así que se juega con su
@@ -39,6 +43,8 @@ struct ModPrograma {
 struct Version {
     std::string id, nombre, detalle, carpeta, nota, extra;
     std::string corto;   // para la portada de la tarjeta si no hay carátula: «7 PLUS», «5.0 ORO»
+    std::vector<std::string> omitir;   // destinos (en minúsculas) que los guiones del instalador dejarían y no se instalan
+    std::string sigla = "PCF";   // lo que va encima de `corto` en esa portada: «PCF», «PCB» (PC Basket), «SEL» (Selección Española)
     std::string portada, etiqueta;   // carátula (assets/portadas/<portada>) y la edición que se escribe encima («Plus»)
     int anio = 0;
     std::vector<std::pair<std::string, std::string>> extra_copias;   // copias de ficheros extra con otro nombre

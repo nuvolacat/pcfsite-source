@@ -184,6 +184,7 @@ struct Ejecutor {
             }
             if (dst.empty()) dst = src;
             for (auto &c : dst) if (c == '\\') c = '/';
+            if (std::find(t.v->omitir.begin(), t.v->omitir.end(), util::minusculas(dst)) != t.v->omitir.end()) { log("  no se instala: " + dst); continue; }
             std::string real = util::resolver(cd, src);
             if (real.empty()) { log("  no está en el CD: " + src); faltan++; continue; }
             if (util::termina_en(src, ".cpr")) {
@@ -245,11 +246,11 @@ struct Ejecutor {
         std::string pd = t.destino + "/drive_c/WINDOWS/PARCHES";
         if (contar) { for (const Parche &pa : P.ficheros) pr.total += pa.tam * 4; return true; }   // (estimación: lo que tarda en aplicarse)
         log("== actualizaciones: " + src);
-        std::vector<std::string> orden = util::orden_programa("pcfpatch");
+        std::vector<std::string> orden = util::orden_programa(P.programa);
         std::string exe = orden[0];
         if (!util::existe(exe)) return fallo("falta el parcheador " + exe);
 #ifdef _WIN32
-        if (!util::existe(util::dir_ejecutables() + "/programas/pcfpatch.dll")) return fallo("falta el parcheador programas/pcfpatch.dll");
+        if (!util::existe(util::dir_ejecutables() + "/programas/" + P.programa + ".dll")) return fallo("falta el parcheador programas/" + P.programa + ".dll");
 #endif
         util::mkdirs(pd);
         bool parcheador = false;
@@ -262,7 +263,21 @@ struct Ejecutor {
             pr.pon("actualización " + std::to_string(n) + " de " + std::to_string(P.ficheros.size()) + ": " + pa.nombre);
             std::vector<MscabEntrada> entradas;
             std::string error;
-            if (!mscab_extraer(paquete, entradas, error)) return fallo(pa.nombre + ": " + error);
+            if (!P.parcheador.empty()) {   // sueltas: el .RTP y el parcheador original, tal cual están en la carpeta
+                size_t barra = paquete.find_last_of("/\\");
+                std::string dir = barra == std::string::npos ? "." : paquete.substr(0, barra);
+                auto mete = [&](const std::string &ruta, const std::string &nombre) {
+                    std::string d = util::leer(ruta);
+                    MscabEntrada e; e.nombre = nombre; e.datos.assign(d.begin(), d.end());
+                    entradas.push_back(e);
+                    return !d.empty();
+                };
+                if (!mete(paquete, pa.rtp)) return fallo("no se puede leer " + pa.nombre);
+                for (const std::string &f : P.parcheador) {
+                    std::string r = util::resolver(dir, f);
+                    if (r.empty() || !mete(r, f)) return fallo("falta " + f + " junto a " + pa.nombre);
+                }
+            } else if (!mscab_extraer(paquete, entradas, error)) return fallo(pa.nombre + ": " + error);
             bool rtp = false;
             std::map<std::string, const MscabEntrada *> por_nombre;
             for (const MscabEntrada &e : entradas) por_nombre[util::minusculas(e.nombre)] = &e;
@@ -270,11 +285,13 @@ struct Ejecutor {
                 std::string n = util::minusculas(e.nombre);
                 bool es_rtp = n == util::minusculas(pa.rtp);
                 bool es_parcheador = (n == "pcfpatch.exe" || n == "patchw32.dll") && !parcheador;
+                for (const std::string &f : P.parcheador) if (n == util::minusculas(f) && !parcheador) es_parcheador = true;
                 if (!es_rtp && !es_parcheador) continue;
                 if (!util::escribir(pd + "/" + e.nombre, std::string(e.datos.begin(), e.datos.end()))) return fallo("no se puede escribir en " + pd);
                 if (es_rtp) rtp = true;
             }
             if (por_nombre.count("pcfpatch.exe") && por_nombre.count("patchw32.dll")) parcheador = true;
+            if (!P.parcheador.empty()) parcheador = true;
             if (!rtp) return fallo(pa.nombre + " no contiene " + pa.rtp);
             if (!parcheador) return fallo(pa.nombre + ": el paquete no trae el parcheador (PCFPATCH.exe y patchw32.dll)");
             // aplicar
@@ -285,7 +302,7 @@ struct Ejecutor {
             std::string salida;
             int rc = util::ejecutar(orden, salida);
             unsetenv("PCF7_RTPATCH"); unsetenv("PCF7_HEADLESS"); unsetenv("PCF7_NOLAUNCHER");
-            std::string registro_p = util::leer(t.destino + "/pcfpatch.log");
+            std::string registro_p = util::leer(t.destino + "/" + P.programa + ".log");
             std::string resumen;
             for (size_t i = 0, j; i < registro_p.size(); i = j + 1) {
                 j = registro_p.find('\n', i); if (j == std::string::npos) j = registro_p.size();

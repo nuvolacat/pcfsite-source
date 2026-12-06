@@ -3,8 +3,9 @@
 «PCFSite - Source.app»: los PC Fútbol traducidos (`core/`) como programa de escritorio. **No incluye ningún fichero de los
 juegos**: al abrirla pide la imagen ISO del CD original (o la carpeta con su contenido, o la carpeta del juego ya
 instalado), reconoce qué versión es, prepara la carpeta del juego tal como la dejaba el instalador original y arranca
-el juego nativo. Solo acepta las versiones traducidas (hoy, las nueve: 4.0, 5.0, 5.0 Oro, 6.0, 6.0 Oro, 7, 7 Plus,
-2000 y 2001); al ampliar la compatibilidad se vuelve a generar `versiones.json` y se publica la app.
+el juego nativo. Solo acepta las versiones traducidas (hoy: PC Fútbol 4.0, 5.0, 5.0 Oro, 5.0 y 6.0 de Argentina, 6.0, 6.0 Oro, 7, 7 Plus,
+2000 y 2001; PC Basket 4.5, 6.0 y 6.5; y PC Fútbol Selección Española Eurocopa '96, Mundial '98 —también con la
+Actualización Era Camacho— y Europa 2000); al ampliar la compatibilidad se vuelve a generar `versiones.json` y se publica la app.
 
 ## La interfaz
 

@@ -259,7 +259,7 @@
   // ---- la carpeta de partidas de un juego instalado (Windows, la app…), comprimida en .zip (foro t/461)
   // Vale el .zip de la carpeta del juego, el de SAVE (o SAVEEXT, TACTICS…) o el de una sola ranura (022-0): cada fichero se
   // coloca donde lo busca el juego. Lo que no es una partida se ignora. Se lee aquí mismo, sin pasar por el servidor.
-  const CARPETA = { pcf2000: "PCF2000", pcf2001: "PCF2001", pcf2001act: "PCF2001", pcf4: "FUTBOL4", pcf5: "FUTBOL5",
+  const CARPETA = { pcf2000: "PCF2000", pcf2001: "PCF2001", pcf2001act: "PCF2001", pcf4: "FUTBOL4", pcbasket45: "BASKET4", pcbasket6: "PCB6", pcbasket65: "PCB6", pcsel96: "PCSEL96", pcsel98: "PCSEL98", pcsel98act: "PCSEL98", pcsel2000: "PCSE2000", pcf5: "FUTBOL5",
     pcf5arg: "APERTURA97", pcf5oro: "FUTBOL5", pcf6: "FUTBOL6", pcf6arg: "APERTURA98", pcf6oro: "FUTBOL6", pcf7: "FUTBOL7",
     pcf7plus: "FUTBOL7" };
   const SAVE = JUEGO === "pcf2000" ? "saveext" : "save";   // la Extensión del 2000 guarda en SAVEEXT

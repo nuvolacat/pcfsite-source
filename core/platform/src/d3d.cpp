@@ -294,7 +294,15 @@ struct Raster {
     u32 fill = 3;
     const u32 *pal = nullptr;            // destino de 8 bits: su paleta (0x00RRGGBB) y la tabla RGB555 → índice
     const u8 *inv = nullptr;
+    bool mapa_luz = false;               // PC Basket 6: la textura es un mapa de niveles de luz (ver g_mapa_luz)
 };
+
+// PC Basket 6.0/6.5, «Reflejos»: los focos reflejados en el parqué (focoreflejado.P3D) llevan una textura de 8 bits
+// que no son colores sino niveles de luz (128 = nada, más = hacia el blanco, menos = hacia el negro). El pintado por
+// software del juego la aplica con su tabla de luz (0x689320: fila = nivel, columna = color de fondo); por Direct3D
+// la manda tal cual, con la paleta general y mezcla ONE/ONE, y salen rectángulos con anillos de colores (defecto del
+// original con tarjeta 3D). Aquí se pinta con la fórmula de aquella tabla (manager.exe 0x574316, mezcla de 0x4bc740).
+const bool g_mapa_luz = std::strncmp(JUEGO_ID, "pcbasket6", 9) == 0;
 
 // tabla inversa de una paleta (color RGB555 → índice más parecido), se rehace solo si la paleta cambia
 const u8 *pal_inverse(const u32 *pal) {
@@ -455,6 +463,22 @@ inline void shade(const Raster &R, int x, int y, float z, float w, const float *
         }
     }
     float col[4];
+    if (R.mapa_luz) {
+        const TexView &t = R.tv;
+        float fx = u * (float)t.w - 0.5f, fy = v * (float)t.h - 0.5f;
+        float x0f = std::floor(fx), y0f = std::floor(fy), ax = fx - x0f, ay = fy - y0f;
+        int xa = wrap_coord((int)x0f, t.w, R.addr_u), xb = wrap_coord((int)x0f + 1, t.w, R.addr_u);
+        int ya = wrap_coord((int)y0f, t.h, R.addr_v), yb = wrap_coord((int)y0f + 1, t.h, R.addr_v);
+        float n = ((float)t.raw(xa, ya) * (1 - ax) + (float)t.raw(xb, ya) * ax) * (1 - ay) +
+                  ((float)t.raw(xa, yb) * (1 - ax) + (float)t.raw(xb, yb) * ax) * ay;   // nivel de luz, 0..255
+        if (n == 128.f) return;
+        px_to_rgb(R, rd_px(R, x, y), col);
+        float k = n > 128.f ? (255.f - n) * 2.f / 256.f : n * 2.f / 256.f;   // parte del fondo que queda
+        for (int i = 0; i < 3; i++) col[i] = n > 128.f ? col[i] * k + (1 - k) : col[i] * k;
+        col[3] = 1;
+        wr_px(R, x, y, col);
+        return;
+    }
     if (R.textured) {
         float tex[4];
         if (!sample(R, u, v, tex)) return;
@@ -641,6 +665,7 @@ bool setup_raster(Device &d, Raster &R) {
     R.flat = rs[RS_SHADEMODE] == 1;
     R.blend = rs[RS_ALPHABLENDENABLE] != 0;
     R.src = rs[RS_SRCBLEND]; R.dst = rs[RS_DESTBLEND];
+    R.mapa_luz = g_mapa_luz && R.blend && R.src == 2 && R.dst == 2 && R.textured && R.tv.bpp == 8;
     R.atest = rs[RS_ALPHATESTENABLE] != 0;
     R.aref = rs[RS_ALPHAREF] & 0xFF; R.afunc = rs[RS_ALPHAFUNC];
     R.specular = rs[RS_SPECULARENABLE] != 0;
@@ -1490,6 +1515,19 @@ void d3d_EnumDevices() { trace(__func__);
     wr32(hw, 0xFC); fill_d3d_desc(hw);
     wr32(hel, 0xFC); fill_d3d_desc(hel);
     guest_call(cb, {guid, desc, name, hw, hel, ctx});
+    // DX3 (IDirect3D1-3): la callback también recibe el dispositivo RGB por software con el descriptor HAL vacío;
+    // dcsfx solo registra el dispositivo cuyo hardware (hw) no tiene modelo de color (PC Fútbol 2000 base).
+    u32 buf2 = heap_alloc(0x300, true);
+    u32 guid2 = buf2, desc2 = buf2 + 0x10, name2 = buf2 + 0x50, hw2 = buf2 + 0x60, hel2 = buf2 + 0x160;
+    // {A4665C60-2673-11CF-A31A-00AAB93356} (IID_IDirect3DRGBDevice), en orden de bytes de GUID
+    static const u8 rgb_guid[16] = {0x60, 0x5C, 0x66, 0xA4, 0x73, 0x26, 0xCF, 0x11, 0xA3, 0x1A, 0x00, 0xAA, 0x00, 0xB9, 0x33, 0x56};
+    std::memcpy(MEM + guid2, rgb_guid, 16);
+    gstrcpy(desc2, "PCF Direct3D RGB (software)");
+    gstrcpy(name2, "RGB Emulation");
+    std::memset(MEM + hw2, 0, 0xFC); wr32(hw2, 0xFC);
+    wr32(hel2, 0xFC); fill_d3d_desc(hel2);
+    guest_call(cb, {guid2, desc2, name2, hw2, hel2, ctx});
+    heap_free(buf2);
     heap_free(buf);
     RET(D3D_OK, 3);
 }

@@ -124,7 +124,7 @@ def tarjeta(j):
 
 
 # los apartados de la portada («grupo» en data/juegos.json; sin él, España)
-GRUPOS = [("espana", "España"), ("internacional", "Internacional")]
+GRUPOS = [("seleccion", "Selección Española"), ("pcbasket", "PC Basket"), ("espana", "España"), ("internacional", "Internacional")]
 
 
 def grupo(titulo, juegos):
@@ -145,7 +145,7 @@ def collage(juegos):
     tiles = "".join(f'<a class="c" href="/{j["id"]}" title="{e(j["nombre"])}: {e(c["texto"])}">'
                     f'<img src="{captura(j["id"], c["id"])}" alt="{e(j["nombre"])}: {e(c["texto"])}" loading="lazy"></a>' for j, c in orden)
     return (f'<div class="hero-collage" aria-label="Capturas de los juegos">{tiles}'
-            f'<span class="hero-collage-pie"><span>{len(colas)} PC Fútbol · {len(orden)} capturas</span><span>reales, de la versión traducida</span></span></div>')
+            f'<span class="hero-collage-pie"><span>{len(colas)} juegos · {len(orden)} capturas</span><span>reales, de la versión traducida</span></span></div>')
 
 
 def portada(datos, v):

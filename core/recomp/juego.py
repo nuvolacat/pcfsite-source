@@ -53,6 +53,10 @@ def juego_c(target: str) -> str:
             + "const struct JuegoLanza { unsigned apartado; const char *programa, *arg; } JUEGO_LANZADOR[] = {\n"
             + "".join('    {%d, "%s", %s},\n' % (c, esc(e), '"%s"' % esc(a) if a is not None else "0") for c, e, a in LANZADOR)
             + "    {0, 0, 0}\n};\n"
+            + "/* MS-DOS: los argumentos con que el lanzador original arranca cada programa */\n"
+            + 'const char JUEGO_ARGUMENTOS[] = "%s";\n' % esc(CFG.get("argumentos", "0 C C"))
+            + "/* MS-DOS: ficheros de la instalación que el lanzador original borra al arrancar */\n"
+            + "const char *const JUEGO_BORRAR[] = {" + "".join('"%s", ' % esc(x) for x in CFG.get("lanzador_borra", [])) + "0};\n"
             + "/* variables de entorno propias del juego (además de las de un Windows 98 recién instalado) */\n"
             + "const char *const JUEGO_ENTORNO[] = {"
             + "".join('"%s=%s", ' % (esc(k), esc(v)) for k, v in CFG.get("entorno", {}).items()) + "0};\n")

@@ -180,6 +180,15 @@ STUB(ext_kernel32_dll_GetEnvironmentStrings) {
 // GetEnvironmentVariableA(nombre, búfer, tamaño): longitud copiada, o la necesaria (con el 0) si no cabe; 0 si no existe
 STUB(ext_kernel32_dll_GetEnvironmentVariableA) {
     std::string n = gstr(arg(0));
+    // «=C:»: la variable oculta con la carpeta actual de cada unidad, que Windows mantiene al día. El _getdcwd del CRT
+    // (y con él _fullpath) la lee; sin ella da la raíz (InfoSurf del Mundial 98 buscaba C:\infofut en vez de
+    // C:\PCSEL98\infofut)
+    if (n.size() == 3 && n[0] == '=' && n[2] == ':' && std::toupper((unsigned char)n[1]) == std::toupper((unsigned char)g_cwd[0])) {
+        u32 len = (u32)g_cwd.size();
+        if (len + 1 > arg(2)) RET(len + 1, 3);
+        gstrcpy(arg(1), g_cwd);
+        RET(len, 3);
+    }
     std::vector<const char *> todas(std::begin(ENTORNO), std::end(ENTORNO));
     for (u32 i = 0; JUEGO_ENTORNO[i]; i++) todas.push_back(JUEGO_ENTORNO[i]);
     for (auto e : todas) {

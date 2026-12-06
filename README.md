@@ -66,6 +66,13 @@ guardadas) en nativo y en el navegador. Cada arreglo se anota en el Diario de la
 | `pcf7`, `pcf7plus` | PCF 7 y 7 Plus | 1998, 1999 | `MANAGER.EXE` + 2 DLL, ProQuinielas (Visual Basic) | la línea base del proyecto; el Plus usa DirectInput en el partido |
 | `pcf2000` | PCF 2000 con la Extensión | 1999/2000 | `MANAGER.EXE` + 8 DLL, `DBASEWIN` | motor nuevo (gfxwin/d2s2): todo por Direct3D 7, menús incluidos; música MIDI por DirectMusic (sintetizador SoundFont con reverberación); panel de ayuda sobre un WebBrowser falso |
 | `pcf2001` | PCF 2001 con las 13 actualizaciones (3.6) | 2000/2001 | `MANAGER.EXE` + 10 DLL, `DBASEWIN` | el mismo motor; música MP3 por DirectShow; MSVCP60 y MSVCIRT traducidas; las actualizaciones se aplican con la propia `patchw32.dll` (RTPatch) traducida (`pcfpatch`) |
+| `pcbasket45` | PC Basket 4.5 | 1996 | `BASKET4.DAT` y `MANAGER.DAT` (MS-DOS, DOS/4GW) | la misma capa de MS-DOS que el 4.0; el lanzador de 16 bits `BASKET45.EXE` encadena el menú y el simulador por `COMFILE.DAT` y borra el estado al arrancar (`lanzador_borra`); simulador en modo 13h con mezcla de colores por tabla en GS |
+| `pcbasket6` | PC Basket 6.0 | 1998 | `MANAGER.EXE` y `DBASEWIN.EXE` (Windows, MFC42) | de la familia del PC Fútbol 6.0: mismas MFC42, MSVCRT y MSVCIRT; simulador 3D por DirectDraw |
+| `pcbasket65` | PC Basket 6.5 | 1999 | `MANAGER.EXE` y `DBASEWIN.EXE` (Windows, MFC42) | el 6.0 con la Extensión; juego aparte con sus propios programas |
+| `pcsel96` | PC Selección Española · Eurocopa '96 | 1996 | `DBASE.DAT`, `SEGUIM.DAT`, `MANAGER.DAT`, `HISTORIA.DAT` e `INFOFUT.EXE` (MS-DOS, DOS/4GW) | la capa de MS-DOS del 4.0; el lanzador `PCSEL96.EXE` encadena los cinco programas por `COMFILE.DAT`; sin las preguntas del manual; el temporizador encadenado de Seguimiento e Infofútbol (`_chain_intr`) va parcheado |
+| `pcsel98` | PC Fútbol Selección Española · Mundial '98 | 1998 | `MANAGSEL.EXE`, `DBASESEL.EXE` e `INFOSURF.EXE` (Windows, MFC42) | de la familia del PC Fútbol 6.0: mismas MFC42, MSVCRT y MSVCIRT; simulador 3D por DirectDraw; «Historia de la Selección» (proyector de Director) sin traducir |
+| `pcsel98act` | Mundial '98 con la Actualización Era Camacho | 1999 | los mismos programas | el RTPatch oficial de datos (`PCFSel.rtp`, siete ficheros de `DBDAT`) aplicado con la `patchw32.dll` traducida (`pcfpatch`) |
+| `pcsel2000` | PC Fútbol Selección Española · Europa 2000 | 2000 | `manager.exe` + 8 DLL | el motor del PC Fútbol 2000 (gfxwin/d2s2) con sus bibliotecas |
 
 Las DLL de Microsoft del CD (MFC42, MSVCRT, MSVCP60, MSVCIRT) se traducen igual que las del juego, porque el juego las
 llama de verdad. La ficha técnica de cada uno (binarios, bases de carga, lanzador, parches, notas de instalación) está en

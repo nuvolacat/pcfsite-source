@@ -1,0 +1,101 @@
+{
+  "id": "pcsel96",
+  "nombre": "PC Selección Española de Fútbol Eurocopa 96",
+  "carpeta": "PCSEL96",
+  "trabajo": "~/sel96-work",
+  "principal": "dbase.exe",
+  "dos": true,
+  "dlls": [],
+  "argumentos": "0 C C 0",
+  "programas": {
+    "seguim.exe": {},
+    "manager.exe": {},
+    "historia.exe": {},
+    "infofut.exe": {}
+  },
+  "lanzador": {
+    "0": [
+      "dbase",
+      null
+    ],
+    "1": [
+      "seguim",
+      null
+    ],
+    "2": [
+      "",
+      null
+    ],
+    "3": [
+      "manager",
+      null
+    ],
+    "4": [
+      "manager",
+      null
+    ],
+    "5": [
+      "manager",
+      null
+    ],
+    "6": [
+      "historia",
+      null
+    ],
+    "7": [
+      "",
+      null
+    ],
+    "8": [
+      "manager",
+      null
+    ],
+    "9": [
+      "infofut",
+      null
+    ]
+  },
+  "lanzador_borra": [
+    "COMFILE.DAT",
+    "ACTLIG.DAT"
+  ],
+  "lanzador_notas": "PCSEL96.EXE (16 bits, Borland C++) hace lo mismo que FUTBOL4.EXE: lee el estado de COMFILE.DAT (palabra en 0x50; lo deja cada programa al salir) y con su tabla (cs:080B del último segmento de código, 10 entradas) lanza 0 DBASE.DAT (menú principal y base de datos; también si no hay COMFILE.DAT), 1 SEGUIM.DAT, 3/4/5 y 8 MANAGER.DAT, 6 HISTORIA.DAT, 9 INFOFUT.EXE; 2, 7 y 10 o más terminan. Cada programa recibe cuatro argumentos: «0» (instalación completa; «1» si falta MUSEURO1.RAW y los datos se leen del CD), la unidad de la instalación, la del CD (la misma con la instalación completa) y «1» si el lanzador se arrancó con /m, «0» si no. Al arrancar borra COMFILE.DAT y ACTLIG.DAT. Aquí lo hace la plataforma (dos.cpp: dos_siguiente).",
+  "instalacion_notas": "CD «PC Selección Española de Fútbol Eurocopa 96 - Versión final» (oct-1996, C:\\PCSEL96): el CD trae la instalación completa sin comprimir en FILES\\ (PCSELMAX.000 y PCSELMIN.000 son lo mismo empaquetado en LHA para INSTALAR.EXE); se copia entera.",
+  "estado_notas": "2026-12-06: empezado. MS-DOS con DOS4GW, como PC Fútbol 4.0: los programas LE de Watcom (DBASE, SEGUIM, MANAGER, HISTORIA .DAT e INFOFUT.EXE) se convierten en PE con tools/le2pe.py (~/sel96-work/bin/*.exe).",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF"
+    ]
+  },
+  "sha256": {
+    "dbase.exe": "f962e1199416e4f53d77a92100dc4f0775866a08440aa627a51ef107115418b1",
+    "historia.exe": "955720f7b71f49edccd34161afc53716c39c617f599bda75ed6cabef930074fb",
+    "infofut.exe": "4247a01307edf609e8d8d4045fdbdf7cc83ebfaecc95db7fac056937c16fae1c",
+    "manager.exe": "bca3a7eeb7da4b908d9ba0caaca25566f646f250af63a6350672dffe38db5e1a",
+    "seguim.exe": "08c2d50e2a6bd02b297c870724e2dcc2a2ed0691343922a59fcedbbb412bb402"
+  },
+  "parches": {
+    "dbase.exe": [
+      [
+        "0x40bd90",
+        "b801000000c3",
+        "protección anticopia (bandera de la página del manual, dos preguntas al arrancar): siempre correcta, como en PC Fútbol 4.0"
+      ]
+    ],
+    "infofut.exe": [
+      [
+        "0x42123e",
+        "9c0eff1588d544009090909090909090909090909090",
+        "el temporizador del programa de módem encadena con el anterior (el de los fundidos de paleta) con _chain_intr, un retorno lejano con la pila rehecha que la traducción estática no sigue: se le llama directamente (pushfd, push cs, call [anterior]); sin él, el fundido de entrada no acababa nunca y la pantalla quedaba en negro"
+      ]
+    ],
+    "seguim.exe": [
+      [
+        "0x4138e6",
+        "9c0eff15d04e43009090909090909090909090909090",
+        "el temporizador del programa de módem encadena con el anterior (el de los fundidos de paleta) con _chain_intr, un retorno lejano con la pila rehecha que la traducción estática no sigue: se le llama directamente (pushfd, push cs, call [anterior]); sin él, el fundido de entrada no acababa nunca y la pantalla quedaba en negro"
+      ]
+    ]
+  }
+}

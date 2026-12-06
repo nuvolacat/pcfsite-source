@@ -3,6 +3,38 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1206.1550 — 6-dic-2026
+
+- **Siete juegos nuevos, los mismos que ya se pueden jugar en la web:**
+  - **PC Basket 4.5** (MS-DOS), **PC Basket 6.0** y **PC Basket 6.5**.
+  - **PC Selección Española de Fútbol Eurocopa '96** (MS-DOS), **PC Fútbol Selección Española Mundial '98** —también
+    con la **Actualización Era Camacho**— y **PC Fútbol Selección Española Europa 2000**.
+  Como los demás, se instalan desde tu CD original (la ISO o la carpeta).
+- **Actualización Era Camacho.** Hacen falta el CD del Mundial '98 y el de la actualización (o sus ISO): la app instala
+  el juego y aplica el parche oficial (RTPatch, siete ficheros de la base de datos) con el parcheador original de ese
+  CD traducido (`pcfpatch98`), como hace con las actualizaciones del PC Fútbol 2001. Las actualizaciones pueden venir
+  sueltas (el `.RTP` y el parcheador tal cual) y no solo empaquetadas (`instalar.cpp`, `versiones.py`: `programa` y
+  `parcheador`).
+- **PC Basket 6.5: el lanzador y el reproductor de vídeo del CD no se copian** (`PCB6.EXE` y `PLAYVID.EXE`: la app no
+  los usa; `omitir` en `versiones.json`).
+- **Eurocopa '96: sin las preguntas del manual al arrancar**, como en el PC Fútbol 4.0.
+- Arreglos de la plataforma que pedían estos juegos: buscar por su nombre la propia carpeta del juego (InfoSurf del
+  Mundial '98 no encontraba sus páginas), rutas relativas a la unidad (`C:.`), el temporizador encadenado de los
+  programas de MS-DOS (Seguimiento e Infofútbol de la Eurocopa '96 se quedaban en negro) y el puntero que sale de la
+  ventana (un botón se quedaba resaltado).
+- La tarjeta de un juego sin carátula lleva sus siglas (PCB, SEL) en vez de «PCF».
+
+## 1.26.1204.1540 — 4-dic-2026
+
+- **PC Fútbol 2000 y 2001: con «Transiciones» activadas la pantalla ya no se queda a medio pintar.** Con las
+  transiciones en ON (Opciones), al cerrar una ventana o volver al menú quedaba a la vista una imagen antigua (la
+  pantalla de presentación, con el logotipo de la LFP) y el menú solo se repintaba en el rectángulo de la ventana
+  cerrada. El motor crea la pantalla y su búfer trasero en memoria de sistema (`DDSCAPS_SYSTEMMEMORY`); ahí
+  DirectDraw no puede intercambiar los dos búferes y `Flip` copia el trasero a la pantalla, que es con lo que cuenta
+  el juego: compone siempre en el trasero, solo las zonas que cambian, y cada paso de una transición hace `Flip`. La
+  plataforma intercambiaba los búferes, así que tras un número impar de pasos se veía el búfer viejo. Ahora `Flip`
+  copia en las cadenas en memoria de sistema y sigue intercambiando en las demás (`ddraw.cpp`).
+
 ## 1.26.1202.1249 — 2-dic-2026
 
 - **PC Fútbol 5.0: ya no se queda sin memoria al cabo de unos partidos** (foro t/526, julifos: tras un rato, al

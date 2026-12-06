@@ -153,6 +153,9 @@ def lift_all(lk, iat):
             img, base = m0.image, m0.base
             def tras_final(v):
                 o = v - base
+                # relleno de alineación de Watcom entre el final de un bloque y la función: mov eax,eax / lea eax,[eax+0]
+                while o >= 8 and (img[o - 2:o] == b"\x8b\xc0" or img[o - 3:o] == b"\x8d\x40\x00" or img[o - 6:o] == b"\x8d\x80\x00\x00\x00\x00"):
+                    o -= 2 if img[o - 2:o] == b"\x8b\xc0" else 3 if img[o - 3:o] == b"\x8d\x40\x00" else 6
                 return o >= 5 and (img[o - 1] in (0xC3, 0xCC, 0x90) or img[o - 3] == 0xC2 or img[o - 5] == 0xE9 or img[o - 2] == 0xEB)
             for v in cod:
                 k = bisect.bisect_right(inicios, v) - 1

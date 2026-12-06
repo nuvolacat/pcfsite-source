@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-01",
+ "generado": "2026-12-06",
  "versiones": [
   {
    "id": "pcf4",
@@ -2458,6 +2458,1194 @@
      "tam": 7991296
     }
    ]
+  },
+  {
+   "id": "pcbasket45",
+   "nombre": "PC Basket 4.5",
+   "detalle": "edición para usuarios registrados (MS-DOS)",
+   "anio": 1996,
+   "corto": "4.5",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PCB",
+   "carpeta": "BASKET4",
+   "programas": [
+    "pcbasket45",
+    "pcbasket45-manager"
+   ],
+   "dos": true,
+   "necesita_cd": false,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Basket 4.5",
+     "firmas": [
+      [
+       "BASKET4/BASKET4.DAT",
+       "38b17bee299f1be1a451cb8b71a512c84961eef968958a9732b9ad59f84a8903",
+       717638
+      ],
+      [
+       "AUTORUN.INF",
+       "1c155e6f428a6324741e6688ea5505a67b9131d118ce20c1c949d9acb0d765b9",
+       53
+      ]
+     ],
+     "instalar": [
+      [
+       "arbol",
+       "BASKET4",
+       ""
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF"
+     ],
+     "sistema": []
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "BASKET4.DAT",
+     "tam": 717638,
+     "sha256": "38b17bee299f1be1a451cb8b71a512c84961eef968958a9732b9ad59f84a8903",
+     "origen": [
+      [
+       "cd",
+       "BASKET4/BASKET4.DAT"
+      ],
+      [
+       "instalacion",
+       "basket4.dat"
+      ]
+     ]
+    },
+    {
+     "nombre": "MANAGER.DAT",
+     "tam": 380859,
+     "sha256": "6f4eb133570e2f099b96f2fda87fc99b6ea699f3b3d637f05ed6c784bd17ebf9",
+     "origen": [
+      [
+       "cd",
+       "BASKET4/MANAGER.DAT"
+      ],
+      [
+       "instalacion",
+       "manager.dat"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "basket4.dat",
+      "38b17bee299f1be1a451cb8b71a512c84961eef968958a9732b9ad59f84a8903",
+      717638
+     ],
+     [
+      "manager.dat",
+      "6f4eb133570e2f099b96f2fda87fc99b6ea699f3b3d637f05ed6c784bd17ebf9",
+      380859
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcbasket6",
+   "nombre": "PC Basket 6.0",
+   "detalle": "temporada 97/98",
+   "anio": 1998,
+   "corto": "6.0",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PCB",
+   "carpeta": "PCB6",
+   "programas": [
+    "pcbasket6",
+    "pcbasket6-dbasewin"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Basket 6.0",
+     "firmas": [
+      [
+       "manager.exe",
+       "6bf5bb2b945a46b0a69e215a07efe8b6e753a9c333076affdc07c8ca11433da7",
+       2619392
+      ],
+      [
+       "AUTORUN.INF",
+       "7857660423ea1163f2265579491807b46025b4ff05917832e09bfd21ba9966c5",
+       43
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "pcb6coma.nfo"
+      ],
+      [
+       "nfo",
+       "pcb6comn.nfo"
+      ],
+      [
+       "nfo",
+       "pcb6grbd.nfo"
+      ],
+      [
+       "nfo",
+       "pcb6grmg.nfo"
+      ],
+      [
+       "nfo",
+       "pcb6grsi.nfo"
+      ],
+      [
+       "nfo",
+       "pcb6sfx.nfo"
+      ]
+     ],
+     "copiar": [
+      "3D",
+      "AUTORUN.INF",
+      "CAMARAS.DAT",
+      "CAMCHEERS.DAT",
+      "CURSORES",
+      "DAT.pkf",
+      "DBDAT",
+      "GRAFICOS.PKF",
+      "IMG.PKF",
+      "Longitud.dat",
+      "MANAGER.INI",
+      "MUSICAS.PKF",
+      "PCBINTRO.MPG",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "TACTICS",
+      "WINFONTS",
+      "ayuda.pkf",
+      "fondo.bmp",
+      "fondol.bmp",
+      "notas",
+      "players"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL2",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL2",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2619392,
+     "sha256": "6bf5bb2b945a46b0a69e215a07efe8b6e753a9c333076affdc07c8ca11433da7",
+     "origen": [
+      [
+       "cd",
+       "manager.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 600064,
+     "sha256": "a84cd89e56e21eb17baa84c876bc5215af95efca5e3aab7c2cfb9746eb3b5627",
+     "origen": [
+      [
+       "cd",
+       "DBASEWIN.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL2"
+      ],
+      [
+       "instalacion",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL2"
+      ],
+      [
+       "instalacion",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "6bf5bb2b945a46b0a69e215a07efe8b6e753a9c333076affdc07c8ca11433da7",
+      2619392
+     ],
+     [
+      "DBASEWIN.EXE",
+      "a84cd89e56e21eb17baa84c876bc5215af95efca5e3aab7c2cfb9746eb3b5627",
+      600064
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcbasket65",
+   "nombre": "PC Basket 6.5",
+   "detalle": "con la Extensión, febrero de 1999",
+   "anio": 1999,
+   "corto": "6.5",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PCB",
+   "carpeta": "PCB6",
+   "programas": [
+    "pcbasket65",
+    "pcbasket65-dbasewin"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "omitir": [
+    "pcb6.exe",
+    "playvid.exe"
+   ],
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Basket 6.5",
+     "firmas": [
+      [
+       "MANAGER.EXE",
+       "b90d13c075c3433610f4a564c0bb7c23c74024555dc5560177e119bd56637c84",
+       2581504
+      ],
+      [
+       "AUTORUN.INF",
+       "23ede3c8e57ddc54f4d41d9c184070e9a02117d5346b7142454f4a6a329df5d6",
+       44
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "PCB6COMA.NFO"
+      ],
+      [
+       "nfo",
+       "PCB6COMN.NFO"
+      ],
+      [
+       "nfo",
+       "PCB6GRBD.NFO"
+      ],
+      [
+       "nfo",
+       "PCB6GRMG.NFO"
+      ],
+      [
+       "nfo",
+       "PCB6GRSI.NFO"
+      ],
+      [
+       "nfo",
+       "PCB6SFX.NFO"
+      ]
+     ],
+     "copiar": [
+      "3D",
+      "AUTORUN.INF",
+      "AYUDA.PKF",
+      "CAMARAS.DAT",
+      "CAMCHEERS.DAT",
+      "COLEC.BMP",
+      "CURSORES",
+      "DAT.PKF",
+      "DBDAT",
+      "ESCENAR.PKF",
+      "FONDO.BMP",
+      "FONDOL.BMP",
+      "GRAFICOS.PKF",
+      "INTROR.PKF",
+      "LONGITUD.DAT",
+      "MANAGER.INI",
+      "MUSICAS.PKF",
+      "NOTAS",
+      "PCBINTRO.MPG",
+      "PLAYERS",
+      "PROGR.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "RES",
+      "SCREEN.PKF",
+      "SFX",
+      "SONIDOS",
+      "TACTICS",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL2",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL2",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2581504,
+     "sha256": "b90d13c075c3433610f4a564c0bb7c23c74024555dc5560177e119bd56637c84",
+     "origen": [
+      [
+       "cd",
+       "MANAGER.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 590336,
+     "sha256": "3912559db95b7744ba726d5d32ba6f9917c42c3be8e62b4f04e81940df27a0bd",
+     "origen": [
+      [
+       "cd",
+       "DBASEWIN.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL2"
+      ],
+      [
+       "instalacion",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL2"
+      ],
+      [
+       "instalacion",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "b90d13c075c3433610f4a564c0bb7c23c74024555dc5560177e119bd56637c84",
+      2581504
+     ],
+     [
+      "DBASEWIN.EXE",
+      "3912559db95b7744ba726d5d32ba6f9917c42c3be8e62b4f04e81940df27a0bd",
+      590336
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcsel96",
+   "nombre": "PC Selección Española de Fútbol Eurocopa 96",
+   "detalle": "Eurocopa '96 (MS-DOS)",
+   "anio": 1996,
+   "corto": "EURO 96",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "SEL",
+   "carpeta": "PCSEL96",
+   "programas": [
+    "pcsel96",
+    "pcsel96-historia",
+    "pcsel96-infofut",
+    "pcsel96-manager",
+    "pcsel96-seguim"
+   ],
+   "dos": true,
+   "necesita_cd": false,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Selección Española de Fútbol Eurocopa '96",
+     "firmas": [
+      [
+       "FILES/DBASE.DAT",
+       "8b8c52d7546d5cca054c908f1c234c2928c1fb202b7c86d2b8311ae703fd9850",
+       230319
+      ],
+      [
+       "AUTORUN.INF",
+       "1c155e6f428a6324741e6688ea5505a67b9131d118ce20c1c949d9acb0d765b9",
+       53
+      ]
+     ],
+     "instalar": [
+      [
+       "arbol",
+       "FILES",
+       ""
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF"
+     ],
+     "sistema": []
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "DBASE.DAT",
+     "tam": 230319,
+     "sha256": "8b8c52d7546d5cca054c908f1c234c2928c1fb202b7c86d2b8311ae703fd9850",
+     "origen": [
+      [
+       "cd",
+       "FILES/DBASE.DAT"
+      ],
+      [
+       "instalacion",
+       "DBASE.DAT"
+      ]
+     ]
+    },
+    {
+     "nombre": "HISTORIA.DAT",
+     "tam": 204559,
+     "sha256": "37524c5bd2f9efaceb2238addadc63b567e46e0d6a92863b260ab1b40bc5dd99",
+     "origen": [
+      [
+       "cd",
+       "FILES/HISTORIA.DAT"
+      ],
+      [
+       "instalacion",
+       "HISTORIA.DAT"
+      ]
+     ]
+    },
+    {
+     "nombre": "INFOFUT.EXE",
+     "tam": 373115,
+     "sha256": "1c3477b93e3ce2a31c723ddb8125b263825472091a6fc079940cd5bb3237641b",
+     "origen": [
+      [
+       "cd",
+       "FILES/INFOFUT.EXE"
+      ],
+      [
+       "instalacion",
+       "INFOFUT.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MANAGER.DAT",
+     "tam": 542155,
+     "sha256": "41d18dbebf394f7b1e9f1cfad9b10e678b83ee8b2824b167cfef7ce200609bc0",
+     "origen": [
+      [
+       "cd",
+       "FILES/MANAGER.DAT"
+      ],
+      [
+       "instalacion",
+       "MANAGER.DAT"
+      ]
+     ]
+    },
+    {
+     "nombre": "SEGUIM.DAT",
+     "tam": 257467,
+     "sha256": "587dcfa5237f62319f9fa1ba81f519a77849d4feac527c4b245d3271c237c05e",
+     "origen": [
+      [
+       "cd",
+       "FILES/SEGUIM.DAT"
+      ],
+      [
+       "instalacion",
+       "SEGUIM.DAT"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "DBASE.DAT",
+      "8b8c52d7546d5cca054c908f1c234c2928c1fb202b7c86d2b8311ae703fd9850",
+      230319
+     ],
+     [
+      "HISTORIA.DAT",
+      "37524c5bd2f9efaceb2238addadc63b567e46e0d6a92863b260ab1b40bc5dd99",
+      204559
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcsel98",
+   "nombre": "PC Fútbol Selección Española Mundial 98",
+   "detalle": "Mundial '98",
+   "anio": 1998,
+   "corto": "MUNDIAL 98",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "SEL",
+   "carpeta": "PCSEL98",
+   "programas": [
+    "pcsel98",
+    "pcsel98-dbasesel",
+    "pcsel98-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Fútbol Selección Española Mundial '98",
+     "firmas": [
+      [
+       "disk.id",
+       "5c178baf8462729fbab8bd5e299ad85f340e127ae8e0232a12ce9cff7a7f75fb",
+       7
+      ],
+      [
+       "managsel.exe",
+       "917c28b86d308336e9b4624edafe2aad8f96dfd61eeb44e6f166d6b9b93e5f42",
+       1216512
+      ],
+      [
+       "AUTORUN.INF",
+       "5676ff0457659e8f5eea3302c8001c3c277ec4f4a76615825d4826ac4207ee1a",
+       52
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_102.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_103.nfo"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "disk.id",
+      "Dat.pkf",
+      "img.pkf",
+      "Rc_dbase.pkf",
+      "RECURSOS.pkf",
+      "MUSICAS.PKF",
+      "Simuldat.pkf",
+      "DBDAT",
+      "SFX",
+      "SONIDOS",
+      "CURSORES",
+      "WINFONTS",
+      "INFOFUT",
+      "infosurf",
+      "vid",
+      "nri.dat",
+      "longitud.dat"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managsel.exe",
+     "tam": 1216512,
+     "sha256": "917c28b86d308336e9b4624edafe2aad8f96dfd61eeb44e6f166d6b9b93e5f42",
+     "origen": [
+      [
+       "cd",
+       "managsel.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGSEL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasesel.exe",
+     "tam": 500736,
+     "sha256": "edafcf665ccda400f86c71fa9717fc886471d6b54650fc40620252e5d6d9ea7d",
+     "origen": [
+      [
+       "cd",
+       "Dbasesel.exe"
+      ],
+      [
+       "instalacion",
+       "DBASESEL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 540160,
+     "sha256": "2edcad7c41a156f61d427c62062893dcc72eaa0830b6a7ba6ed0f6b8872b9f9c",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGSEL.EXE",
+      "917c28b86d308336e9b4624edafe2aad8f96dfd61eeb44e6f166d6b9b93e5f42",
+      1216512
+     ],
+     [
+      "DBASESEL.EXE",
+      "edafcf665ccda400f86c71fa9717fc886471d6b54650fc40620252e5d6d9ea7d",
+      500736
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcsel98act",
+   "nombre": "PC Fútbol Selección Española Mundial '98 · Actualización Era Camacho",
+   "detalle": "Mundial '98 con la Actualización Era Camacho (abril de 1999)",
+   "anio": 1999,
+   "corto": "MUNDIAL 98",
+   "portada": "",
+   "etiqueta": "Era Camacho",
+   "sigla": "SEL",
+   "carpeta": "PCSEL98",
+   "programas": [
+    "pcsel98act",
+    "pcsel98act-dbasesel",
+    "pcsel98act-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "nota": "Hacen falta el CD de PC Fútbol Selección Española Mundial '98 y el de la Actualización Era Camacho (valen sus ISO). La app instala el juego y aplica la actualización con el parcheador original (RTPatch) traducido.",
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Fútbol Selección Española Mundial '98",
+     "firmas": [
+      [
+       "disk.id",
+       "5c178baf8462729fbab8bd5e299ad85f340e127ae8e0232a12ce9cff7a7f75fb",
+       7
+      ],
+      [
+       "managsel.exe",
+       "917c28b86d308336e9b4624edafe2aad8f96dfd61eeb44e6f166d6b9b93e5f42",
+       1216512
+      ],
+      [
+       "AUTORUN.INF",
+       "5676ff0457659e8f5eea3302c8001c3c277ec4f4a76615825d4826ac4207ee1a",
+       52
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_102.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_103.nfo"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "disk.id",
+      "Dat.pkf",
+      "img.pkf",
+      "Rc_dbase.pkf",
+      "RECURSOS.pkf",
+      "MUSICAS.PKF",
+      "Simuldat.pkf",
+      "DBDAT",
+      "SFX",
+      "SONIDOS",
+      "CURSORES",
+      "WINFONTS",
+      "INFOFUT",
+      "infosurf",
+      "vid",
+      "nri.dat",
+      "longitud.dat"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "parches": {
+    "nombre": "el CD de la Actualización Era Camacho (o su ISO)",
+    "ficheros": [
+     {
+      "nombre": "PCFSel.rtp",
+      "sha256": "d7ec4219133461aade9e815739092255e5f50bf73d100a0fd05ccc65080878ae",
+      "tam": 213164,
+      "rtp": "PCFSel.rtp",
+      "copias": []
+     }
+    ],
+    "escribe": [],
+    "programa": "pcfpatch98",
+    "parcheador": [
+     "Patch.exe",
+     "patchw32.dll"
+    ]
+   },
+   "binarios": [
+    {
+     "nombre": "managsel.exe",
+     "tam": 1216512,
+     "sha256": "917c28b86d308336e9b4624edafe2aad8f96dfd61eeb44e6f166d6b9b93e5f42",
+     "origen": [
+      [
+       "cd",
+       "managsel.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGSEL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasesel.exe",
+     "tam": 500736,
+     "sha256": "edafcf665ccda400f86c71fa9717fc886471d6b54650fc40620252e5d6d9ea7d",
+     "origen": [
+      [
+       "cd",
+       "Dbasesel.exe"
+      ],
+      [
+       "instalacion",
+       "DBASESEL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 540160,
+     "sha256": "2edcad7c41a156f61d427c62062893dcc72eaa0830b6a7ba6ed0f6b8872b9f9c",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGSEL.EXE",
+      "917c28b86d308336e9b4624edafe2aad8f96dfd61eeb44e6f166d6b9b93e5f42",
+      1216512
+     ],
+     [
+      "DBASESEL.EXE",
+      "edafcf665ccda400f86c71fa9717fc886471d6b54650fc40620252e5d6d9ea7d",
+      500736
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcsel2000",
+   "nombre": "PC Fútbol Selección Española Europa 2000",
+   "detalle": "Europa 2000 (InstallShield)",
+   "anio": 2000,
+   "corto": "EUROPA 2000",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "SEL",
+   "carpeta": "PCSE2000",
+   "programas": [
+    "pcsel2000"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Fútbol Selección Española Europa 2000",
+     "firmas": [
+      [
+       "DISK.ID",
+       "6ecee41b7e00d20e38b3763bd78436a9c6dafa6bdde2b8566a33d8bd99bed58c",
+       7
+      ],
+      [
+       "AUTORUN.INF",
+       "e56d1b29e351a9de51238ea42ee69c3108daff34ebc5854dea61f10cde3d273a",
+       50
+      ],
+      [
+       "LAYOUT.BIN",
+       "934ecfd0ad0b36e9d516a0ac4b97fbc0f03e3bb5968474f5a39b732b7e9578eb",
+       903
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "Program DLLs",
+       ""
+      ],
+      [
+       "is6",
+       "Program Executable Files",
+       ""
+      ],
+      [
+       "is6",
+       "Help Files",
+       "AYUDA"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "DISK.ID",
+      "GRAFICOS.PAK",
+      "NGI.PAK",
+      "IMG.PAK",
+      "RC_DBASE.PAK",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX",
+      "3DFX",
+      "PARTIDO",
+      "GRAFX",
+      "IENAHASE.YIX",
+      "SENAJIRE.GIP",
+      "DIITEAM.ST",
+      "BPLAYER._X0",
+      "GOOAL._X0",
+      "DOORSHO.UPD"
+     ],
+     "sistema": [
+      [
+       "is6:Shared DLLs",
+       ""
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 4403200,
+     "sha256": "eefcd83249956cc825337118acaf731911e736adde3776c3f57964f535086036",
+     "origen": [
+      [
+       "instalacion",
+       "manager.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "utils.dll",
+     "tam": 253952,
+     "sha256": "60f175376868e782ae025a72e221945c546bda95818323dac3af3ce8e4d9f5b7",
+     "origen": [
+      [
+       "cd",
+       "MMX/UTILS.DLL"
+      ],
+      [
+       "instalacion",
+       "Utils.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "gfxwin.dll",
+     "tam": 1081416,
+     "sha256": "52e28fec068589f2d5423f10ec4e071771f4b7832243b7f55ac29976f17f62ec",
+     "origen": [
+      [
+       "instalacion",
+       "gfxwin.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "d2s2.dll",
+     "tam": 335872,
+     "sha256": "3e34486809e4e37f83dfc6cdde16be91b6860e54ce02a644fc049fac0b2b6e81",
+     "origen": [
+      [
+       "instalacion",
+       "d2s2.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsf.dll",
+     "tam": 86016,
+     "sha256": "9262086b0c0507b92ee9f47e64481627eb7153b5836d88f265894277a6d086d3",
+     "origen": [
+      [
+       "instalacion",
+       "DCSF.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsfx.dll",
+     "tam": 69632,
+     "sha256": "86b42f6fb36cef3221ab65781e5acabf2365aa638bdb379d894eb7b69389ba20",
+     "origen": [
+      [
+       "instalacion",
+       "DCSFX.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcd3d.dll",
+     "tam": 65536,
+     "sha256": "908a50e7d53ac7abd6336410a81fb68db466ea1c0add6ba5ffad409050dc86cd",
+     "origen": [
+      [
+       "instalacion",
+       "dcd3d.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 995383,
+     "sha256": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+     "origen": [
+      [
+       "sistema",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 266293,
+     "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+     "origen": [
+      [
+       "sistema",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "manager.exe",
+      "eefcd83249956cc825337118acaf731911e736adde3776c3f57964f535086036",
+      4403200
+     ],
+     [
+      "Utils.dll",
+      "60f175376868e782ae025a72e221945c546bda95818323dac3af3ce8e4d9f5b7",
+      253952
+     ]
+    ]
+   }
   }
  ]
 }
