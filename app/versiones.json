@@ -4640,6 +4640,1200 @@
      ]
     ]
    }
+  },
+  {
+   "id": "pcbarcabasket99",
+   "nombre": "PC Barça Basket '99",
+   "detalle": "PC Barça Basket '99, en castellano",
+   "anio": 1998,
+   "corto": "BARÇA BASKET 99",
+   "portada": "",
+   "etiqueta": "Castellano",
+   "sigla": "FCB",
+   "carpeta": "PCBB99",
+   "programas": [
+    "pcbarcabasket99",
+    "pcbarcabasket99-dbaseesp",
+    "pcbarcabasket99-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Barça Basket '99",
+     "firmas": [
+      [
+       "MANAGESP.EXE",
+       "d2056b5e13821711b24b5c391b53887deec2cb42885f8f0c8bed7063b2e926d5",
+       2553344
+      ],
+      [
+       "AUTORUN.INF",
+       "79c220ef789acaf684c0d2706ff43fda756cb76a0e9b350ed308ca610db5d521",
+       47
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "PCBBCOMAC.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBCOMAE.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBCOMMC.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBCOMME.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBCOMN.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBEJEC.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBEJEE.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBGRBD.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBGRMG.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBGRSI.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBSFX.NFO"
+      ]
+     ],
+     "copiar": [
+      "3D",
+      "AUTORUN.INF",
+      "AYUDA.PKF",
+      "AYUDACAT.PKF",
+      "CAMARAS.DAT",
+      "CAMCHEERS.DAT",
+      "CURSORES",
+      "DAT.PKF",
+      "DBASE.INI",
+      "Dbdat",
+      "FONDO.BMP",
+      "FONDOL.BMP",
+      "GRAFICOS.PKF",
+      "GRAFICOSCAT.PKF",
+      "IMG.PKF",
+      "INFOBARC.CFG",
+      "INFOSURF",
+      "INFOSURF.CFG",
+      "LONGITUD.DAT",
+      "MANAGER.INI",
+      "MUSICAS",
+      "MUSICAS.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managesp.exe",
+     "tam": 2553344,
+     "sha256": "d2056b5e13821711b24b5c391b53887deec2cb42885f8f0c8bed7063b2e926d5",
+     "origen": [
+      [
+       "cd",
+       "MANAGESP.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGESP.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbaseesp.exe",
+     "tam": 611840,
+     "sha256": "53eb948ed0b346d508f56dcd78eec693395a474b2ee41fb1934c2ec0effb8a98",
+     "origen": [
+      [
+       "cd",
+       "DBASEESP.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASEESP.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 449024,
+     "sha256": "65417067f4facdb96c57f7233289b33fc984a8a558f02f763f4ffc3ac1c7718b",
+     "origen": [
+      [
+       "cd",
+       "INFOSURF.EXE"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGESP.EXE",
+      "d2056b5e13821711b24b5c391b53887deec2cb42885f8f0c8bed7063b2e926d5",
+      2553344
+     ],
+     [
+      "DBASEESP.EXE",
+      "53eb948ed0b346d508f56dcd78eec693395a474b2ee41fb1934c2ec0effb8a98",
+      611840
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcbarcabasket99cat",
+   "nombre": "PC Barça Basket '99",
+   "detalle": "PC Barça Basket '99, en catalán",
+   "anio": 1998,
+   "corto": "BARÇA BASKET 99",
+   "portada": "",
+   "etiqueta": "Català",
+   "sigla": "FCB",
+   "carpeta": "PCBB99",
+   "programas": [
+    "pcbarcabasket99cat",
+    "pcbarcabasket99cat-dbasecat",
+    "pcbarcabasket99cat-infobarc",
+    "pcbarcabasket99cat-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Barça Basket '99",
+     "firmas": [
+      [
+       "MANAGCAT.EXE",
+       "a24a5f706bc5c2209dc2f69d3d807f66473d55976ea628635551a7586009028a",
+       2553344
+      ],
+      [
+       "AUTORUN.INF",
+       "79c220ef789acaf684c0d2706ff43fda756cb76a0e9b350ed308ca610db5d521",
+       47
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "PCBBCOMAC.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBCOMAE.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBCOMMC.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBCOMME.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBCOMN.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBEJEC.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBEJEE.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBGRBD.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBGRMG.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBGRSI.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBSFX.NFO"
+      ]
+     ],
+     "copiar": [
+      "3D",
+      "AUTORUN.INF",
+      "AYUDA.PKF",
+      "AYUDACAT.PKF",
+      "CAMARAS.DAT",
+      "CAMCHEERS.DAT",
+      "CURSORES",
+      "DAT.PKF",
+      "DBASE.INI",
+      "Dbdat",
+      "FONDO.BMP",
+      "FONDOL.BMP",
+      "GRAFICOS.PKF",
+      "GRAFICOSCAT.PKF",
+      "IMG.PKF",
+      "INFOBARC.CFG",
+      "INFOSURF",
+      "INFOSURF.CFG",
+      "LONGITUD.DAT",
+      "MANAGER.INI",
+      "MUSICAS",
+      "MUSICAS.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managcat.exe",
+     "tam": 2553344,
+     "sha256": "a24a5f706bc5c2209dc2f69d3d807f66473d55976ea628635551a7586009028a",
+     "origen": [
+      [
+       "cd",
+       "MANAGCAT.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGCAT.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecat.exe",
+     "tam": 612352,
+     "sha256": "7edb1622bd1ba10d61817fbd9ef1872abedfb53cfd84b8ea0943b05a8ac8a530",
+     "origen": [
+      [
+       "cd",
+       "DBASECAT.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASECAT.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infobarc.exe",
+     "tam": 449024,
+     "sha256": "07931466f58d7bfeb04131013d0bcff603c2552fb9a1b04b9425ab80b17fbdcc",
+     "origen": [
+      [
+       "cd",
+       "INFOBARC.EXE"
+      ],
+      [
+       "instalacion",
+       "INFOBARC.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 449024,
+     "sha256": "65417067f4facdb96c57f7233289b33fc984a8a558f02f763f4ffc3ac1c7718b",
+     "origen": [
+      [
+       "cd",
+       "INFOSURF.EXE"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGCAT.EXE",
+      "a24a5f706bc5c2209dc2f69d3d807f66473d55976ea628635551a7586009028a",
+      2553344
+     ],
+     [
+      "DBASECAT.EXE",
+      "7edb1622bd1ba10d61817fbd9ef1872abedfb53cfd84b8ea0943b05a8ac8a530",
+      612352
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcrm",
+   "nombre": "PC Real Madrid",
+   "detalle": "PC Real Madrid '99",
+   "anio": 1998,
+   "corto": "REAL MADRID 99",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "RM",
+   "carpeta": "PCRM99",
+   "programas": [
+    "pcrm",
+    "pcrm-dbasewin",
+    "pcrm-inforeal",
+    "pcrm-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Real Madrid '99",
+     "firmas": [
+      [
+       "disk.id",
+       "0c64626ef6fb7585577d32e276c6f0d99d7f65dfec44d5f2ded8f7ff714cd82e",
+       7
+      ],
+      [
+       "Manager.exe",
+       "3b9c8c55f9564978655a4417556557789eae2d0bb9da6da0089aee8f5110818d",
+       2306048
+      ],
+      [
+       "AUTORUN.INF",
+       "e2894aeb923b5fb71f4aa660a69f934a40d0e92efae92c5ece83da4d2e0f9e9e",
+       49
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_101.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_102.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_103.nfo"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "Aviso022.022",
+      "CURSORES",
+      "Dat.pkf",
+      "DBDat",
+      "disk.id",
+      "Fondo.bmp",
+      "himnorm.wav",
+      "historia.pkf",
+      "Img.pkf",
+      "Infofut",
+      "inforeal",
+      "inforeal.cfg",
+      "infosurf",
+      "infosurf.cfg",
+      "intropcm.mpg",
+      "longitud.dat",
+      "MUSICAS.pkf",
+      "Rc_dbase.pkf",
+      "Recursos.pkf",
+      "Sfx",
+      "siete.mpg",
+      "simuldat.pkf",
+      "SONIDOS",
+      "Texto.txt",
+      "videos",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2306048,
+     "sha256": "3b9c8c55f9564978655a4417556557789eae2d0bb9da6da0089aee8f5110818d",
+     "origen": [
+      [
+       "cd",
+       "Manager.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 776704,
+     "sha256": "beac6ceadd438d5532c4d76b695bc0a8b38a239e2256690ff1bc9471b9d11db6",
+     "origen": [
+      [
+       "cd",
+       "dbasewin.exe"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "inforeal.exe",
+     "tam": 451584,
+     "sha256": "8a6c492dc4bc87dfecf1b08ee36c02d4c69a6a3a37762941d86afcd70a15e61d",
+     "origen": [
+      [
+       "cd",
+       "InfoReal.exe"
+      ],
+      [
+       "instalacion",
+       "INFOREAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 451584,
+     "sha256": "fdf3a293fdc0c69cf919aee2267f36c7e20da1e9fde02f93e391e450b300d2f7",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 940304,
+     "sha256": "924742218abfe2e9cad746ab738709b5cb50413631e93342acc941524ba6c7f6",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 280576,
+     "sha256": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "3b9c8c55f9564978655a4417556557789eae2d0bb9da6da0089aee8f5110818d",
+      2306048
+     ],
+     [
+      "DBASEWIN.EXE",
+      "beac6ceadd438d5532c4d76b695bc0a8b38a239e2256690ff1bc9471b9d11db6",
+      776704
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcrmbasket99",
+   "nombre": "PC Real Madrid Basket '99",
+   "detalle": "PC Real Madrid Basket '99",
+   "anio": 1998,
+   "corto": "R. MADRID BASKET 99",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "RM",
+   "carpeta": "PCRMB99",
+   "programas": [
+    "pcrmbasket99",
+    "pcrmbasket99-dbasewin",
+    "pcrmbasket99-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Real Madrid Basket '99",
+     "firmas": [
+      [
+       "MANAGER.EXE",
+       "dd915703ab65af950d9de79417ae4790f06e5dbbea8e1373d9c40332e7d2112f",
+       2487296
+      ],
+      [
+       "AUTORUN.INF",
+       "22b340ac30db2e06d5c55879e6e7ca6ac32681f6387b6d803dc1b7391c2d4c49",
+       45
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "PCBBCOMAE.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBCOMME.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBCOMN.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBGRBD.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBGRMG.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBGRSI.NFO"
+      ],
+      [
+       "nfo",
+       "PCBBSFX.NFO"
+      ]
+     ],
+     "copiar": [
+      "3D",
+      "AUTORUN.INF",
+      "AYUDA.PKF",
+      "CAMARAS.DAT",
+      "CAMCHEERS.DAT",
+      "CURSORES",
+      "DAT.PKF",
+      "DBASE.INI",
+      "Dbdat",
+      "FONDO.BMP",
+      "FONDOL.BMP",
+      "GRAFICOS.PKF",
+      "IMG.PKF",
+      "infosurf",
+      "INFOSURF.CFG",
+      "LONGITUD.DAT",
+      "MANAGER.INI",
+      "MUSICAS",
+      "MUSICAS.PKF",
+      "Notas",
+      "Players",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "tactics",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2487296,
+     "sha256": "dd915703ab65af950d9de79417ae4790f06e5dbbea8e1373d9c40332e7d2112f",
+     "origen": [
+      [
+       "cd",
+       "MANAGER.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 610304,
+     "sha256": "e168517f9c1fcaa5a3e069b0ed63baa1d2ec02562ff4868e4b39397760adcc64",
+     "origen": [
+      [
+       "cd",
+       "DBASEWIN.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 449024,
+     "sha256": "65417067f4facdb96c57f7233289b33fc984a8a558f02f763f4ffc3ac1c7718b",
+     "origen": [
+      [
+       "cd",
+       "INFOSURF.EXE"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "dd915703ab65af950d9de79417ae4790f06e5dbbea8e1373d9c40332e7d2112f",
+      2487296
+     ],
+     [
+      "DBASEWIN.EXE",
+      "e168517f9c1fcaa5a3e069b0ed63baa1d2ec02562ff4868e4b39397760adcc64",
+      610304
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcrm2000",
+   "nombre": "PC Real Madrid 2000",
+   "detalle": "PC Real Madrid 2000",
+   "anio": 1999,
+   "corto": "REAL MADRID 2000",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "RM",
+   "carpeta": "PCRM2000",
+   "programas": [
+    "pcrm2000",
+    "pcrm2000-dbasewin",
+    "pcrm2000-historia"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Real Madrid 2000",
+     "firmas": [
+      [
+       "DISK.ID",
+       "ccf658ea63d54a88ea3ddf666e08de4943e9d7f30798ca90eb9031f21f362949",
+       7
+      ],
+      [
+       "AUTORUN.INF",
+       "6f15fc8aa171081372f24ca2bb886eb1a907e04e0974ea97c9ce22de95075129",
+       53
+      ],
+      [
+       "INST_100.NFO",
+       "f2805194da9e06eecc4fdcb29d58157815e2f32b9853bb8edfcaa418b1e2457c",
+       391
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "AVISO022.022",
+      "AYUDA.PKF",
+      "CURSORES",
+      "DBDAT",
+      "DISK.ID",
+      "FONDO.BMP",
+      "LONGITUD.DAT",
+      "SFX",
+      "SIMULDAT",
+      "SONIDOS",
+      "TACTICS",
+      "TEXTO.TXT",
+      "VIDEOS",
+      "WINFONTS",
+      "HIMNORM.WAV",
+      "DRSCROLL.DRT",
+      "PCRM2000.MPG"
+     ],
+     "sistema": [
+      [
+       "SYSTEM/MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "SYSTEM/MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 4919296,
+     "sha256": "02859cf4fe885b297294eae27a796ec38fc5a36952dc73dd3f2ff8cb12c8b770",
+     "origen": [
+      [
+       "instalacion",
+       "manager.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 901120,
+     "sha256": "ecb4c569d835e394715a08e0e155edb87699bcd116d6d1348b2c51ca46a6ca20",
+     "origen": [
+      [
+       "instalacion",
+       "DbaseWin.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "historia.exe",
+     "tam": 303104,
+     "sha256": "d7cce7301e54c7868646b96932d7b98a1e3c27f17c44a80a59db6e882a614473",
+     "origen": [
+      [
+       "instalacion",
+       "historia.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 995383,
+     "sha256": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 266293,
+     "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "manager.exe",
+      "02859cf4fe885b297294eae27a796ec38fc5a36952dc73dd3f2ff8cb12c8b770",
+      4919296
+     ],
+     [
+      "DbaseWin.exe",
+      "ecb4c569d835e394715a08e0e155edb87699bcd116d6d1348b2c51ca46a6ca20",
+      901120
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcatm2000",
+   "nombre": "PC Atlético de Madrid 2000",
+   "detalle": "PC Atlético de Madrid 2000",
+   "anio": 1999,
+   "corto": "ATLÉTICO 2000",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "ATM",
+   "carpeta": "PCATMA",
+   "programas": [
+    "pcatm2000",
+    "pcatm2000-dbasewin",
+    "pcatm2000-historia"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Atlético de Madrid 2000",
+     "firmas": [
+      [
+       "DISK.ID",
+       "75d32dd868fddd453b8e5a11e374e253033f977c0f508099d82ca05d6fa3790b",
+       7
+      ],
+      [
+       "AUTORUN.INF",
+       "29b6ff22b80376a03d503f3b40fe4f0d90a479d08b59c5f4315b01d38616bf0a",
+       53
+      ],
+      [
+       "INST_100.NFO",
+       "600721d7e17e354c6fa30424c5984239caa2086643eecc70e9075e420fefc6a2",
+       391
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "AVISO022.022",
+      "AYUDA.PKF",
+      "CURSORES",
+      "DBDAT",
+      "DISK.ID",
+      "FONDO.BMP",
+      "LONGITUD.DAT",
+      "SFX",
+      "SIMULDAT",
+      "SONIDOS",
+      "TACTICS",
+      "TEXTO.TXT",
+      "VIDEOS",
+      "WINFONTS",
+      "HIMNOATM.WAV",
+      "PCAT2000.MPG"
+     ],
+     "sistema": [
+      [
+       "SYSTEM/MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "SYSTEM/MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 4931584,
+     "sha256": "b6da49338b875159534a1b09bab4246ebfbbeb77b5a05013aaa363ac77b9cac4",
+     "origen": [
+      [
+       "instalacion",
+       "manager.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 901120,
+     "sha256": "95724c7409b615205b7d36e5adb4930d4e6b18e1e9d498401fccc0001c7f3c2c",
+     "origen": [
+      [
+       "instalacion",
+       "DbaseWin.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "historia.exe",
+     "tam": 303104,
+     "sha256": "ec7c08551a1fc15318a4f28d3639608c82cebae88d7adf43fc2ac42d197ad004",
+     "origen": [
+      [
+       "instalacion",
+       "Historia.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 995383,
+     "sha256": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 266293,
+     "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "manager.exe",
+      "b6da49338b875159534a1b09bab4246ebfbbeb77b5a05013aaa363ac77b9cac4",
+      4931584
+     ],
+     [
+      "DbaseWin.exe",
+      "95724c7409b615205b7d36e5adb4930d4e6b18e1e9d498401fccc0001c7f3c2c",
+      901120
+     ]
+    ]
+   }
   }
  ]
 }

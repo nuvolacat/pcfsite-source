@@ -121,6 +121,18 @@ VERSIONES = [
                        discos=[dict(rol="cd", nombre="CD de PC Barça '99", iso="barca99-work/iso", instalar="nfo")])),
     ("pcbarca99cat", dict(detalle="PC Barça '99, en catalán", anio=1998, corto="PC BARÇA 99", sigla="FCB", etiqueta="Català",
                           discos=[dict(rol="cd", nombre="CD de PC Barça '99", iso="barca99-work/iso", instalar="nfo")])),
+    ("pcbarcabasket99", dict(detalle="PC Barça Basket '99, en castellano", anio=1998, corto="BARÇA BASKET 99", sigla="FCB", etiqueta="Castellano",
+                             discos=[dict(rol="cd", nombre="CD de PC Barça Basket '99", iso="barcabasket99-work/iso", instalar="nfo")])),
+    ("pcbarcabasket99cat", dict(detalle="PC Barça Basket '99, en catalán", anio=1998, corto="BARÇA BASKET 99", sigla="FCB", etiqueta="Català",
+                                discos=[dict(rol="cd", nombre="CD de PC Barça Basket '99", iso="barcabasket99-work/iso", instalar="nfo")])),
+    ("pcrm", dict(detalle="PC Real Madrid '99", anio=1998, corto="REAL MADRID 99", sigla="RM",
+                  discos=[dict(rol="cd", nombre="CD de PC Real Madrid '99", iso="rm-work/iso", instalar="nfo")])),
+    ("pcrmbasket99", dict(detalle="PC Real Madrid Basket '99", anio=1998, corto="R. MADRID BASKET 99", sigla="RM",
+                          discos=[dict(rol="cd", nombre="CD de PC Real Madrid Basket '99", iso="rmbasket99-work/iso", instalar="nfo")])),
+    ("pcrm2000", dict(detalle="PC Real Madrid 2000", anio=1999, corto="REAL MADRID 2000", sigla="RM",
+                      discos=[dict(rol="cd", nombre="CD de PC Real Madrid 2000", iso="rm2000-work/iso", instalar="nfo")])),
+    ("pcatm2000", dict(detalle="PC Atlético de Madrid 2000", anio=1999, corto="ATLÉTICO 2000", sigla="ATM",
+                       discos=[dict(rol="cd", nombre="CD de PC Atlético de Madrid 2000", iso="atm2000-work/iso", instalar="nfo")])),
 ]
 NO_SE_INSTALA = {"proquini"}   # programas que la app no lanza (ProQuinielas: el lanzador del juego no lo abre)
 

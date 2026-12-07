@@ -3,6 +3,23 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1207.0006 — 7-dic-2026
+
+- **Los juegos de clubes, los mismos que ya se pueden jugar en la web:**
+  - **PC Barça** (1997) y **PC Barça '99**, en castellano y en catalán.
+  - **PC Barça Basket '99**, en castellano y en catalán.
+  - **PC Real Madrid '99** y **PC Real Madrid Basket '99**.
+  - **PC Real Madrid 2000** y **PC Atlético de Madrid 2000**.
+  Como los demás, se instalan desde tu CD original (la ISO o la carpeta). En los que tienen dos idiomas el mismo CD
+  vale para los dos: la app pregunta cuál instalar.
+- **«Historia» del PC Real Madrid 2000 y del PC Atlético de Madrid 2000: por ahora, en el navegador del sistema.** Sus
+  páginas (HTML con marcos e imágenes, guardadas en `historia.pkf`) se sacan a la carpeta del juego la primera vez y
+  se abren en el navegador del sistema (`webbrowser.cpp`). **Pendiente:** la ventana del visor dentro del juego se
+  queda con la cabecera y el resto en negro; en la web sí se ven dentro del juego.
+- **PC Real Madrid 2000 y PC Atlético de Madrid 2000: el partido en 3D se ve bien.** El juego se quedaba con el último
+  dispositivo de Direct3D de la lista y pintaba las texturas como ruido; ahora se le ofrecen en el orden que espera
+  (`d3d_rgb_primero` en `juego.json`).
+
 ## 1.26.1206.1550 — 6-dic-2026
 
 - **Siete juegos nuevos, los mismos que ya se pueden jugar en la web:**

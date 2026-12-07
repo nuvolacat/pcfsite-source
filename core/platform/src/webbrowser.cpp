@@ -10,13 +10,19 @@
 #include "display.h"
 
 #include <algorithm>
+#include <cctype>
+#include <cstring>
+#include <filesystem>
 #include <fstream>
+#include <regex>
 #include <map>
 #include <set>
 #include <vector>
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#else
+#include <SDL3/SDL.h>
 #endif
 
 namespace {
@@ -160,9 +166,151 @@ void web_orden(Browser *b, const char *que) {
     if (b && b->web) MAIN_THREAD_EM_ASM({ if (Module.pcfNavegador) Module.pcfNavegador.orden(UTF8ToString($0)); }, que);
 }
 #else
-bool web_abrir(Browser &, const std::string &) { return false; }
+// En la app de escritorio esas páginas (marcos, tablas, imágenes: no las pinta el control de aquí) se abren en el
+// navegador del sistema. Si no están en el disco se sacan antes del PKF que las guarda (C:\JUEGO\historia\x.htm →
+// C:\JUEGO\historia.pkf, carpeta HISTORIA), con los nombres en minúsculas y los enlaces arreglados (barras, nombre
+// real del fichero: el PKF los corta a 19 caracteres), igual que tools/web_paginas.py para la web.
+struct PkfFichero { std::string ruta; u32 off, tam; };
+std::vector<PkfFichero> pkf_indice(const std::string &b) {
+    static const u8 clave[20] = {0xdf, 0xc0, 0xa3, 0x88, 0x6f, 0x58, 0x43, 0x30, 0x1f, 0x10, 0x03, 0xf8, 0xef, 0xe8, 0xe3, 0xe0, 0xdf, 0xe0, 0xe3, 0xe8};
+    auto nom = [&](size_t o) { std::string n; for (int i = 0; i < 20; i++) { char c = (char)((u8)b[o + i] ^ clave[i]); if (!c) break; n += (char)std::tolower((unsigned char)c); } return n; };
+    auto u = [&](size_t o) { u32 v; std::memcpy(&v, b.data() + o, 4); return v; };
+    std::map<u32, std::pair<std::string, u32>> dirs;
+    struct F { std::string n; u32 off, tam, padre; };
+    std::vector<F> fs;
+    size_t o = 0;
+    while (o + 5 <= b.size()) {   // índice a trozos: carpetas (1, 29 B), ficheros (2, 38 B) y enlace al trozo siguiente (4)
+        u8 t = (u8)b[o];
+        if (t == 1 && o + 29 <= b.size()) { dirs[u(o + 21)] = {nom(o + 1), u(o + 25)}; o += 29; }
+        else if (t == 2 && o + 38 <= b.size()) { fs.push_back({nom(o + 1), u(o + 26), u(o + 30), u(o + 34)}); o += 38; }
+        else if (t == 4) { u32 sig = u(o + 1); if (sig <= o) break; o = sig; }
+        else break;
+    }
+    std::vector<PkfFichero> out;
+    for (const F &f : fs) {
+        std::string ruta = f.n;
+        for (u32 p = f.padre, n = 0; p && dirs.count(p) && n < 32; p = dirs[p].second, n++) ruta = dirs[p].first + "/" + ruta;
+        if ((u64)f.off + f.tam <= b.size()) out.push_back({ruta, f.off, f.tam});
+    }
+    return out;
+}
+// el enlace «valor» de la página «pagina» (ruta relativa a la carpeta), como ruta relativa a ella de un fichero que existe
+bool pag_resolver(const std::set<std::string> &hay, const std::string &pagina, std::string valor, std::string &out) {
+    if (valor.empty() || valor[0] == '#') return false;
+    size_t dp = valor.find(':');
+    if (dp != std::string::npos && dp > 1 && valor.find_first_of("/\\") > dp) return false;   // http:, mailto:, javascript:
+    std::string resto;
+    if (size_t h = valor.find('#'); h != std::string::npos) { resto = valor.substr(h); valor.resize(h); }
+    for (char &c : valor) if (c == '\\') c = '/';
+    bool raiz = !valor.empty() && valor[0] == '/';
+    std::vector<std::string> base;
+    { size_t i = 0, j; while ((j = pagina.find('/', i)) != std::string::npos) { base.push_back(pagina.substr(i, j - i)); i = j + 1; } }
+    for (int intento = 0; intento < (raiz ? 2 : 1); intento++) {
+        std::vector<std::string> r = intento == 0 ? base : std::vector<std::string>{};
+        size_t i = 0;
+        while (i <= valor.size()) {
+            size_t j = valor.find('/', i);
+            if (j == std::string::npos) j = valor.size();
+            std::string p = valor.substr(i, j - i);
+            for (char &c : p) c = (char)std::tolower((unsigned char)c);
+            if (p == "..") { if (!r.empty()) r.pop_back(); }
+            else if (!p.empty() && p != ".") r.push_back(p);
+            i = j + 1;
+        }
+        if (r.empty()) continue;
+        for (int corto = 0; corto < 2; corto++) {
+            std::string cand;
+            for (size_t k = 0; k < r.size(); k++) cand += (k ? "/" : "") + (corto && k + 1 == r.size() ? r[k].substr(0, 19) : r[k]);
+            if (!hay.count(cand)) continue;
+            out.clear();
+            for (size_t k = 0; k < base.size(); k++) out += "../";
+            out += cand + resto;
+            for (size_t k = 0; (k = out.find(' ', k)) != std::string::npos;) out.replace(k, 1, "%20");
+            return true;
+        }
+    }
+    return false;
+}
+std::string pag_arreglar(const std::set<std::string> &hay, const std::string &pagina, const std::string &t) {
+    static const std::regex atrib(R"(((?:src|href|background|lowsrc)\s*=\s*)("[^"]*"|'[^']*'|[^\s>"']+))", std::regex::icase);
+    static const std::regex cadena(R"((["'])([^"'\n<>]*\.(?:bmp|gif|jpe?g|html?))\1)", std::regex::icase);
+    std::string low = t, out;
+    for (char &c : low) c = (char)std::tolower((unsigned char)c);
+    auto pasa = [&](const std::string &x, const std::regex &re, bool js) {
+        std::string r;
+        auto it = std::sregex_iterator(x.begin(), x.end(), re), fin = std::sregex_iterator();
+        size_t ult = 0;
+        for (; it != fin; ++it) {
+            const std::smatch &m = *it;
+            r.append(x, ult, (size_t)m.position() - ult);
+            std::string v = m[2].str(), nuevo;
+            if (!js && !v.empty() && (v[0] == '"' || v[0] == '\'')) v = v.substr(1, v.size() - 2);
+            if (js) { std::string w; for (size_t i = 0; i < v.size(); i++) { if (v[i] == '\\') { if (i + 1 < v.size() && v[i + 1] == '\\') { w += '/'; i++; } } else w += v[i]; } v = w; }   // "\gfx\\a.bmp" en JS = gfx\a.bmp
+            if (pag_resolver(hay, pagina, v, nuevo)) r += js ? m[1].str() + nuevo + m[1].str() : m[1].str() + "\"" + nuevo + "\"";
+            else r += m.str();
+            ult = (size_t)m.position() + (size_t)m.length();
+        }
+        r.append(x, ult, std::string::npos);
+        return r;
+    };
+    size_t i = 0;
+    while (i < t.size()) {   // el JavaScript (imágenes al pasar el ratón) aparte del HTML
+        size_t a = low.find("<script", i), c = a == std::string::npos ? a : low.find("</script>", a);
+        if (a == std::string::npos || c == std::string::npos) { out += pasa(t.substr(i), atrib, false); break; }
+        out += pasa(t.substr(i, a - i), atrib, false) + pasa(t.substr(a, c - a), cadena, true);
+        i = c;
+    }
+    return out;
+}
+// saca del PKF la carpeta de la página pedida (si aún no está) y devuelve la ruta de la página en el disco ("" si no hay)
+std::string pag_extraer(const std::string &winpath) {
+    size_t s2 = winpath.find_last_of("\\/");
+    if (s2 == std::string::npos) return "";
+    std::string dirw = winpath.substr(0, s2), carpeta = dirw.substr(dirw.find_last_of("\\/") + 1), pagina = winpath.substr(s2 + 1);
+    for (char &c : carpeta) c = (char)std::tolower((unsigned char)c);
+    for (char &c : pagina) c = (char)std::tolower((unsigned char)c);
+    std::ifstream in(host_path(dirw + ".pkf"), std::ios::binary);
+    if (!in) return "";
+    std::string b((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    std::vector<PkfFichero> idx = pkf_indice(b);
+    std::set<std::string> hay;
+    for (const PkfFichero &f : idx) if (f.ruta.compare(0, carpeta.size() + 1, carpeta + "/") == 0) hay.insert(f.ruta.substr(carpeta.size() + 1));
+    if (!hay.count(pagina)) return "";
+    std::filesystem::path dest = std::filesystem::path(host_path_w(dirw + "\\x")).parent_path();
+    std::error_code ec;
+    for (const PkfFichero &f : idx) {
+        if (f.ruta.compare(0, carpeta.size() + 1, carpeta + "/") != 0) continue;
+        std::string rel = f.ruta.substr(carpeta.size() + 1), datos = b.substr(f.off, f.tam);
+        std::filesystem::path p = dest / std::filesystem::path(rel);
+        std::filesystem::create_directories(p.parent_path(), ec);
+        if (rel.size() > 4 && (rel.compare(rel.size() - 4, 4, ".htm") == 0 || rel.compare(rel.size() - 5, 5, ".html") == 0)) datos = pag_arreglar(hay, rel, datos);
+        std::ofstream(p, std::ios::binary).write(datos.data(), (std::streamsize)datos.size());
+    }
+    plog("WebBrowser: %zu páginas de %s.pkf en %s", hay.size(), carpeta.c_str(), dest.string().c_str());
+    return (dest / pagina).string();
+}
+// abre la página en el navegador del sistema (una vez: el visor pide la misma dos veces seguidas)
+bool pag_abrir_fuera(const std::string &ruta) {
+    static std::string ultima;
+    static u64 cuando = 0;
+    u64 ahora = SDL_GetTicks();
+    if (ruta == ultima && ahora - cuando < 5000) return true;
+    ultima = ruta; cuando = ahora;
+    std::string url = "file://";
+    std::string abs = std::filesystem::absolute(ruta).generic_string();
+    if (!abs.empty() && abs[0] != '/') url += "/";
+    for (unsigned char c : abs) { if (std::isalnum(c) || std::strchr("/:._-~", c)) url += (char)c; else { char h[4]; snprintf(h, sizeof h, "%%%02X", c); url += h; } }
+    plog("WebBrowser: se abre en el navegador del sistema: %s", url.c_str());
+    if (std::getenv("PCF7_HEADLESS")) return true;
+    return SDL_OpenURL(url.c_str());
+}
+bool web_abrir(Browser &, const std::string &winpath) {
+    std::string ruta = pag_extraer(winpath);
+    return !ruta.empty() && pag_abrir_fuera(ruta);
+}
 void web_orden(Browser *, const char *) {}
 #endif
+const char *const FUERA = "<body><p align=center>&nbsp;</p><p align=center>Estas p\xe1ginas se han abierto en el navegador del sistema.</p></body>";
 void web_cerrar(Browser *b) { if (b && b->web) { web_orden(b, "cerrar"); b->web = false; } }
 void cargar_pagina(Browser &b, const std::string &winpath) {
     b.pagina.clear(); b.scroll = 0;
@@ -170,10 +318,20 @@ void cargar_pagina(Browser &b, const std::string &winpath) {
     if (!in) {
         b.web = web_abrir(b, winpath);
         if (!b.web) plog("WebBrowser: no se encuentra %s", winpath.c_str());
+#ifndef __EMSCRIPTEN__
+        else { b.web = false; b.pagina = parse_html(FUERA); if (b.hwnd) wm_invalidate(b.hwnd, true); }
+#endif
         return;
     }
     web_cerrar(&b);
     std::string h((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+#ifndef __EMSCRIPTEN__
+    {   // página con marcos (ya sacada del PKF otra vez): al navegador del sistema
+        std::string low = h.substr(0, 4096);
+        for (char &c : low) c = (char)std::tolower((unsigned char)c);
+        if (low.find("<frameset") != std::string::npos && pag_abrir_fuera(host_path(winpath))) h = FUERA;
+    }
+#endif
     b.pagina = parse_html(h);
     if (b.hwnd) wm_invalidate(b.hwnd, true);
 }
