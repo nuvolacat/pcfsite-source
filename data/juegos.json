@@ -1,11 +1,11 @@
 {
   "cifras": [
     {
-      "valor": "27",
+      "valor": "28",
       "texto": "juegos traducidos"
     },
     {
-      "valor": "37",
+      "valor": "38",
       "texto": "versiones jugables en el navegador"
     },
     {
@@ -629,6 +629,68 @@
         {
           "fecha": "2026-12-06",
           "texto": "Empieza el PC Atlético de Madrid 2000, hermano del PC Real Madrid 2000: menú, apartados, la Historia del club con sus páginas originales y un Atlético de Madrid – Barcelona en 3D el mismo día, también en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "pcriver",
+      "nombre": "PC River",
+      "temporada": "Clausura 2000",
+      "anio": 2000,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "grupo": "clubes",
+      "resumen": "PC River, la edición del PC Fútbol dedicada a River Plate (Argentina, año 2000), traducida desde los programas originales de Windows (de la familia del PC Fútbol 6): la Historia del club, la base de datos, el Partido amistoso y el Torneo Manager al frente de River, con el simulador 3D. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pcriver",
+          "nombre": "PC River",
+          "jugar": "/jugar/pcriver/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager"
+        },
+        {
+          "id": "previa",
+          "texto": "Alineaciones antes del partido"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        },
+        {
+          "id": "base-datos",
+          "texto": "Base de datos: la ficha del club"
+        },
+        {
+          "id": "historia",
+          "texto": "Historia de River Plate"
+        }
+      ],
+      "funciona": [
+        "Menú principal: Base de datos, Historia, Torneo Manager, Partido amistoso y Créditos",
+        "Torneo Manager: sorteo de la Copa Libertadores, comienzo del torneo, oficina y partido con el simulador 3D original",
+        "Historia del club: las páginas originales, con sus secciones y fotos",
+        "Base de datos (programa del CD, también en el navegador)",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Cada apartado es un programa aparte, como en el original: al salir se vuelve al menú.",
+        "Recién traducido: se ha probado el menú, la base de datos, la historia y un partido del Torneo Manager en 3D, no un torneo entero."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC River, traducido y jugable en el navegador: menú, Torneo Manager, oficina, partido 3D, base de datos e historia."
         }
       ]
     },

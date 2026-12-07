@@ -1,0 +1,28 @@
+{
+  "name": "PC River",
+  "short_name": "PC River",
+  "lang": "es",
+  "start_url": "/jugar/pcriver/",
+  "scope": "/jugar/pcriver/",
+  "id": "/jugar/pcriver/",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/pcf/pwa/pcriver-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pcf/pwa/pcriver-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -325,13 +325,18 @@ void cargar_pagina(Browser &b, const std::string &winpath) {
     }
     web_cerrar(&b);
     std::string h((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
-#ifndef __EMSCRIPTEN__
-    {   // página con marcos (ya sacada del PKF otra vez): al navegador del sistema
+    {   // página con marcos: en la app, al navegador del sistema (ya sacada del PKF otra vez); en la web, al navegador
+        // (PC River 2000 las tiene sueltas en el disco del juego, así que llegan aquí y no al web_abrir de arriba)
         std::string low = h.substr(0, 4096);
         for (char &c : low) c = (char)std::tolower((unsigned char)c);
-        if (low.find("<frameset") != std::string::npos && pag_abrir_fuera(host_path(winpath))) h = FUERA;
-    }
+        if (low.find("<frameset") != std::string::npos) {
+#ifdef __EMSCRIPTEN__
+            b.web = web_abrir(b, winpath);   // (y el control sigue con su pintado normal, debajo del marco del navegador)
+#else
+            if (pag_abrir_fuera(host_path(winpath))) h = FUERA;
 #endif
+        }
+    }
     b.pagina = parse_html(h);
     if (b.hwnd) wm_invalidate(b.hwnd, true);
 }

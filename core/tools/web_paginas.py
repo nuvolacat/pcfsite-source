@@ -8,7 +8,8 @@ se sacan del PKF y se dejan como las necesita un servidor web: nombres en minús
 nombre real del fichero (el PKF corta los nombres a 19 caracteres) y texto en UTF-8.
 
 «web.paginas»: {"historia.pkf": "historia"} = el PKF (bajo la carpeta del juego) y la carpeta de primer nivel suya
-que se publica en <sitio>/paginas/<carpeta>/.
+que se publica en <sitio>/paginas/<carpeta>/. Si en vez de un PKF es una carpeta del juego ({"HISTORIA": "historia"}, PC River
+2000), se publican sus ficheros sueltos.
 
 Uso: PCF_JUEGO=<id> python3 tools/web_paginas.py [destino]      (web_datos.py lo llama solo)
      python3 tools/web_paginas.py -l <fichero.pkf>                (lista un PKF)"""
@@ -60,9 +61,18 @@ CADENA = re.compile(r"""(["'])([^"'\n<>]*\.(?:bmp|gif|jpe?g|html?))\1""", re.I) 
 META = re.compile(r"<meta[^>]*http-equiv\s*=\s*[\"']?content-type[^>]*>", re.I)
 
 
+def carpeta_leer(raiz, carpeta):
+    """Como pkf_leer, pero de una carpeta suelta del juego (PC River 2000: HISTORIA\\*.htm en el disco)."""
+    for d, _, fs in os.walk(raiz):
+        rel = os.path.relpath(d, raiz).replace(os.sep, "/")
+        for n in fs:
+            with open(os.path.join(d, n), "rb") as fh:
+                yield carpeta + ("" if rel == "." else "/" + rel), n, fh.read()
+
+
 def paginas(pkf, carpeta, destino):
     ficheros = {}   # ruta en minúsculas relativa a la carpeta publicada -> datos
-    for d, n, datos in pkf_leer(pkf):
+    for d, n, datos in (carpeta_leer(pkf, carpeta) if os.path.isdir(pkf) else pkf_leer(pkf)):
         partes = [p for p in d.split("/") if p]
         if not partes or partes[0].lower() != carpeta.lower():
             continue

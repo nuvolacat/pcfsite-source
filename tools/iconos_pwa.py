@@ -58,6 +58,7 @@ JUEGOS = {
     "pcpremier5": ("game/PCPREMIER/MANAGER.EXE", "PC Premier 5.0"),
     "pcpremier6": ("game/PREMIER6/PREMIER6.ICO", "PC Premier 6.0"),
     "pcfrance": ("game/PCFRANCE/FUT5WIN.ICO", "PC France 5.0"),
+    "pcriver": ("game/PCRIVER/PCRV2000.ICO", "PC River"),
     "pcbarca99": ("game/PCBAR/PCB6.ICO", "PC Barça '99"),
     "pcbarca99cat": ("game/PCBAR/PCB6.ICO", "PC Barça '99 català"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }
