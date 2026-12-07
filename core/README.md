@@ -124,6 +124,8 @@ color y desplaza los pasos siguientes), `ifpx x y RRGGBB` (el paso siguiente sol
 | `pccalcio4` | PC Calcio 4.0 (MS-DOS) | Como `pcf4` (mismos cuatro programas LE); parche de la pregunta del manual en 0x419ff0 |
 | `pccalcio5`, `pcarg5` | PC Calcio 5.0 y PC Argentina 5.0 (Windows) | Familia PCF5; `unresolved.txt` del pintado en ensamblador (escaneo «lea eax,[entrada]; stosd») |
 | `pccalcio6` | PC Calcio 6.0 (Windows) | Familia PCF6; el CD es el del PC Argentina 5.0 con el juego en `D:\CALCIO6` (`web.cd`: solo esa carpeta) |
+| `pcpremier5`, `pcfrance` | PC Premier 5.0 y PC France 5.0 (Windows) | Familia PCF5, como `pccalcio5` y `pcarg5` |
+| `pcpremier6` | PC Premier 6.0 (Windows) | Familia PCF6, como `pccalcio6`: el juego está en `D:\PREMIER6` del CD del PC France (`web.cd`: solo esa carpeta) |
 
 La tabla con el estado de cada uno y las notas de instalación están en [`juegos/README.md`](juegos/README.md).
 

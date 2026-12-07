@@ -1,0 +1,94 @@
+{
+  "id": "pcpremier5",
+  "nombre": "PC Premier 5.0",
+  "carpeta": "PCPREMIER",
+  "trabajo": "~/premier5-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x67aeb8",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02280000"
+    ]
+  ],
+  "programas": {
+    "dbasewin.exe": {},
+    "infosurf.exe": {}
+  },
+  "lanzador": {
+    "2": [
+      "infosurf",
+      "2"
+    ],
+    "3": [
+      "dbasewin",
+      "0"
+    ],
+    "4": [
+      "dbasewin",
+      "1"
+    ],
+    "5": [
+      "dbasewin",
+      "2"
+    ],
+    "6": [
+      "dbasewin",
+      "3"
+    ],
+    "7": [
+      "infosurf",
+      "1"
+    ],
+    "8": [
+      "infosurf",
+      "0"
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "BMP.PKF",
+      "CACHE",
+      "CURSORES",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "DBDAT",
+      "FUT5WIN.BMP",
+      "IMG.PKF",
+      "INFOFUT",
+      "INFOSURF.ARG",
+      "INFOSURF.WCF",
+      "MUSICAS.PKF",
+      "NOTAS",
+      "NRI.DAT",
+      "PCF5DAT.PKF",
+      "PLAYERS",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "TACTICS",
+      "TEXTO.TXT",
+      "WINFONTS"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX) ni las DLL del sistema"
+  },
+  "sha256": {
+    "MFC42.DLL": "924742218abfe2e9cad746ab738709b5cb50413631e93342acc941524ba6c7f6",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+    "dbasewin.exe": "786914b93524773e27ae9c30fc4025ddb48b2c94d726d6598c7e5fb499f861fe",
+    "infosurf.exe": "a1ea40b58d737a9b6fed8244b3fd1d8d1a89f012b6bccf95ac5da01faed789e1",
+    "manager.exe": "7b97f2e422fa7f0b78bba3f79e1972c9fb98ca5be16f6648f3ae7b624ca0886c"
+  }
+}

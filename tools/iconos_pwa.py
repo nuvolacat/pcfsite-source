@@ -55,6 +55,9 @@ JUEGOS = {
     "pccalcio5": ("game/CALCIO5/MANAGER.EXE", "PC Calcio 5.0"),
     "pccalcio6": ("game/CALCIO6/CALCIO6.ICO", "PC Calcio 6.0"),
     "pcarg5": ("game/APERTURA97/MANAGER.EXE", "PC Argentina 5.0"),
+    "pcpremier5": ("game/PCPREMIER/MANAGER.EXE", "PC Premier 5.0"),
+    "pcpremier6": ("game/PREMIER6/PREMIER6.ICO", "PC Premier 6.0"),
+    "pcfrance": ("game/PCFRANCE/FUT5WIN.ICO", "PC France 5.0"),
     "pcbarca99": ("game/PCBAR/PCB6.ICO", "PC Barça '99"),
     "pcbarca99cat": ("game/PCBAR/PCB6.ICO", "PC Barça '99 català"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }

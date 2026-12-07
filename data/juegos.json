@@ -1,11 +1,11 @@
 {
   "cifras": [
     {
-      "valor": "24",
+      "valor": "27",
       "texto": "juegos traducidos"
     },
     {
-      "valor": "34",
+      "valor": "37",
       "texto": "versiones jugables en el navegador"
     },
     {
@@ -720,6 +720,71 @@
       ]
     },
     {
+      "id": "pccalcio4",
+      "nombre": "PC Calcio 4.0",
+      "temporada": "95/96",
+      "anio": 1996,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Calcio 4.0 (Scudetto 95-96), el PC Fútbol 4.0 de la liga italiana, en castellano: Serie A y Serie B, traducido desde el programa original de MS-DOS. Liga Manager, Liga Promanager, partidos, base de datos e historia. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pccalcio4",
+          "nombre": "PC Calcio 4.0",
+          "jugar": "/jugar/pccalcio4/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "oficina",
+          "texto": "Oficina de la Liga Manager"
+        },
+        {
+          "id": "partido",
+          "texto": "Partido: saque de centro"
+        },
+        {
+          "id": "partido-2",
+          "texto": "Partido: llegada al área"
+        },
+        {
+          "id": "base-datos",
+          "texto": "Base de datos: los equipos de la Serie A"
+        },
+        {
+          "id": "seguimiento",
+          "texto": "Seguimiento manual: la jornada"
+        },
+        {
+          "id": "historia",
+          "texto": "Historia: la Copa de Europa"
+        }
+      ],
+      "funciona": [
+        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
+        "Base de datos, Seguimiento manual e Historia (programas del CD, también en el navegador)",
+        "Partidos con el motor original (VGA, 320×200 con scroll)",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "El partido se juega con el teclado: en la pantalla previa, «Cambiar control» (de fábrica viene el joystick).",
+        "InfoFútbol, HobbyLink y la actualización por módem no se abren: sus botones vuelven al menú.",
+        "Sin la pregunta del escudo del manual al arrancar, como en el PC Fútbol 4.0."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 4.0, traducido y jugable en el navegador: es de la familia del PC Fútbol 4.0 (MS-DOS con DOS/4GW) y arrancó a la primera con su capa de MS-DOS."
+        }
+      ]
+    },
+    {
       "id": "pcf5",
       "nombre": "PC Fútbol 5.0",
       "temporada": "96/97",
@@ -803,6 +868,153 @@
       "notas": [
         "InfoFútbol y las actualizaciones on line arrancan, pero no pueden conectar: el servicio de entonces ya no existe.",
         "ProQuinielas queda fuera: estaba desfasado."
+      ]
+    },
+    {
+      "id": "pccalcio5",
+      "nombre": "PC Calcio 5.0",
+      "temporada": "96/97",
+      "anio": 1997,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Calcio 5.0, el PC Fútbol 5.0 de la liga italiana (temporada 96-97), en castellano: Serie A y Serie B, traducido desde el programa original. Liga Manager, Promanager, partidos en 3D, base de datos e historia. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pccalcio5",
+          "nombre": "PC Calcio 5.0",
+          "jugar": "/jugar/pccalcio5/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
+        "Base de datos, Historia y Seguimiento manual (programas del CD, también en el navegador)",
+        "Simulador 3D (pintado por software, como el original)",
+        "Música y sonido",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 5.0, traducido y jugable en el navegador: menú, Liga Manager con pretemporada, oficina y partido 3D."
+        }
+      ]
+    },
+    {
+      "id": "pcarg5",
+      "nombre": "PC Argentina 5.0",
+      "temporada": "Apertura 97",
+      "anio": 1998,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Argentina 5.0: el PC Fútbol 5.0 del Torneo Apertura 97 en la revisión (1.6, abril de 1998) que acompañaba al CD del PC Calcio 6.0, con el Desafío América-Europa. Primera A y Nacional B, traducido desde el programa original. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pcarg5",
+          "nombre": "PC Argentina 5.0",
+          "jugar": "/jugar/pcarg5/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
+        "Base de datos y Seguimiento manual (programas del CD, también en el navegador)",
+        "Simulador 3D (pintado por software, como el original)",
+        "Música y sonido",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Antes del primer partido hay que abrir «Opciones de partido»: lleva el puntero al borde superior de la pantalla y pulsa el icono del ordenador (lo pide el propio juego).",
+        "Es otra compilación del PC Fútbol 5.0 Apertura 97 que ya estaba en Source (la de noviembre de 1997): las partidas de una y otra van por separado.",
+        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Argentina 5.0, traducido y jugable en el navegador: menú, Liga Manager, oficina y partido 3D."
+        }
+      ]
+    },
+    {
+      "id": "pcpremier5",
+      "nombre": "PC Premier 5.0",
+      "temporada": "96/97",
+      "anio": 1997,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Premier, el PC Fútbol 5.0 de la liga inglesa (temporada 96-97), en castellano: Premier League, First, Second y Third Division, traducido desde el programa original. Liga Manager, Promanager, partidos en 3D y base de datos. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pcpremier5",
+          "nombre": "PC Premier 5.0",
+          "jugar": "/jugar/pcpremier5/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
+        "Base de datos (programa del CD, también en el navegador)",
+        "Simulador 3D (pintado por software, como el original)",
+        "Música y sonido",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Los partidos vienen de fábrica en modo «Resultado»: para verlos o jugarlos en 3D, cámbialo en las opciones de partido (el icono del ordenador de la barra superior, o el botón de opciones de la oficina).",
+        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Premier 5.0, traducido y jugable en el navegador: menú, Liga Manager con pretemporada, oficina y partido 3D."
+        }
       ]
     },
     {
@@ -1000,6 +1212,154 @@
       "notas": [
         "InfoFútbol y las actualizaciones on line arrancan, pero no pueden conectar: el servicio de entonces ya no existe.",
         "ProQuinielas queda fuera: estaba desfasado."
+      ]
+    },
+    {
+      "id": "pccalcio6",
+      "nombre": "PC Calcio 6.0",
+      "temporada": "97/98",
+      "anio": 1998,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Calcio 6.0, el PC Fútbol 6.0 de la liga italiana (temporada 97-98), en castellano: Serie A y Serie B, traducido desde el programa original. Liga Manager, Promanager, Desafío América-Europa, partidos en 3D, base de datos e historia. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pccalcio6",
+          "nombre": "PC Calcio 6.0",
+          "jugar": "/jugar/pccalcio6/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
+        "Base de datos, Historia y Seguimiento manual (programas del CD, también en el navegador)",
+        "Simulador 3D",
+        "Música y sonido",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe.",
+        "Su CD trae además el PC Argentina 5.0, que aquí va como juego aparte."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 6.0, traducido y jugable en el navegador: menú, Liga Manager, oficina y partido 3D."
+        }
+      ]
+    },
+    {
+      "id": "pcfrance",
+      "nombre": "PC France 5.0",
+      "temporada": "97/98",
+      "anio": 1998,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC France 5.0, el PC Fútbol de la liga francesa (temporada 97-98), en castellano: Primera y Segunda División, traducido desde el programa original. Liga Manager, Promanager, Desafío América-Europa, partidos en 3D, base de datos y seguimiento manual. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pcfrance",
+          "nombre": "PC France 5.0",
+          "jugar": "/jugar/pcfrance/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
+        "Base de datos y Seguimiento manual (programas del CD, también en el navegador)",
+        "Simulador 3D",
+        "Música y sonido",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe.",
+        "Venía en el mismo CD que el PC Premier 6.0."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC France 5.0, traducido y jugable en el navegador: menú, Liga Manager con pretemporada, oficina y partido 3D."
+        }
+      ]
+    },
+    {
+      "id": "pcpremier6",
+      "nombre": "PC Premier 6.0",
+      "temporada": "97/98",
+      "anio": 1998,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Premier 6.0, el PC Fútbol 6.0 de la liga inglesa (temporada 97-98), en castellano: Premier League, First, Second y Third Division, traducido desde el programa original. Liga Manager, Promanager, Desafío América-Europa, partidos en 3D y base de datos. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pcpremier6",
+          "nombre": "PC Premier 6.0",
+          "jugar": "/jugar/pcpremier6/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
+        "Base de datos (programa del CD, también en el navegador)",
+        "Simulador 3D",
+        "Música y sonido",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Los partidos vienen de fábrica en modo «Resultado»: para verlos o jugarlos en 3D, cámbialo en las opciones de partido (el icono del ordenador de la barra superior, o el botón de opciones de la oficina).",
+        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe.",
+        "Su CD es el del PC France 5.0, que aquí va como juego aparte."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Premier 6.0, traducido y jugable en el navegador: menú, Liga Manager, oficina y partido 3D."
+        }
       ]
     },
     {
@@ -1333,218 +1693,6 @@
           "id": "pcf2001act",
           "nombre": "Actualización 26/27 (mod)",
           "jugar": "/jugar/pcf2001act/"
-        }
-      ]
-    },
-    {
-      "id": "pccalcio4",
-      "nombre": "PC Calcio 4.0",
-      "temporada": "95/96",
-      "anio": 1996,
-      "estado": "completado",
-      "estado_texto": "Completado",
-      "resumen": "PC Calcio 4.0 (Scudetto 95-96), el PC Fútbol 4.0 de la liga italiana, en castellano: Serie A y Serie B, traducido desde el programa original de MS-DOS. Liga Manager, Liga Promanager, partidos, base de datos e historia. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
-      "portada": "menu",
-      "versiones": [
-        {
-          "id": "pccalcio4",
-          "nombre": "PC Calcio 4.0",
-          "jugar": "/jugar/pccalcio4/"
-        }
-      ],
-      "capturas": [
-        {
-          "id": "menu",
-          "texto": "Menú principal"
-        },
-        {
-          "id": "oficina",
-          "texto": "Oficina de la Liga Manager"
-        },
-        {
-          "id": "partido",
-          "texto": "Partido: saque de centro"
-        },
-        {
-          "id": "partido-2",
-          "texto": "Partido: llegada al área"
-        },
-        {
-          "id": "base-datos",
-          "texto": "Base de datos: los equipos de la Serie A"
-        },
-        {
-          "id": "seguimiento",
-          "texto": "Seguimiento manual: la jornada"
-        },
-        {
-          "id": "historia",
-          "texto": "Historia: la Copa de Europa"
-        }
-      ],
-      "funciona": [
-        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
-        "Base de datos, Seguimiento manual e Historia (programas del CD, también en el navegador)",
-        "Partidos con el motor original (VGA, 320×200 con scroll)",
-        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
-        "En el navegador (WebAssembly), sin instalar nada"
-      ],
-      "notas": [
-        "El partido se juega con el teclado: en la pantalla previa, «Cambiar control» (de fábrica viene el joystick).",
-        "InfoFútbol, HobbyLink y la actualización por módem no se abren: sus botones vuelven al menú.",
-        "Sin la pregunta del escudo del manual al arrancar, como en el PC Fútbol 4.0."
-      ],
-      "hitos": [
-        {
-          "fecha": "2026-12-07",
-          "texto": "PC Calcio 4.0, traducido y jugable en el navegador: es de la familia del PC Fútbol 4.0 (MS-DOS con DOS/4GW) y arrancó a la primera con su capa de MS-DOS."
-        }
-      ]
-    },
-    {
-      "id": "pccalcio5",
-      "nombre": "PC Calcio 5.0",
-      "temporada": "96/97",
-      "anio": 1997,
-      "estado": "completado",
-      "estado_texto": "Completado",
-      "resumen": "PC Calcio 5.0, el PC Fútbol 5.0 de la liga italiana (temporada 96-97), en castellano: Serie A y Serie B, traducido desde el programa original. Liga Manager, Promanager, partidos en 3D, base de datos e historia. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
-      "portada": "menu",
-      "versiones": [
-        {
-          "id": "pccalcio5",
-          "nombre": "PC Calcio 5.0",
-          "jugar": "/jugar/pccalcio5/"
-        }
-      ],
-      "capturas": [
-        {
-          "id": "menu",
-          "texto": "Menú principal"
-        },
-        {
-          "id": "oficina",
-          "texto": "Menú manager"
-        },
-        {
-          "id": "partido-3d",
-          "texto": "Partido en el simulador 3D"
-        }
-      ],
-      "funciona": [
-        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
-        "Base de datos, Historia y Seguimiento manual (programas del CD, también en el navegador)",
-        "Simulador 3D (pintado por software, como el original)",
-        "Música y sonido",
-        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
-        "En el navegador (WebAssembly), sin instalar nada"
-      ],
-      "notas": [
-        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe."
-      ],
-      "hitos": [
-        {
-          "fecha": "2026-12-07",
-          "texto": "PC Calcio 5.0, traducido y jugable en el navegador: menú, Liga Manager con pretemporada, oficina y partido 3D."
-        }
-      ]
-    },
-    {
-      "id": "pccalcio6",
-      "nombre": "PC Calcio 6.0",
-      "temporada": "97/98",
-      "anio": 1998,
-      "estado": "completado",
-      "estado_texto": "Completado",
-      "resumen": "PC Calcio 6.0, el PC Fútbol 6.0 de la liga italiana (temporada 97-98), en castellano: Serie A y Serie B, traducido desde el programa original. Liga Manager, Promanager, Desafío América-Europa, partidos en 3D, base de datos e historia. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
-      "portada": "menu",
-      "versiones": [
-        {
-          "id": "pccalcio6",
-          "nombre": "PC Calcio 6.0",
-          "jugar": "/jugar/pccalcio6/"
-        }
-      ],
-      "capturas": [
-        {
-          "id": "menu",
-          "texto": "Menú principal"
-        },
-        {
-          "id": "oficina",
-          "texto": "Menú manager"
-        },
-        {
-          "id": "partido-3d",
-          "texto": "Partido en el simulador 3D"
-        }
-      ],
-      "funciona": [
-        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
-        "Base de datos, Historia y Seguimiento manual (programas del CD, también en el navegador)",
-        "Simulador 3D",
-        "Música y sonido",
-        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
-        "En el navegador (WebAssembly), sin instalar nada"
-      ],
-      "notas": [
-        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe.",
-        "Su CD trae además el PC Argentina 5.0, que aquí va como juego aparte."
-      ],
-      "hitos": [
-        {
-          "fecha": "2026-12-07",
-          "texto": "PC Calcio 6.0, traducido y jugable en el navegador: menú, Liga Manager, oficina y partido 3D."
-        }
-      ]
-    },
-    {
-      "id": "pcarg5",
-      "nombre": "PC Argentina 5.0",
-      "temporada": "Apertura 97",
-      "anio": 1998,
-      "estado": "completado",
-      "estado_texto": "Completado",
-      "resumen": "PC Argentina 5.0: el PC Fútbol 5.0 del Torneo Apertura 97 en la revisión (1.6, abril de 1998) que acompañaba al CD del PC Calcio 6.0, con el Desafío América-Europa. Primera A y Nacional B, traducido desde el programa original. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
-      "portada": "menu",
-      "versiones": [
-        {
-          "id": "pcarg5",
-          "nombre": "PC Argentina 5.0",
-          "jugar": "/jugar/pcarg5/"
-        }
-      ],
-      "capturas": [
-        {
-          "id": "menu",
-          "texto": "Menú principal"
-        },
-        {
-          "id": "oficina",
-          "texto": "Menú manager"
-        },
-        {
-          "id": "partido-3d",
-          "texto": "Partido en el simulador 3D"
-        }
-      ],
-      "funciona": [
-        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
-        "Base de datos y Seguimiento manual (programas del CD, también en el navegador)",
-        "Simulador 3D (pintado por software, como el original)",
-        "Música y sonido",
-        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
-        "En el navegador (WebAssembly), sin instalar nada"
-      ],
-      "notas": [
-        "Antes del primer partido hay que abrir «Opciones de partido»: lleva el puntero al borde superior de la pantalla y pulsa el icono del ordenador (lo pide el propio juego).",
-        "Es otra compilación del PC Fútbol 5.0 Apertura 97 que ya estaba en Source (la de noviembre de 1997): las partidas de una y otra van por separado.",
-        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe."
-      ],
-      "hitos": [
-        {
-          "fecha": "2026-12-07",
-          "texto": "PC Argentina 5.0, traducido y jugable en el navegador: menú, Liga Manager, oficina y partido 3D."
         }
       ]
     },
