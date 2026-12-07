@@ -97,7 +97,7 @@ def captura(juego, cid):
     ruta = f"/pcf/img/capturas/{juego}/{cid}.jpg"
     try:
         with open(os.path.join(SITE, ruta.lstrip("/")), "rb") as f:
-            return ruta + "?v=" + hashlib.sha256(f.read()).hexdigest()[:10]
+            return ruta + "?h=" + hashlib.sha256(f.read()).hexdigest()[:10]
     except OSError:
         return ruta
 
