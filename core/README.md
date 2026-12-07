@@ -125,6 +125,7 @@ color y desplaza los pasos siguientes), `ifpx x y RRGGBB` (el paso siguiente sol
 | `pcf4arg` | PC Fútbol 4.0 Apertura 96 (MS-DOS) | Como `pcf4`. El lanzador de 16 bits es la cabecera MZ de `FUTBOL4A.EXE` y el menú su parte LE; parche de la pregunta del manual en 0x4111a0 |
 | `pccalcio4it` | PC Calcio 4.0, edición italiana (MS-DOS) | Como `pccalcio4`. `PCMANAG.DAT` es un LX (páginas seguidas, mapa de 8 bytes), que `tools/le2pe.py` también convierte; parche de la pregunta del manual en 0x419e84 |
 | `pccalcio5it`, `pccalcio6it` | PC Calcio 5.0 y 6.0, ediciones italianas (Windows) | Como `pccalcio5` y `pccalcio6` |
+| `pccalcio6plusit` | PC Calcio 6.0 Plus (Italia): la ampliación 98-99 instalada sobre `pccalcio6it` | Como `pccalcio6it`; `MANAGCA2.EXE` (Manager y Pro-Manager 98/99) como programa encadenado (apartados 14 y 15). Pide el CD original del 6.0 (`DISK.ID` «PCC6 00») |
 | `pccalcio4` | PC Calcio 4.0 (MS-DOS) | Como `pcf4` (mismos cuatro programas LE); parche de la pregunta del manual en 0x419ff0 |
 | `pccalcio5`, `pcarg5` | PC Calcio 5.0 y PC Argentina 5.0 (Windows) | Familia PCF5; `unresolved.txt` del pintado en ensamblador (escaneo «lea eax,[entrada]; stosd») |
 | `pccalcio6` | PC Calcio 6.0 (Windows) | Familia PCF6; el CD es el del PC Argentina 5.0 con el juego en `D:\CALCIO6` (`web.cd`: solo esa carpeta) |

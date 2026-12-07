@@ -86,6 +86,7 @@ guardadas) en nativo y en el navegador. Cada arreglo se anota en el Diario de la
 | `pcriver` | PC River | 2000 | `MANAGRIVER.EXE`, `DBASERIVER.EXE` e `HISTORIA.EXE` (Windows, MFC42) | de la familia del PC Fútbol 6; la Historia del club son páginas HTML sueltas que en la web pinta el navegador |
 | `pcf4arg` | PC Fútbol 4.0 Apertura 96 (Argentina) | 1996 | `FUTBOL4A.EXE`, `PCMANAG.DAT`, `PROMANAG.DAT` (MS-DOS, DOS/4GW) | como `pcf4`; el menú principal es la parte LE del propio `FUTBOL4A.EXE` |
 | `pccalcio4it`, `pccalcio5it`, `pccalcio6it` | PC Calcio 4.0, 5.0 y 6.0 (Italia) | 1996-1998 | los de `pccalcio4`, `pccalcio5` y `pccalcio6` (`MANAGCAL.EXE` en el 6.0) | las ediciones italianas originales, en italiano |
+| `pccalcio6plusit` | PC Calcio 6.0 Plus (Italia) | 1998 | `MANAGCAL.EXE`, `MANAGCA2.EXE` (Manager 98/99) | la ampliación de la stagione 98-99, instalada sobre el PC Calcio 6.0 italiano; versión de la ficha de `pccalcio6it` |
 | `pccalcio4` | PC Calcio 4.0 | 1996 | `PCFUTBOL.DAT`, `PCMANAG.DAT`, `PROMANAG.DAT`, `HISTORIA.DAT` (MS-DOS, DOS/4GW) | el PC Fútbol 4.0 de la liga italiana, en castellano; como `pcf4` |
 | `pccalcio5`, `pccalcio6` | PC Calcio 5.0 y 6.0 | 1997, 1998 | `MANAGER.EXE` + `DBASEWIN.EXE` / `DBASECAL.EXE` e `INFOSURF.EXE` (Windows, MFC42) | los PC Fútbol 5.0 y 6.0 de la liga italiana; el 6.0 lee sus datos de `D:\CALCIO6` |
 | `pcarg5` | PC Argentina 5.0 | 1998 | `MANAGER.EXE`, `DBASEARG.EXE`, `INFOSURF.EXE` (Windows, MFC42) | el Apertura 97 en su revisión 1.6, la del CD del PC Calcio 6.0 |
