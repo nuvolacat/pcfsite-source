@@ -1,0 +1,80 @@
+{
+  "id": "pccalcio7plusit",
+  "nombre": "PC Calcio 7 Plus (Italia)",
+  "carpeta": "CALCIO7",
+  "trabajo": "~/calcio7plusit-work",
+  "principal": "managcal.exe",
+  "salida_menu": "0x89d828",
+  "pila": "0x01300000",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ]
+  ],
+  "programas": {
+    "dbasecal.exe": {}
+  },
+  "lanzador": {
+    "3": [
+      "dbasecal",
+      "0"
+    ],
+    "4": [
+      "dbasecal",
+      "1"
+    ],
+    "5": [
+      "dbasecal",
+      "2"
+    ],
+    "6": [
+      "dbasecal",
+      "3"
+    ],
+    "13": [
+      "dbasecal",
+      "4"
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "AVISO036.036",
+      "AYUDA.PKF",
+      "CURSORES",
+      "DAT.PKF",
+      "DBDAT",
+      "DISK.ID",
+      "IMG.PKF",
+      "MUSICAS.PKF",
+      "NGI.PKF",
+      "RC_DBASE.PKF",
+      "SFX",
+      "SIMULDAT",
+      "SONIDOS",
+      "TACTICS",
+      "ANIMVID.CTL",
+      "GOALVID.CTL",
+      "INTRVID.CTL"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX) ni las DLL del sistema ni el vídeo de presentación",
+    "precarga_no": [
+      "SFX/"
+    ]
+  },
+  "instalacion_notas": "CD «PC Calcio 7 Plus» (ago-1999): solo trae MANAGCAL.EXE, RECURSOS.PKF, DBDAT, SIMULDAT y SFX nuevos; se instala encima del PC Calcio 7 italiano (game/CALCIO7 = instalación de pccalcio7it + INST_100.NFO del Plus). Pide el CD original (DISK.ID «PCC7 00»): iso → ~/calcio7it-work/mnt.",
+  "estado_notas": "2026-12-07: empezado.",
+  "sha256": {
+    "MFC42.DLL": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+    "MSVCRT.DLL": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+    "dbasecal.exe": "4cb2a5eac8201073079bd6f9c15afacb765dab56d3d51232b15eb09aa84e5894",
+    "managcal.exe": "c6f767b73c9ec7e2be7c19f2dc9d3827a989225208ff899cb5ae263f4a3a4ac5"
+  },
+  "datos_extra": "juegos/pccalcio7plusit/datos_extra: TACTICS/PARTIDO.DAT (la configuración del partido, 80 bytes) no viene en el CD italiano y sin él el simulador 3D pinta mal; es el del PC Fútbol 7 y va en game/CALCIO7/TACTICS"
+}

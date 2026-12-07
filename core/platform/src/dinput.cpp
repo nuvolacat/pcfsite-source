@@ -106,13 +106,23 @@ void di_CreateDevice() {   // (rguid, LPDIRECTINPUTDEVICE*, pUnkOuter)
     plog("DirectInput: CreateDevice(%s) -> 0x%x", slot == &g_teclado ? "teclado" : "ratón", *slot);
     RET(DI_OK, 4);
 }
+void di_CreateDeviceEx() {   // IDirectInput7 (rguid, riid, LPVOID*, pUnkOuter)
+    u32 g = arg(1), out = arg(3);
+    u32 *slot = com_guid_eq(g, GUID_SysKeyboard) ? &g_teclado : com_guid_eq(g, GUID_SysMouse) ? &g_raton : nullptr;
+    if (!slot) { wr32(out, 0); RET(DIERR_DEVICENOTREG, 5); }
+    if (!*slot) *slot = com_object(g_vt_dev); else com_addref(*slot);
+    wr32(out, *slot);
+    plog("DirectInput: CreateDeviceEx(%s) -> 0x%x", slot == &g_teclado ? "teclado" : "ratón", *slot);
+    RET(DI_OK, 5);
+}
 void di_EnumDevices() { RET(DI_OK, 5); }   // sin mandos
 void di_GetDeviceStatus() { RET(com_guid_eq(arg(1), GUID_SysKeyboard) || com_guid_eq(arg(1), GUID_SysMouse) ? DI_OK : 1u, 2); }
 
 void init() {
     if (g_vt_di) return;
     g_vt_di = com_vtbl({di_QueryInterface, d_AddRef, d_Release, di_CreateDevice, di_EnumDevices, di_GetDeviceStatus,
-                        d_Ok3, d_Ok3});
+                        d_Ok3, d_Ok3,
+                        d_Unsup4, di_CreateDeviceEx});   // IDirectInput2 FindDevice, IDirectInput7 CreateDeviceEx
     // IDirectInputDevice2A: los 18 de IDirectInputDevice y CreateEffect… SendDeviceData
     g_vt_dev = com_vtbl({d_QueryInterface, d_AddRef, d_Release, d_GetCapabilities, d_EnumObjects, d_GetProperty,
                          d_SetProperty, d_Ok1, d_Ok1, d_GetDeviceState, d_GetDeviceData, d_SetDataFormat, d_Ok2, d_Ok3,
@@ -139,4 +149,13 @@ STUB(ext_dinput_dll_DirectInputCreateA) {
     wr32(arg(2), o);
     plog("DirectInputCreateA(versión 0x%x) -> 0x%x", arg(1), o);
     RET(DI_OK, 4);
+}
+
+// DirectInputCreateEx(hinst, dwVersion, riid, LPVOID*, pUnkOuter): DirectX 7 (el gfxwin del PC Fútbol 2000 base)
+STUB(ext_dinput_dll_DirectInputCreateEx) {
+    init();
+    u32 o = com_object(g_vt_di);
+    wr32(arg(3), o);
+    plog("DirectInputCreateEx(versión 0x%x) -> 0x%x", arg(1), o);
+    RET(DI_OK, 5);
 }

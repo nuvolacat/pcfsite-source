@@ -126,6 +126,12 @@ color y desplaza los pasos siguientes), `ifpx x y RRGGBB` (el paso siguiente sol
 | `pccalcio4it` | PC Calcio 4.0, edición italiana (MS-DOS) | Como `pccalcio4`. `PCMANAG.DAT` es un LX (páginas seguidas, mapa de 8 bytes), que `tools/le2pe.py` también convierte; parche de la pregunta del manual en 0x419e84 |
 | `pccalcio5it`, `pccalcio6it` | PC Calcio 5.0 y 6.0, ediciones italianas (Windows) | Como `pccalcio5` y `pccalcio6` |
 | `pccalcio6plusit` | PC Calcio 6.0 Plus (Italia): la ampliación 98-99 instalada sobre `pccalcio6it` | Como `pccalcio6it`; `MANAGCA2.EXE` (Manager y Pro-Manager 98/99) como programa encadenado (apartados 14 y 15). Pide el CD original del 6.0 (`DISK.ID` «PCC6 00») |
+| `pccalcio7it` | PC Calcio 7, edición italiana (Windows) | Como `pcf7`, con `MANAGCAL.EXE` y `DBASECAL.EXE`. `pila` alta (la imagen llega a 0x11b3000). `datos_extra/TACTICS/PARTIDO.DAT`: el CD italiano no lo trae y sin él el simulador 3D pinta mal |
+| `pccalcio7plusit` | PC Calcio 7 Plus (Italia): la ampliación 99-2000 instalada sobre `pccalcio7it` | Como `pccalcio7it`. Pide el CD original del 7 (`DISK.ID` «PCC7 00») |
+| `pccalcio2000it` | PC Calcio 2000, edición italiana (Windows) | Como `pcf2000base` (mismas DLL, DirectInput 7: `DirectInputCreateEx`), con `MANAGCAL.EXE` y `DBASECAL.EXE` |
+| `pccalcio2000plusit` | PC Calcio 2000 Plus (Italia): la ampliación instalada sobre `pccalcio2000it` | Como `pcf2000` (la Extensión). Pide el CD original del 2000 (`DISK.ID` «PCC8 00») |
+| `pccalcio2000eurit` | PC Calcio 2000 Europei (Italia) (Windows) | Como `pcsel2000` |
+| `pccalcio2001it` | PC Calcio 2001, edición italiana (Windows) | Como `pcf2001`, con `MANAGCAL.EXE` |
 | `pccalcio4` | PC Calcio 4.0 (MS-DOS) | Como `pcf4` (mismos cuatro programas LE); parche de la pregunta del manual en 0x419ff0 |
 | `pccalcio5`, `pcarg5` | PC Calcio 5.0 y PC Argentina 5.0 (Windows) | Familia PCF5; `unresolved.txt` del pintado en ensamblador (escaneo «lea eax,[entrada]; stosd») |
 | `pccalcio6` | PC Calcio 6.0 (Windows) | Familia PCF6; el CD es el del PC Argentina 5.0 con el juego en `D:\CALCIO6` (`web.cd`: solo esa carpeta) |

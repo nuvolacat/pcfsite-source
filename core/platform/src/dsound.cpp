@@ -147,7 +147,10 @@ u32 g_last_pull_ms = 0;
 void catch_up() {   // con g_mx tomado
     u32 now = ticks_ms();
     if (!g_last_pull_ms) { g_last_pull_ms = now; return; }
-    u32 idle = now - g_last_pull_ms;
+    // con signo: en el navegador el dispositivo tira desde otro hilo y su reloj puede ir unas décimas de milisegundo
+    // por delante; sin signo la resta daba ~4.000 millones de ms y la mezcla pedía gigas (PC Calcio 7, que sondea
+    // GetCurrentPosition sin parar en la oficina, se quedaba sin memoria)
+    int32_t idle = (int32_t)(now - g_last_pull_ms);
     if (idle < 100) return;
     static std::vector<float> scratch;
     mix_frames(scratch, (int)((u64)idle * OUT_RATE / 1000));

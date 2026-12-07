@@ -1,0 +1,108 @@
+{
+  "id": "pccalcio2000it",
+  "nombre": "PC Calcio 2000 (Italia)",
+  "carpeta": "PCC2000",
+  "trabajo": "~/calcio2000it-work",
+  "principal": "managcal.exe",
+  "salida_menu": "0x8af50c",
+  "dlls": [
+    [
+      "utils.dll",
+      "0x02000000"
+    ],
+    [
+      "gfxwin.dll",
+      "0x02070000"
+    ],
+    [
+      "d2s2.dll",
+      "0x021f0000"
+    ],
+    [
+      "dcsf.dll",
+      "0x02250000"
+    ],
+    [
+      "dcsfx.dll",
+      "0x02290000"
+    ],
+    [
+      "dcd3d.dll",
+      "0x022d0000"
+    ],
+    [
+      "MFC42.DLL",
+      "0x02300000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02400000"
+    ]
+  ],
+  "programas": {
+    "dbasecal.exe": {}
+  },
+  "lanzador": {
+    "3": [
+      "dbasecal",
+      "0"
+    ],
+    "4": [
+      "dbasecal",
+      "1"
+    ],
+    "5": [
+      "dbasecal",
+      "2"
+    ],
+    "6": [
+      "dbasecal",
+      "3"
+    ],
+    "10": [
+      "dbasecal",
+      "4"
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "DISK.ID",
+      "GRAFICOS.PAK",
+      "NGI.PAK",
+      "IMG.PAK",
+      "RC_DBASE.PAK",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX",
+      "2KSCORE.SC0",
+      "ARRCALC.OBJ",
+      "BDRVISA.DRV",
+      "GPCALCIO.INM",
+      "GPRINTER.DLL",
+      "HSTADIUM.IPX",
+      "OMANAGER.ODL",
+      "OPUBLIC.001",
+      "SPLAND.SC0",
+      "UQPRIME.IPX",
+      "VD3DRIV.DLL",
+      "XCONTROL"
+    ],
+    "cd_notas": "del CD solo los datos del juego: ni el instalador, ni DirectX, ni IE5, ni XCONTROL ni INTROPCC.MPG"
+  },
+  "instalacion_notas": "CD italiano «PC Calcio 2000» (C:\\PCC2000, DISK.ID «PCC8 00») instalado con unshield (InstallShield 5) como pcf2000base: Program DLLs y Program Executable Files → raíz (DbDat→DBDAT), Help Files → AYUDA, Shared DLLs → drive_c/WINDOWS/SYSTEM.",
+  "dlls_notas": "Las seis DLL de Dinamic, MFC42 y MSVCRT son idénticas a las de pcf2000base (mismas listas de funciones); solo cambian MANAGCAL.EXE y DBASECAL.EXE.",
+  "estado_notas": "2026-12-07: empezado.",
+  "sha256": {
+    "MFC42.DLL": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+    "MSVCRT.DLL": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+    "d2s2.dll": "27affffa1bff4591ba99877a6fc05be6865f246064738e8d4ca0336ccb8db364",
+    "dbasecal.exe": "d302c32a02b76d6707672eef4a6779f40d42c926c3030122709da6a04ab0ba23",
+    "dcd3d.dll": "c55053cfdff827f9974532cc9ae4a8327e72b161c900c8f31a060d5b72d11e17",
+    "dcsf.dll": "e88b5b6c030e15bd7204ec81f718adf7d6d6d4103afbca859da114b7e7ce944a",
+    "dcsfx.dll": "87de3ec57ef8d601b61fc9868ef37c3f6f6276897a7974e394a2022ce06520ec",
+    "gfxwin.dll": "f048f5e25df79e1dcde49740b200b34182aa704223775a11c262de7fb5690330",
+    "managcal.exe": "df9067e5eab808845278188f3a5649ed5e1582e862b42b69e6ec20cdfc4d4a23",
+    "utils.dll": "8d6a813c007e02d232356189f58471377a015c28d2bede76d4666dc6ffd573a3"
+  }
+}

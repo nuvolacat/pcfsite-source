@@ -1,0 +1,111 @@
+{
+  "id": "pccalcio2000plusit",
+  "nombre": "PC Calcio 2000 Plus (Italia)",
+  "carpeta": "PCC2000",
+  "trabajo": "~/calcio2000plusit-work",
+  "principal": "managcal.exe",
+  "salida_menu": "0x94bd10",
+  "dlls": [
+    [
+      "utils.dll",
+      "0x02000000"
+    ],
+    [
+      "gfxwin.dll",
+      "0x02070000"
+    ],
+    [
+      "d2s2.dll",
+      "0x021d0000"
+    ],
+    [
+      "dcsf.dll",
+      "0x02240000"
+    ],
+    [
+      "dcsfx.dll",
+      "0x02260000"
+    ],
+    [
+      "dcd3d.dll",
+      "0x02280000"
+    ],
+    [
+      "MFC42.DLL",
+      "0x02290000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02390000"
+    ]
+  ],
+  "programas": {
+    "dbasecal.exe": {}
+  },
+  "lanzador": {
+    "3": [
+      "dbasecal",
+      "0"
+    ],
+    "4": [
+      "dbasecal",
+      "1"
+    ],
+    "5": [
+      "dbasecal",
+      "2"
+    ],
+    "6": [
+      "dbasecal",
+      "3"
+    ],
+    "10": [
+      "dbasecal",
+      "4"
+    ]
+  },
+  "texto_relleno": [
+    "managcal.exe"
+  ],
+  "web": {
+    "excluir": [],
+    "cd": [
+      "DISK.ID",
+      "GRAFICOS.PAK",
+      "NGI.PAK",
+      "IMG.PAK",
+      "RC_DBASE.PAK",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX",
+      "2KSCORE.SC0",
+      "ARRCALC.OBJ",
+      "BDRVISA.DRV",
+      "GPCALCIO.INM",
+      "GPRINTER.DLL",
+      "HSTADIUM.IPX",
+      "OMANAGER.ODL",
+      "OPUBLIC.001",
+      "SPLAND.SC0",
+      "UQPRIME.IPX",
+      "VD3DRIV.DLL",
+      "XCONTROL"
+    ],
+    "cd_notas": "D: = CD del PC Calcio 2000 italiano sin el instalador; el CD del Plus solo trae el instalador"
+  },
+  "instalacion_notas": "PC Calcio 2000 italiano + CD «PC Calcio 2000 Plus» (sept-2000) con unshield, como la Extensión del PC Fútbol 2000: DataBase Files → DBDAT, Dll Extension y Exe Extension → Extension, SimulDat → Simuldat, Graphics Files y Root Extension → raíz. Utils.dll = la versión MMX del CD del Plus. bin/ = los binarios de Extension.",
+  "dlls_notas": "Las seis DLL de Dinamic (Utils en su versión MMX), MFC42 y MSVCRT son idénticas a las de pcf2000 (Extensión); solo cambian MANAGCAL.EXE y DBASECAL.EXE.",
+  "estado_notas": "2026-12-07: empezado.",
+  "sha256": {
+    "MFC42.DLL": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+    "MSVCRT.DLL": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+    "d2s2.dll": "3e34486809e4e37f83dfc6cdde16be91b6860e54ce02a644fc049fac0b2b6e81",
+    "dbasecal.exe": "ab644d0a162ae016c8b09d748e2a7a31ee73ff0dd5650d4e8790d18c8700cb64",
+    "dcd3d.dll": "121c5f59bedc2bae33d7e70896d28c3ac260b17c67ca2da35a902daa197717ff",
+    "dcsf.dll": "d1af7e50411f81f344ff9b2ecb8fa36daa6da576f6212c0abe44bf55214b716e",
+    "dcsfx.dll": "2954af45e2592dba5230d270ffd0a29640a1276bb6546c105c824ded5648b27f",
+    "gfxwin.dll": "2ed0420cb94761ed134689a1048a05fefb21a10b9ca4f0f8c1a575e4077862ab",
+    "managcal.exe": "352d5e131020bc3fd15a2a18aad1046c2b6aa9fb9b4b4d69be7a86509c53b7fa",
+    "utils.dll": "060c923784fe39bbec72b641ead2d06278f95b7640580677b71f2d2856acf616"
+  }
+}

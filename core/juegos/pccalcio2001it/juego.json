@@ -1,0 +1,99 @@
+{
+  "id": "pccalcio2001it",
+  "nombre": "PC Calcio 2001 (Italia)",
+  "carpeta": "PCC2001",
+  "trabajo": "~/calcio2001it-work",
+  "principal": "managcal.exe",
+  "salida_menu": "0xb49530",
+  "dlls": [
+    [
+      "utils.dll",
+      "0x02000000"
+    ],
+    [
+      "gfxwin.dll",
+      "0x02070000"
+    ],
+    [
+      "d2s2.dll",
+      "0x021e0000"
+    ],
+    [
+      "dcsf.dll",
+      "0x02260000"
+    ],
+    [
+      "dcsfx.dll",
+      "0x02280000"
+    ],
+    [
+      "dcd3d.dll",
+      "0x022a0000"
+    ],
+    [
+      "MFC42.DLL",
+      "0x022c0000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x023c0000"
+    ],
+    [
+      "MSVCP60.DLL",
+      "0x02400000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02470000"
+    ]
+  ],
+  "programas": {
+    "dbasecal.exe": {}
+  },
+  "lanzador": {
+    "3": [
+      "dbasecal",
+      "0"
+    ],
+    "4": [
+      "dbasecal",
+      "1"
+    ],
+    "5": [
+      "dbasecal",
+      "2"
+    ],
+    "6": [
+      "dbasecal",
+      "3"
+    ],
+    "10": [
+      "dbasecal",
+      "4"
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "DISK.ID"
+    ],
+    "cd_notas": "instalación completa (GRAFICOS.PAK, RC_DBASE.PAK, SFX, Simuldat y DBDAT están en C:): del CD solo DISK.ID"
+  },
+  "instalacion_notas": "CD italiano «PC Calcio 2001» (C:\\PCC2001, DISK.ID «PCC9 00») con unshield (InstallShield 6): Exe & Dll y Root → raíz, Shared DLLs → drive_c/WINDOWS/SYSTEM, y DBDAT, Simuldat, SFX, GRAFICOS.PAK y RC_DBASE.PAK copiados del CD. Utils.dll = la versión MMX del CD. Sin actualizaciones.",
+  "dlls_notas": "dcsf, dcsfx, MFC42, MSVCRT, MSVCP60 y MSVCIRT idénticas a las de pcf2001; el resto, propias de esta edición.",
+  "estado_notas": "2026-12-07: empezado.",
+  "sha256": {
+    "MFC42.DLL": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+    "MSVCIRT.DLL": "647f7534aaaedffa93534e4cb9b24bfcf91524828ff0364d88973be58139e255",
+    "MSVCP60.DLL": "2b6b93c2d66969eb00258e2b5ad6172decebada096e3b1b077a3380c80e4a072",
+    "MSVCRT.DLL": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+    "d2s2.dll": "4ff012714ce8cdd0cfdcad6b8cc1fae4765bcd3eed3cc4413b529eab1a82c6f2",
+    "dbasecal.exe": "b301125c57fd9654abdea06801950cb99ec7fd187199ebdff6228ccf144555e1",
+    "dcd3d.dll": "0254c55b7a84177925fcccf0e5dbfc67b0968e2110f7f9cc92280314af111aa8",
+    "dcsf.dll": "ec581d48fda3221d2544d154434862613d7c860b64c0ed3eb3209fde1d9a1fff",
+    "dcsfx.dll": "583aa62bda79ceda553e748de59cf0f79c6d29583cb37a413a2d497943126bc6",
+    "gfxwin.dll": "6043144ba50fd7ec1527df3933570c90fa61af53bc16f1c20971d792f6bc30ca",
+    "managcal.exe": "beae9eb63bbcf81f835aa66f9309fd9966980c3e9f54e0cdd7f18b3b55c55ca1",
+    "utils.dll": "eea61d2407fef93a56fb2f0291b8da8e7a0f68fec3bb59a05a2faad7c755ca6e"
+  }
+}

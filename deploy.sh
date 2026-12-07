@@ -39,7 +39,10 @@ JUEGOS_WEB=("pcf7|build/web|PC Fútbol 7" "pcf7plus|build/web-pcf7plus|PC Fútbo
             "pcpremier5|build/web-pcpremier5|PC Premier 5.0|manager" "pcpremier6|build/web-pcpremier6|PC Premier 6.0|managpre" "pcfrance|build/web-pcfrance|PC France 5.0|manager" "pcriver|build/web-pcriver|PC River|managriver"
             "pcf4arg|build/web-pcf4arg|PC Fútbol 4.0 Apertura 96|futbol4a" "pccalcio4it|build/web-pccalcio4it|PC Calcio 4.0 (Italia)|pcfutbol"
             "pccalcio5it|build/web-pccalcio5it|PC Calcio 5.0 (Italia)|manager" "pccalcio6it|build/web-pccalcio6it|PC Calcio 6.0 (Italia)|managcal"
-            "pccalcio6plusit|build/web-pccalcio6plusit|PC Calcio 6.0 Plus (Italia)|managcal")
+            "pccalcio6plusit|build/web-pccalcio6plusit|PC Calcio 6.0 Plus (Italia)|managcal"
+            "pccalcio7it|build/web-pccalcio7it|PC Calcio 7 (Italia)|managcal" "pccalcio7plusit|build/web-pccalcio7plusit|PC Calcio 7 Plus (Italia)|managcal"
+            "pccalcio2000it|build/web-pccalcio2000it|PC Calcio 2000 (Italia)|managcal" "pccalcio2000plusit|build/web-pccalcio2000plusit|PC Calcio 2000 Plus (Italia)|managcal"
+            "pccalcio2000eurit|build/web-pccalcio2000eurit|PC Calcio 2000 Europei (Italia)|manager" "pccalcio2001it|build/web-pccalcio2001it|PC Calcio 2001 (Italia)|managcal")
 # --jugar=<id>[,<id>…]: solo esos juegos (los demás se quedan como estén en el servidor)
 SOLO=""
 for a in "$@"; do case "$a" in --nginx) NG=1 ;; --jugar) JUGAR=1 ;; --jugar=*) JUGAR=1; SOLO=",${a#--jugar=}," ;; *) echo "opción desconocida: $a"; exit 1 ;; esac; done

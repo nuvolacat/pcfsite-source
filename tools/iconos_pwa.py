@@ -64,6 +64,12 @@ JUEGOS = {
     "pccalcio5it": ("game/CALCIO5/MANAGER.EXE", "PC Calcio 5.0 (Italia)"),
     "pccalcio6it": ("game/CALCIO6/CALCIO6.ICO", "PC Calcio 6.0 (Italia)"),
     "pccalcio6plusit": ("game/CALCIO6/CALCIO6.ICO", "PC Calcio 6.0 Plus (Italia)"),
+    "pccalcio7it": ("game/CALCIO7/CALCIO7.ICO", "PC Calcio 7 (Italia)"),
+    "pccalcio7plusit": ("game/CALCIO7/CALCIO7.ICO", "PC Calcio 7 Plus (Italia)"),
+    "pccalcio2000it": ("game/PCC2000/managcal.exe", "PC Calcio 2000 (Italia)"),
+    "pccalcio2000plusit": ("game/PCC2000/managcal.exe", "PC Calcio 2000 Plus (Italia)"),
+    "pccalcio2000eurit": ("game/PCSE2000/manager.exe", "PC Calcio 2000 Europei (Italia)"),
+    "pccalcio2001it": ("game/PCC2001/managcal.exe", "PC Calcio 2001 (Italia)"),
     "pcbarca99": ("game/PCBAR/PCB6.ICO", "PC Barça '99"),
     "pcbarca99cat": ("game/PCBAR/PCB6.ICO", "PC Barça '99 català"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }

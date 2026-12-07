@@ -1,11 +1,11 @@
 {
   "cifras": [
     {
-      "valor": "32",
+      "valor": "36",
       "texto": "juegos traducidos"
     },
     {
-      "valor": "43",
+      "valor": "49",
       "texto": "versiones jugables en el navegador"
     },
     {
@@ -1495,6 +1495,298 @@
         {
           "fecha": "2026-12-07",
           "texto": "PC Calcio 6.0 Plus (Italia), la ampliación 98/99, jugable en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "pccalcio7it",
+      "grupo": "internacional",
+      "nombre": "PC Calcio 7 (Italia)",
+      "temporada": "98/99",
+      "anio": 1999,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Calcio 7 (stagione 98-99) y su ampliación PC Calcio 7 Plus (stagione 99-2000), las ediciones italianas del PC Fútbol 7, en italiano, traducidas desde los programas originales de Windows: Campionato Manager, Campionato Promanager, partidos en 3D y banco de datos. Elige la versión arriba. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pccalcio7it",
+          "nombre": "PC Calcio 7",
+          "jugar": "/jugar/pccalcio7it/"
+        },
+        {
+          "id": "pccalcio7plusit",
+          "nombre": "PC Calcio 7 Plus (99/00)",
+          "jugar": "/jugar/pccalcio7plusit/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "storia",
+          "texto": "Storia: la Coppa dei Campioni"
+        },
+        {
+          "id": "competiciones",
+          "texto": "Comienzo del campeonato"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager: el tipo de partido"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        },
+        {
+          "id": "partido-3d-2",
+          "texto": "El simulador 3D, con el Bari"
+        },
+        {
+          "id": "plus-menu",
+          "texto": "PC Calcio 7 Plus: el menú"
+        },
+        {
+          "id": "plus-oficina",
+          "texto": "Plus: menú manager de la 99/00"
+        },
+        {
+          "id": "plus-partido-3d",
+          "texto": "Plus: Fiorentina - Bari, la salida"
+        },
+        {
+          "id": "plus-partido-3d-2",
+          "texto": "Plus: partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y Campionato Manager: equipos en competición, comienzo del campeonato, pretemporada, oficina y partido",
+        "PC Calcio 7 Plus: Campionato Manager 99/2000 (pretemporada, oficina y partido en 3D)",
+        "Simulador 3D original",
+        "Storia, Base dati y Seguito: el programa DBASECAL traducido, encadenado desde el menú",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Está en italiano, como el original.",
+        "Recién traducido: se ha probado el menú, el Campionato Manager y un partido en 3D, no una temporada entera.",
+        "El Plus es la ampliación de la stagione 99-2000, instalada sobre el PC Calcio 7. Cada versión guarda sus partidas por separado."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 7, la edición italiana del PC Fútbol 7, traducido y jugable en el navegador."
+        },
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 7 Plus (Italia), la ampliación 99/2000, jugable en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "pccalcio2000it",
+      "grupo": "internacional",
+      "nombre": "PC Calcio 2000 (Italia)",
+      "temporada": "99/00",
+      "anio": 1999,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Calcio 2000 (stagione 99-2000) y su ampliación PC Calcio 2000 Plus (stagione 2000-01), las ediciones italianas del PC Fútbol 2000 y de su Extensión, en italiano, traducidas desde los programas originales y las DLL del motor: Euromanager, oficina, partidos en 3D, Storia, Banca dati y Quiz. Elige la versión arriba. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pccalcio2000it",
+          "nombre": "PC Calcio 2000",
+          "jugar": "/jugar/pccalcio2000it/"
+        },
+        {
+          "id": "pccalcio2000plusit",
+          "nombre": "PC Calcio 2000 Plus (00/01)",
+          "jugar": "/jugar/pccalcio2000plusit/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "storia",
+          "texto": "Storia: la Coppa dei Campioni de 1956"
+        },
+        {
+          "id": "oficina",
+          "texto": "La oficina del Menú Manager, con el Bari"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Fiorentina - Bari: la salida"
+        },
+        {
+          "id": "partido-3d-2",
+          "texto": "Partido en el simulador 3D"
+        },
+        {
+          "id": "plus-menu",
+          "texto": "PC Calcio 2000 Plus: el menú"
+        },
+        {
+          "id": "plus-equipos",
+          "texto": "Plus: nombre y equipo, con la liga argentina"
+        },
+        {
+          "id": "plus-partido-3d",
+          "texto": "Plus: Atalanta - Avellino, la salida"
+        },
+        {
+          "id": "plus-partido-3d-2",
+          "texto": "Plus: partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y Euromanager: personalización, nombre y equipo, equipos en competición, pretemporada y comienzo del campeonato",
+        "Menú Manager (la oficina) y partido en 3D con el motor Direct3D 7 del juego sobre un rasterizador por software",
+        "PC Calcio 2000 Plus: Euromanager 2000/01, oficina y partido en 3D",
+        "Storia, Banca dati y Seguito: el programa DBASECAL traducido, encadenado desde el menú",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Está en italiano, como el original.",
+        "Recién traducido: se ha probado el menú, la Storia, el Euromanager y un partido en 3D, no una temporada entera.",
+        "El Plus es la ampliación de la stagione 2000-01, instalada sobre el PC Calcio 2000. Cada versión guarda sus partidas por separado."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 2000, la edición italiana del PC Fútbol 2000, traducido y jugable en el navegador."
+        },
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 2000 Plus (Italia), la ampliación 2000/01, jugable en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "pccalcio2000eurit",
+      "grupo": "internacional",
+      "nombre": "PC Calcio 2000 Europei (Italia)",
+      "temporada": "99/00",
+      "anio": 2000,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Calcio 2000 Europei, la edición italiana del PC Fútbol Selección Española Europa 2000, con la selección italiana y en italiano: fase final, girone di qualificazione, storia della nazionale y partita amichevole con el simulador 3D. Traducido desde el programa original de Windows con el motor del PC Fútbol 2000. Se juega en el navegador, sin instalar nada.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pccalcio2000eurit",
+          "nombre": "Europei 2000",
+          "jugar": "/jugar/pccalcio2000eurit/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "amistoso",
+          "texto": "Partita amichevole: Italia - Svizzera"
+        },
+        {
+          "id": "salida",
+          "texto": "La salida de las selecciones"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Simulador 3D: Italia - Svizzera"
+        },
+        {
+          "id": "partido-3d-2",
+          "texto": "El simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y partita amichevole completa: selecciones, tipo de partido, pizarra y el simulador 3D original",
+        "El mismo motor y las mismas bibliotecas que el PC Fútbol 2000",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Está en italiano, como el original.",
+        "Recién traducido: se ha probado el menú y un amistoso en 3D, no la fase final entera."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 2000 Europei, la edición italiana del Europa 2000, traducido y jugable en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "pccalcio2001it",
+      "grupo": "internacional",
+      "nombre": "PC Calcio 2001 (Italia)",
+      "temporada": "00/01",
+      "anio": 2000,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Calcio 2001 (stagione 2000-01), la edición italiana del PC Fútbol 2001, en italiano, traducida desde el programa original de Windows y las DLL del motor: Euromanager, oficina, partidos en 3D, Storia, Banca dati y Quiz. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pccalcio2001it",
+          "nombre": "PC Calcio 2001",
+          "jugar": "/jugar/pccalcio2001it/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "storia",
+          "texto": "Storia: la Coppa dei Campioni de 1956"
+        },
+        {
+          "id": "oficina",
+          "texto": "La oficina del Menú Manager, con el Atalanta"
+        },
+        {
+          "id": "salida",
+          "texto": "Atalanta - Avellino: la salida"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        },
+        {
+          "id": "partido-3d-2",
+          "texto": "Una falta al borde del área"
+        },
+        {
+          "id": "arbitro",
+          "texto": "Cartellino giallo"
+        }
+      ],
+      "funciona": [
+        "Menú principal y Euromanager: opciones, nombre y equipo, equipos en competición, pretemporada y comienzo del campeonato",
+        "Menú Manager (la oficina) y partido en 3D con el motor del juego sobre un rasterizador por software",
+        "Storia, Banca dati y Seguito: el programa DBASECAL traducido, encadenado desde el menú",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Está en italiano, como el original.",
+        "Recién traducido: se ha probado el menú, el Euromanager y un partido en 3D, no una temporada entera."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 2001, la edición italiana del PC Fútbol 2001, traducido y jugable en el navegador."
         }
       ]
     },

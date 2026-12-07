@@ -1,0 +1,72 @@
+{
+  "id": "pccalcio2000eurit",
+  "nombre": "PC Calcio 2000 Europei (Italia)",
+  "carpeta": "PCSE2000",
+  "trabajo": "~/calcio2000eurit-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x80a0a4",
+  "dlls": [
+    [
+      "utils.dll",
+      "0x02000000"
+    ],
+    [
+      "gfxwin.dll",
+      "0x02070000"
+    ],
+    [
+      "d2s2.dll",
+      "0x021d0000"
+    ],
+    [
+      "dcsf.dll",
+      "0x02240000"
+    ],
+    [
+      "dcsfx.dll",
+      "0x02260000"
+    ],
+    [
+      "dcd3d.dll",
+      "0x02280000"
+    ],
+    [
+      "MFC42.DLL",
+      "0x02290000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02390000"
+    ]
+  ],
+  "lanzador": {},
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "DISK.ID",
+      "GRAFICOS.PAK",
+      "NGI.PAK",
+      "IMG.PAK",
+      "RC_DBASE.PAK",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX"
+    ],
+    "cd_notas": "del CD solo los datos del juego"
+  },
+  "instalacion_notas": "CD italiano «PC Calcio 2000 Europei» (C:\\PCSE2000, DISK.ID «PCS8 00»), la edición italiana del PC Fútbol Selección Española Europa 2000, instalado con unshield como pcsel2000.",
+  "dlls_notas": "utils, d2s2, dcsf, dcsfx, dcd3d, MFC42 y MSVCRT idénticas a las de pcsel2000; cambian MANAGER.EXE y gfxwin.dll.",
+  "estado_notas": "2026-12-07: empezado.",
+  "sha256": {
+    "MFC42.DLL": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+    "MSVCRT.DLL": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+    "d2s2.dll": "3e34486809e4e37f83dfc6cdde16be91b6860e54ce02a644fc049fac0b2b6e81",
+    "dcd3d.dll": "908a50e7d53ac7abd6336410a81fb68db466ea1c0add6ba5ffad409050dc86cd",
+    "dcsf.dll": "9262086b0c0507b92ee9f47e64481627eb7153b5836d88f265894277a6d086d3",
+    "dcsfx.dll": "86b42f6fb36cef3221ab65781e5acabf2365aa638bdb379d894eb7b69389ba20",
+    "gfxwin.dll": "e44d5fe0f76e5bdec2ddc843c1493d25de821e4f4de4f287d5eb4c574f302cb7",
+    "manager.exe": "abba39e9805e827b977872f9cb3e38c3be14e459070fb89eb968dd35347ca94b",
+    "utils.dll": "60f175376868e782ae025a72e221945c546bda95818323dac3af3ce8e4d9f5b7"
+  }
+}
