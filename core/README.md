@@ -132,6 +132,7 @@ color y desplaza los pasos siguientes), `ifpx x y RRGGBB` (el paso siguiente sol
 | `pccalcio2000plusit` | PC Calcio 2000 Plus (Italia): la ampliación instalada sobre `pccalcio2000it` | Como `pcf2000` (la Extensión). Pide el CD original del 2000 (`DISK.ID` «PCC8 00») |
 | `pccalcio2000eurit` | PC Calcio 2000 Europei (Italia) (Windows) | Como `pcsel2000` |
 | `pccalcio2001it` | PC Calcio 2001, edición italiana (Windows) | Como `pcf2001`, con `MANAGCAL.EXE` |
+| `justicieros` | Los Justicieros (MS-DOS, 16 bits en modo real) | `dos16`: se traduce con `recomp/build16.py` (código segmentado, sin extensor de DOS) y usa `platform/include/rt16.h`; las funciones que solo se alcanzan por punteros van en `funciones16.txt`. Vídeo `SN00002.VIP` leído del CD; Sound Blaster (el vídeo va al paso de sus interrupciones) y ratón por `int 33h` con retrollamada |
 | `pccalcio4` | PC Calcio 4.0 (MS-DOS) | Como `pcf4` (mismos cuatro programas LE); parche de la pregunta del manual en 0x419ff0 |
 | `pccalcio5`, `pcarg5` | PC Calcio 5.0 y PC Argentina 5.0 (Windows) | Familia PCF5; `unresolved.txt` del pintado en ensamblador (escaneo «lea eax,[entrada]; stosd») |
 | `pccalcio6` | PC Calcio 6.0 (Windows) | Familia PCF6; el CD es el del PC Argentina 5.0 con el juego en `D:\CALCIO6` (`web.cd`: solo esa carpeta) |

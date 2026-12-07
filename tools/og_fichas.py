@@ -25,7 +25,7 @@ def main():
         juegos = json.load(f)["juegos"]
     captura = lambda j: os.path.join(PCF, "img", "capturas", j["id"], j["portada"] + ".jpg")
     for j in juegos:
-        kicker = f'Temporada {j["temporada"]} · {j["anio"]}'
+        kicker = f'Temporada {j["temporada"]} · {j["anio"]}' if j.get("temporada") else f'Dinamic Multimedia · {j["anio"]}'
         tarjeta(j["id"], kicker, j["nombre"], j["resumen"], foto=captura(j))
         for x in j.get("versiones", []):
             if x.get("jugar") and x["id"] != j["id"]:

@@ -1,11 +1,11 @@
 {
   "cifras": [
     {
-      "valor": "36",
+      "valor": "37",
       "texto": "juegos traducidos"
     },
     {
-      "valor": "49",
+      "valor": "50",
       "texto": "versiones jugables en el navegador"
     },
     {
@@ -2751,6 +2751,89 @@
         {
           "fecha": "2026-12-06",
           "texto": "Empieza el PC Fútbol Selección Española Europa 2000, el tercero de la colección: un solo programa con el motor del PC Fútbol 2000 y sus bibliotecas (utils, gfxwin, d2s2, dcsf…). Menú y un Italia – España en 3D funcionando el mismo día, también en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "justicieros",
+      "nombre": "Los Justicieros",
+      "anio": 1996,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "grupo": "catalogo",
+      "resumen": "Los Justicieros (Zorton Brothers), la película interactiva del Oeste de Picmatic que Dinamic Multimedia publicó en CD-ROM en 1996, traducida desde el programa original de MS-DOS: un vídeo rodado con actores en el que se avanza a golpe de ratón, desenfundando antes que el rival. Se juega en el navegador, sin instalar nada.",
+      "portada": "titulo",
+      "versiones": [
+        {
+          "id": "justicieros",
+          "nombre": "Los Justicieros",
+          "jugar": "/jugar/justicieros/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "titulo",
+          "texto": "El título, sobre el pueblo"
+        },
+        {
+          "id": "logo",
+          "texto": "El logotipo, en la presentación"
+        },
+        {
+          "id": "duelo",
+          "texto": "El duelo en la calle"
+        },
+        {
+          "id": "forajidos",
+          "texto": "Los forajidos"
+        },
+        {
+          "id": "chica",
+          "texto": "La presentación"
+        },
+        {
+          "id": "sheriff",
+          "texto": "La oficina del sheriff"
+        },
+        {
+          "id": "pueblo",
+          "texto": "El pueblo"
+        },
+        {
+          "id": "enterrador",
+          "texto": "El enterrador"
+        },
+        {
+          "id": "continuar",
+          "texto": "«Elige una opción para continuar»"
+        },
+        {
+          "id": "dinamic",
+          "texto": "Dinamic Multimedia presenta"
+        }
+      ],
+      "funciona": [
+        "La presentación, el título y las escenas de vídeo con su sonido (Sound Blaster)",
+        "El ratón sobre el vídeo: disparar, recargar y elegir, y la barra inferior (Salir, Load, Start, Cont y Mapa)",
+        "El vídeo se lee del CD original según hace falta: no se descarga entero",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Si no se pulsa nada al arrancar, se ve la presentación completa con el logotipo; un clic la salta.",
+        "Recién traducido: se han probado la presentación, el primer duelo y continuar la partida, no el juego entero."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "Empieza Los Justicieros, el primer juego del catálogo de Dinamic Multimedia que no es deportivo y el primer programa de 16 bits en modo real de la colección: ZORTON.EXE (Borland C++ de 1991) no lleva extensor de DOS, así que ha hecho falta un traductor nuevo para código segmentado. Presentación, título y primeras escenas el mismo día."
+        },
+        {
+          "fecha": "2026-12-07",
+          "texto": "Sonido y ritmo del vídeo: el juego descubre la tarjeta de sonido pidiéndole una interrupción y marca el paso del vídeo con las que llegan al acabar cada bloque de sonido; con ellas en su sitio, el vídeo va a su velocidad y los disparos suenan al momento."
+        },
+        {
+          "fecha": "2026-12-07",
+          "texto": "Los Justicieros se puede jugar en el navegador: el ratón sobre el vídeo y los botones de la barra inferior, cuyas funciones el programa guarda en tablas dentro de sus datos."
         }
       ]
     }

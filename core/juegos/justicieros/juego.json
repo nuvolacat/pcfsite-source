@@ -1,0 +1,19 @@
+{
+  "id": "justicieros",
+  "nombre": "Los Justicieros",
+  "carpeta": "JUSTIC",
+  "trabajo": "~/justicieros-work",
+  "principal": "zorton.exe",
+  "dos": true,
+  "dos16": true,
+  "dlls": [],
+  "argumentos": "",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "SN00002.VIP"
+    ]
+  },
+  "instalacion_notas": "CD «Los Justicieros» (Dinamic Multimedia / Picmatic, feb-1996; Zorton Brothers). INST.EXE copia FILES\\*.* a C:\\JUSTIC, crea ZORTON.BAT (SET BLASTER… y D:\\ZORTON.EXE) y ZORTON.CFG (la ruta del vídeo: D:\\sn00002.VIP). El juego es ZORTON.EXE, un MZ de 16 bits en modo real (Borland C++ 1991, con instrucciones de 386), que se ejecuta desde el CD con C:\\JUSTIC como carpeta actual.",
+  "estado_notas": "2026-12-07: primer programa de 16 bits en modo real (recomp/build16.py, platform/include/rt16.h). Publicado en el navegador (apartado Catálogo): presentación, título, primer duelo y la barra inferior probados; no el juego entero. Las funciones que solo se alcanzan por punteros en los datos se siembran solas (tablas de punteros lejanos) o van en funciones16.txt."
+}

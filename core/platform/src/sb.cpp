@@ -34,6 +34,7 @@ int g_npar = 0;
 bool g_reset = false;
 bool g_altavoz = false;
 u32 g_tc = 0xA6;           // constante de tiempo: 1e6/(256-tc) Hz
+bool g_hay_bloque = false;   // el juego ha dado el tamaño de bloque (orden 48h)
 u32 g_bloque = 0;          // tamaño de bloque (auto-init) - 1
 
 // DMA 8237: canales 0-3
@@ -41,8 +42,8 @@ struct Dma { u32 base_addr = 0, base_cnt = 0, addr = 0, cnt = 0; u8 page = 0, mo
 bool g_flip = false;
 
 // reproducción en curso
-struct Play { bool on = false, auto_init = false; u32 lin = 0, len = 0, pos = 0; double frac = 0; int canal = 1; } g_play;
-std::atomic<bool> g_irq{false};
+struct Play { bool on = false, auto_init = false; u32 lin = 0, len = 0, pos = 0, blk = 0, bpos = 0; double frac = 0; int canal = 1; } g_play;
+std::atomic<int> g_irq{0};   // IRQ pendientes de entregar (cada fin de bloque cuenta: hay juegos que llevan la posición con ellas)
 // El DMA va por delante de lo que suena: las muestras leídas del bloque esperan en esta cola (a la frecuencia del DSP)
 // unos ADELANTO_MS. Así la IRQ de fin de bloque llega antes de que se agote el sonido y el juego encadena el
 // siguiente sin hueco (en la tarjeta real la IRQ se atiende en microsegundos; aquí, en el siguiente DOS_POLL).
@@ -74,6 +75,9 @@ void empezar(bool auto_init) {   // con g_mx
     g_play.lin = ((u32)d.page << 16) | (d.addr & 0xFFFF);
     g_play.len = (d.cnt & 0xFFFF) + 1;
     g_play.pos = 0;
+    // continuo: la IRQ llega cada bloque del DSP (orden 48h), que puede ser menor que el búfer del DMA (dos mitades)
+    g_play.blk = auto_init && g_hay_bloque ? g_bloque + 1 : g_play.len;
+    g_play.bpos = 0;
     g_play.frac = 0;
     g_play.auto_init = auto_init;
     g_play.on = true;
@@ -98,8 +102,16 @@ void orden(u8 v) {   // byte escrito en base+0xC, con g_mx
         case 0x10: break;   // DAC directo: se ignora (no lo usa el juego)
         case 0x14: g_bloque = g_par[0] | (g_par[1] << 8); empezar(false); break;
         case 0x40: g_tc = v; break;
-        case 0x48: g_bloque = g_par[0] | (g_par[1] << 8); break;
+        case 0x48: g_bloque = g_par[0] | (g_par[1] << 8); g_hay_bloque = true; break;
         case 0x80: break;   // silencio de n muestras
+        case 0x24: {   // grabación por DMA (los juegos la usan para probar el canal): silencio en el búfer, y acaba
+            Dma &d = g_dma[g_play.canal];
+            u32 lin = ((u32)d.page << 16) | (d.addr & 0xFFFF), n = (g_par[0] | (g_par[1] << 8)) + 1u;
+            for (u32 i = 0; i < n && lin + i < MEMSZ; i++) MEM[lin + i] = 0x80;
+            d.cnt = 0xFFFF;
+            g_irq++; g_irq_pend = 1;
+            break;
+        }
         case 0xE0: g_out.push_back((u8)~v); break;
         }
         return;
@@ -108,7 +120,7 @@ void orden(u8 v) {   // byte escrito en base+0xC, con g_mx
     g_npar = 0;
     switch (v) {
     case 0x10: g_faltan = 1; break;
-    case 0x14: case 0x48: case 0x80: g_faltan = 2; break;
+    case 0x14: case 0x24: case 0x48: case 0x80: g_faltan = 2; break;
     case 0x40: case 0xE0: g_faltan = 1; break;
     case 0x1C: empezar(true); break;
     case 0xD0: g_play.on = false; break;
@@ -118,6 +130,7 @@ void orden(u8 v) {   // byte escrito en base+0xC, con g_mx
     case 0xD8: g_out.push_back(g_altavoz ? 0xFF : 0x00); break;
     case 0xDA: g_play.auto_init = false; break;
     case 0xE1: g_out.push_back(3); g_out.push_back(1); break;   // DSP 3.01 (Sound Blaster Pro)
+    case 0xF2: g_irq++; g_irq_pend = 1; break;   // pide una IRQ: así descubren los juegos cuál es la de la tarjeta
     default: if (tracing()) plog("SB: orden %02x sin emular", v); break;
     }
     if (tracing() && !g_faltan) plog("SB: orden %02x (%s)", v, nombre_orden(v));
@@ -128,13 +141,15 @@ void bombear(size_t objetivo) {
     while (g_cola.size() < objetivo && g_play.on) {
         u32 a = g_play.lin + g_play.pos;
         g_cola.push_back(a < MEMSZ ? MEM[a] : 128);
-        if (++g_play.pos >= g_play.len) {
-            g_irq = true;
+        bool fin_dma = ++g_play.pos >= g_play.len;
+        if (++g_play.bpos >= g_play.blk || (fin_dma && g_play.blk >= g_play.len)) {
+            g_play.bpos = 0;
+            g_irq++;
             g_irq_pend = 1;
             g_t_irq = ticks_ms();
-            if (g_play.auto_init) g_play.pos = 0;
-            else g_play.on = false;
+            if (!g_play.auto_init) g_play.on = false;
         }
+        if (fin_dma) g_play.pos = 0;
     }
 }
 
@@ -216,7 +231,7 @@ void sb_tick() {
 bool sb_puerto(u32 port) { return (port >= BASE && port < BASE + 0x10) || port < 0x10 || (port >= 0x80 && port < 0x90); }
 
 // ¿IRQ pendiente de la tarjeta? (la consume dos.cpp)
-bool sb_irq_pendiente() { return g_irq.exchange(false); }
+bool sb_irq_pendiente() { int n = g_irq.load(); while (n > 0 && !g_irq.compare_exchange_weak(n, n - 1)) {} return n > 0; }
 
 u32 sb_in(u32 port) {
     std::lock_guard<std::mutex> lk(g_mx);
@@ -234,6 +249,9 @@ u32 sb_in(u32 port) {
         Dma &d = g_dma[port >> 1];
         u32 v = (port & 1) ? d.cnt : d.addr;
         if (port & 1 && g_play.on && (port >> 1) == (u32)g_play.canal) v = (g_play.len - 1 - g_play.pos) & 0xFFFF;
+        // la dirección actual avanza con la reproducción (hay juegos que mezclan justo por delante de ella)
+        if (!(port & 1) && g_play.on && (port >> 1) == (u32)g_play.canal && !std::getenv("PCF7_SB_DIR_FIJA")) v = (d.addr + g_play.pos) & 0xFFFF;
+        if (tracing() && !g_flip) { static u32 nl = 0; if ((nl++ & 255) == 0) plog("SB: lecturas del DMA (puerto %u): %u; pos %u de %u, bloque %u", port, nl, g_play.pos, g_play.len, g_play.blk); }
         if (tracing() && (port & 1) && g_flip) { static u32 n = 0; if (n++ < 100) plog("SB: cuenta DMA leída: quedan %u (pos %u de %u, cola %zu)", v, g_play.pos, g_play.len, g_cola.size()); }
         u32 b = g_flip ? (v >> 8) & 0xFF : v & 0xFF;
         g_flip = !g_flip;

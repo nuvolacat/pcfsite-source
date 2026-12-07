@@ -131,12 +131,17 @@ def tarjeta(j):
     return (f'<a class="card-g blueprint{" prox" if prox else ""}" href="/{j["id"]}" data-ids="{e(ids)}">{CORNERS}'
             f'<div class="cover">{cover}<div class="tags">{tag}</div>{enlinea}</div>'
             f'<div class="body"><span class="name">{e(j["nombre"])}</span>'
-            f'<span class="meta">Temporada {e(j["temporada"])} · {j["anio"]}</span>'
+            f'<span class="meta">{temporada(j)}{j["anio"]}</span>'
             f'<p class="meta resumen">{e(j["resumen"])}</p></div></a>')
 
 
+def temporada(j):
+    """«Temporada 98/99 · » delante del año; los juegos que no son de una temporada (Catálogo) no la llevan."""
+    return f'Temporada {e(j["temporada"])} · ' if j.get("temporada") else ""
+
+
 # los apartados de la portada («grupo» en data/juegos.json; sin él, España)
-GRUPOS = [("pcbasket", "PC Basket"), ("espana", "PC Fútbol (Dinamic Multimedia)"), ("seleccion", "Selección Española"), ("internacional", "Internacional"), ("clubes", "Clubes")]
+GRUPOS = [("pcbasket", "PC Basket"), ("espana", "PC Fútbol (Dinamic Multimedia)"), ("seleccion", "Selección Española"), ("internacional", "Internacional"), ("clubes", "Clubes"), ("catalogo", "Catálogo")]
 
 
 def grupo(titulo, juegos):
@@ -230,7 +235,7 @@ def ficha(j, v):
     tag = etiqueta(j)
     fondo = f'<div class="ficha-fondo" style="background-image:url(\'{captura(j["id"], j["fondo"])}?v={v}\')" aria-hidden="true"></div>' if j.get("fondo") else ""
     partes = [f"""{fondo}
-<div class="ficha-head"><h1>{e(j["nombre"])}</h1>{tag}<span class="meta">Temporada {e(j["temporada"])} · {j["anio"]} · Dinamic Multimedia</span></div>
+<div class="ficha-head"><h1>{e(j["nombre"])}</h1>{tag}<span class="meta">{temporada(j)}{j["anio"]} · Dinamic Multimedia</span></div>
 <p class="ficha-intro">{e(j["resumen"])}</p>"""]
     jugables = [x for x in j.get("versiones", []) if x.get("jugar")]
     if jugables:

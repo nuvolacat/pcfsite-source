@@ -17,6 +17,9 @@
 #endif
 #include "display.h"
 #include "plat.h"
+#ifdef PCF_DOS16
+#include "rt16.h"   // modo real de 16 bits (recomp/build16.py)
+#endif
 
 #include <dirent.h>
 #include <fcntl.h>
@@ -65,7 +68,11 @@ volatile u32 g_irq_pend = 0;
 
 namespace {
 
+#ifdef PCF_DOS16
+constexpr u32 PSP = 0xFF00, ENV = 0xFD00, DOSMEM_LO = 0x20000, DOSMEM_HI = 0x9F000;   // el PSP, justo antes del programa (segmento 0x1000)
+#else
 constexpr u32 PSP = 0x8000, ENV = 0x8100, DOSMEM_LO = 0x20000, DOSMEM_HI = 0x9F000;
+#endif
 constexpr u32 SEL_CODE = 0x08, SEL_DATA = 0x10, SEL_PSP = 0x18, SEL_ENV = 0x20;
 
 // ---------------------------------------------------------------- registros
@@ -90,7 +97,11 @@ inline void err(u32 code) { CF = 1; setAX(code); }
 // ---------------------------------------------------------------- descriptores (LDT)
 struct Desc { u32 base = 0, limit = 0xFFFFFFFFu; bool used = false; };
 Desc g_desc[8192];
+#ifdef PCF_DOS16
+u32 sel_base(u32 sel) { return (sel & 0xFFFF) << 4; }   // modo real: segmento * 16
+#else
 u32 sel_base(u32 sel) { u32 i = (sel & 0xFFFF) >> 3; return i < 8192 && g_desc[i].used ? g_desc[i].base : 0; }
+#endif
 u32 desc_new(u32 base) {
     for (u32 i = 8; i < 8192; i++) if (!g_desc[i].used) { g_desc[i] = Desc{base, 0xFFFFFFFFu, true}; return i << 3; }
     fatal("DPMI: sin descriptores libres");
@@ -102,6 +113,14 @@ Vec g_pm[256];     // modo protegido (DPMI 0204/0205, int 21h 25/35)
 Vec g_rm[256];     // modo real (DPMI 0200/0201): solo se guardan
 u32 g_vec_default = 0;   // manejador por defecto (no hace nada; vuelve con iretd)
 void vec_default() { esp += 12; }   // como `iretd` (lo llaman con el marco eflags/cs/eip)
+#ifdef PCF_DOS16
+// Modo real: los vectores son los de la tabla de la dirección 0 (el juego puede escribirla a mano). Los que siguen
+// apuntando a la «BIOS» (F000:n, puestos al arrancar) no tienen manejador del juego. off = dirección lineal.
+Vec vec16(u32 n) { u32 o = rd16(n * 4), sg = rd16(n * 4 + 2); return sg == 0xF000 ? Vec{} : Vec{(sg << 4) + o, sg}; }
+#define VEC(n) vec16(n)
+#else
+#define VEC(n) g_pm[n]
+#endif
 
 // ---------------------------------------------------------------- temporizador, teclado y ratón
 std::mutex g_mx;
@@ -170,6 +189,11 @@ void host_input() {
                 if (e.kind == InKind::MouseDown) { r.botones |= 1 << b; r.pulsa[b]++; r.px[b] = r.x; r.py[b] = r.y; ev = 2u << (2 * b); }
                 else { r.botones &= ~(1 << b); r.suelta[b]++; r.px[b] = r.x; r.py[b] = r.y; ev = 4u << (2 * b); }
             }
+#ifdef PCF_DOS16
+            // un clic en otro sitio (sin movimiento previo: pantalla táctil, guion de pruebas) lleva también el aviso de
+            // movimiento, como el controlador de verdad: hay juegos que solo toman la posición con él
+            { static int ux = -1, uy = -1; if (ev != 1 && (r.x != ux || r.y != uy)) ev |= 1; ux = r.x; uy = r.y; }
+#endif
             if (r.cb.off && (r.cb_mask & ev)) {
                 // los movimientos se fusionan (solo importa la última posición); pulsar y soltar van cada uno a su evento
                 if (ev == 1 && !g_ev_raton.empty() && g_ev_raton.back().ev == 1) g_ev_raton.back() = {ev, r.botones, r.x, r.y};
@@ -222,9 +246,14 @@ void llamar_manejador(const Vec &v, bool lejano_retf = false) {
     u32 sr[6], sb[6];
     std::memcpy(sr, sreg, sizeof sr); std::memcpy(sb, sbase, sizeof sb);
     u32 saved_esp = esp, saved_fn = cur_fn;
+#ifdef PCF_DOS16
+    if (!lejano_retf) push16(flags16());   // marco de 16 bits: flags, cs, ip
+    push16(0xF000); push16(0xFFF0);
+#else
     if (!lejano_retf) { esp -= 4; wr32(esp, 0x202); }   // eflags (iretd)
     esp -= 4; wr32(esp, sreg[1]);
     esp -= 4; wr32(esp, 0xC0DEF00Du);
+#endif
     u32 saved_ret = g_ret_expected, saved_n = g_sombra_n;
     DOS_CALL_PRE(0xC0DEF00Du);
     g_if = 0;
@@ -259,14 +288,33 @@ void irq_servir() {
     for (int vueltas = 0; vueltas < 200 && g_timer_pend; vueltas++) {
         g_timer_pend--;
         static const bool sin_irq0 = std::getenv("PCF7_SIN_IRQ0") != nullptr;   // diagnóstico
-        if (g_pm[8].off && !sin_irq0) llamar_manejador(g_pm[8]);
+#ifdef PCF_DOS16
+        // sin manejador del juego en la IRQ 0, el de la BIOS llama a la int 1Ch (el «tick» de usuario)
+        if (!sin_irq0) { Vec t = VEC(8); if (!t.off) t = VEC(0x1C); if (t.off) llamar_manejador(t); }
+        { static u32 nt = 0, t0 = 0; static const bool tz = std::getenv("PCF7_TRACE_IRQ") != nullptr;
+          if (tz && (++nt & 63) == 0) { u32 ahora = ticks_ms(); plog("IRQ 0: 64 ticks en %u ms (pendientes %u)", ahora - t0, (u32)g_timer_pend); t0 = ahora; } }
+#else
+        if (VEC(8).off && !sin_irq0) llamar_manejador(VEC(8));
+#endif
         sb_avance_tick(1193182.0 / (g_pit_div ? g_pit_div.load() : 65536));   // el DMA de la Sound Blaster va con los ticks
+#ifdef PCF_DOS16
+        while (sb_irq_pendiente()) if (VEC(0x0D).off) llamar_manejador(VEC(0x0D));   // en su sitio: entre tick y tick
+#endif
     }
     if (g_timer_pend) g_irq_pend = 1;
-    if (sb_irq_pendiente()) {   // IRQ 5: fin de bloque de la Sound Blaster
+    for (int k = 0; k < 64 && sb_irq_pendiente(); k++) {   // IRQ 5: fin de bloque de la Sound Blaster
         static int n = 0;
+        #ifdef PCF_DOS16
+        if (n++ < 3) plog("SB: IRQ 5 → vectores 0A-0F: %04x:%04x %04x:%04x %04x:%04x %04x:%04x %04x:%04x %04x:%04x (IF=%u)", rd16(0x2A), rd16(0x28), rd16(0x2E), rd16(0x2C),
+                          rd16(0x32), rd16(0x30), rd16(0x36), rd16(0x34), rd16(0x3A), rd16(0x38), rd16(0x3E), rd16(0x3C), g_if);
+#else
         if (n++ < 3) plog("SB: IRQ 5 → manejador %x:%x", g_pm[0x0D].sel, g_pm[0x0D].off);
-        if (g_pm[0x0D].off) llamar_manejador(g_pm[0x0D]);
+#endif
+        if (VEC(0x0D).off) llamar_manejador(VEC(0x0D));
+#ifndef PCF_DOS16
+        while (sb_irq_pendiente()) {}   // (los juegos de DOS/4GW, como hasta ahora: una por vuelta)
+        break;
+#endif
     }
     for (;;) {
         u8 sc;
@@ -277,7 +325,7 @@ void irq_servir() {
             g_scan.pop_front();
         }
         g_port60 = sc;
-        if (g_pm[9].off) llamar_manejador(g_pm[9]);
+        if (VEC(9).off) llamar_manejador(VEC(9));
     }
     // controlador del ratón: la rutina del juego (int 33h AX=000Ch) con AX=eventos, BX=botones, CX/DX=posición
     // pulsar y soltar, de uno en uno y separados (≥ 40 ms, como una mano): la rutina del juego solo anota el último
@@ -419,7 +467,49 @@ void dta_rellenar(u32 dta) {
 
 void int16();
 
+#ifdef PCF_DOS16
+// Memoria convencional de DOS: bloques (segmento, párrafos) entre el PSP y 0xA000. El primero es el del programa.
+std::map<u32, u32> g_bloques;
+u32 hueco_tras(u32 seg) { auto it = g_bloques.upper_bound(seg); return (it == g_bloques.end() ? 0xA000u : it->first) - seg; }
+// int 21h en modo real: lo que cambia respecto a DOS/4GW (vectores, memoria, PSP). true = atendida.
+bool int21_16() {
+    switch (AH()) {
+    case 0x25: wr16(AL() * 4, DX()); wr16(AL() * 4 + 2, sreg[3]); plog("DOS: vector %02xh -> %04x:%04x", AL(), sreg[3], DX()); return true;
+    case 0x35: seg_load(0, rd16(AL() * 4 + 2)); setBX(rd16(AL() * 4)); return true;
+    case 0x2F: seg_load(0, g_dta >> 4); setBX(g_dta & 15); return true;
+    case 0x48: {
+        u32 pide = BX(), mayor = 0, seg = 0;
+        for (auto &[s0, n] : g_bloques) {
+            u32 libre_en = s0 + n, libre = hueco_tras(s0) - n;
+            if (libre > mayor) mayor = libre;
+            if (!seg && libre >= pide + 1) seg = libre_en + 1;   // (un párrafo de cabecera, como el MCB)
+        }
+        if (!seg || !pide) { err(8); setBX(mayor ? mayor - 1 : 0); return true; }
+        g_bloques[seg] = pide;
+        setAX(seg); ok();
+        return true;
+    }
+    case 0x49: if (!g_bloques.erase(sreg[0])) err(9); else ok(); return true;
+    case 0x4A: {
+        auto it = g_bloques.find(sreg[0]);
+        if (it == g_bloques.end()) { err(9); return true; }
+        u32 max = hueco_tras(it->first);
+        if (BX() > max) { err(8); setBX(max); return true; }
+        it->second = BX(); ok();
+        return true;
+    }
+    case 0x51: case 0x62: setBX(PSP >> 4); return true;
+    case 0x52: seg_load(0, 0x0060); setBX(0x10); return true;   // lista de listas: en es:[bx-2], el primer bloque de memoria
+    case 0x33: if (AL() == 0) setDX(DX() & 0xFF00); return true;   // Ctrl-Break: sin comprobar
+    }
+    return false;
+}
+#endif
+
 void int21() {
+#ifdef PCF_DOS16
+    if (int21_16()) return;
+#endif
     switch (AH()) {
     case 0x02: std::fputc((int)DL(), stderr); return;
     case 0x06: if (DL() != 0xFF) { std::fputc((int)DL(), stderr); return; } ZF = 1; setAL(0); return;
@@ -732,6 +822,7 @@ void int10() {
     case 0x1A: if (AL() == 0) { setAL(0x1A); setBX(0x0008); } return;   // VGA en color
     case 0x4F: setAX(0x014F); return;   // sin VESA
     case 0x02: case 0x03: case 0x01: case 0x06: case 0x09: case 0x0E: return;
+    case 0x08: setAX(0x0720); return;   // carácter y atributo bajo el cursor: un espacio gris
     }
     plog_once("i10_" + std::to_string(AX()), "BIOS: int 10h AX=%04xh sin emular (f_%x)", AX(), cur_fn);
 }
@@ -782,7 +873,13 @@ void int33() {
                if (!r.ey && r.miny == 0) r.ey = std::max(1, (r.maxy + 1 + display().screen.h / 2) / std::max(1, display().screen.h));
                return;
     case 0x0B: setCX(0); setDX(0); return;
-    case 0x0C: r.cb_mask = CX(); r.cb = {edx, sreg[0]}; plog("ratón: rutina del juego en %x:%x (eventos %x)", sreg[0], edx, CX()); return;
+    case 0x0C: r.cb_mask = CX();
+#ifdef PCF_DOS16
+               r.cb = {(sreg[0] << 4) + DX(), sreg[0]};
+#else
+               r.cb = {edx, sreg[0]};
+#endif
+               plog("ratón: rutina del juego en %x:%x (eventos %x)", sreg[0], edx, CX()); return;
     case 0x0F: case 0x1A: case 0x1D: return;
     case 0x21: setAX(0xFFFF); setBX(2); return;
     case 0x24: setBX(0x0626); setCX(0x0400); return;
@@ -856,6 +953,82 @@ void dos_int(u32 n) {
     if (g_irq_pend && g_if) irq_servir();
 }
 
+#ifdef PCF_DOS16
+// `int n` del código de 16 bits. Si el juego ha puesto su manejador en el vector, se le llama como la CPU (marco
+// flags/cs/ip, que su iret retira); si no, el servicio de DOS o de la BIOS. Las mitades altas de los registros de 32
+// bits no cuentan para DOS: se apartan y se reponen.
+void dos16_int(u32 n, u32 ret_lin) {
+    Vec v = vec16(n);
+    if (v.off) {
+        u32 fn = cur_fn;
+        push16(flags16()); push16(0); push16(ret_lin & 0xFFFF);
+        g_if = 0;
+        if (!icall_try(v.off)) fatal("int %02xh: manejador %04x:%04x sin traducir (línea para funciones16.txt: %x)", n, v.sel, v.off - (v.sel << 4), v.off);
+        cur_fn = fn;
+        return;
+    }
+    u32 *r[7] = {&eax, &ebx, &ecx, &edx, &esi, &edi, &ebp};
+    u32 alto[7];
+    for (int i = 0; i < 7; i++) { alto[i] = *r[i] & 0xFFFF0000u; *r[i] &= 0xFFFFu; }
+    dos_int(n);
+    for (int i = 0; i < 7; i++) *r[i] = alto[i] | (*r[i] & 0xFFFFu);
+}
+
+// Salto o llamada lejana a F000:n: el manejador original de la interrupción n, al que el del juego encadena
+// (pushf + call far, o jmp far). Hace el servicio y vuelve con iret.
+void dos16_bios(u32 n) {
+    static const char *tz = std::getenv("PCF7_TRACE_DOS");
+    if (tz) plog("encadenada la interrupción %02xh original (f_%x)", n, cur_fn);
+    if (n == 8 && vec16(0x1C).off) llamar_manejador(vec16(0x1C));   // la IRQ 0 de la BIOS llama a la int 1Ch
+    bool hw = (n >= 8 && n <= 0x0F) || (n >= 0x70 && n <= 0x77) || n == 0x1C || n == 0x23 || n == 0x24 || n == 0 || n > 0xFF;
+    if (!hw) {
+        u32 *r[7] = {&eax, &ebx, &ecx, &edx, &esi, &edi, &ebp};
+        u32 alto[7];
+        for (int i = 0; i < 7; i++) { alto[i] = *r[i] & 0xFFFF0000u; *r[i] &= 0xFFFFu; }
+        dos_int_core(n);
+        for (int i = 0; i < 7; i++) *r[i] = alto[i] | (*r[i] & 0xFFFFu);
+    }
+    u32 cf = CF, zf = ZF;
+    pop16(); pop16();
+    setflags16(pop16());
+    if (!hw) { CF = cf; ZF = zf; }
+}
+
+u32 g_tr16 = 0;
+u32 g_retj = 0;
+void tr16(u32 cs, u32 ip) {
+    plog("> %04x:%04x ax=%04x bx=%04x cx=%04x dx=%04x si=%04x di=%04x bp=%04x sp=%04x ds=%04x es=%04x ss=%04x [sp]=%04x %04x %04x %04x", cs, ip, eax & 0xFFFF, ebx & 0xFFFF,
+         ecx & 0xFFFF, edx & 0xFFFF, esi & 0xFFFF, edi & 0xFFFF, ebp & 0xFFFF, esp & 0xFFFF, sreg[3], sreg[0], sreg[2],
+         rd16(sbase[2] + (esp & 0xFFFF)), rd16(sbase[2] + ((esp + 2) & 0xFFFF)), rd16(sbase[2] + ((esp + 4) & 0xFFFF)), rd16(sbase[2] + ((esp + 6) & 0xFFFF)));
+}
+// int86()/intr() de Borland escriben en la pila «int n; retf» (CD n CB) y lo llaman con una llamada lejana
+u32 dos16_thunk(u32 lin) {
+    if (lin < PCF_DOS16_FIN || lin + 32 > 0x10FFF0) return 0;
+    // se interpreta: push bp / mov bp,[bp+d] / int n / pop ss:[x] / pop bp, hasta un retf, retf n, ret o iret
+    u32 p = lin;
+    bool hay_int = false;
+    for (int k = 0; k < 8; k++) {
+        u32 b = rd8(p);
+        if (b == 0x55) { push16(ebp); p++; }
+        else if (b == 0x5D) { S16(ebp, pop16()); p++; }
+        else if (b == 0x8B && rd8(p + 1) == 0x6E) { S16(ebp, rd16(sbase[2] + ((ebp + (u32)(i32)(i8)rd8(p + 2)) & 0xFFFF))); p += 3; }
+        else if (b == 0xCD) { dos16_int(rd8(p + 1), p + 2); hay_int = true; p += 2; }
+        else if (b == 0x36 && rd8(p + 1) == 0x8F && rd8(p + 2) == 0x06) { wr16(sbase[2] + rd16(p + 3), pop16()); p += 5; }
+        else if (hay_int && b == 0xCB) { pop16(); pop16(); return 1; }
+        else if (hay_int && b == 0xCA) { pop16(); pop16(); S16(esp, esp + rd16(p + 1)); return 1; }
+        else if (hay_int && b == 0xC3) { pop16(); return 1; }
+        else if (hay_int && b == 0xCF) { pop16(); pop16(); setflags16(pop16()); return 1; }
+        else break;
+    }
+    if (hay_int) fatal("código escrito por el programa en 0x%x: no se sabe seguir en 0x%x (%02x %02x %02x)", lin, p, rd8(p), rd8(p + 1), rd8(p + 2));
+    plog("código escrito por el programa en 0x%x: %02x %02x %02x %02x %02x %02x %02x %02x", lin, rd8(lin), rd8(lin + 1), rd8(lin + 2), rd8(lin + 3),
+         rd8(lin + 4), rd8(lin + 5), rd8(lin + 6), rd8(lin + 7));
+    return 0;
+}
+
+void js_unsup16(u32 lin) { fatal("instrucción de 16 bits sin traducir en 0x%x (f_%x)", lin, cur_fn); }
+#endif
+
 // Arranque: PSP, entorno y registros como los deja DOS/4GW, y salto al punto de entrada del LE
 int run_game_dos() {
     // Arranque de verdad (no la vuelta de otro programa del lanzador): el lanzador original borra antes el estado de la
@@ -881,7 +1054,19 @@ int run_game_dos() {
     std::memset(MEM + PSP, 0, 0x100);
     wr16(PSP, 0x20CD);
     wr16(PSP + 2, 0x9FFF);
+#ifdef PCF_DOS16
+    wr16(PSP + 2, 0xA000);
+    wr16(PSP + 0x2C, ENV >> 4);
+    for (u32 n = 0; n < 256; n++) { wr16(n * 4, n); wr16(n * 4 + 2, 0xF000); }   // vectores: la «BIOS» (dos16_bios)
+    g_bloques[PSP >> 4] = 0xA000 - (PSP >> 4);                                    // DOS da al programa toda la memoria
+    g_dta = PSP + 0x80;
+    // cadena de bloques de memoria (MCB): uno solo, el del programa, que es el último («Z»); hay quien la recorre
+    // para dar con su PSP (el bloque cuyo dueño es él mismo)
+    wr16(0x60E, (PSP >> 4) - 1);
+    wr8(PSP - 16, 0x5A); wr16(PSP - 15, PSP >> 4); wr16(PSP - 13, 0xA000 - (PSP >> 4));
+#else
     wr16(PSP + 0x2C, SEL_ENV);
+#endif
     wr32(PSP + 0x5C, 0x00100000);   // (DOS/4GW) tamaño del programa: Watcom lo redondea a páginas
     // argumentos del lanzador original («argumentos» de juego.json). FUTBOL4.EXE: «0», la unidad de la instalación y
     // la del CD (aquí la misma: la instalación completa); BASKET45.EXE: solo la unidad, «C:»
@@ -892,7 +1077,9 @@ int run_game_dos() {
     // entorno: VAR=valor\0 … \0, una palabra a 1 y la ruta del programa
     std::string prog = std::string("C:\\") + JUEGO_CARPETA + "\\" + JUEGO_PRINCIPAL;
     for (auto &c : prog) c = (char)std::toupper((unsigned char)c);
+#ifndef PCF_DOS16
     if (prog.size() > 4 && prog.compare(prog.size() - 4, 4, ".EXE") == 0) prog = prog.substr(0, prog.size() - 4) + ".DAT";
+#endif
     const char *vars[] = {"COMSPEC=C:\\COMMAND.COM", "PATH=C:\\DOS", "PROMPT=$P$G", "DOS4G=QUIET", "BLASTER=A220 I5 D1 T4", nullptr};
     u32 p = ENV;
     for (int i = 0; vars[i]; i++) p += gstrcpy(p, vars[i]) + 1;
@@ -907,7 +1094,15 @@ int run_game_dos() {
     eax = ebx = ecx = edx = esi = edi = ebp = 0;
     esp = PCF_DOS_PILA;
     plog("DOS: %s%s (entrada 0x%x, pila 0x%x)", prog.c_str(), args.c_str(), PCF_DOS_ENTRADA, esp);
+#ifdef PCF_DOS16
+    // modo real: ds = es = PSP, ss:sp y cs:ip los de la cabecera MZ
+    g_tr16 = std::getenv("PCF7_TRAZA16") != nullptr;
+    seg_load(0, PSP >> 4); seg_load(3, PSP >> 4); seg_load(2, PCF_DOS16_SS); seg_load(1, PCF_DOS16_CS);
+    icall(PCF_DOS_ENTRADA);
+    if (g_retj) fatal("salto indirecto a una dirección que no es una función ni una vuelta (f_%x); línea para funciones16.txt: %x", cur_fn, g_retj);
+#else
     guest_call(PCF_DOS_ENTRADA, {});
+#endif
     plog("DOS: el programa ha vuelto sin int 21h/4Ch");
     return 0;
 }
