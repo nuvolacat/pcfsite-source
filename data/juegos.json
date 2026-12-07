@@ -1018,6 +1018,55 @@
       ]
     },
     {
+      "id": "pcfrance",
+      "nombre": "PC France 5.0",
+      "temporada": "97/98",
+      "anio": 1998,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC France 5.0, el PC Fútbol de la liga francesa (temporada 97-98), en castellano: Primera y Segunda División, traducido desde el programa original. Liga Manager, Promanager, Desafío América-Europa, partidos en 3D, base de datos y seguimiento manual. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pcfrance",
+          "nombre": "PC France 5.0",
+          "jugar": "/jugar/pcfrance/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
+        "Base de datos y Seguimiento manual (programas del CD, también en el navegador)",
+        "Simulador 3D",
+        "Música y sonido",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe.",
+        "Venía en el mismo CD que el PC Premier 6.0."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC France 5.0, traducido y jugable en el navegador: menú, Liga Manager con pretemporada, oficina y partido 3D."
+        }
+      ]
+    },
+    {
       "id": "pcf5arg",
       "grupo": "internacional",
       "nombre": "PC Fútbol 5.0 Apertura 97",
@@ -1260,55 +1309,6 @@
         {
           "fecha": "2026-12-07",
           "texto": "PC Calcio 6.0, traducido y jugable en el navegador: menú, Liga Manager, oficina y partido 3D."
-        }
-      ]
-    },
-    {
-      "id": "pcfrance",
-      "nombre": "PC France 5.0",
-      "temporada": "97/98",
-      "anio": 1998,
-      "estado": "completado",
-      "estado_texto": "Completado",
-      "resumen": "PC France 5.0, el PC Fútbol de la liga francesa (temporada 97-98), en castellano: Primera y Segunda División, traducido desde el programa original. Liga Manager, Promanager, Desafío América-Europa, partidos en 3D, base de datos y seguimiento manual. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
-      "portada": "menu",
-      "versiones": [
-        {
-          "id": "pcfrance",
-          "nombre": "PC France 5.0",
-          "jugar": "/jugar/pcfrance/"
-        }
-      ],
-      "capturas": [
-        {
-          "id": "menu",
-          "texto": "Menú principal"
-        },
-        {
-          "id": "oficina",
-          "texto": "Menú manager"
-        },
-        {
-          "id": "partido-3d",
-          "texto": "Partido en el simulador 3D"
-        }
-      ],
-      "funciona": [
-        "Menú principal y los modos de liga: Liga Manager, Liga Promanager, Partido amistoso",
-        "Base de datos y Seguimiento manual (programas del CD, también en el navegador)",
-        "Simulador 3D",
-        "Música y sonido",
-        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
-        "En el navegador (WebAssembly), sin instalar nada"
-      ],
-      "notas": [
-        "InfoFútbol arranca, pero no puede conectar: el servicio de entonces ya no existe.",
-        "Venía en el mismo CD que el PC Premier 6.0."
-      ],
-      "hitos": [
-        {
-          "fecha": "2026-12-07",
-          "texto": "PC France 5.0, traducido y jugable en el navegador: menú, Liga Manager con pretemporada, oficina y partido 3D."
         }
       ]
     },
