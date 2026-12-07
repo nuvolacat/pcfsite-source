@@ -1,0 +1,92 @@
+{
+  "id": "pcarg5",
+  "nombre": "PC Argentina 5.0",
+  "carpeta": "APERTURA97",
+  "trabajo": "~/pcarg5-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x60db18",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02280000"
+    ]
+  ],
+  "programas": {
+    "dbasearg.exe": {},
+    "infosurf.exe": {}
+  },
+  "lanzador": {
+    "2": [
+      "infosurf",
+      "2"
+    ],
+    "3": [
+      "dbasearg",
+      "0"
+    ],
+    "4": [
+      "dbasearg",
+      "1"
+    ],
+    "5": [
+      "dbasearg",
+      "2"
+    ],
+    "6": [
+      "dbasearg",
+      "3"
+    ],
+    "7": [
+      "infosurf",
+      "1"
+    ],
+    "8": [
+      "infosurf",
+      "0"
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "apertura.BMP",
+      "BMP.PKF",
+      "CURSORES",
+      "Dat.pkf",
+      "DatSim.pkf",
+      "DBDat",
+      "disk.id",
+      "fondo.BMP",
+      "fondo2.bmp",
+      "img.pkf",
+      "infofut",
+      "infosurf",
+      "INFOSURF.ARG",
+      "MUSICAS.PKF",
+      "nri.dat",
+      "RC_DBASE.PKF",
+      "recursos.pkf",
+      "SFX",
+      "SONIDOS",
+      "texto.txt",
+      "WINFONTS"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX) ni las DLL del sistema"
+  },
+  "sha256": {
+    "MFC42.DLL": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+    "dbasearg.exe": "9089e3d7246df6719b1aa9332eb55333fc308a6d1f8123a663464dae1edd6960",
+    "infosurf.exe": "7223e54444de191caf5dbb5dd35700001b4b34177947a2e8a767b5af7e08eff7",
+    "manager.exe": "ac976396a1e7c67759953a8fa644d31dcd6f3d31e28471e0511fab5f4f8b1559"
+  }
+}

@@ -51,6 +51,10 @@ JUEGOS = {
     "pcrmbasket99": ("game/PCRMB99/PCBM.ICO", "R. Madrid Basket '99"),
     "pcrm2000": ("game/PCRM2000/PCRM2000.ICO", "Real Madrid 2000"),
     "pcatm2000": ("game/PCATMA/PCAT2000.ICO", "Atlético 2000"),
+    "pccalcio4": ("pccalcio6:game/CALCIO6/CALCIO6.ICO", "PC Calcio 4.0"),   # MS-DOS, sin icono: el del 6.0
+    "pccalcio5": ("game/CALCIO5/MANAGER.EXE", "PC Calcio 5.0"),
+    "pccalcio6": ("game/CALCIO6/CALCIO6.ICO", "PC Calcio 6.0"),
+    "pcarg5": ("game/APERTURA97/MANAGER.EXE", "PC Argentina 5.0"),
     "pcbarca99": ("game/PCBAR/PCB6.ICO", "PC Barça '99"),
     "pcbarca99cat": ("game/PCBAR/PCB6.ICO", "PC Barça '99 català"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }

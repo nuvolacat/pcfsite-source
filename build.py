@@ -129,7 +129,7 @@ def tarjeta(j):
 
 
 # los apartados de la portada («grupo» en data/juegos.json; sin él, España)
-GRUPOS = [("pcbasket", "PC Basket"), ("espana", "España"), ("seleccion", "Selección Española"), ("internacional", "Internacional"), ("clubes", "Clubes")]
+GRUPOS = [("pcbasket", "PC Basket"), ("espana", "PC Fútbol (Dinamic Multimedia)"), ("seleccion", "Selección Española"), ("internacional", "Internacional"), ("clubes", "Clubes")]
 
 
 def grupo(titulo, juegos):

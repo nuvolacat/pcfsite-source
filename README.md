@@ -83,6 +83,9 @@ guardadas) en nativo y en el navegador. Cada arreglo se anota en el Diario de la
 | `pcrmbasket99` | PC Real Madrid Basket '99 | 1998 | `MANAGER.EXE`, `DBASEWIN.EXE` e `INFOSURF.EXE` | hermano del PC Barça Basket '99, dedicado al Real Madrid de baloncesto |
 | `pcrm2000` | PC Real Madrid 2000 | 1999 | `MANAGER.EXE`, `DBASEWIN.EXE` e `HISTORIA.EXE` (Windows, MFC42) | de la familia del PC Fútbol 7; la Historia del club son páginas HTML que en la web pinta el navegador |
 | `pcatm2000` | PC Atlético de Madrid 2000 | 1999 | `MANAGER.EXE`, `DBASEWIN.EXE` e `HISTORIA.EXE` | hermano del PC Real Madrid 2000, dedicado al Atlético de Madrid |
+| `pccalcio4` | PC Calcio 4.0 | 1996 | `PCFUTBOL.DAT`, `PCMANAG.DAT`, `PROMANAG.DAT`, `HISTORIA.DAT` (MS-DOS, DOS/4GW) | el PC Fútbol 4.0 de la liga italiana, en castellano; como `pcf4` |
+| `pccalcio5`, `pccalcio6` | PC Calcio 5.0 y 6.0 | 1997, 1998 | `MANAGER.EXE` + `DBASEWIN.EXE` / `DBASECAL.EXE` e `INFOSURF.EXE` (Windows, MFC42) | los PC Fútbol 5.0 y 6.0 de la liga italiana; el 6.0 lee sus datos de `D:\CALCIO6` |
+| `pcarg5` | PC Argentina 5.0 | 1998 | `MANAGER.EXE`, `DBASEARG.EXE`, `INFOSURF.EXE` (Windows, MFC42) | el Apertura 97 en su revisión 1.6, la del CD del PC Calcio 6.0 |
 
 Las DLL de Microsoft del CD (MFC42, MSVCRT, MSVCP60, MSVCIRT) se traducen igual que las del juego, porque el juego las
 llama de verdad. La ficha técnica de cada uno (binarios, bases de carga, lanzador, parches, notas de instalación) está en

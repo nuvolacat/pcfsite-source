@@ -1,0 +1,66 @@
+{
+  "id": "pccalcio4",
+  "nombre": "PC Calcio 4.0",
+  "carpeta": "CALCIO4",
+  "trabajo": "~/pccalcio4-work",
+  "principal": "pcfutbol.exe",
+  "dos": true,
+  "dlls": [],
+  "programas": {
+    "pcmanag.exe": {},
+    "promanag.exe": {},
+    "historia.exe": {}
+  },
+  "lanzador": {
+    "0": [
+      "pcfutbol",
+      null
+    ],
+    "1": [
+      "pcfutbol",
+      null
+    ],
+    "2": [
+      "",
+      null
+    ],
+    "3": [
+      "pcmanag",
+      null
+    ],
+    "6": [
+      "historia",
+      null
+    ],
+    "7": [
+      "",
+      null
+    ],
+    "8": [
+      "promanag",
+      null
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "INSTALL.DAT"
+    ]
+  },
+  "sha256": {
+    "calcio4.exe": "22dd6ad8dfe2d8354b08d393aa5e31606084b31e6ba3f498eb732b49a9603ab8",
+    "historia.exe": "69c18daacd38a4707dc6041a195323c74898490541284b5261638f61df761361",
+    "pcfutbol.exe": "ac5b787d36ef8b62a9e01aff88c5ee1f4c2fd85e909ca9793e66b63e470d4ae7",
+    "pcmanag.exe": "224458eb484e5a36498e7fd2c9d841aca40d5f6e3e2992d50a6c2a2af5a19816",
+    "promanag.exe": "9025118fc8316c3cbd08a8c1d76c1fa983f271f990471dde294c09f06d321b95"
+  },
+  "parches": {
+    "pcfutbol.exe": [
+      [
+        "0x419ff0",
+        "b801000000c3",
+        "protección anticopia (escudo de la página del manual): siempre correcta, como en PC Fútbol 4.0"
+      ]
+    ]
+  }
+}
