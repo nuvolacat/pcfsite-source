@@ -54,16 +54,57 @@ JUEGOS = {
     # cambia en ese disco es del editor, de las opciones del menú (MainOpt.dat) y de Windows
     "pcf2001": {"jsdos": {"pcf2001": "PCF2001"}, "carpeta": "PCF2001", "solo": ("save", "tactics")},
     "pcf2000": {"jsdos": {"pcf2000": "PCF2000"}, "carpeta": "PCF2000", "solo": ("save", "saveext", "tactics")},
+    # 07-dic-2026: los otros 18 juegos que han pasado de juegos.pcfsite.com a Source (abelo, foro: «ayer jugué al
+    # PC Calcio 5.0, ¿dónde están mis partidas?»). (clave en juegos, disco donde guarda, carpeta en ese disco): el disco
+    # es el D: (hdb) salvo los que en games.js llevan saveDisk "hda" (C:); la carpeta de Source sale de su juego.json.
+    "pcbasket65": {"v86": ("pcbasket65", "win98_pcb65_data.bin", "PCB65"), "jsdos": {}, "carpeta": "PCB6"},
+    "pcbasket45": {"v86": ("pcbasket", "pcbasket45_boot.bin", "BASKET45"), "jsdos": {}, "carpeta": "BASKET4"},
+    "pccalcio6": {"v86": ("pccalcio6es", "win98_pccalcio6es_data.bin", "CALCIO6"), "jsdos": {}, "carpeta": "CALCIO6"},
+    "pcpremier6": {"v86": ("pcpremier", "win98_pcpremier_data.bin", "PREMIER6"), "jsdos": {}, "carpeta": "PREMIER6"},
+    "pccalcio5": {"v86": ("pccalcio5es", "win98_pccalcio5es_data.bin", "CALCIO5"), "jsdos": {}, "carpeta": "CALCIO5"},
+    "pccalcio4": {"v86": ("pccalcio4es", "calcio4es_boot.bin", "CALCIO4"), "jsdos": {}, "carpeta": "CALCIO4"},
+    "pcpremier5": {"v86": ("pcpremier5", "win98_pcpremier5_data.bin", "PCP5"), "jsdos": {}, "carpeta": "PCPREMIER"},
+    "pcsel98": {"v86": ("wc98", "win98_wc98_data.bin", "PCFSEL98"), "jsdos": {}, "carpeta": "PCSEL98"},
+    "pcriver": {"v86": ("pcriver", "win98_pcriver_data.bin", "PCRV2000"), "jsdos": {}, "carpeta": "PCRIVER"},
+    "pcbarca99": {"v86": ("pcbarca99", "win98_pcbarca99_data.bin", "PCB99"), "jsdos": {}, "carpeta": "PCBAR"},
+    "pcfrance": {"v86": ("pcfrance", "win98_pcfrance.bin", "PCFR5"), "jsdos": {}, "carpeta": "PCFRANCE"},
+    "pcbarcabasket99": {"v86": ("pcbarcabasket99", "win98_pcbarcabasket99.bin", "PCBB99"), "jsdos": {}, "carpeta": "PCBB99"},
+    "pcsel96": {"v86": ("euro96", "euro96_boot.bin", "EURO96"), "jsdos": {}, "carpeta": "PCSEL96"},
+    "pcatm2000": {"v86": ("atm2000", "win98_atm2000_data.bin", "PCATMA"), "jsdos": {}, "carpeta": "PCATMA"},
+    "pcrmbasket99": {"v86": ("pcrmbasket99", "win98_pcrmbasket99.bin", "PCRMB99"), "jsdos": {}, "carpeta": "PCRMB99"},
+    "pcrm": {"v86": ("pcrm", "win98_pcrm_data.bin", "PCRM99"), "jsdos": {}, "carpeta": "PCRM99"},
+    # motor de PC Fútbol 2000, en js-dos sobre un Windows 98 genérico (C:) y el juego en D: («sd/…_data»; las partidas
+    # de los primeros días lo nombran sin «sd/»)
+    "pcsel2000": {"jsdos": {"sd/pcsel2000_data": "PCSEL2000", "pcsel2000_data": "PCSEL2000"}, "carpeta": "PCSE2000"},
+    "pcrm2000": {"jsdos": {"sd/pcrm2000_data": "PCRM2000", "pcrm2000_data": "PCRM2000"}, "carpeta": "PCRM2000"},
 }
 # tamaño de las imágenes enteras (las troceadas lo dicen en su sockdrive.metaj)
-TAM_BIN = {"win98_pcf6arg_data.bin": 429496320, "win98_pcf5arg.bin": 523837440, "pcf4_disq.bin": 523837440}
+TAM_BIN = {"win98_pcf6arg_data.bin": 429496320, "win98_pcf5arg.bin": 523837440, "pcf4_disq.bin": 523837440,
+           "win98_pcb65_data.bin": 536870912, "pcbasket45_boot.bin": 523837440, "win98_pccalcio6es_data.bin": 429496320,
+           "win98_pcpremier_data.bin": 322122240, "win98_pccalcio5es_data.bin": 214748160,
+           "calcio4es_boot.bin": 523837440, "win98_pcpremier5_data.bin": 322122240, "win98_wc98_data.bin": 268435456,
+           "win98_pcriver_data.bin": 429496320, "win98_pcbarca99_data.bin": 429496320, "win98_pcfrance.bin": 523837440,
+           "win98_pcbarcabasket99.bin": 523837440, "euro96_boot.bin": 523837440, "win98_atm2000_data.bin": 536870912,
+           "win98_pcrmbasket99.bin": 523837440, "win98_pcrm_data.bin": 322122240}
 # la clave de juegos.pcfsite.com → el juego de Source donde se carga (para decir a dónde llevarla si no es aquí)
 DESTINO = {"pcf7": "pcf7plus", "pcf5": "pcf5oro", "pcf6": "pcf6oro", "pcf6arg": "pcf6arg", "pcf5arg": "pcf5arg",
-           "pcf4": "pcf4", "pcf2000": "pcf2000", "pcf2001": "pcf2001"}
+           "pcf4": "pcf4", "pcf2000": "pcf2000", "pcf2001": "pcf2001",
+           "pcbasket65": "pcbasket65", "pcbasket": "pcbasket45", "pccalcio6es": "pccalcio6", "pcpremier": "pcpremier6",
+           "pccalcio5es": "pccalcio5", "pccalcio4es": "pccalcio4", "pcpremier5": "pcpremier5", "wc98": "pcsel98",
+           "pcriver": "pcriver", "pcbarca99": "pcbarca99", "pcfrance": "pcfrance", "pcbarcabasket99": "pcbarcabasket99",
+           "euro96": "pcsel96", "atm2000": "pcatm2000", "pcrmbasket99": "pcrmbasket99", "pcrm": "pcrm",
+           "pcsel2000": "pcsel2000", "pcrm2000": "pcrm2000"}
 NOMBRES = {"pcf7plus": "PC Fútbol 7 Plus", "pcf5oro": "PC Fútbol 5.0 Edición de Oro",
            "pcf6oro": "PC Fútbol 6.0 Edición de Oro", "pcf6arg": "PC Fútbol 6.0 Apertura 98",
            "pcf5arg": "PC Fútbol 5.0 Apertura 97", "pcf4": "PC Fútbol 4.0", "pcf2000": "PC Fútbol 2000",
-           "pcf2001": "PC Fútbol 2001"}
+           "pcf2001": "PC Fútbol 2001", "pcbasket65": "PC Basket 6.5", "pcbasket45": "PC Basket 4.5",
+           "pccalcio6": "PC Calcio 6.0", "pcpremier6": "PC Premier 6.0", "pccalcio5": "PC Calcio 5.0",
+           "pccalcio4": "PC Calcio 4.0", "pcpremier5": "PC Premier 5.0",
+           "pcsel98": "PC Fútbol Selección Española Mundial 98", "pcriver": "PC River", "pcbarca99": "PC Barça '99",
+           "pcfrance": "PC France", "pcbarcabasket99": "PC Barça Basket '99",
+           "pcsel96": "PC Selección Española de Fútbol Eurocopa 96", "pcatm2000": "PC Atlético de Madrid 2000",
+           "pcrmbasket99": "PC Real Madrid Basket '99", "pcrm": "PC Real Madrid",
+           "pcsel2000": "PC Fútbol Selección Española Europa 2000", "pcrm2000": "PC Real Madrid 2000"}
 
 
 class Error(Exception):

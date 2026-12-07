@@ -17,6 +17,10 @@ ORIGEN = "https://juegos.pcfsite.com"
 TOKENS = "/opt/smbportal/instance/disk_tokens.json"
 TROZO = 1 << 20
 # disco → (tamaño en bytes, SHA-256 de esos bytes): los de juegos.pcfsite.com (online-pcfutbol/juegos/site/games.js)
+# (07-dic-2026) Los discos de los otros 18 juegos que pasaron a Source (PC Calcio, Premier, Basket, clubes, Selección…)
+# YA NO ESTÁN EN R2: se borraron al retirarlos de juegos.pcfsite.com. Se subieron a mano a DISCOS desde la NAS
+# (/Volumes/Apps/pcfutbol-build/<disco>.img troceados, y los sockdrive sd/pcsel2000_data y sd/pcrm2000_data desde
+# Mac-nuvola-backup/home/pcf2000-jsdos/drive_*data) y por eso NO van en esta lista: aquí no se podrían volver a bajar.
 DISCOS_V86 = {
     "pcf7_data": (1073741824, "6c797ff000063cd6652669d55b6fe16e7a30435deb7c64f7fd42ec63cf906742"),
     "pcf5_data": (536870912, "cacc548eb1b4cd80e32722c6a4f627b330438f82c08b639b6f753f566e1cb4a7"),
