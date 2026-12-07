@@ -39,7 +39,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, imagen=None, v="", app=None):
     with open(ruta_og, "rb") as f:   # las redes guardan cada imagen por su URL
         og += "?v=" + hashlib.sha256(f.read()).hexdigest()[:10]
     css = "".join(f'<link rel="stylesheet" href="/pcf/{n}?v={v}">' for n in ("fonts.css", "ds.css", "comun.css", "source.css"))
-    toque = "/pcf/img/apple-touch-icon.png"
+    toque = "/pcf/img/apple-touch-icon.png?v=20261207"
     if app and os.path.exists(os.path.join(SITE, "pcf", "pwa", f"{app[0]}-180.png")):
         toque = f"/pcf/pwa/{app[0]}-180.png?v={v}"
     inicio = f'<link rel="apple-touch-icon" href="{toque}">'
@@ -69,8 +69,8 @@ def pagina(ruta, titulo, descripcion, cuerpo, imagen=None, v="", app=None):
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5980a6">
-<link rel="icon" href="/pcf/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/pcf/img/favicon.svg?v=20261207" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=20261207" sizes="48x48">
 {inicio}
 {css}
 <script src="/pcf/tema.js?v={v}"></script>
