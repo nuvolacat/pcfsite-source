@@ -92,7 +92,14 @@ def pagina(ruta, titulo, descripcion, cuerpo, imagen=None, v="", app=None):
 
 
 def captura(juego, cid):
-    return f"/pcf/img/capturas/{juego}/{cid}.jpg"
+    # con la huella del fichero: las imágenes se guardan 30 días (navegador y Cloudflare) y, si una captura cambia,
+    # con la misma dirección se seguiría viendo la antigua
+    ruta = f"/pcf/img/capturas/{juego}/{cid}.jpg"
+    try:
+        with open(os.path.join(SITE, ruta.lstrip("/")), "rb") as f:
+            return ruta + "?v=" + hashlib.sha256(f.read()).hexdigest()[:10]
+    except OSError:
+        return ruta
 
 
 # estado del juego → etiqueta (los «proximamente» salen atenuados)
