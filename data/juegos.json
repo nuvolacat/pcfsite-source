@@ -1,11 +1,11 @@
 {
   "cifras": [
     {
-      "valor": "28",
+      "valor": "32",
       "texto": "juegos traducidos"
     },
     {
-      "valor": "38",
+      "valor": "42",
       "texto": "versiones jugables en el navegador"
     },
     {
@@ -1129,6 +1129,68 @@
       ]
     },
     {
+      "id": "pcf4arg",
+      "grupo": "internacional",
+      "nombre": "PC Fútbol 4.0 Apertura 96",
+      "temporada": "Apertura 96",
+      "anio": 1996,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Fútbol 4.0 Apertura 96, la edición argentina de PC Fútbol 4.0, con los equipos de Primera A del Torneo Apertura 96, traducida desde el programa original de MS-DOS: Torneo Manager, Torneo Pro-Manager, partidos y base de datos. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pcf4arg",
+          "nombre": "PC Fútbol 4.0 Apertura 96",
+          "jugar": "/jugar/pcf4arg/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "equipo",
+          "texto": "Torneo Manager: elección del equipo"
+        },
+        {
+          "id": "oficina",
+          "texto": "Oficina del Torneo Manager, con Racing"
+        },
+        {
+          "id": "previa",
+          "texto": "Antes del partido"
+        },
+        {
+          "id": "alineaciones",
+          "texto": "Racing - Rosario Central: las alineaciones"
+        },
+        {
+          "id": "partido",
+          "texto": "Partido"
+        }
+      ],
+      "funciona": [
+        "Menú principal, Torneo Manager y Torneo Pro-Manager, con los clubes de Primera A",
+        "Partidos con el motor original (VGA, 320×200 con scroll)",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "El partido se juega con el teclado: en la pantalla previa, «Cambiar control» (de fábrica viene el joystick).",
+        "InfoFútbol y los apartados que no venían en el CD vuelven al menú.",
+        "Sin la pregunta del escudo del manual al arrancar, como en el PC Fútbol 4.0.",
+        "Recién traducido: se ha probado el menú, el Torneo Manager y un partido, no un torneo entero."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Fútbol 4.0 Apertura 96 (Argentina), traducido y jugable en el navegador."
+        }
+      ]
+    },
+    {
       "id": "pcf5arg",
       "grupo": "internacional",
       "nombre": "PC Fútbol 5.0 Apertura 97",
@@ -1233,6 +1295,184 @@
       "notas": [
         "Comparte casi todo el programa con PC Fútbol 6.0: lo que se arregla en uno llega al otro.",
         "El CD argentino no trae InfoSurf ni los vídeos de la edición española."
+      ]
+    },
+    {
+      "id": "pccalcio4it",
+      "grupo": "internacional",
+      "nombre": "PC Calcio 4.0 (Italia)",
+      "temporada": "95/96",
+      "anio": 1996,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Calcio 4.0 (Scudetto 95-96), la edición italiana original, en italiano: Serie A y Serie B, traducida desde el programa original de MS-DOS. Campionato Manager, Campionato Manager-Pro, partidos, banco de datos e historia. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pccalcio4it",
+          "nombre": "PC Calcio 4.0 (Italia)",
+          "jugar": "/jugar/pccalcio4it/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "equipo",
+          "texto": "Campionato Manager: elección del equipo"
+        },
+        {
+          "id": "oficina",
+          "texto": "Oficina del Campionato Manager, con la Juventus"
+        },
+        {
+          "id": "previa",
+          "texto": "Antes del partido"
+        },
+        {
+          "id": "alineaciones",
+          "texto": "Juventus - Cremonese: las alineaciones"
+        },
+        {
+          "id": "partido",
+          "texto": "Partido"
+        }
+      ],
+      "funciona": [
+        "Menú principal, Campionato Manager y Campionato Manager-Pro",
+        "Partidos con el motor original (VGA, 320×200 con scroll)",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Está en italiano, como el original.",
+        "El partido se juega con el teclado: en la pantalla previa, «Cambia il controllo» (de fábrica viene el joystick).",
+        "Sin la pregunta del escudo del manual al arrancar, como en el PC Fútbol 4.0.",
+        "Recién traducido: se ha probado el menú, el Campionato Manager y un partido, no una temporada entera."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 4.0, la edición italiana original, traducido y jugable en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "pccalcio5it",
+      "grupo": "internacional",
+      "nombre": "PC Calcio 5.0 (Italia)",
+      "temporada": "96/97",
+      "anio": 1997,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Calcio 5.0 (stagione 96-97), la edición italiana original, en italiano, traducida desde el programa original de Windows: Campionato Manager, Campionato Manager-Pro, partidos en 3D y banco de datos. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pccalcio5it",
+          "nombre": "PC Calcio 5.0 (Italia)",
+          "jugar": "/jugar/pccalcio5it/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "equipo",
+          "texto": "Campionato Manager: nombre y equipo"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager, con el Atalanta"
+        },
+        {
+          "id": "estadio",
+          "texto": "El estadio"
+        },
+        {
+          "id": "alineaciones",
+          "texto": "Spal - Atalanta: las alineaciones"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y Campionato Manager: pretemporada, competiciones, sorteo de la Coppa Italia, oficina y partido",
+        "Simulador 3D (pintado por software, como el original)",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Está en italiano, como el original.",
+        "Recién traducido: se ha probado el menú, el Campionato Manager y un partido en 3D, no una temporada entera."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 5.0, la edición italiana original, traducido y jugable en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "pccalcio6it",
+      "grupo": "internacional",
+      "nombre": "PC Calcio 6.0 (Italia)",
+      "temporada": "97/98",
+      "anio": 1998,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "PC Calcio 6.0 (stagione 97-98), la edición italiana original, en italiano, traducida desde el programa original de Windows: Campionato Manager, Campionato Manager-Pro, partidos en 3D y banco de datos. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "pccalcio6it",
+          "nombre": "PC Calcio 6.0 (Italia)",
+          "jugar": "/jugar/pccalcio6it/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "competiciones",
+          "texto": "Comienzo del campeonato"
+        },
+        {
+          "id": "oficina",
+          "texto": "Menú manager, con el Atalanta"
+        },
+        {
+          "id": "alineaciones",
+          "texto": "Atalanta - Bologna: las alineaciones"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        }
+      ],
+      "funciona": [
+        "Menú principal y Campionato Manager: Supercoppa, comienzo del campeonato, oficina y partido",
+        "Simulador 3D (pintado por software, como el original)",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Está en italiano, como el original.",
+        "Recién traducido: se ha probado el menú, el Campionato Manager y un partido en 3D, no una temporada entera."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-07",
+          "texto": "PC Calcio 6.0, la edición italiana original, traducido y jugable en el navegador."
+        }
       ]
     },
     {

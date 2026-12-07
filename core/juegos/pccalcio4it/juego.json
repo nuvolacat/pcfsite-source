@@ -1,0 +1,64 @@
+{
+  "id": "pccalcio4it",
+  "nombre": "PC Calcio 4.0 (Italia)",
+  "carpeta": "CALCIO4",
+  "trabajo": "~/calcio4it-work",
+  "principal": "pcfutbol.exe",
+  "dos": true,
+  "dlls": [],
+  "programas": {
+    "pcmanag.exe": {},
+    "promanag.exe": {},
+    "historia.exe": {}
+  },
+  "lanzador": {
+    "0": [
+      "pcfutbol",
+      null
+    ],
+    "1": [
+      "pcfutbol",
+      null
+    ],
+    "2": [
+      "",
+      null
+    ],
+    "3": [
+      "pcmanag",
+      null
+    ],
+    "6": [
+      "historia",
+      null
+    ],
+    "7": [
+      "",
+      null
+    ],
+    "8": [
+      "promanag",
+      null
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "INSTALL.DAT"
+    ]
+  },
+  "estado_notas": "2026-12-07: edición italiana de PC Calcio 4.0 (CD de Italia, en italiano). MS-DOS con DOS4GW, como PC Fútbol 4.0.",
+  "parches": {
+    "pcfutbol.exe": [
+      [
+        "0x419e84",
+        "b801000000c3",
+        "protección anticopia (stemma de la página del manual): siempre correcta, como en PC Fútbol 4.0"
+      ]
+    ]
+  },
+  "lanzador_borra": [
+    "COMFILE.DAT",
+    "ACTLIG.DAT"
+  ]
+}

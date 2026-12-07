@@ -1,0 +1,60 @@
+{
+  "id": "pcf4arg",
+  "nombre": "PC Fútbol 4.0 Apertura 96",
+  "carpeta": "FUTBOL4A",
+  "trabajo": "~/ap96-work",
+  "principal": "futbol4a.exe",
+  "dos": true,
+  "dlls": [],
+  "programas": {
+    "pcmanag.exe": {},
+    "promanag.exe": {}
+  },
+  "lanzador": {
+    "0": [
+      "futbol4a",
+      null
+    ],
+    "1": [
+      "futbol4a",
+      null
+    ],
+    "2": [
+      "",
+      null
+    ],
+    "3": [
+      "pcmanag",
+      null
+    ],
+    "7": [
+      "",
+      null
+    ],
+    "8": [
+      "promanag",
+      null
+    ]
+  },
+  "lanzador_borra": [
+    "COMFILE.DAT",
+    "ACTLIG.DAT"
+  ],
+  "lanzador_notas": "El lanzador de 16 bits es la cabecera MZ del propio FUTBOL4A.EXE (hace lo mismo que FUTBOL4.EXE: estado de COMFILE.DAT en 0x50) y el menú principal con la base de datos es su parte LE, que arranca con DOS4GW. Del CD vienen FUTBOL4A.EXE, PCMANAG.DAT y PROMANAG.DAT; MANAGER.DAT, HOBBYL.EXE, ACTUALIZ.EXE, HISTORIA.DAT e INFOFUT.EXE no vienen: vuelven al menú.",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF"
+    ]
+  },
+  "estado_notas": "2026-12-07: CD argentino «PC Fútbol 4.0 Apertura 96» (C:\\FUTBOL4A; el CD trae la instalación sin comprimir en FILES\\). MS-DOS con DOS4GW.",
+  "parches": {
+    "futbol4a.exe": [
+      [
+        "0x4111a0",
+        "b801000000c3",
+        "protección anticopia (escudo de la página del manual): siempre correcta, como en PC Fútbol 4.0"
+      ]
+    ]
+  }
+}

@@ -122,6 +122,9 @@ color y desplaza los pasos siguientes), `ifpx x y RRGGBB` (el paso siguiente sol
 | `pcrm2000` | PC Real Madrid 2000 (Windows) | Familia PCF7. `pila` alta (la imagen llega a 0x11f5000), `d3d_rgb_primero` (se queda con el último dispositivo Direct3D de la lista), `unresolved.txt` con el rasterizador del simulador y `web.paginas` (la Historia: HTML de `historia.pkf`, `tools/web_paginas.py`) |
 | `pcatm2000` | PC Atlético de Madrid 2000 (Windows) | Como `pcrm2000` |
 | `pcriver` | PC River (Windows) | Familia PCF6. Guiones de instalación cifrados (`INST_1xx.NFC`: registros con longitud y XOR 0xA5). La Historia está en `HISTORIA\\*.htm` en el disco (`web.paginas` con una carpeta en vez de un PKF) |
+| `pcf4arg` | PC Fútbol 4.0 Apertura 96 (MS-DOS) | Como `pcf4`. El lanzador de 16 bits es la cabecera MZ de `FUTBOL4A.EXE` y el menú su parte LE; parche de la pregunta del manual en 0x4111a0 |
+| `pccalcio4it` | PC Calcio 4.0, edición italiana (MS-DOS) | Como `pccalcio4`. `PCMANAG.DAT` es un LX (páginas seguidas, mapa de 8 bytes), que `tools/le2pe.py` también convierte; parche de la pregunta del manual en 0x419e84 |
+| `pccalcio5it`, `pccalcio6it` | PC Calcio 5.0 y 6.0, ediciones italianas (Windows) | Como `pccalcio5` y `pccalcio6` |
 | `pccalcio4` | PC Calcio 4.0 (MS-DOS) | Como `pcf4` (mismos cuatro programas LE); parche de la pregunta del manual en 0x419ff0 |
 | `pccalcio5`, `pcarg5` | PC Calcio 5.0 y PC Argentina 5.0 (Windows) | Familia PCF5; `unresolved.txt` del pintado en ensamblador (escaneo «lea eax,[entrada]; stosd») |
 | `pccalcio6` | PC Calcio 6.0 (Windows) | Familia PCF6; el CD es el del PC Argentina 5.0 con el juego en `D:\CALCIO6` (`web.cd`: solo esa carpeta) |

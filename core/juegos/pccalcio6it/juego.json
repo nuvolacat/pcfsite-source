@@ -1,0 +1,99 @@
+{
+  "id": "pccalcio6it",
+  "nombre": "PC Calcio 6.0 (Italia)",
+  "carpeta": "CALCIO6",
+  "trabajo": "~/calcio6it-work",
+  "principal": "managcal.exe",
+  "salida_menu": "0x66f788",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02280000"
+    ]
+  ],
+  "programas": {
+    "dbasecal.exe": {},
+    "infosurf.exe": {}
+  },
+  "lanzador": {
+    "2": [
+      "infosurf",
+      "2"
+    ],
+    "3": [
+      "dbasecal",
+      "0"
+    ],
+    "4": [
+      "dbasecal",
+      "1"
+    ],
+    "5": [
+      "dbasecal",
+      "2"
+    ],
+    "6": [
+      "dbasecal",
+      "3"
+    ],
+    "7": [
+      "infosurf",
+      "1"
+    ],
+    "8": [
+      "infosurf",
+      "0"
+    ],
+    "11": [
+      "infosurf",
+      "4"
+    ],
+    "12": [
+      "infosurf",
+      "5"
+    ],
+    "13": [
+      "dbasecal",
+      "4"
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "Aviso036.036",
+      "CURSORES",
+      "dat.pkf",
+      "Dbdat",
+      "disk.id",
+      "img.pkf",
+      "INFOFUT",
+      "infosurf",
+      "MUSICAS.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.pkf",
+      "SFX",
+      "Simuldat.pkf",
+      "SONIDOS",
+      "Texto.txt",
+      "WINFONTS"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX) ni las DLL del sistema"
+  },
+  "sha256": {
+    "MFC42.DLL": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+    "dbasecal.exe": "b6f880029fbbca5661620020cb7a6e54595d6650bff28b3ec3e139ef1fa681ab",
+    "infosurf.exe": "2edcad7c41a156f61d427c62062893dcc72eaa0830b6a7ba6ed0f6b8872b9f9c",
+    "managcal.exe": "141dcad6256872d0f02b5c3ae56ec364c9df3a7f54afeb2e23ab053784098a09"
+  }
+}

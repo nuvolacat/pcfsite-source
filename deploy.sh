@@ -36,7 +36,9 @@ JUEGOS_WEB=("pcf7|build/web|PC Fútbol 7" "pcf7plus|build/web-pcf7plus|PC Fútbo
             "pcrm2000|build/web-pcrm2000|PC Real Madrid 2000|manager" "pcatm2000|build/web-pcatm2000|PC Atlético de Madrid 2000|manager"
             "pccalcio4|build/web-pccalcio4|PC Calcio 4.0|pcfutbol" "pccalcio5|build/web-pccalcio5|PC Calcio 5.0|manager"
             "pccalcio6|build/web-pccalcio6|PC Calcio 6.0|manager" "pcarg5|build/web-pcarg5|PC Argentina 5.0|manager"
-            "pcpremier5|build/web-pcpremier5|PC Premier 5.0|manager" "pcpremier6|build/web-pcpremier6|PC Premier 6.0|managpre" "pcfrance|build/web-pcfrance|PC France 5.0|manager" "pcriver|build/web-pcriver|PC River|managriver")
+            "pcpremier5|build/web-pcpremier5|PC Premier 5.0|manager" "pcpremier6|build/web-pcpremier6|PC Premier 6.0|managpre" "pcfrance|build/web-pcfrance|PC France 5.0|manager" "pcriver|build/web-pcriver|PC River|managriver"
+            "pcf4arg|build/web-pcf4arg|PC Fútbol 4.0 Apertura 96|futbol4a" "pccalcio4it|build/web-pccalcio4it|PC Calcio 4.0 (Italia)|pcfutbol"
+            "pccalcio5it|build/web-pccalcio5it|PC Calcio 5.0 (Italia)|manager" "pccalcio6it|build/web-pccalcio6it|PC Calcio 6.0 (Italia)|managcal")
 # --jugar=<id>[,<id>…]: solo esos juegos (los demás se quedan como estén en el servidor)
 SOLO=""
 for a in "$@"; do case "$a" in --nginx) NG=1 ;; --jugar) JUGAR=1 ;; --jugar=*) JUGAR=1; SOLO=",${a#--jugar=}," ;; *) echo "opción desconocida: $a"; exit 1 ;; esac; done

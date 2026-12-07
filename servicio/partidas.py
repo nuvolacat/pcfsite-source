@@ -60,7 +60,7 @@ PUERTO = int(os.environ.get("PARTIDAS_PUERTO", "8870"))
 FORO = ("127.0.0.1", int(os.environ.get("PARTIDAS_FORO_PUERTO", "8850")))
 ORIGEN = "https://source.pcfsite.com"
 AUD = "source"   # audiencia de los tokens del Admin
-JUEGOS = {"pcf7", "pcf7plus", "pcf6", "pcf6oro", "pcf5", "pcf5oro", "pcf5arg", "pcf6arg", "pcf4", "pcf2000", "pcf2001", "pcf2001act", "pcbasket45", "pcbasket6", "pcbasket65", "pcsel96", "pcsel98", "pcsel98act", "pcsel2000", "pcbarca99", "pcbarca99cat", "pcbarca", "pcbarcacat", "pcbarcabasket99", "pcbarcabasket99cat", "pcrm", "pcrmbasket99", "pcrm2000", "pcatm2000", "pccalcio4", "pccalcio5", "pccalcio6", "pcarg5", "pcpremier5", "pcpremier6", "pcfrance", "pcriver"}   # los ids de juegos/<id> de core/ que están en el navegador (JUEGOS_WEB de deploy.sh)
+JUEGOS = {"pcf7", "pcf7plus", "pcf6", "pcf6oro", "pcf5", "pcf5oro", "pcf5arg", "pcf6arg", "pcf4", "pcf2000", "pcf2001", "pcf2001act", "pcbasket45", "pcbasket6", "pcbasket65", "pcsel96", "pcsel98", "pcsel98act", "pcsel2000", "pcbarca99", "pcbarca99cat", "pcbarca", "pcbarcacat", "pcbarcabasket99", "pcbarcabasket99cat", "pcrm", "pcrmbasket99", "pcrm2000", "pcatm2000", "pccalcio4", "pccalcio5", "pccalcio6", "pcarg5", "pcpremier5", "pcpremier6", "pcfrance", "pcriver", "pcf4arg", "pccalcio4it", "pccalcio5it", "pccalcio6it"}   # los ids de juegos/<id> de core/ que están en el navegador (JUEGOS_WEB de deploy.sh)
 NOMBRES = {"pcf4": "PC Fútbol 4.0", "pcf5": "PC Fútbol 5.0", "pcf5oro": "PC Fútbol 5.0 Edición de Oro",
            "pcf5arg": "PC Fútbol 5.0 Apertura 97", "pcf6arg": "PC Fútbol 6.0 Apertura 98", "pcf6": "PC Fútbol 6.0",
            "pcf6oro": "PC Fútbol 6.0 Edición de Oro", "pcf7": "PC Fútbol 7", "pcf7plus": "PC Fútbol 7 Plus",
@@ -74,9 +74,9 @@ NOMBRES = {"pcf4": "PC Fútbol 4.0", "pcf5": "PC Fútbol 5.0", "pcf5oro": "PC F�
            "pcrm": "PC Real Madrid '99", "pcrmbasket99": "PC Real Madrid Basket '99",
            "pcrm2000": "PC Real Madrid 2000", "pcatm2000": "PC Atlético de Madrid 2000",
            "pccalcio4": "PC Calcio 4.0", "pccalcio5": "PC Calcio 5.0", "pccalcio6": "PC Calcio 6.0", "pcarg5": "PC Argentina 5.0",
-           "pcpremier5": "PC Premier 5.0", "pcpremier6": "PC Premier 6.0", "pcfrance": "PC France 5.0", "pcriver": "PC River",
+           "pcpremier5": "PC Premier 5.0", "pcpremier6": "PC Premier 6.0", "pcfrance": "PC France 5.0", "pcriver": "PC River", "pcf4arg": "PC Fútbol 4.0 Apertura 96", "pccalcio4it": "PC Calcio 4.0 (Italia)", "pccalcio5it": "PC Calcio 5.0 (Italia)", "pccalcio6it": "PC Calcio 6.0 (Italia)",
            "pcbarca99": "PC Barça '99", "pcbarca99cat": "PC Barça '99 · Català"}
-FICHAS = ["pcf4", "pcf5", "pcf6", "pcf7", "pcf2000", "pcf2001", "pcf5arg", "pcf6arg", "pcbasket45", "pcbasket6", "pcsel96", "pcsel98", "pcsel2000", "pcbarca", "pcbarca99", "pcbarcabasket99", "pcrm", "pcrmbasket99", "pcrm2000", "pcatm2000", "pccalcio4", "pccalcio5", "pccalcio6", "pcarg5", "pcpremier5", "pcpremier6", "pcfrance", "pcriver"]   # las tarjetas de la portada (data/juegos.json); las ediciones van dentro
+FICHAS = ["pcf4", "pcf5", "pcf6", "pcf7", "pcf2000", "pcf2001", "pcf5arg", "pcf6arg", "pcbasket45", "pcbasket6", "pcsel96", "pcsel98", "pcsel2000", "pcbarca", "pcbarca99", "pcbarcabasket99", "pcrm", "pcrmbasket99", "pcrm2000", "pcatm2000", "pccalcio4", "pccalcio5", "pccalcio6", "pcarg5", "pcpremier5", "pcpremier6", "pcfrance", "pcriver", "pcf4arg", "pccalcio4it", "pccalcio5it", "pccalcio6it"]   # las tarjetas de la portada (data/juegos.json); las ediciones van dentro
 RUTA_OK = re.compile(r"^[A-Za-z0-9_\-][A-Za-z0-9_.\- /]{0,199}$")
 MAX_FICHERO = 16 << 20         # comprimido; una partida de PC Fútbol 7 son ~1,2 MB
 MAX_TOTAL = 300 << 20          # por usuario y juego

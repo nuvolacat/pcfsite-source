@@ -33,7 +33,7 @@ def lee_le(d):
         raise SystemExit("no es un ejecutable LE")
     h = lambda o, f="<I": struct.unpack_from(f, d, le + o)[0]
     info = dict(le=le, npages=h(0x14), eip_obj=h(0x18), eip=h(0x1C), esp_obj=h(0x20), esp=h(0x24), pgsz=h(0x28),
-                lastpg=h(0x2C), objtab=le + h(0x40), nobj=h(0x44), pgmap=le + h(0x48), fixpg=le + h(0x68),
+                lastpg=h(0x2C), lx=d[le:le + 2] == b"LX", objtab=le + h(0x40), nobj=h(0x44), pgmap=le + h(0x48), fixpg=le + h(0x68),
                 fixrec=le + h(0x6C), datapg=h(0x80))
     objs = []
     for i in range(info["nobj"]):
@@ -42,8 +42,23 @@ def lee_le(d):
     return info, objs
 
 
+def pagina_lx(d, info, p):
+    """(desplazamiento en el fichero, bytes) de la página p de un LX: las entradas del mapa son de 8 bytes (desplazamiento
+    desde el comienzo de los datos, desplazado «lastpg» bits —en el LX ese campo es el desplazamiento—, tamaño y tipo) y
+    las páginas van seguidas, sin rellenar hasta el tamaño de página."""
+    off, n, tipo = struct.unpack_from("<IHH", d, info["pgmap"] + (p - 1) * 8)
+    if tipo in (2, 3):   # no válida / a ceros
+        return 0, 0
+    if tipo != 0:
+        raise SystemExit(f"página {p}: tipo {tipo} no soportado")
+    return info["datapg"] + (off << info["lastpg"]), n
+
+
 def pagina(d, info, p):
     """Contenido de la página p (1…n) del fichero (la última puede ser más corta)."""
+    if info["lx"]:
+        off, n = pagina_lx(d, info, p)
+        return d[off:off + n].ljust(info["pgsz"], b"\0")   # dentro del objeto cada página ocupa su tamaño entero
     ent = d[info["pgmap"] + (p - 1) * 4: info["pgmap"] + p * 4]
     num = (ent[0] << 16) | (ent[1] << 8) | ent[2]   # LE: número de página de 24 bits, big endian, y un byte de tipo
     tipo = ent[3]
@@ -56,6 +71,8 @@ def pagina(d, info, p):
 
 def pagina_pos(d, info, p):
     """(desplazamiento en el fichero, bytes) de la página p."""
+    if info["lx"]:
+        return pagina_lx(d, info, p)
     ent = d[info["pgmap"] + (p - 1) * 4: info["pgmap"] + p * 4]
     num = (ent[0] << 16) | (ent[1] << 8) | ent[2]
     off = info["datapg"] + (num - 1) * info["pgsz"]
@@ -133,7 +150,7 @@ def main():
             toma = min(n, o["vsz"] - acc)
             if toma > 0:
                 copias.append((off, rva + acc, toma))
-            acc += n
+            acc += info["pgsz"] if info["lx"] else n
         rva += (o["vsz"] + 0xFFF) & ~0xFFF
     tam_img = rva
 

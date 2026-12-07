@@ -59,6 +59,10 @@ JUEGOS = {
     "pcpremier6": ("game/PREMIER6/PREMIER6.ICO", "PC Premier 6.0"),
     "pcfrance": ("game/PCFRANCE/FUT5WIN.ICO", "PC France 5.0"),
     "pcriver": ("game/PCRIVER/PCRV2000.ICO", "PC River"),
+    "pcf4arg": ("game/FUTBOL4A/FUTBOL4A.ICO", "PC Fútbol 4.0 Apertura 96"),
+    "pccalcio4it": ("pccalcio6it:game/CALCIO6/CALCIO6.ICO", "PC Calcio 4.0 (Italia)"),   # MS-DOS, sin icono: el del 6.0
+    "pccalcio5it": ("game/CALCIO5/MANAGER.EXE", "PC Calcio 5.0 (Italia)"),
+    "pccalcio6it": ("game/CALCIO6/CALCIO6.ICO", "PC Calcio 6.0 (Italia)"),
     "pcbarca99": ("game/PCBAR/PCB6.ICO", "PC Barça '99"),
     "pcbarca99cat": ("game/PCBAR/PCB6.ICO", "PC Barça '99 català"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }
