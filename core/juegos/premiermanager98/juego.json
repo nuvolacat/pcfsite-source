@@ -1,0 +1,73 @@
+{
+  "id": "premiermanager98",
+  "nombre": "Premier Manager 98",
+  "carpeta": "PM98",
+  "trabajo": "~/pm98-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x66b1d4",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02280000"
+    ]
+  ],
+  "programas": {
+    "dbasewin.exe": {}
+  },
+  "lanzador": {
+    "3": [
+      "dbasewin",
+      "0"
+    ],
+    "4": [
+      "dbasewin",
+      "1"
+    ],
+    "5": [
+      "dbasewin",
+      "2"
+    ],
+    "6": [
+      "dbasewin",
+      "3"
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "CURSORES",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "DBDAT",
+      "GFX.DAT",
+      "IMG.PKF",
+      "MUSICAS.PKF",
+      "PCF5DAT.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "WINFONTS"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX) ni las DLL del sistema"
+  },
+  "lanzador_notas": "tabla de PM9x.EXE (la del FUT5WIN.EXE de PC Fútbol 5.0); el CD no trae INFOSURF.EXE ni ACTWIN.EXE, así que solo quedan los apartados de DBASEWIN",
+  "origen_notas": "CD original de Gremlin Interactive (en inglés), instalado con sus INST_1xx.NFO",
+  "estado_notas": "2026-12-08: como premiermanager97 (cargar, sin comprobar).",
+  "sha256": {
+    "MFC42.DLL": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+    "dbasewin.exe": "5d23b622a07b0855207df04ba6e522ecf8bd9157798d751e4b8bd79d6ac86014",
+    "manager.exe": "c5216176700b29bc23a9fbf5e3d6b1e77437310404887fbcec2b6a6876c8c2a2"
+  }
+}

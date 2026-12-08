@@ -1,0 +1,75 @@
+{
+  "id": "premiermanager97",
+  "nombre": "Premier Manager 97",
+  "carpeta": "PM97",
+  "trabajo": "~/pm97-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x679300",
+  "dlls": [
+    [
+      "MFC42.DLL",
+      "0x02000000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02200000"
+    ],
+    [
+      "MSVCIRT.DLL",
+      "0x02280000"
+    ]
+  ],
+  "programas": {
+    "dbasewin.exe": {}
+  },
+  "lanzador": {
+    "3": [
+      "dbasewin",
+      "0"
+    ],
+    "4": [
+      "dbasewin",
+      "1"
+    ],
+    "5": [
+      "dbasewin",
+      "2"
+    ],
+    "6": [
+      "dbasewin",
+      "3"
+    ]
+  },
+  "web": {
+    "excluir": [],
+    "cd": [
+      "AUTORUN.INF",
+      "CURSORES",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "DBDAT",
+      "IMG.PKF",
+      "MUSICAS.PKF",
+      "NOTAS",
+      "PCF5DAT.PKF",
+      "PLAYERS",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "TACTICS",
+      "WINFONTS"
+    ],
+    "cd_notas": "del CD solo se publican los datos del juego: ni programas e instaladores (DirectX) ni las DLL del sistema"
+  },
+  "lanzador_notas": "tabla de PM9x.EXE (la del FUT5WIN.EXE de PC Fútbol 5.0); el CD no trae INFOSURF.EXE ni ACTWIN.EXE, así que solo quedan los apartados de DBASEWIN",
+  "origen_notas": "CD original de Gremlin Interactive (en inglés), instalado con sus INST_1xx.NFO",
+  "estado_notas": "2026-12-08: menú, Data Base, Manager League (nivel, equipo, pretemporada, sorteos), Manager Menu, guardar y cargar (TACTICS\\MANAGER.000) y partido 3D por software, en nativo; en el navegador, hasta el partido 3D (guardar y cargar, solo en nativo). Los partidos vienen en modo «Results»; el modo se cambia en las Match Options de la barra superior. Sin probar: Pro-Manager League, temporada entera.",
+  "sha256": {
+    "MFC42.DLL": "14da43da48f0a2fadd7b5f508b8946c28c3eeb86d64770ebdcd369557367fe13",
+    "MSVCIRT.DLL": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+    "MSVCRT.DLL": "d398de0da85572ae6e40254f93ffe0ab0bc4bfcb77681b4a0c358493552707bb",
+    "dbasewin.exe": "ef42b72dba04f78024cddd31721d02a19f08bd11b07c12be5169c8a6b46b4a79",
+    "manager.exe": "46e743b938337a77bb7d52a26f22303ace39c09695866e88ed8200bb5784028c"
+  }
+}

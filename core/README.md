@@ -142,6 +142,8 @@ color y desplaza los pasos siguientes), `ifpx x y RRGGBB` (el paso siguiente sol
 | `pccalcio6` | PC Calcio 6.0 (Windows) | Familia PCF6; el CD es el del PC Argentina 5.0 con el juego en `D:\CALCIO6` (`web.cd`: solo esa carpeta) |
 | `pcpremier5`, `pcfrance` | PC Premier 5.0 y PC France 5.0 (Windows) | Familia PCF5, como `pccalcio5` y `pcarg5` |
 | `pcpremier6` | PC Premier 6.0 (Windows) | Familia PCF6, como `pccalcio6`: el juego está en `D:\PREMIER6` del CD del PC France (`web.cd`: solo esa carpeta) |
+| `premiermanager97`, `premiermanager98` | Premier Manager 97 y 98, de Gremlin Interactive (Windows) | Familia PCF5, como `pcpremier5`, en inglés: `MANAGER.EXE` + `DBASEWIN.EXE` (el CD no trae `INFOSURF.EXE`); `unresolved.txt` del pintado en ensamblador |
+| `premiermanager99` | Premier Manager 99, de Gremlin Interactive (Windows) | Familia PCF6 (`DISK.ID` «PCP6 00») con el simulador de `SIMULDAT`: `d3d_rgb_primero` (si no, el partido 3D sale en ruido) y `unresolved.txt` con el rasterizador |
 
 La tabla con el estado de cada uno y las notas de instalación están en [`juegos/README.md`](juegos/README.md).
 

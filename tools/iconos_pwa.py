@@ -73,6 +73,9 @@ JUEGOS = {
     "elf": ("game/ELF/managpre.exe", "Euro League Football"),
     "elf2000": ("game/ELF2000/MANAGER.EXE", "Euro League Football 2000"),
     "pcbarca99": ("game/PCBAR/PCB6.ICO", "PC Barça '99"),
+    "premiermanager97": ("game/PM97/PM97.EXE", "Premier Manager 97"),
+    "premiermanager98": ("game/PM98/PM98.EXE", "Premier Manager 98"),
+    "premiermanager99": ("game/PM99/PM99.EXE", "Premier Manager 99"),
     "pcbarca99cat": ("game/PCBAR/PCB6.ICO", "PC Barça '99 català"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }
 # tamaño del PNG → aumento entero del icono de 32 px (el resto, fondo negro alrededor)
