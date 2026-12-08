@@ -336,8 +336,27 @@ STUB(ext_kernel32_dll_CreateEventA) {
 STUB(ext_kernel32_dll_OpenEventA) { set_last_error(2); RET(0, 3); }   // no hay otra instancia del juego
 STUB(ext_kernel32_dll_SetEvent) { if (auto e = handles().get<KEvent>(arg(0))) e->signaled = true; RET(1, 1); }
 STUB(ext_kernel32_dll_PulseEvent) { if (auto e = handles().get<KEvent>(arg(0))) e->signaled = false; RET(1, 1); }
-STUB(ext_kernel32_dll_CreateMutexA) { RET(handles().add(std::make_shared<KEvent>()), 3); }
-STUB(ext_kernel32_dll_ReleaseMutex) { RET(1, 1); }
+u32 current_thread_id();   // threads.cpp
+// Mutex de verdad (PC Atletismo 2000: su biblioteca de sonido reparte así la lista de pistas entre el hilo principal
+// y el mezclador). Antes era un suceso sin señalar: esperarlo agotaba siempre el plazo.
+static bool mutex_tomar(KMutex &m) {
+    u32 yo = current_thread_id();
+    if (m.owner && m.owner != yo) return false;
+    m.owner = yo; m.count++;
+    return true;
+}
+STUB(ext_kernel32_dll_CreateMutexA) {   // (seguridad, dueño inicial, nombre)
+    auto m = std::make_shared<KMutex>();
+    if (arg(1)) mutex_tomar(*m);
+    RET(handles().add(m), 3);
+}
+STUB(ext_kernel32_dll_ReleaseMutex) {
+    if (auto m = handles().get<KMutex>(arg(0))) {
+        if (m->owner != current_thread_id()) RET(0, 1);
+        if (m->count && --m->count == 0) m->owner = 0;
+    }
+    RET(1, 1);
+}
 STUB(ext_kernel32_dll_CreateSemaphoreA) { RET(handles().add(std::make_shared<KEvent>()), 4); }
 STUB(ext_kernel32_dll_ReleaseSemaphore) { RET(1, 3); }
 STUB(ext_kernel32_dll_WaitForSingleObject) {
@@ -347,6 +366,7 @@ STUB(ext_kernel32_dll_WaitForSingleObject) {
         bool ready;
         if (is_thread_handle(h)) ready = thread_done(h, nullptr);
         else if (auto e = handles().get<KEvent>(h)) { ready = e->signaled; if (ready && !e->manual) e->signaled = false; }
+        else if (auto m = handles().get<KMutex>(h)) ready = mutex_tomar(*m);
         else ready = true;
         if (ready) RET(0, 2);                                                   // WAIT_OBJECT_0
         if (timeout != 0xFFFFFFFFu && (i32)(until - ticks_ms()) <= 0) RET(0x102, 2);   // WAIT_TIMEOUT
@@ -363,6 +383,7 @@ STUB(ext_kernel32_dll_WaitForMultipleObjects) {
     auto ready = [](u32 h, bool consume) {
         if (is_thread_handle(h)) return thread_done(h, nullptr);
         if (auto e = handles().get<KEvent>(h)) { bool r = e->signaled; if (r && consume && !e->manual) e->signaled = false; return r; }
+        if (auto m = handles().get<KMutex>(h)) return consume ? mutex_tomar(*m) : (!m->owner || m->owner == current_thread_id());
         return true;
     };
     for (;;) {

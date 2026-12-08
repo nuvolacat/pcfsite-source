@@ -549,6 +549,7 @@ STUB(ext_winmm_dll_joyReleaseCapture) {
 //
 // SetCooperativeLevel(DDSCL_EXCLUSIVE | DDSCL_FULLSCREEN) cubre la pantalla con la ventana (como el
 // DirectDraw de Windows); el juego la crea con título y marco, pero ya no se ven.
+u32 user32_mouse_buttons() { return g_mouse_buttons; }   // para el ratón de DirectInput (dinput.cpp)
 void user32_fullscreen_window(u32 hwnd) {
     Wnd *w = wnd(hwnd);
     if (!w || (w->style & 0x40000000u)) return;

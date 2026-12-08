@@ -38,6 +38,23 @@ string(JSON PCF_JUEGO_DDRAW_ACTIVA ERROR_VARIABLE _sin_dda GET "${PCF_JUEGO_JSON
 if(PCF_JUEGO_DDRAW_ACTIVA)
   add_compile_definitions(PCF_DDRAW_ACTIVA=1)
 endif()
+# «dinput_raton»: {"x": dir, "y": dir} = dónde lleva el juego su puntero. Con esto el ratón de DirectInput da el
+# movimiento y los botones del host (sin esto, quieto y sin pulsar), ajustado para que ese puntero siga al del sistema
+string(JSON PCF_JUEGO_DIR_X ERROR_VARIABLE _sin_dir GET "${PCF_JUEGO_JSON}" dinput_raton x)
+string(JSON PCF_JUEGO_DIR_Y ERROR_VARIABLE _sin_dir GET "${PCF_JUEGO_JSON}" dinput_raton y)
+if(PCF_JUEGO_DIR_X AND PCF_JUEGO_DIR_Y)
+  add_compile_definitions(PCF_DINPUT_RATON=1 PCF_DINPUT_RATON_X=${PCF_JUEGO_DIR_X}u PCF_DINPUT_RATON_Y=${PCF_JUEGO_DIR_Y}u)
+endif()
+# «dialogo_ejecuta»: DialogBoxParamA ejecuta el procedimiento del diálogo (WM_INITDIALOG y Aceptar) sin ventana
+string(JSON PCF_JUEGO_DIALOGO ERROR_VARIABLE _sin_dlg GET "${PCF_JUEGO_JSON}" dialogo_ejecuta)
+if(PCF_JUEGO_DIALOGO)
+  add_compile_definitions(PCF_DIALOGO_EJECUTA=1)
+endif()
+# «temporizadores»: timeSetEvent crea temporizadores de verdad (sin esto falla, como sin temporizadores libres)
+string(JSON PCF_JUEGO_TEMPORIZADORES ERROR_VARIABLE _sin_tmp GET "${PCF_JUEGO_JSON}" temporizadores)
+if(PCF_JUEGO_TEMPORIZADORES)
+  add_compile_definitions(PCF_TEMPORIZADORES=1)
+endif()
 if(NOT EXISTS "${PCF7_BUILD}/gen/funcs.h")
   message(FATAL_ERROR "Falta ${PCF7_BUILD}/gen: ejecuta antes `PCF_JUEGO=${PCF_JUEGO} .venv/bin/python recomp/build.py`")
 endif()

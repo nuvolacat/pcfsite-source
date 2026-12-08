@@ -19,6 +19,8 @@
 u32 ticks_ms();
 extern u32 g_tls_estaticos;   // kernel32.cpp: huecos de TLS estático
 
+void cooperative_sleep(u32 ms);
+
 namespace {
 
 constexpr u32 TEB_BYTES = 0x1000;
@@ -38,6 +40,9 @@ struct GThread {
     u32 exit_code = 0x103;           // STILL_ACTIVE
     u32 exe_base = 0, cmdline = 0;   // ≠ 0: el hilo hace de otro proceso (ver thread_spawn_process)
     u32 wake = 0;                    // ≠ 0: duerme (Sleep) hasta ese ticks_ms(); mientras, no se le pasa el testigo
+    u32 timer_ms = 0, timer_user = 0, timer_id = 0;   // timer_id ≠ 0: el hilo es un temporizador de timeSetEvent
+    bool timer_periodico = false;
+    std::atomic<bool> timer_fin{false};
     Cpu cpu{};
     std::vector<u8> teb;
     std::vector<u32> tls_copias;     // bloques de TLS estático propios (se liberan al terminar)
@@ -106,6 +111,15 @@ void *thread_main(void *p) {
     DF = 0;
     FPUCW = 0x027F;
     TOP = 0;
+    if (t->timer_id) {   // temporizador multimedia: LPTIMECALLBACK(id, msg, user, dw1, dw2) cada timer_ms
+        do {
+            cooperative_sleep(t->timer_ms ? t->timer_ms : 1);
+            if (t->timer_fin) break;
+            guest_call(t->start, {t->timer_id, 0, t->timer_user, 0, 0});
+        } while (t->timer_periodico && !t->timer_fin);
+        thread_exit(0);
+        return nullptr;
+    }
     u32 r = guest_call(t->start, {t->param});
     thread_exit(r);
     return nullptr;
@@ -281,6 +295,25 @@ u32 thread_spawn_process(u32 entry, u32 exe_base, const std::string &cmdline) {
     for (GThread *t : g_threads)
         if (t->handle == h) { t->exe_base = exe_base; t->cmdline = cl; }
     return h;
+}
+// timeSetEvent: un hilo del juego que llama a la rutina cada «ms» (o una sola vez). Devuelve el identificador.
+u32 thread_spawn_timer(u32 ms, u32 cb, u32 user, bool periodico) {
+    static u32 siguiente = 0x10;
+    u32 saved = esp;
+    esp -= 28;
+    wr32(esp, 0); wr32(esp + 4, 0); wr32(esp + 8, 0); wr32(esp + 12, cb); wr32(esp + 16, 0); wr32(esp + 20, 0); wr32(esp + 24, 0);
+    ext_kernel32_dll_CreateThread();
+    esp = saved;
+    u32 h = eax;
+    if (!h) return 0;
+    std::lock_guard<std::mutex> lk(g_mx);
+    for (GThread *t : g_threads)
+        if (t->handle == h) { t->timer_id = ++siguiente; t->timer_ms = ms; t->timer_user = user; t->timer_periodico = periodico; return t->timer_id; }
+    return 0;
+}
+void thread_kill_timer(u32 id) {
+    std::lock_guard<std::mutex> lk(g_mx);
+    for (GThread *t : g_threads) if (id && t->timer_id == id) t->timer_fin = true;
 }
 STUB(ext_kernel32_dll_ExitThread) { thread_exit(arg(0)); }
 STUB(ext_kernel32_dll_GetExitCodeThread) {

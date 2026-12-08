@@ -311,6 +311,9 @@ void dd_GetCaps() {
         wr32(p, size);
         wr32(p + 4, 0x40 | 0x200 | 0x400000 | 0x04000000 | 0x8000);   // BLT | BLTSTRETCH | COLORKEY | BLTCOLORFILL | PALETTE
         wr32(p + 8, 0x1);                                              // DDCAPS2_CERTIFIED
+#ifdef PCF_DIALOGO_EJECUTA
+        wr32(p + 4, rd32(p + 4) | 0x1);   // DDCAPS_3D: PC Atletismo 2000 solo ofrece las tarjetas que lo anuncian
+#endif
         wr32(p + 12, 0x200);                                           // DDCKEYCAPS_SRCBLT
         wr32(p + 20, 0x4 | 0x400 | 0x40);                              // DDPCAPS_8BIT|ALLOW256|PRIMARYSURFACE
         wr32(p + 60, 32u << 20); wr32(p + 64, 32u << 20);              // memoria de vídeo total / libre

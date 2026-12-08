@@ -1,11 +1,11 @@
 {
   "cifras": [
     {
-      "valor": "38",
+      "valor": "39",
       "texto": "juegos traducidos"
     },
     {
-      "valor": "51",
+      "valor": "52",
       "texto": "versiones jugables en el navegador"
     },
     {
@@ -2910,6 +2910,78 @@
         {
           "fecha": "2026-12-08",
           "texto": "La pantalla de resultados salía en negro tras cada etapa: al no haber bibliotecas propias, la memoria del juego empezaba por debajo de su pila y acababa pisándola. Con la memoria en su sitio, clasificaciones y simulador en 3D funcionan, también en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "pcatletismo2000",
+      "nombre": "PC Atletismo 2000",
+      "anio": 1999,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "grupo": "catalogo",
+      "resumen": "PC Atletismo 2000, el juego de atletismo en 3D que Dinamic Multimedia publicó a finales de 1999 con la Real Federación Española de Atletismo, traducido desde el programa original de Windows: se elige selección y prueba y se compite en el estadio, con las carreras, los saltos y los lanzamientos. Se juega en el navegador, sin instalar nada.",
+      "portada": "titulo",
+      "versiones": [
+        {
+          "id": "pcatletismo2000",
+          "nombre": "PC Atletismo 2000",
+          "jugar": "/jugar/pcatletismo2000/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "titulo",
+          "texto": "El menú principal"
+        },
+        {
+          "id": "salida",
+          "texto": "A sus puestos: la salida de los 100 metros"
+        },
+        {
+          "id": "carrera",
+          "texto": "Los 100 metros lisos"
+        },
+        {
+          "id": "meta",
+          "texto": "La llegada a meta"
+        },
+        {
+          "id": "800m",
+          "texto": "Los 800 metros, con los indicadores de velocidad y resistencia"
+        },
+        {
+          "id": "equipo",
+          "texto": "Selección de equipo"
+        },
+        {
+          "id": "prueba",
+          "texto": "Selección de prueba"
+        },
+        {
+          "id": "resumen",
+          "texto": "El resumen antes de competir"
+        },
+        {
+          "id": "resultados",
+          "texto": "Resultados de la prueba"
+        }
+      ],
+      "funciona": [
+        "El menú principal y el modo Team Arcade: selección de equipo, de prueba y resumen",
+        "Las pruebas en 3D en el estadio (Direct3D dibujado por programa), con marcadores y resultados",
+        "La música en MP3, con el decodificador del propio juego, y los efectos de sonido",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Los menús se manejan con el ratón. En las pruebas se usan las flechas, Mayúsculas y Control (los botones de acción), Intro y Escape.",
+        "Recién traducido: se han jugado los 100 metros lisos y los 800 metros del modo Team Arcade. El resto de pruebas y de modos, guardar y cargar, y las partidas de varios jugadores están sin probar.",
+        "El juego en red del original (DirectPlay) no está disponible."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-08",
+          "texto": "Empieza PC Atletismo 2000, el tercer juego del Catálogo. El mismo día se ven el menú y las pruebas en 3D: hizo falta dar ratón a DirectInput (el juego lleva su propio puntero), ejecutar su diálogo de configuración sin ventana para que eligiera el modo de vídeo y, para la música, temporizadores multimedia y exclusiones mutuas de verdad, porque el juego trae su propio reproductor de MP3."
         }
       ]
     }

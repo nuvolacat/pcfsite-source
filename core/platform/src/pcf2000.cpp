@@ -110,11 +110,24 @@ STUB(ext_winmm_dll_mmioCreateChunk) {   // (h, MMCKINFO*, flags): escribe la cab
 // timeSetEvent(delay, resolution, callback, user, flags): d2s2 los usa para su mezclador. Aún sin hilo de reloj:
 // se avisa y se devuelve 0 (fallo), como en una máquina sin temporizadores libres.
 
+// Con «temporizadores» en juego.json (PC Atletismo 2000: su reproductor de MP3 rellena el búfer de sonido desde uno)
+// sí existen: cada temporizador es un hilo del juego (threads.cpp).
+#ifdef PCF_TEMPORIZADORES
+u32 thread_spawn_timer(u32 ms, u32 cb, u32 user, bool periodico);
+void thread_kill_timer(u32 id);
+STUB(ext_winmm_dll_timeSetEvent) {
+    u32 id = thread_spawn_timer(arg(0), arg(2), arg(3), arg(4) & 1);
+    plog("timeSetEvent(%u ms, cb 0x%x, flags 0x%x) -> %u", arg(0), arg(2), arg(4), id);
+    RET(id, 5);
+}
+STUB(ext_winmm_dll_timeKillEvent) { thread_kill_timer(arg(0)); RET(0, 1); }
+#else
 STUB(ext_winmm_dll_timeSetEvent) {
     plog_once("timeSetEvent", "timeSetEvent(%u ms, cb 0x%x, flags 0x%x): sin implementar", arg(0), arg(2), arg(4));
     RET(0, 5);
 }
 STUB(ext_winmm_dll_timeKillEvent) { RET(0, 1); }
+#endif
 
 // ---------------------------------------------------------------- OLE32 por GetProcAddress
 // La MFC42 del CD de PCF2000 carga ole32.dll con LoadLibrary y pide sus funciones con GetProcAddress (carga diferida de

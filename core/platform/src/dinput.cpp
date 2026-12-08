@@ -3,9 +3,10 @@
 // IDirectInputA crea dispositivos (teclado y ratón del sistema; no hay mandos): el teclado da su estado inmediato
 // (GetDeviceState: 256 bytes indexados por código DIK) y, si el juego pone búfer (DIPROP_BUFFERSIZE), los cambios con
 // GetDeviceData. Los códigos DIK son los de rastreo del teclado (| 0x80 para las teclas extendidas), que ya trae cada
-// pulsación del host (main.cpp → dinput_key). El ratón devuelve movimiento 0 y los botones sin pulsar.
+// pulsación del host (main.cpp → dinput_key). El ratón da el movimiento y los botones del host (ver raton_delta).
 #include "plat.h"
 #include "com.h"
+#include "display.h"
 
 #include <cstring>
 #include <deque>
@@ -28,6 +29,7 @@ u32 g_vt_di = 0, g_vt_dev = 0, g_teclado = 0, g_raton = 0;
 
 }  // namespace
 u32 ticks_ms();   // kernel32.cpp
+u32 user32_mouse_buttons();   // user32.cpp
 namespace {
 u32 ticks() { return ticks_ms(); }
 
@@ -56,9 +58,38 @@ void d_SetProperty() {   // (rguidProp, DIPROPHEADER*): DIPROP_BUFFERSIZE = (REF
 void d_Ok1() { RET(DI_OK, 1); }
 void d_Ok2() { RET(DI_OK, 2); }
 void d_Ok3() { RET(DI_OK, 3); }
+// Ratón (DIMOUSESTATE: lX, lY, lZ relativos y rgbButtons[4]). DirectInput da movimiento relativo y el juego lleva su
+// propio puntero en los menús (juego.json «dinput_raton»: dónde lo guarda); aquí no se captura el ratón del host, así
+// que mientras el juego mueve ese puntero se le da la diferencia entre la posición real y la suya (queda debajo del
+// del sistema aunque el juego lo recoloque) y, cuando no lo mueve (una prueba: el movimiento gira la cámara o hace de
+// cursores), el movimiento real desde la lectura anterior.
+#ifdef PCF_DINPUT_RATON
+struct Raton { bool sigue = true; int hx = 0, hy = 0, px = 0, py = 0, dx = 0, dy = 0; u32 botones = 0; } g_r;
+void raton_delta(int &dx, int &dy, u32 &botones) {
+    int mx, my;
+    { std::lock_guard<std::mutex> lk(display().mx); mx = display().mouse_x; my = display().mouse_y; }
+    int px = (int)rd32(PCF_DINPUT_RATON_X), py = (int)rd32(PCF_DINPUT_RATON_Y);
+    if (g_r.dx || g_r.dy) g_r.sigue = px != g_r.px || py != g_r.py;   // ¿usó el juego el último movimiento?
+    if (g_r.sigue) { dx = mx - px; dy = my - py; }
+    else { dx = mx - g_r.hx; dy = my - g_r.hy; }
+    g_r.hx = mx; g_r.hy = my; g_r.px = px; g_r.py = py; g_r.dx = dx; g_r.dy = dy;
+    botones = user32_mouse_buttons();
+}
+#endif
 void d_GetDeviceState() {   // (cbData, lpvData)
     u32 n = arg(1), p = arg(2);
     std::memset(MEM + p, 0, n);
+#ifdef PCF_DINPUT_RATON
+    if (arg(0) == g_raton && n >= 16) {
+        int dx, dy; u32 b;
+        raton_delta(dx, dy, b);
+        g_r.botones = b;
+        wr32(p, (u32)dx); wr32(p + 4, (u32)dy);
+        if (b & 1) wr8(p + 12, 0x80);
+        if (b & 2) wr8(p + 13, 0x80);
+        if (b & 0x10) wr8(p + 14, 0x80);
+    }
+#endif
     if (arg(0) == g_teclado) {
         std::lock_guard<std::mutex> lk(g_mx);
         for (u32 i = 0; i < 256 && i < n; i++) if (g_dik[i]) wr8(p + i, 0x80);
@@ -84,6 +115,23 @@ void d_GetDeviceData() {   // (cbObjectData, rgdod, pdwInOut, dwFlags): DIDEVICE
         }
         if (!peek) g_cola.erase(g_cola.begin(), g_cola.begin() + (long)i);
     }
+#ifdef PCF_DINPUT_RATON
+    else if (arg(0) == g_raton) {   // ratón con búfer: los cambios desde la lectura anterior, como sucesos
+        int dx, dy; u32 b;
+        raton_delta(dx, dy, b);
+        auto pon = [&](u32 ofs, u32 dato) {
+            if (n >= max) return;
+            if (dod) { u32 p = dod + n * tam; std::memset(MEM + p, 0, tam); wr32(p, ofs); wr32(p + 4, dato); wr32(p + 8, ticks()); wr32(p + 12, ++g_seq); }
+            n++;
+        };
+        if (dx) pon(0, (u32)dx);
+        if (dy) pon(4, (u32)dy);
+        const u32 mascara[3] = {1, 2, 0x10};
+        for (u32 i = 0; i < 3; i++)
+            if ((b ^ g_r.botones) & mascara[i]) pon(12 + i, b & mascara[i] ? 0x80 : 0);
+        g_r.botones = b;
+    }
+#endif
     wr32(inout, n);
     RET(DI_OK, 5);
 }

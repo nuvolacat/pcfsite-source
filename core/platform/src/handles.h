@@ -26,6 +26,9 @@ struct KEvent : KObj {
     bool manual = false, signaled = false;
     std::string name;
 };
+struct KMutex : KObj {   // exclusión mutua: hilo dueño (0 = libre) y veces que la ha tomado
+    u32 owner = 0, count = 0;
+};
 
 struct KMapping : KObj {
     std::shared_ptr<KFile> file;

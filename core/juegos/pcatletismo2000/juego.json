@@ -1,0 +1,27 @@
+{
+  "id": "pcatletismo2000",
+  "nombre": "PC Atletismo 2000",
+  "carpeta": "PCA2000",
+  "trabajo": "~/atletismo-work",
+  "principal": "pca.exe",
+  "dlls": [],
+  "cd_etiqueta": "PCA2000",
+  "lanzador": {},
+  "web": {
+    "excluir": [],
+    "cd": [
+      "MUSICA"
+    ]
+  },
+  "sha256": {
+    "pca.exe": "8325fad5ca32ce4d981a72425937eadd82bb91d445da75a283afce5abe24a791"
+  },
+  "instalacion_notas": "CD «PC Atletismo 2000» (Dinamic Multimedia, nov-1999; etiqueta PCA2000), InstallShield 5: `unshield x DATA1.CAB`. Los grupos Manager, Models, SaveGame y Sonidos son carpetas de la instalación; los ficheros de los grupos «Data» y «Program_Executable_Files» (PCA.exe, setup.ini) van a la raíz. Un solo programa, PCA.exe: DirectDraw/Direct3D, DirectInput 5 (teclado y ratón), DirectSound, DirectPlay y su biblioteca de sonido con decodificador de MP3 dentro. La música (MUSICA\\*.mp3) la lee del CD.",
+  "estado_notas": "2026-12-08: menú, Team Arcade (equipo, prueba, resumen), 100 m lisos y 800 m en 3D, resultados, música y efectos; en nativo y en el navegador. Sin probar: el resto de pruebas y modos, guardar y cargar (SaveGame\\), varios jugadores.",
+  "dinput_raton": {
+    "x": "0x812a00",
+    "y": "0x812a04"
+  },
+  "dialogo_ejecuta": true,
+  "temporizadores": true
+}

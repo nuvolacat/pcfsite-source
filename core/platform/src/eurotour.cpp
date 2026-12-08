@@ -6,9 +6,19 @@
 // DialogBoxParamA(hInst, plantilla, hPadre, proc, lParam): el juego abre al arrancar su diálogo de configuración
 // gráfica (tarjeta de vídeo, dispositivo 3D, ratón por hardware). La estructura que le pasa ya trae los valores por
 // defecto (el primer adaptador y su primer dispositivo): se acepta sin mostrarlo, como quien pulsa «Aceptar».
+// Con «dialogo_ejecuta» en juego.json (PC Atletismo 2000) el procedimiento del diálogo sí se ejecuta, sin ventana:
+// WM_INITDIALOG (ahí el juego enumera los modos de vídeo y elige 640×480) y WM_COMMAND con IDOK.
 STUB(ext_user32_dll_DialogBoxParamA) {
+#ifdef PCF_DIALOGO_EJECUTA
+    u32 proc = arg(3), lparam = arg(4), plantilla = arg(1);
+    plog("DialogBoxParamA(plantilla %u): se ejecuta su procedimiento 0x%x sin ventana y se acepta", plantilla, proc);
+    guest_call(proc, {0, 0x110, 0, lparam});   // WM_INITDIALOG
+    guest_call(proc, {0, 0x111, 1, 0});        // WM_COMMAND, IDOK
+    RET(1, 5);
+#else
     plog("DialogBoxParamA(plantilla %u): aceptado con los valores por defecto", arg(1));
     RET(1, 5);   // IDOK
+#endif
 }
 
 // ---------------------------------------------------------------- WINMM
