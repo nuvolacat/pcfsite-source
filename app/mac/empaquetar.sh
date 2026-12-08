@@ -1,6 +1,8 @@
 #!/bin/bash
-# Construye la app de macOS: «PCFSite - Source.app» con el lanzador, los juegos traducidos (un ejecutable por programa), SDL3,
-# las fuentes, versiones.json y los ficheros extra. NO mete ningún fichero de los juegos.
+# Construye la app de macOS: «PCFSite - Source.app» con el lanzador, SDL3, las fuentes, versiones.json, los ficheros
+# extra y la lista de los paquetes de programas (programas.json). Los juegos traducidos (un ejecutable por programa) se
+# compilan aquí pero NO van dentro: se publican aparte, un paquete por juego (app/mac/paquetes.sh). NO mete ningún
+# fichero de los juegos.
 #
 #   app/mac/empaquetar.sh [--arch arm64|x86_64|todas] [--sin-compilar] [--juegos "pcf7 pcf6"] [--dmg] [--firma "…"]
 #                         [--notarizar]
@@ -17,7 +19,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 REPO=$(pwd)
-JUEGOS="pcf4 pcf5 pcf5oro pcf5arg pcf6 pcf6oro pcf6arg pcf7 pcf7plus pcf2000 pcf2001 pcf2001act pcfpatch pcbasket45 pcbasket6 pcbasket65 pcsel96 pcsel98 pcsel98act pcsel2000 pcfpatch98 pcbarca pcbarcacat pcbarca99 pcbarca99cat pcbarcabasket99 pcbarcabasket99cat pcrm pcrmbasket99 pcrm2000 pcatm2000"   # pcfpatch: el parcheador de las actualizaciones del 2001
+JUEGOS="pcf4 pcf5 pcf5oro pcf5arg pcf6 pcf6oro pcf6arg pcf7 pcf7plus pcf2000 pcf2001 pcf2001act pcfpatch pcbasket45 pcbasket6 pcbasket65 pcsel96 pcsel98 pcsel98act pcsel2000 pcfpatch98 pcbarca pcbarcacat pcbarca99 pcbarca99cat pcbarcabasket99 pcbarcabasket99cat pcrm pcrmbasket99 pcrm2000 pcatm2000 pccalcio4 pccalcio5 pccalcio6 pcarg5 pcpremier5 pcpremier6 pcfrance pcriver pcf4arg pccalcio4it pccalcio5it pccalcio6it pccalcio6plusit pccalcio7it pccalcio7plusit pccalcio2000it pccalcio2000plusit pccalcio2000eurit pccalcio2001it elf elf2000 premiermanager97 premiermanager98 premiermanager99 justicieros eurotour pcatletismo2000 pcatletismo2000ext"   # pcfpatch: el parcheador de las actualizaciones del 2001
 COMPILAR=1; DMG=0; FIRMA="${APP_FIRMA:--}"; NOTARIZAR=0; ARCHS="arm64 x86_64"; MINIMO=12.0
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -61,14 +63,13 @@ mkdir -p "$C/MacOS" "$C/Resources/fonts" "$C/Frameworks" "$C/Resources/extra"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@MINIMO@/$MINIMO/g" app/mac/Info.plist > "$C/Info.plist"
 printf 'APPL????' > "$C/PkgInfo"
 cp "$B/app-lanzador/lanzador" "$C/MacOS/"
-N=0
-for j in $JUEGOS; do
-  for exe in "$B/app-$j/$j" "$B/app-$j/$j"-*; do
-    [ -f "$exe" ] && [ -x "$exe" ] || continue
-    cp "$exe" "$C/MacOS/"; N=$((N + 1))
-  done
-done
-[ "$N" -gt 0 ] || { echo "no hay ningún juego compilado en $B/app-<id>"; exit 1; }
+# los programas de los juegos NO van dentro (con todos, el paquete pasaba de los 2 GB que admite una release de GitHub):
+# van en paquetes por juego, que la app baja cuando hacen falta (app/mac/paquetes.sh, app/tools/paquetes.py); aquí solo
+# entra su lista
+PJ="$B/paquetes/programas.json"
+[ -f "$PJ" ] || { echo "falta $PJ: ejecuta antes app/mac/paquetes.sh"; exit 1; }
+cp "$PJ" "$C/Resources/programas.json"
+N=$(grep -c '"id"' "$PJ")
 cp core/platform/fonts/*.ttf core/platform/fonts/LICENSE "$C/Resources/fonts/"
 cp app/fonts/*.ttf app/fonts/OFL.txt "$C/Resources/fonts/"   # Barlow (el lanzador)
 mkdir -p "$C/Resources/assets" && cp -R app/assets/. "$C/Resources/assets/"   # logo y carátulas
@@ -104,7 +105,7 @@ for exe in "$C/MacOS"/* "$C/Frameworks/libSDL3.0.dylib"; do
   m=$(otool -l "$exe" | awk '/LC_BUILD_VERSION/{f=1} f&&/minos/{print $2; exit}')
   [ "$m" = "$MINIMO" ] || { echo "$exe pide macOS $m (no $MINIMO)"; exit 1; }
 done
-echo "$APP: $a, macOS $MINIMO+, $N programas, $(du -sh "$APP" | cut -f1), versión $VERSION"
+echo "$APP: $a, macOS $MINIMO+, $N paquetes de programas en la lista, $(du -sh "$APP" | cut -f1), versión $VERSION"
 
 if [ "$DMG" = 1 ]; then
   case "$a" in arm64) SUF=apple-silicon ;; x86_64) SUF=intel ;; *) SUF=$a ;; esac

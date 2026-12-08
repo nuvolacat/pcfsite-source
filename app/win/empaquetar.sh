@@ -11,7 +11,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 REPO=$(pwd)
-JUEGOS="pcf4 pcf5 pcf5oro pcf5arg pcf6 pcf6oro pcf6arg pcf7 pcf7plus pcf2000 pcf2001 pcf2001act pcfpatch pcbasket45 pcbasket6 pcbasket65 pcsel96 pcsel98 pcsel98act pcsel2000 pcfpatch98 pcbarca pcbarcacat pcbarca99 pcbarca99cat pcbarcabasket99 pcbarcabasket99cat pcrm pcrmbasket99 pcrm2000 pcatm2000"
+JUEGOS="pcf4 pcf5 pcf5oro pcf5arg pcf6 pcf6oro pcf6arg pcf7 pcf7plus pcf2000 pcf2001 pcf2001act pcfpatch pcbasket45 pcbasket6 pcbasket65 pcsel96 pcsel98 pcsel98act pcsel2000 pcfpatch98 pcbarca pcbarcacat pcbarca99 pcbarca99cat pcbarcabasket99 pcbarcabasket99cat pcrm pcrmbasket99 pcrm2000 pcatm2000 pccalcio4 pccalcio5 pccalcio6 pcarg5 pcpremier5 pcpremier6 pcfrance pcriver pcf4arg pccalcio4it pccalcio5it pccalcio6it pccalcio6plusit pccalcio7it pccalcio7plusit pccalcio2000it pccalcio2000plusit pccalcio2000eurit pccalcio2001it elf elf2000 premiermanager97 premiermanager98 premiermanager99 justicieros eurotour pcatletismo2000 pcatletismo2000ext"
 ARCHS="x86_64 aarch64"; COMPILAR=1
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -45,17 +45,16 @@ for a in $ARCHS; do
 
   D="$B/PCFSite - Source"
   rm -rf "$D"
-  mkdir -p "$D/fonts" "$D/assets" "$D/extra" "$D/programas"
+  mkdir -p "$D/fonts" "$D/assets" "$D/extra"
   [ -f "$B/app-lanzador/lanzador.exe" ] || { echo "no está $B/app-lanzador/lanzador.exe"; exit 1; }
   cp "$B/app-lanzador/lanzador.exe" "$D/PCFSite - Source.exe"
-  N=0   # cada programa traducido es una DLL en programas/ (el único .exe es el lanzador, que las carga con --programa)
-  for j in $JUEGOS; do
-    for dll in "$B/app-$j/$j.dll" "$B/app-$j/$j"-*.dll; do
-      [ -f "$dll" ] || continue
-      cp "$dll" "$D/programas/"; N=$((N + 1))
-    done
-  done
-  [ "$N" -gt 0 ] || { echo "no hay ningún juego compilado en $B/app-<id>"; exit 1; }
+  # cada programa traducido es una DLL (el único .exe es el lanzador, que las carga con --programa), pero NO van en el
+  # paquete (con todas pasaba de los 2 GB que admite una release de GitHub): van en paquetes por juego, que la app baja
+  # cuando hacen falta (app/win/paquetes.sh, app/tools/paquetes.py); aquí solo entra su lista
+  PJ="$B/paquetes/programas.json"
+  [ -f "$PJ" ] || { echo "falta $PJ: ejecuta antes app/win/paquetes.sh"; exit 1; }
+  cp "$PJ" "$D/programas.json"
+  N=$(grep -c '"id"' "$PJ")
   cp "$SDL/bin/SDL3.dll" "$D/"
   cp core/platform/fonts/*.ttf core/platform/fonts/LICENSE "$D/fonts/"
   cp app/fonts/*.ttf app/fonts/OFL.txt "$D/fonts/"   # Barlow (el lanzador)
@@ -70,5 +69,5 @@ for a in $ARCHS; do
   Z="$B/PCFSite-Source-$VERSION-windows-$SUF.zip"
   rm -f "$B"/PCFSite-Source-*-windows-$SUF.zip
   (cd "$B" && zip -qr "$Z" "PCFSite - Source")
-  echo "$D: $N programas, $(du -sh "$D" | cut -f1), versión $VERSION → $(basename "$Z") ($(du -sh "$Z" | cut -f1))"
+  echo "$D: $N paquetes de programas en la lista, $(du -sh "$D" | cut -f1), versión $VERSION → $(basename "$Z") ($(du -sh "$Z" | cut -f1))"
 done

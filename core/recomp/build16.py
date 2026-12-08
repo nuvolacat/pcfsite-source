@@ -749,10 +749,28 @@ def main():
           "#define PCF_DOS_PILA 0x%xu\n#define PCF_DOS_ENTRADA 0x%xu\n#define PCF_DOS16_SS 0x%xu\n#define PCF_DOS16_CS 0x%xu\n"
           "#define PCF_DOS16_CARGA 0x%xu\n#define PCF_DOS16_FIN 0x%xu\n#define PCF_DOS16_MINALLOC 0x%xu\n"
           % (SP0, (CARGA + CS0) * 16 + IP0, CARGA + SS0, CARGA + CS0, CARGA, FIN, _minal))
-    # imagen: en desarrollo, mem.bin; la receta para la app (imagen.c) queda vacía de momento
+    # imagen: en desarrollo, mem.bin; para la app, la receta (imagen.c, ver platform/src/imagen.cpp): un módulo, el
+    # fichero MZ, con una copia (su módulo de carga al segmento CARGA) y, como diferencias, las palabras relocalizadas
+    dif = bytearray()
+    for i in range(NREL):
+        off, seg = struct.unpack_from("<HH", d, _relo + 4 * i)
+        lin = BASE + seg * 16 + off
+        dif += struct.pack("<IH", lin - BASE, 2) + bytes(M[lin:lin + 2])
+    R = bytearray(FIN)   # comprobación: copia + diferencias = la imagen
+    R[BASE:BASE + TAM] = d[HDR:HDR + TAM]
+    o = 0
+    while o < len(dif):
+        a, t = struct.unpack_from("<IH", dif, o)
+        o += 6
+        R[BASE + a:BASE + a + t] = dif[o:o + t]
+        o += t
+    if bytes(R) != bytes(M[:FIN]):
+        raise SystemExit("la receta de la imagen (imagen.c) no reproduce mem.bin")
     write("imagen.c", '#include "rt.h"\ntypedef struct { const char *fichero, *sha256; u32 tam, base, size; const u32 *copias; u32 ncopias; const unsigned char *dif; u32 ndif; } ImgModulo;\n'
-          "const ImgModulo IMAGEN_MODS[] = {{0, 0, 0, 0, 0, 0, 0, 0, 0}};\nconst unsigned IMAGEN_NMODS = 0;\nconst u32 IMAGEN_FIN = 0x%xu;\n"
-          'const char IMAGEN_SHA256[] = "%s";\n' % (FIN, hashlib.sha256(bytes(M[:FIN])).hexdigest()))
+          "static const u32 copias_0[] = {0x%xu, 0x0u, 0x%xu};\nstatic const unsigned char dif_0[] = {%s};\n"
+          'const ImgModulo IMAGEN_MODS[] = {{"%s", "%s", %du, 0x%xu, 0x%xu, copias_0, 1, dif_0, %du}};\nconst unsigned IMAGEN_NMODS = 1;\nconst u32 IMAGEN_FIN = 0x%xu;\n'
+          'const char IMAGEN_SHA256[] = "%s";\n' % (HDR, TAM, ",".join(str(b) for b in dif), J.PRINCIPAL, hashlib.sha256(d).hexdigest(), len(d), BASE, TAM, len(dif), FIN,
+                                                  hashlib.sha256(bytes(M[:FIN])).hexdigest()))
     with open(os.path.join(GEN, "mem.bin"), "wb") as f:
         f.write(bytes(M[:FIN]))
     print("%s: %d funciones, %d instrucciones, %d ficheros; imagen 0x%x-0x%x, entrada %04x:%04x, pila %04x:%04x"

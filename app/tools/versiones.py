@@ -133,6 +133,110 @@ VERSIONES = [
                       discos=[dict(rol="cd", nombre="CD de PC Real Madrid 2000", iso="rm2000-work/iso", instalar="nfo")])),
     ("pcatm2000", dict(detalle="PC Atlético de Madrid 2000", anio=1999, corto="ATLÉTICO 2000", sigla="ATM",
                        discos=[dict(rol="cd", nombre="CD de PC Atlético de Madrid 2000", iso="atm2000-work/iso", instalar="nfo")])),
+    # ---- PC Calcio, PC Premier, PC France, PC River y las ediciones de Argentina e Italia
+    ("pccalcio4", dict(detalle="temporada 95/96, edición en castellano (MS-DOS)", anio=1996, corto="CALCIO 4.0", sigla="PCC", necesita_cd=False,
+                       discos=[dict(rol="cd", nombre="CD de PC Calcio 4.0", iso="pccalcio4-work/iso", instalar=[["arbol", "FILES", ""]])])),
+    ("pccalcio5", dict(detalle="temporada 96/97, edición en castellano", anio=1997, corto="CALCIO 5.0", sigla="PCC",
+                       discos=[dict(rol="cd", nombre="CD de PC Calcio 5.0", iso="calcio5-work/iso", instalar="nfo")])),
+    ("pccalcio6", dict(detalle="temporada 97/98, edición en castellano", anio=1998, corto="CALCIO 6.0", sigla="PCC",
+                       discos=[dict(rol="cd", nombre="CD de PC Calcio 6.0", iso="calcio6-work/mnt", base="Calcio6", instalar="nfo")])),
+    ("pcarg5", dict(detalle="Apertura 97 revisado (abril de 1998), en el CD de PC Calcio 6.0", anio=1998, corto="ARGENTINA 5.0", sigla="PCF", etiqueta="Argentina",
+                    discos=[dict(rol="cd", nombre="CD de PC Calcio 6.0", iso="pcarg5-work/iso", instalar="nfo")])),
+    ("pcpremier5", dict(detalle="temporada 96/97", anio=1997, corto="PREMIER 5.0", sigla="PCP",
+                        discos=[dict(rol="cd", nombre="CD de PC Premier 5.0", iso="premier5-work/iso", instalar="nfo")])),
+    ("pcpremier6", dict(detalle="temporada 97/98, en el CD de PC France", anio=1998, corto="PREMIER 6.0", sigla="PCP",
+                        discos=[dict(rol="cd", nombre="CD de PC France y PC Premier 6.0", iso="pf6-work/mnt", base="PREMIER6", instalar="nfo")])),
+    ("pcfrance", dict(detalle="PC France 5.0, temporada 97/98", anio=1998, corto="FRANCE", sigla="PCF",
+                      discos=[dict(rol="cd", nombre="CD de PC France y PC Premier 6.0", iso="pcfrance-work/iso", instalar="nfo")])),
+    ("pcriver", dict(detalle="Clausura 2000", anio=2000, corto="PC RIVER", sigla="CARP",
+                     discos=[dict(rol="cd", nombre="CD de PC River", iso="pcriver-work/iso", instalar="nfc")])),
+    ("pcf4arg", dict(detalle="Apertura 96, edición argentina (MS-DOS)", anio=1996, corto="4.0 ARG", etiqueta="Argentina", necesita_cd=False,
+                     discos=[dict(rol="cd", nombre="CD de PC Fútbol 4.0 Apertura 96", iso="ap96-work/iso", instalar=[["arbol", "FILES", ""]])])),
+    ("pccalcio4it", dict(detalle="stagione 95/96, edición italiana (MS-DOS)", anio=1996, corto="CALCIO 4.0", sigla="PCC", etiqueta="Italia", necesita_cd=False,
+                         discos=[dict(rol="cd", nombre="CD de PC Calcio 4.0 (Italia)", iso="calcio4it-work/iso", instalar=[["arbol", "FILES", ""]])])),
+    ("pccalcio5it", dict(detalle="stagione 96/97, edición italiana", anio=1997, corto="CALCIO 5.0", sigla="PCC", etiqueta="Italia",
+                         discos=[dict(rol="cd", nombre="CD de PC Calcio 5.0 (Italia)", iso="calcio5it-work/iso", instalar="nfo")])),
+    ("pccalcio6it", dict(detalle="stagione 97/98, edición italiana", anio=1998, corto="CALCIO 6.0", sigla="PCC", etiqueta="Italia",
+                         discos=[dict(rol="cd", nombre="CD de PC Calcio 6.0 (Italia)", iso="calcio6it-work/iso", instalar="nfo")])),
+    ("pccalcio6plusit", dict(detalle="PC Calcio 6.0 con el CD del Plus (noviembre de 1998, stagione 98/99)", anio=1998, corto="CALCIO 6.0 PLUS", sigla="PCC", etiqueta="Plus",
+                             nota="Hacen falta los dos CD: el de PC Calcio 6.0 (Italia), que es el que el juego lee, y el de PC Calcio 6.0 Plus (valen sus ISO).",
+                             discos=[dict(rol="cd", nombre="CD de PC Calcio 6.0 (Italia)", iso="calcio6it-work/mnt", instalar="nfo"),
+                                     dict(rol="cd2", nombre="CD de PC Calcio 6.0 Plus (Italia)", iso="calcio6plusit-work/mnt", instalar="nfo", solo_instalar=True)])),
+    ("pccalcio7it", dict(detalle="stagione 98/99, edición italiana", anio=1999, corto="CALCIO 7", sigla="PCC", etiqueta="Italia", extra="pccalcio7it",
+                         discos=[dict(rol="cd", nombre="CD de PC Calcio 7 (Italia)", iso="calcio7it-work/iso", instalar="nfo")])),
+    ("pccalcio7plusit", dict(detalle="PC Calcio 7 con el CD del Plus (agosto de 1999, stagione 99/00)", anio=1999, corto="CALCIO 7 PLUS", sigla="PCC", etiqueta="Plus", extra="pccalcio7plusit",
+                             nota="Hacen falta los dos CD: el de PC Calcio 7 (Italia), que es el que el juego lee, y el de PC Calcio 7 Plus (valen sus ISO).",
+                             discos=[dict(rol="cd", nombre="CD de PC Calcio 7 (Italia)", iso="calcio7it-work/mnt", instalar="nfo"),
+                                     dict(rol="cd2", nombre="CD de PC Calcio 7 Plus (Italia)", iso="calcio7plusit-work/mnt", instalar="nfo", solo_instalar=True)])),
+    # ---- familia PC Fútbol 2000/2001 (InstallShield 5/6)
+    ("pccalcio2000it", dict(detalle="edición italiana del PC Fútbol 2000 (InstallShield)", anio=1999, corto="CALCIO 2000", sigla="PCC", etiqueta="Italia",
+                            discos=[dict(rol="cd", nombre="CD de PC Calcio 2000", iso="calcio2000it-work/iso",
+                                         instalar=[["is6", "Program DLLs", ""], ["is6", "Program Executable Files", ""], ["is6", "Help Files", "AYUDA"]],
+                                         sistema_is6="Shared DLLs")])),
+    ("pccalcio2000plusit", dict(detalle="PC Calcio 2000 con el CD del Plus (septiembre de 2000)", anio=2000, corto="CALCIO 2000 PLUS", sigla="PCC", etiqueta="Italia · Plus",
+                                nota="Hacen falta los dos CD: el de PC Calcio 2000 y el de PC Calcio 2000 Plus (valen sus ISO).",
+                                discos=[dict(rol="cd", nombre="CD de PC Calcio 2000", iso="calcio2000it-work/iso",
+                                             instalar=[["is6", "Program DLLs", ""], ["is6", "Program Executable Files", ""], ["is6", "Help Files", "AYUDA"]],
+                                             sistema_is6="Shared DLLs"),
+                                        dict(rol="ext", nombre="CD de PC Calcio 2000 Plus", iso="calcio2000plusit-work/mnt", solo_instalar=True,
+                                             instalar=[["is6", "DataBase Files", "DBDAT"], ["is6", "Dll Extension", "Extension"], ["is6", "Exe Extension", "Extension"],
+                                                       ["is6", "SimulDat", "Simuldat"], ["is6", "Graphics Files", ""], ["is6", "Root Extension", ""],
+                                                       ["is6", "Help Files", "AYUDA"], ["copia", "MMX/Utils.dll", "Extension/Utils.dll"]])])),
+    ("pccalcio2000eurit", dict(detalle="Europei 2000, edición italiana del Selección Española Europa 2000 (InstallShield)", anio=2000, corto="EUROPEI 2000", sigla="PCC", etiqueta="Italia",
+                               discos=[dict(rol="cd", nombre="CD de PC Calcio 2000 Europei", iso="calcio2000eurit-work/iso",
+                                            instalar=[["is6", "Program DLLs", ""], ["is6", "Program Executable Files", ""], ["is6", "Help Files", "AYUDA"]],
+                                            sistema_is6="Shared DLLs")])),
+    ("elf", dict(detalle="edición inglesa del PC Fútbol 2000 (febrero de 2000)", anio=2000, corto="EURO LEAGUE", sigla="ELF", etiqueta="Inglaterra",
+                 discos=[dict(rol="cd", nombre="CD de Euro League Football", iso="elf-work/iso",
+                              instalar=[["is6", "Program DLLs", ""], ["is6", "Program Executable Files", ""], ["is6", "Help Files", "AYUDA"]],
+                              sistema_is6="Shared DLLs")])),
+    ("elf2000", dict(detalle="edición alemana del PC Fútbol 2000 (septiembre de 2000)", anio=2000, corto="EURO LEAGUE 2000", sigla="ELF", etiqueta="Alemania",
+                     discos=[dict(rol="cd", nombre="CD de Euro League Football 2000", iso="elf2000-work/iso",
+                                  instalar=[["is6", "Exe & Dll", ""], ["is6", "Root", ""], ["copia", "MMX/UTILS.DLL", "Utils.dll"]],
+                                  sistema_is6="Shared DLLs")])),
+    ("pccalcio2001it", dict(detalle="edición italiana del PC Fútbol 2001 (InstallShield)", anio=2000, corto="CALCIO 2001", sigla="PCC", etiqueta="Italia",
+                            discos=[dict(rol="cd", nombre="CD de PC Calcio 2001", iso="calcio2001it-work/iso",
+                                         instalar=[["is6", "Exe & Dll", ""], ["is6", "Root", ""], ["arbol", "DBDAT", "DBDAT"], ["arbol", "SIMULDAT", "Simuldat"],
+                                                   ["arbol", "SFX", "SFX"], ["copia", "GRAFICOS.PAK", "GRAFICOS.PAK"], ["copia", "RC_DBASE.PAK", "rc_dbase.pak"],
+                                                   ["copia", "MMX/Utils.dll", "utils.dll"]],
+                                         sistema_is6="Shared DLLs")])),
+    # ---- Premier Manager (Gremlin Interactive; familia PC Fútbol 5.0/6.0, en inglés)
+    ("premiermanager97", dict(detalle="temporada 1996/97, en inglés (abril de 1997)", anio=1997, corto="PREMIER MANAGER 97", sigla="PM",
+                              discos=[dict(rol="cd", nombre="CD de Premier Manager 97", iso="pm97-work/iso", instalar="nfo")])),
+    ("premiermanager98", dict(detalle="temporada 1997/98, en inglés (junio de 1998)", anio=1998, corto="PREMIER MANAGER 98", sigla="PM",
+                              discos=[dict(rol="cd", nombre="CD de Premier Manager 98", iso="pm98-work/iso", instalar="nfo")])),
+    ("premiermanager99", dict(detalle="temporada 1998/99, en inglés (febrero de 1999)", anio=1999, corto="PREMIER MANAGER 99", sigla="PM",
+                              discos=[dict(rol="cd", nombre="CD de Premier Manager 99", iso="pm99-work/iso", instalar="nfo")])),
+    # ---- Catálogo (juegos de Dinamic Multimedia que no son PC Fútbol)
+    # Los Justicieros (MS-DOS): INST.EXE copiaba FILES\*.* a C:\JUSTIC y escribía ZORTON.CFG con la ruta del vídeo en el
+    # CD; el programa (ZORTON.EXE) y el vídeo (SN00002.VIP, 246 MB) se quedan en el CD
+    ("justicieros", dict(detalle="Zorton Brothers, febrero de 1996 (MS-DOS)", anio=1996, corto="LOS JUSTICIEROS", sigla="DM",
+                         discos=[dict(rol="cd", nombre="CD de Los Justicieros", iso="justicieros-work/iso",
+                                      instalar=[["arbol", "FILES", ""], ["escribe", "ZORTON.CFG", "D:\\sn00002.VIP"]],
+                                      copiar=["SN00002.VIP", "ZORTON.EXE"])])),
+    # EuroTour Cycling (InstallShield 6): el grupo «root» del CAB es la instalación entera; setup.ini (lo que dejaba el
+    # diálogo de configuración del original) sale de core/juegos/eurotour/datos_extra
+    ("eurotour", dict(detalle="abril de 2001 (InstallShield)", anio=2001, corto="EUROTOUR CYCLING", sigla="DM", extra="eurotour",
+                      discos=[dict(rol="cd", nombre="CD de EuroTour Cycling", iso="eurotour-work/iso", instalar=[["is6", "root", ""]])])),
+    # PC Atletismo 2000 (InstallShield 5): los grupos «Data» y «Program Executable Files» van a la raíz y los demás a
+    # la carpeta de su nombre; la música (MUSICA\*.mp3) se lee del CD
+    ("pcatletismo2000", dict(detalle="noviembre de 1999 (InstallShield)", anio=1999, corto="PC ATLETISMO 2000", sigla="PCA",
+                             discos=[dict(rol="cd", nombre="CD de PC Atletismo 2000", iso="atletismo-work/iso",
+                                          instalar=[["is6", "Program Executable Files", ""], ["is6", "Data", ""], ["is6", "Manager", "Manager"],
+                                                    ["is6", "Models", "Models"], ["is6", "Sonidos", "Sonidos"], ["is6", "SaveGame", "SaveGame"]])])),
+    # la Extended Edition se instala ENCIMA del juego original: primero lo del CD de PC Atletismo 2000 (operaciones
+    # «de base»: se ejecutan con ese disco, que solo hace falta para instalar) y encima los grupos del CD de la Extended,
+    # que es el que el juego lee como D: (musica\*.mp3)
+    ("pcatletismo2000ext", dict(detalle="Extended Edition, septiembre de 2000 (InstallShield)", anio=2000, corto="PC ATLETISMO 2000", sigla="PCA", etiqueta="Extended Edition",
+                                nota="Hacen falta los dos CD: el de PC Atletismo 2000 y el de la Extended Edition (valen sus ISO). Si ya lo tienes "
+                                     "instalado, también vale la carpeta C:\\PCA2000 de la instalación con la Extended Edition, junto con el CD de la Extended Edition.",
+                                discos=[dict(rol="cd", nombre="CD de PC Atletismo 2000 Extended Edition", iso="atletismoext-work/iso",
+                                             instalar=[["de", "base", "is6", "Program Executable Files", ""], ["de", "base", "is6", "Data", ""],
+                                                       ["de", "base", "is6", "Manager", "Manager"], ["de", "base", "is6", "Models", "Models"],
+                                                       ["de", "base", "is6", "Sonidos", "Sonidos"], ["de", "base", "is6", "SaveGame", "SaveGame"],
+                                                       ["is6", "Program Executable Files", ""], ["is6", "Data", ""], ["is6", "Manager", "Manager"],
+                                                       ["is6", "Models", "Models"], ["is6", "Models2", "Models2"], ["is6", "Sonidos", "Sonidos"]]),
+                                        dict(rol="base", nombre="CD de PC Atletismo 2000", iso="atletismo-work/iso", solo_instalar=True, instalar=[])])),
 ]
 NO_SE_INSTALA = {"proquini"}   # programas que la app no lanza (ProQuinielas: el lanzador del juego no lo abre)
 
@@ -286,7 +390,9 @@ def version(jid, cfg):
         else:
             binarios.append(dict(nombre=os.path.basename(p), tam=os.path.getsize(p), sha256=sha(p)))
     # ---- discos: primero se simulan todos los guiones de todos los discos (en orden), para saber qué tapa qué
-    cds = [os.path.join(H, d["iso"]) for d in cfg["discos"]]
+    raices = [os.path.join(H, d["iso"]) for d in cfg["discos"]]
+    # «base»: el juego ocupa una subcarpeta del CD (el PC Calcio 6.0 en Calcio6\\ del suyo): guiones y firmas salen de ahí
+    cds = [os.path.join(r, d["base"]) if d.get("base") else r for r, d in zip(raices, cfg["discos"])]
     todos = []   # (índice de disco, guion, salidas)
     for di, d in enumerate(cfg["discos"]):
         if d.get("instalar") in ("nfo", "nfc"):
@@ -361,9 +467,10 @@ def version(jid, cfg):
             cand.append(en_este[binarios[0]["nombre"].lower()])
         cand += [n for n in raiz if n.lower() in ("inst_100.nfo", "inst_100.nfc", "install.dat", "layout.bin", "autorun.inf")]
         firmas = []
+        pre = d["base"] + "/" if d.get("base") else ""   # las firmas van desde la raíz del CD
         for r in cand:
-            if len(firmas) < 3 and r not in [f[0] for f in firmas]:
-                firmas.append([r, sha(os.path.join(cd, r)), os.path.getsize(os.path.join(cd, r))])
+            if len(firmas) < 3 and pre + r not in [f[0] for f in firmas]:
+                firmas.append([pre + r, sha(os.path.join(cd, r)), os.path.getsize(os.path.join(cd, r))])
         inst = d.get("instalar")
         if d.get("sistema_is6"):   # las DLL compartidas van dentro del CAB de InstallShield: el grupo entero a WINDOWS\SYSTEM
             sistema = [["is6:" + d["sistema_is6"], ""]]
@@ -371,9 +478,12 @@ def version(jid, cfg):
             sistema = []
         disco = dict(rol=d["rol"], nombre=d["nombre"], firmas=firmas,
                      instalar=elegidos[di] if inst in ("nfo", "nfc") else (inst or []),
-                     copiar=[] if d.get("solo_instalar") else J.get("web", {}).get("cd", "*") if d["rol"] == "cd" else "*", sistema=sistema)
+                     copiar=[] if d.get("solo_instalar") else d["copiar"] if "copiar" in d else J.get("web", {}).get("cd", "*") if d["rol"] == "cd" else "*",
+                     sistema=sistema)
         if d.get("solo_instalar"):
             disco["solo_instalar"] = True
+        if d.get("base"):
+            disco["base"] = d["base"]
         discos.append(disco)
     v["discos"] = discos
     if cfg.get("parches"):   # las actualizaciones oficiales: nombre, SHA-256 y tamaño de cada paquete, y qué hacer con cada uno
@@ -405,6 +515,19 @@ def version(jid, cfg):
             b.setdefault("origen", []).append(["sistema", os.path.basename(r)])
         if not any(o[0] != "sistema" for o in b.get("origen", [])):
             print(f"  {jid}: AVISO: {b['nombre']} no está en ningún CD ni en la instalación: el usuario tendrá que aportarlo")
+    # un programa que el instalador no copiaba (INFOSURF.EXE en los PC Calcio italianos) se reconstruye desde el CD: si del CD
+    # solo se copia una parte (web.cd), tiene que ir en ella (con la ISO montada no hace falta: se lee el CD entero)
+    for b in binarios:
+        og = b.get("origen", [])
+        if b["nombre"].lower().endswith(".dll") or any(o[0] == "instalacion" for o in og):
+            continue
+        for rol, rel in og:
+            dd = next((x for x in discos if x["rol"] == rol), None)
+            if dd and not dd.get("base") and isinstance(dd["copiar"], list) and not dd.get("solo_instalar"):
+                arriba = rel.replace("\\", "/").split("/")[0]
+                if arriba.lower() not in [c.lower() for c in dd["copiar"]]:
+                    dd["copiar"] = dd["copiar"] + [arriba]
+                    print(f"  {jid}: {arriba} no se instala: se copia con el CD")
     v["binarios"] = binarios
     # firmas de una carpeta instalada: el programa principal y el siguiente binario que deje la instalación
     inst_firmas = []

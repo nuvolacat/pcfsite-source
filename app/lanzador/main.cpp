@@ -13,7 +13,9 @@
 #include "actualizar.h"
 #include "instalar.h"
 #include "is6.h"
+#include "iso.h"
 #include "mscab.h"
+#include "programas.h"
 #include "ui.h"
 #include "util.h"
 #include "versiones.h"
@@ -133,6 +135,44 @@ void abrir_dialogo(bool carpeta, const std::string &rol, bool para_config = fals
     else SDL_ShowOpenFileDialog(dialogo_cb, nullptr, A.win, filtros, 2, nullptr, false);
 }
 
+// Cuando el sistema no monta la imagen (Windows con una ISO dispersa, comprimida o en un disco que no es NTFS; una
+// imagen cruda de 2352 bytes por sector en cualquiera), la app la lee ella misma (iso.cpp): saca el contenido a
+// <base>/isos/<nombre>.cd, una vez, y usa esa carpeta como el CD.
+void fase_ocupado(const std::string &texto, const std::string &fichero = "", uint64_t total = 0);
+std::string g_error_montaje;   // lo último que dijo el sistema al no montar una imagen (se enseña con el aviso)
+void apunta_error_montaje(const std::string &salida) {
+    std::string l;
+    for (char ch : salida) { if (ch == '\n' || ch == '\r') { if (l.size() > 8) break; l.clear(); } else l += ch; }
+    if (l.size() > 200) l = l.substr(0, 200) + "…";
+    g_error_montaje = l;
+}
+std::string carpeta_extraida(const std::string &iso) { return util::dir_base() + "/isos/" + util::nombre_base(iso) + ".cd"; }
+std::string iso_extraida(const std::string &iso) {
+    std::string dst = carpeta_extraida(iso), marca = dst + ".ok", sello = std::to_string(util::tam(iso));
+    if (util::es_dir(dst) && util::leer(marca) == sello) return dst;
+    if (!iso::reconoce(iso)) return "";
+    fase_ocupado("El sistema no ha podido montar " + util::nombre_base(iso) + ": la app la lee directamente y copia su contenido (" +
+                 util::humano(util::tam(iso)) + "; puede tardar unos minutos)…");
+    ::unlink(marca.c_str());
+    util::borrar_arbol(dst);
+    util::mkdirs(util::carpeta_de(dst));
+    std::string error;
+    if (!iso::extraer(iso, dst, error)) {
+        SDL_Log("lectura directa de %s: %s", iso.c_str(), error.c_str());
+        util::borrar_arbol(dst);
+        return "";
+    }
+    util::escribir(marca, sello);
+    return dst;
+}
+void borrar_extraida(const std::string &iso) {
+    if (iso.empty()) return;
+    std::string dst = carpeta_extraida(iso);
+    if (!util::existe(dst + ".ok")) return;
+    ::unlink((dst + ".ok").c_str());
+    util::borrar_arbol(dst);
+}
+
 #ifdef _WIN32
 // Windows: las ISO se montan con Mount-DiskImage (PowerShell), que les asigna una letra de unidad. No admite ficheros
 // en carpetas de red: una ISO que esté en una se copia antes a <base>/isos (una vez).
@@ -168,11 +208,16 @@ std::string montar_iso(const std::string &iso, std::string = "") {
         "Start-Sleep -Milliseconds 250; $d = Get-DiskImage -ImagePath $p }; "
         "if ($v -and $v.DriveLetter) { Write-Output ([string]$v.DriveLetter) } else { exit 3 }";
     std::string salida;
-    int rc = powershell(orden, salida);
+    int rc = getenv("PCF_SIN_MONTAR") ? 9 : powershell(orden, salida);   // (PCF_SIN_MONTAR: pruebas de la lectura directa)
     size_t a = salida.find_first_not_of(" \r\n\t"), b = salida.find_last_not_of(" \r\n\t");
     std::string letra = a == std::string::npos ? "" : salida.substr(a, b - a + 1);
-    if (rc != 0 || letra.size() != 1) { SDL_Log("Mount-DiskImage %s: %d\n%s", local.c_str(), rc, salida.c_str()); return ""; }
     std::string mp = letra + ":";
+    if (rc != 0 || letra.size() != 1) {
+        SDL_Log("Mount-DiskImage %s: %d\n%s", local.c_str(), rc, salida.c_str());
+        apunta_error_montaje(salida);
+        mp = iso_extraida(local);
+        if (mp.empty()) return "";
+    }
     A.montajes.emplace_back(iso, mp);
     return mp;
 }
@@ -234,7 +279,10 @@ std::string montar_iso(const std::string &iso, std::string mp = "") {
     int rc = util::ejecutar({"hdiutil", "attach", "-nobrowse", "-readonly", "-noverify", "-noautoopen", "-mountpoint", mp, iso}, salida);
     if (rc != 0) {
         SDL_Log("hdiutil attach %s: %d\n%s", iso.c_str(), rc, salida.c_str());
-        return "";
+        apunta_error_montaje(salida);
+        ::rmdir(mp.c_str());
+        mp = iso_extraida(iso);
+        if (mp.empty()) return "";
     }
     A.montajes.emplace_back(iso, mp);
     return mp;
@@ -251,6 +299,7 @@ void desmontar_cd_de(const std::string &carpeta) {
 void desmontar_todo() {
     for (auto &m : A.montajes) {
         std::string salida;
+        if (!esta_montado(m.second)) continue;   // (una imagen leída directamente: es una carpeta)
         if (util::ejecutar({"hdiutil", "detach", m.second}, salida) != 0) util::ejecutar({"hdiutil", "detach", "-force", m.second}, salida);
         rmdir(m.second.c_str());
     }
@@ -328,8 +377,12 @@ std::string montar_iso(const std::string &iso, std::string mp = "") {
         A.montajes.emplace_back(iso, punto);
         return punto;
     }
-    SDL_Log("no hay forma de montar %s: instala fuseiso o udisks2", iso.c_str());
-    return "";
+    SDL_Log("no hay forma de montar %s (ni fuseiso ni udisks2): se lee directamente", iso.c_str());
+    {
+        std::string dir = iso_extraida(iso);
+        if (!dir.empty()) A.montajes.emplace_back(iso, dir);
+        return dir;
+    }
 }
 static void desmontar_apunte(const std::string &apunte) {
     std::string a = util::leer(apunte), salida;
@@ -376,7 +429,7 @@ void en_segundo_plano(const std::string &texto, std::function<void()> trabajo, s
     A.al_acabar = std::move(aplicar);
     A.hilo_ocupado = std::thread([trabajo] { trabajo(); A.ocupado_listo = true; });
 }
-void fase_ocupado(const std::string &texto, const std::string &fichero = "", uint64_t total = 0) {
+void fase_ocupado(const std::string &texto, const std::string &fichero, uint64_t total) {
     std::lock_guard<std::mutex> lk(A.mx);
     A.ocupado_texto = texto; A.ocupado_fichero = fichero; A.ocupado_total = total;
 }
@@ -435,8 +488,15 @@ void nueva_tarea() { A.tarea = Tarea(); A.candidatas.clear(); A.aviso.clear(); A
 
 void cerrar_dialogo() { nueva_tarea(); A.pantalla = BIBLIOTECA; A.quitar_confirmar = false; }
 
+// las versiones que se aceptan, para los textos: con pocas, sus nombres; con muchas (ya no caben en un diálogo), cuántas
+// son y sus familias
 std::string lista_versiones() {
     std::string s;
+    if (A.versiones.lista.size() > 20)
+        return std::to_string(A.versiones.lista.size()) + " juegos y ediciones de Dinamic Multimedia: los PC Fútbol (del 4.0 al 2001, con sus "
+               "ediciones de Argentina), PC Basket, PC Fútbol Selección Española, los de clubes (Barça, Real Madrid, Atlético de Madrid, River), "
+               "PC Calcio (en castellano y los italianos), PC Premier, PC France, Euro League Football, Premier Manager, Los Justicieros, "
+               "EuroTour Cycling y PC Atletismo 2000";
     for (const Version &v : A.versiones.lista) s += (s.empty() ? "" : ", ") + v.nombre;
     return s;
 }
@@ -467,7 +527,7 @@ void procesar_fuente(const std::string &ruta) {
 }
 
 void fuente_reconocida(const std::string &ruta, const std::string &dir, const std::vector<Coincidencia> &c) {
-    if (dir.empty()) { A.aviso_error = "No se puede montar la imagen " + util::nombre_base(ruta) + ". ¿Es una ISO de CD?"; return; }
+    if (dir.empty()) { A.aviso_error = "No se puede abrir la imagen " + util::nombre_base(ruta) + ": no es una imagen de CD o está incompleta (comprueba que la descarga ha terminado)." + (g_error_montaje.empty() ? "" : " El sistema dice: " + g_error_montaje); return; }
     if (c.empty()) {
         A.aviso_error = "No se reconoce " + util::nombre_base(ruta) + ". Solo valen las versiones ya traducidas (" + lista_versiones() +
                         "), en su CD original o en su carpeta de instalación.";
@@ -510,11 +570,28 @@ void elegir_version(const Version *v) {
     A.pantalla = FUENTES;
 }
 
+// al reinstalar un juego desde la misma ISO que tenía montada como su CD, desmontar ese CD deja la fuente sin nada:
+// se vuelve a montar (en otro sitio) y la tarea sigue con ella
+void remontar_fuentes() {
+    for (auto &kv : A.tarea.fuentes) {
+        auto it = A.tarea.isos.find(kv.first);
+        if (it == A.tarea.isos.end() || (util::es_dir(kv.second) && !util::listar(kv.second).empty())) continue;
+        const std::string iso = it->second;
+        for (auto m = A.montajes.begin(); m != A.montajes.end();) m = m->first == iso ? A.montajes.erase(m) : m + 1;
+#ifdef __APPLE__
+        for (auto m = A.ajenos.begin(); m != A.ajenos.end();) m = m->first == iso ? A.ajenos.erase(m) : m + 1;
+#endif
+        std::string dir = montar_iso(iso);
+        if (!dir.empty()) kv.second = dir;
+    }
+}
+
 void empezar_instalacion() {
     A.progreso.reinicia();
     A.pantalla = INSTALANDO;
     if (const Instalado *i = instalado(A.tarea.v->id)) { desmontar_cd_de(i->carpeta); if (i->carpeta != A.tarea.destino) util::borrar_arbol(i->carpeta); }
     desmontar_cd_de(A.tarea.destino);
+    remontar_fuentes();
     Tarea t = A.tarea;
     A.hilo = std::thread([t] { instalar(t, A.progreso); });
 }
@@ -562,10 +639,28 @@ void jugar(const Instalado &i) {
             std::string otra = mod_de_otra_edicion(i, m);
             if (!otra.empty()) { A.aviso_error = otra + " Desactívalo para jugar."; return; }
         }
+    // el programa del juego: si no está (no va con la app), se baja ahora
+    std::string paquete = programas::paquete_de(programa_de(i));
+    if (!programas::listo(paquete)) {
+        std::string texto = "Bajando el programa de " + i.nombre + " (" + util::humano(programas::tam_descarga(paquete)) + "; solo la primera vez)…";
+        if (A.terminal) {
+            printf("%s\n", texto.c_str());
+            std::string error;
+            if (!programas::asegurar(paquete, error)) { A.aviso_error = error; return; }
+        } else {
+            if (A.ocupado) return;
+            auto error = std::make_shared<std::string>();
+            Instalado copia = i;
+            en_segundo_plano(texto, [paquete, error] { programas::asegurar(paquete, *error); },
+                             [copia, error] { if (error->empty()) jugar(copia); else A.aviso_error = "No se puede jugar: " + *error; });
+            fase_ocupado(texto, programas::parcial(paquete), programas::tam_descarga(paquete));
+            return;
+        }
+    }
     if (!preparar_cd(i)) return;
     // la ISO del CD se queda montada mientras el juego corre (y hasta que se expulse o se reinicie)
     A.montajes.clear();
-    std::vector<std::string> orden = util::orden_programa(programa_de(i));
+    std::vector<std::string> orden = programas::orden(programa_de(i));
     std::string exe = orden[0];
     std::vector<std::string> args(orden.begin() + 1, orden.end());
     setenv("PCF7_WORK", i.carpeta.c_str(), 1);
@@ -631,9 +726,16 @@ void vigilar_juego() {
 }
 
 void quitar(const Instalado &i) {
+    std::string iso = i.iso;
     desmontar_cd_de(i.carpeta);
     util::borrar_arbol(i.carpeta);
     recargar_instalados();
+    bool la_usa_otro = false;   // (un mismo CD vale para varios juegos: los dos idiomas del PC Barça…)
+    for (const Instalado &o : A.instalados) if (o.iso == iso) la_usa_otro = true;
+    if (!la_usa_otro) {
+        borrar_extraida(iso);
+        for (auto it = A.montajes.begin(); it != A.montajes.end();) it = it->second == carpeta_extraida(iso) ? A.montajes.erase(it) : it + 1;
+    }
 }
 
 std::string con_mayuscula(std::string s) {
@@ -1243,6 +1345,7 @@ int modo_terminal(int argc, char **argv) {
     std::string vpath = util::dir_recursos() + "/versiones.json";
     if (!util::existe(vpath)) vpath = std::string(PCF_APP_SRC) + "/versiones.json";
     if (!A.versiones.cargar(vpath, error)) { fprintf(stderr, "%s\n", error.c_str()); return 2; }
+    programas::preparar();
     std::string modo = argv[1];
     if (modo == "--actualizar" || modo == "--buscar-actualizacion") {   // la última release de GitHub; --actualizar además la instala
         actualizar::buscar(A.act, PCF_VERSION);
@@ -1324,6 +1427,12 @@ int modo_terminal(int argc, char **argv) {
         for (auto &n : nombres) printf("%s\n", n.c_str());
         return 0;
     }
+    if (modo == "--iso" && argc > 3) {   // pruebas: lanzador --iso <imagen> <destino> (la lectura directa, sin montar)
+        std::string error;
+        bool ok = iso::extraer(argv[2], argv[3], error);
+        printf("%s\n", ok ? "extraída" : error.c_str());
+        return ok ? 0 : 1;
+    }
     if (modo != "--instalar") { fprintf(stderr, "uso: lanzador [--listar | --instalar FUENTE… [--version id] | --jugar id]\n"); return 2; }
     std::vector<std::string> fuentes;
     std::string quiere;
@@ -1355,6 +1464,7 @@ int modo_terminal(int argc, char **argv) {
     }
     printf("preparando %s en %s\n", A.tarea.v->titulo().c_str(), A.tarea.destino.c_str());
     desmontar_cd_de(A.tarea.destino);
+    remontar_fuentes();
     A.progreso.reinicia();
     std::thread h([] { instalar(A.tarea, A.progreso); });
     uint64_t ultimo = 0;
@@ -1375,8 +1485,10 @@ int modo_terminal(int argc, char **argv) {
 // «--programa <nombre> [argumento]»: este mismo ejecutable hace de anfitrión de un programa traducido (programas/<nombre>.dll,
 // que exporta pcf_main). Así el juego corre en un proceso aparte sin que haya más .exe que este.
 int modo_programa(int argc, char **argv) {
-    std::string dll = util::dir_ejecutables() + "/programas/" + argv[2] + ".dll";
-    HMODULE h = LoadLibraryA(dll.c_str());
+    programas::preparar();
+    std::string dll = programas::ruta(argv[2]);
+    if (dll.empty()) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, NOMBRE_APP, (std::string("Falta el programa ") + argv[2] + ": vuelve a abrir el juego desde la app para que lo baje.").c_str(), nullptr); return 1; }
+    HMODULE h = LoadLibraryA(util::nativa(dll).c_str());
     if (!h) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, NOMBRE_APP, ("No se puede cargar " + dll).c_str(), nullptr); return 1; }
     auto fn = (int (*)(int, char **))GetProcAddress(h, "pcf_main");
     if (!fn) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, NOMBRE_APP, (dll + " no es un programa de la app").c_str(), nullptr); return 1; }
@@ -1425,6 +1537,7 @@ int main(int argc, char **argv) {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, NOMBRE_APP, error.c_str(), A.win);
         return 1;
     }
+    programas::preparar();
     recargar_instalados();
     A.lista = util::ajuste("vista") == "lista";
     if (const char *pv = getenv("PCF_VISTA")) A.lista = std::string(pv) == "lista";   // pruebas

@@ -14,7 +14,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 REPO=$(pwd)
-JUEGOS="pcf4 pcf5 pcf5oro pcf5arg pcf6 pcf6oro pcf6arg pcf7 pcf7plus pcf2000 pcf2001 pcf2001act pcfpatch pcbasket45 pcbasket6 pcbasket65 pcsel96 pcsel98 pcsel98act pcsel2000 pcfpatch98 pcbarca pcbarcacat pcbarca99 pcbarca99cat pcbarcabasket99 pcbarcabasket99cat pcrm pcrmbasket99 pcrm2000 pcatm2000"
+JUEGOS="pcf4 pcf5 pcf5oro pcf5arg pcf6 pcf6oro pcf6arg pcf7 pcf7plus pcf2000 pcf2001 pcf2001act pcfpatch pcbasket45 pcbasket6 pcbasket65 pcsel96 pcsel98 pcsel98act pcsel2000 pcfpatch98 pcbarca pcbarcacat pcbarca99 pcbarca99cat pcbarcabasket99 pcbarcabasket99cat pcrm pcrmbasket99 pcrm2000 pcatm2000 pccalcio4 pccalcio5 pccalcio6 pcarg5 pcpremier5 pcpremier6 pcfrance pcriver pcf4arg pccalcio4it pccalcio5it pccalcio6it pccalcio6plusit pccalcio7it pccalcio7plusit pccalcio2000it pccalcio2000plusit pccalcio2000eurit pccalcio2001it elf elf2000 premiermanager97 premiermanager98 premiermanager99 justicieros eurotour pcatletismo2000 pcatletismo2000ext"
 COMPILAR=1
 while [ $# -gt 0 ]; do
   case "$1" in

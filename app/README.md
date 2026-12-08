@@ -37,6 +37,26 @@ está en una carpeta sin permiso de escritura, avisa y no toca nada. `PCF_ACT_AP
 (pruebas con un `file://`); en terminal, `--buscar-actualizacion` y `--actualizar`. Se apaga con el ajuste
 `actualizaciones: "no"` (casilla de «Acerca de»).
 
+## Los programas de los juegos: un paquete por juego
+
+Los programas traducidos (un ejecutable por programa en macOS, una DLL en Windows) **no van dentro de la app**: con
+todos, el paquete pasaba de los 2 GB que admite un fichero de una release de GitHub. Cada juego tiene su paquete,
+`programas-<plataforma>-<id>.zip` (plataforma: `macos-apple-silicon`, `macos-intel`, `windows-x64`, `windows-arm64`),
+entre los ficheros de una release, y la app lleva la lista (`programas.json`: fichero, release, tamaño y SHA-256 de
+cada paquete y de cada programa). `lanzador/programas.cpp` baja el paquete con `curl` la primera vez que hace falta
+(al añadir el juego, o al pulsar «Jugar» si no está), lo comprueba y lo desempaqueta en `<base>/programas`. En macOS
+esa carpeta tiene la forma de la app (`Contents/MacOS`, con `Frameworks` y `Resources` enlazados a los de la app), para
+que cada programa encuentre SDL3 y las fuentes como cuando iba dentro. Si los programas ya están junto a la app con el
+mismo SHA-256 (Windows actualizado desde una versión que los llevaba en `programas\`), se usan esos y no se baja nada.
+Sin `programas.json` (desarrollo) todo se busca junto al lanzador. `PCF_PROGRAMAS_URL` cambia la dirección (pruebas
+con un `file://`).
+
+Un paquete que no cambia no se rehace ni se vuelve a subir: sigue apuntando a la release donde se publicó. Lo publicado
+queda apuntado en `app/programas-publicados.json` (versionado). Para publicar: `mac/paquetes.sh` y `win/paquetes.sh`
+firman (y en macOS notarizan) los programas de los juegos que hayan cambiado (`--solo`), hacen sus `.zip` y la lista;
+después `empaquetar.sh` hace la app con esa lista, y se suben a la release la app y los `.zip` nuevos. El nombre de un
+paquete no acaba como el de la app (`-windows-x64.zip`…), que es por donde el actualizador la reconoce.
+
 ## PC Fútbol 2001: InstallShield y las 13 actualizaciones
 
 El CD del 2001 no lleva guiones de Dinamic sino InstallShield 6 (`DATA1.HDR`, `DATA1.CAB`, `DATA2.CAB`). `lanzador/is6.cpp`

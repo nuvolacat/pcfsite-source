@@ -104,6 +104,7 @@ bool Versiones::cargar(const std::string &path, std::string &error) {
             else { disco.copiar_todo = false; for (size_t m = 0; m < d["copiar"].size(); m++) disco.copiar.push_back(d["copiar"][m].str()); }
             for (size_t m = 0; m < d["sistema"].size(); m++) disco.sistema.emplace_back(d["sistema"][m][0].str(), d["sistema"][m][1].str());
             disco.solo_instalar = d["solo_instalar"].bul();
+            disco.base = d["base"].str();
             v.discos.push_back(disco);
         }
         for (size_t k = 0; k < x["binarios"].size(); k++) {

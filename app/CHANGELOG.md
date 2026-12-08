@@ -3,6 +3,34 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1208.1316 — 8-dic-2026
+
+- **La app pesa 40 MB en vez de 1,5 GB: los programas de los juegos se bajan aparte, uno por juego.** Con 56 versiones
+  el paquete único pasaba de los 2 GB que admite un fichero de una release de GitHub. Ahora cada juego tiene su paquete
+  (un `.zip` con sus programas traducidos, firmados) en la release, y la app lo baja la primera vez que se añade o se
+  juega, comprobando su tamaño y su SHA-256 contra la lista que lleva dentro (`programas.json`). Una actualización
+  solo vuelve a bajar los juegos cuyo programa haya cambiado. En Windows, quien actualiza desde una versión anterior
+  conserva las DLL que ya tenía y no baja nada de esos juegos. Hace falta conexión la primera vez que se usa cada
+  juego. (`lanzador/programas.cpp`, `tools/paquetes.py`, `mac/paquetes.sh`, `win/paquetes.sh`.)
+- **28 juegos y ediciones nuevos, los mismos que ya se pueden jugar en la web:**
+  - **PC Calcio 4.0, 5.0 y 6.0** (en castellano), **PC Argentina 5.0** (viene en el CD del PC Calcio 6.0),
+    **PC Premier 5.0 y 6.0**, **PC France** y **PC River**.
+  - Las ediciones de fuera: **PC Fútbol 4.0 Apertura 96** (Argentina) y los italianos **PC Calcio 4.0, 5.0, 6.0,
+    6.0 Plus, 7, 7 Plus, 2000, 2000 Plus, 2000 Europei y 2001**.
+  - **Euro League Football** (Inglaterra) y **Euro League Football 2000** (Alemania).
+  - **Premier Manager 97, 98 y 99**.
+  - **Los Justicieros**, **EuroTour Cycling** y **PC Atletismo 2000**, también con su **Extended Edition**.
+  Como los demás, se instalan desde tu CD original (la ISO o la carpeta). Los que necesitan dos CD (los Plus, la
+  Extended Edition) lo dicen al añadirlos. Probados: la instalación, idéntica a la de referencia, y el arranque hasta
+  el menú; no una partida entera en cada uno.
+- **Una ISO que el sistema no consigue montar ya no impide añadir el juego.** Si Windows (o macOS) no monta la imagen
+  —ISO dispersa o comprimida, disco que no es NTFS, imagen «cruda» de 2352 bytes por sector—, la app la lee ella
+  misma (`lanzador/iso.cpp`: ISO 9660 y Joliet) y copia su contenido a su carpeta. Y si tampoco puede, el aviso dice
+  lo que contestó el sistema.
+- **Reinstalar un juego desde la misma ISO que tenía montada como su CD** ya no falla a la primera.
+- Los Justicieros: la receta de la imagen de memoria para la app (`recomp/build16.py`), que estaba vacía.
+- No entra todavía **PC Fútbol 2000 sin la Extensión**: en esa edición «Historia» y «Base de datos» cierran el juego.
+
 ## 1.26.1207.0006 — 7-dic-2026
 
 - **Los juegos de clubes, los mismos que ya se pueden jugar en la web:**

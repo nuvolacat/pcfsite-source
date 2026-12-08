@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-06",
+ "generado": "2026-12-08",
  "versiones": [
   {
    "id": "pcf4",
@@ -5831,6 +5831,5071 @@
       "DbaseWin.exe",
       "95724c7409b615205b7d36e5adb4930d4e6b18e1e9d498401fccc0001c7f3c2c",
       901120
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio4",
+   "nombre": "PC Calcio 4.0",
+   "detalle": "temporada 95/96, edición en castellano (MS-DOS)",
+   "anio": 1996,
+   "corto": "CALCIO 4.0",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PCC",
+   "carpeta": "CALCIO4",
+   "programas": [
+    "pccalcio4",
+    "pccalcio4-historia",
+    "pccalcio4-pcmanag",
+    "pccalcio4-promanag"
+   ],
+   "dos": true,
+   "necesita_cd": false,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 4.0",
+     "firmas": [
+      [
+       "FILES/PCFUTBOL.DAT",
+       "e2b2a977b6b2a39416f432613f88247ffcf634323a2b8f2c4ecd12f88e8bbdcf",
+       311623
+      ],
+      [
+       "INSTALL.DAT",
+       "6aad0f90c1a02efc1a8d1c4176cb44aaa4eff6a95bc013dd735053c8aa292288",
+       22659
+      ]
+     ],
+     "instalar": [
+      [
+       "arbol",
+       "FILES",
+       ""
+      ]
+     ],
+     "copiar": [
+      "INSTALL.DAT"
+     ],
+     "sistema": []
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "PCFUTBOL.DAT",
+     "tam": 311623,
+     "sha256": "e2b2a977b6b2a39416f432613f88247ffcf634323a2b8f2c4ecd12f88e8bbdcf",
+     "origen": [
+      [
+       "cd",
+       "FILES/PCFUTBOL.DAT"
+      ],
+      [
+       "instalacion",
+       "PCFUTBOL.DAT"
+      ]
+     ]
+    },
+    {
+     "nombre": "HISTORIA.DAT",
+     "tam": 140903,
+     "sha256": "68a6f2053160b8dc9ae5bad2e7d14929c491eed9c5e20be9f1db6bc0589a0db1",
+     "origen": [
+      [
+       "cd",
+       "FILES/HISTORIA.DAT"
+      ],
+      [
+       "instalacion",
+       "HISTORIA.DAT"
+      ]
+     ]
+    },
+    {
+     "nombre": "PCMANAG.DAT",
+     "tam": 753679,
+     "sha256": "5c221e4ea1f1674f141d6d63ae81c00902aa35dac1fe11b273122afb41906c1e",
+     "origen": [
+      [
+       "cd",
+       "FILES/PCMANAG.DAT"
+      ],
+      [
+       "instalacion",
+       "PCMANAG.DAT"
+      ]
+     ]
+    },
+    {
+     "nombre": "PROMANAG.DAT",
+     "tam": 776535,
+     "sha256": "cab08958f2c65730125a3af8a6d620fad982e6af735d741a3055536a90ade261",
+     "origen": [
+      [
+       "cd",
+       "FILES/PROMANAG.DAT"
+      ],
+      [
+       "instalacion",
+       "PROMANAG.DAT"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "PCFUTBOL.DAT",
+      "e2b2a977b6b2a39416f432613f88247ffcf634323a2b8f2c4ecd12f88e8bbdcf",
+      311623
+     ],
+     [
+      "HISTORIA.DAT",
+      "68a6f2053160b8dc9ae5bad2e7d14929c491eed9c5e20be9f1db6bc0589a0db1",
+      140903
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio5",
+   "nombre": "PC Calcio 5.0",
+   "detalle": "temporada 96/97, edición en castellano",
+   "anio": 1997,
+   "corto": "CALCIO 5.0",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PCC",
+   "carpeta": "CALCIO5",
+   "programas": [
+    "pccalcio5",
+    "pccalcio5-dbasewin",
+    "pccalcio5-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 5.0",
+     "firmas": [
+      [
+       "MANAGER.EXE",
+       "39e3a0f24af42ee8332a783caf35d1fcde6b14412914bb39f2e1341cdcdadff6",
+       2752000
+      ],
+      [
+       "AUTORUN.INF",
+       "1c155e6f428a6324741e6688ea5505a67b9131d118ce20c1c949d9acb0d765b9",
+       53
+      ],
+      [
+       "INST_100.NFO",
+       "83074f573ec54742178e99a6b1065425e60ad8da83a1ae5ba11160ec554d1e18",
+       192
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ],
+      [
+       "nfo",
+       "INST_105.NFO"
+      ],
+      [
+       "nfo",
+       "INST_106.NFO"
+      ],
+      [
+       "nfo",
+       "INST_107.NFO"
+      ],
+      [
+       "nfo",
+       "INST_108.NFO"
+      ],
+      [
+       "nfo",
+       "INST_109.NFO"
+      ],
+      [
+       "nfo",
+       "INST_110.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "BMP.PKF",
+      "CACHE",
+      "CURSORES",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "DBDAT",
+      "FUT5WIN.BMP",
+      "IMG.PKF",
+      "INFOFUT",
+      "INFOSURF.ARG",
+      "INFOSURF.WCF",
+      "MUSICAS.PKF",
+      "NOTAS",
+      "NRI.DAT",
+      "PCF5DAT.PKF",
+      "PLAYERS",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "TACTICS",
+      "TEXTO.TXT",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2752000,
+     "sha256": "39e3a0f24af42ee8332a783caf35d1fcde6b14412914bb39f2e1341cdcdadff6",
+     "origen": [
+      [
+       "cd",
+       "MANAGER.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 860672,
+     "sha256": "4e2a648fc53bf3409029e104f07cbc319a6e13f4b49a84db51e44fefc44902db",
+     "origen": [
+      [
+       "cd",
+       "DBASEWIN.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 457728,
+     "sha256": "a1ea40b58d737a9b6fed8244b3fd1d8d1a89f012b6bccf95ac5da01faed789e1",
+     "origen": [
+      [
+       "cd",
+       "INFOSURF.EXE"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 941840,
+     "sha256": "14da43da48f0a2fadd7b5f508b8946c28c3eeb86d64770ebdcd369557367fe13",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 271632,
+     "sha256": "d398de0da85572ae6e40254f93ffe0ab0bc4bfcb77681b4a0c358493552707bb",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "39e3a0f24af42ee8332a783caf35d1fcde6b14412914bb39f2e1341cdcdadff6",
+      2752000
+     ],
+     [
+      "DBASEWIN.EXE",
+      "4e2a648fc53bf3409029e104f07cbc319a6e13f4b49a84db51e44fefc44902db",
+      860672
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio6",
+   "nombre": "PC Calcio 6.0",
+   "detalle": "temporada 97/98, edición en castellano",
+   "anio": 1998,
+   "corto": "CALCIO 6.0",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PCC",
+   "carpeta": "CALCIO6",
+   "programas": [
+    "pccalcio6",
+    "pccalcio6-dbasecal",
+    "pccalcio6-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 6.0",
+     "firmas": [
+      [
+       "Calcio6/disk.id",
+       "f7f7041285a9dc65dca00e8c414c66bd888ef56dc696c3d7639a8bec12f70bfd",
+       7
+      ],
+      [
+       "Calcio6/manager.exe",
+       "34a6a869eae9ec0deed963e594fdff831d7022c9f287aaa0cd40fbf6e8455ccc",
+       2573312
+      ],
+      [
+       "Calcio6/Inst_100.nfo",
+       "330759ff071cd9c5b6f7ce004f49ef9a25708d8341a623ed7a6af265a300c50d",
+       553
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_103.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_104.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_105.nfo"
+      ]
+     ],
+     "copiar": [
+      "Calcio6"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ],
+     "base": "Calcio6"
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2573312,
+     "sha256": "34a6a869eae9ec0deed963e594fdff831d7022c9f287aaa0cd40fbf6e8455ccc",
+     "origen": [
+      [
+       "cd",
+       "manager.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecal.exe",
+     "tam": 730112,
+     "sha256": "5523daf6bc7a956adb58836f83164b4c3f0384249ffc2218f9e7c70fdfa6952c",
+     "origen": [
+      [
+       "cd",
+       "Dbasecal.exe"
+      ],
+      [
+       "instalacion",
+       "DBASECAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 540160,
+     "sha256": "2edcad7c41a156f61d427c62062893dcc72eaa0830b6a7ba6ed0f6b8872b9f9c",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "34a6a869eae9ec0deed963e594fdff831d7022c9f287aaa0cd40fbf6e8455ccc",
+      2573312
+     ],
+     [
+      "DBASECAL.EXE",
+      "5523daf6bc7a956adb58836f83164b4c3f0384249ffc2218f9e7c70fdfa6952c",
+      730112
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcarg5",
+   "nombre": "PC Argentina 5.0",
+   "detalle": "Apertura 97 revisado (abril de 1998), en el CD de PC Calcio 6.0",
+   "anio": 1998,
+   "corto": "ARGENTINA 5.0",
+   "portada": "",
+   "etiqueta": "Argentina",
+   "sigla": "PCF",
+   "carpeta": "APERTURA97",
+   "programas": [
+    "pcarg5",
+    "pcarg5-dbasearg",
+    "pcarg5-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 6.0",
+     "firmas": [
+      [
+       "disk.id",
+       "7249547c2a7fe237121dff695c7860d55706e1da65bd8c9f53e928297a630c7c",
+       7
+      ],
+      [
+       "Manager.exe",
+       "ac976396a1e7c67759953a8fa644d31dcd6f3d31e28471e0511fab5f4f8b1559",
+       2155520
+      ],
+      [
+       "AUTORUN.INF",
+       "d30e9f2fc5beba3ea414b54593add33463b21d1fadb2ff39b8ad45db6a714ce6",
+       51
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "apertura.BMP",
+      "BMP.PKF",
+      "CURSORES",
+      "Dat.pkf",
+      "DatSim.pkf",
+      "DBDat",
+      "disk.id",
+      "fondo.BMP",
+      "fondo2.bmp",
+      "img.pkf",
+      "infofut",
+      "infosurf",
+      "INFOSURF.ARG",
+      "MUSICAS.PKF",
+      "nri.dat",
+      "RC_DBASE.PKF",
+      "recursos.pkf",
+      "SFX",
+      "SONIDOS",
+      "texto.txt",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2155520,
+     "sha256": "ac976396a1e7c67759953a8fa644d31dcd6f3d31e28471e0511fab5f4f8b1559",
+     "origen": [
+      [
+       "cd",
+       "Manager.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasearg.exe",
+     "tam": 621056,
+     "sha256": "9089e3d7246df6719b1aa9332eb55333fc308a6d1f8123a663464dae1edd6960",
+     "origen": [
+      [
+       "cd",
+       "DbaseArg.exe"
+      ],
+      [
+       "instalacion",
+       "DBASEARG.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 540160,
+     "sha256": "7223e54444de191caf5dbb5dd35700001b4b34177947a2e8a767b5af7e08eff7",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "ac976396a1e7c67759953a8fa644d31dcd6f3d31e28471e0511fab5f4f8b1559",
+      2155520
+     ],
+     [
+      "DBASEARG.EXE",
+      "9089e3d7246df6719b1aa9332eb55333fc308a6d1f8123a663464dae1edd6960",
+      621056
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcpremier5",
+   "nombre": "PC Premier 5.0",
+   "detalle": "temporada 96/97",
+   "anio": 1997,
+   "corto": "PREMIER 5.0",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PCP",
+   "carpeta": "PCPREMIER",
+   "programas": [
+    "pcpremier5",
+    "pcpremier5-dbasewin",
+    "pcpremier5-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Premier 5.0",
+     "firmas": [
+      [
+       "MANAGER.EXE",
+       "7b97f2e422fa7f0b78bba3f79e1972c9fb98ca5be16f6648f3ae7b624ca0886c",
+       2488832
+      ],
+      [
+       "AUTORUN.INF",
+       "1c155e6f428a6324741e6688ea5505a67b9131d118ce20c1c949d9acb0d765b9",
+       53
+      ],
+      [
+       "INST_100.NFO",
+       "2d9b7d7b94dfd2775289d37a0a5732cccce9adb206569fd67123545355e686e0",
+       183
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ],
+      [
+       "nfo",
+       "INST_105.NFO"
+      ],
+      [
+       "nfo",
+       "INST_106.NFO"
+      ],
+      [
+       "nfo",
+       "INST_107.NFO"
+      ],
+      [
+       "nfo",
+       "INST_108.NFO"
+      ],
+      [
+       "nfo",
+       "INST_109.NFO"
+      ],
+      [
+       "nfo",
+       "INST_110.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "BMP.PKF",
+      "CACHE",
+      "CURSORES",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "DBDAT",
+      "FUT5WIN.BMP",
+      "IMG.PKF",
+      "INFOFUT",
+      "INFOSURF.ARG",
+      "INFOSURF.WCF",
+      "MUSICAS.PKF",
+      "NOTAS",
+      "NRI.DAT",
+      "PCF5DAT.PKF",
+      "PLAYERS",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "TACTICS",
+      "TEXTO.TXT",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2488832,
+     "sha256": "7b97f2e422fa7f0b78bba3f79e1972c9fb98ca5be16f6648f3ae7b624ca0886c",
+     "origen": [
+      [
+       "cd",
+       "MANAGER.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 758784,
+     "sha256": "786914b93524773e27ae9c30fc4025ddb48b2c94d726d6598c7e5fb499f861fe",
+     "origen": [
+      [
+       "cd",
+       "DBASEWIN.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 457728,
+     "sha256": "a1ea40b58d737a9b6fed8244b3fd1d8d1a89f012b6bccf95ac5da01faed789e1",
+     "origen": [
+      [
+       "cd",
+       "INFOSURF.EXE"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 940304,
+     "sha256": "924742218abfe2e9cad746ab738709b5cb50413631e93342acc941524ba6c7f6",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 280576,
+     "sha256": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "7b97f2e422fa7f0b78bba3f79e1972c9fb98ca5be16f6648f3ae7b624ca0886c",
+      2488832
+     ],
+     [
+      "DBASEWIN.EXE",
+      "786914b93524773e27ae9c30fc4025ddb48b2c94d726d6598c7e5fb499f861fe",
+      758784
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcpremier6",
+   "nombre": "PC Premier 6.0",
+   "detalle": "temporada 97/98, en el CD de PC France",
+   "anio": 1998,
+   "corto": "PREMIER 6.0",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PCP",
+   "carpeta": "PREMIER6",
+   "programas": [
+    "pcpremier6",
+    "pcpremier6-dbasepre",
+    "pcpremier6-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC France y PC Premier 6.0",
+     "firmas": [
+      [
+       "PREMIER6/disk.id",
+       "713155b08787b3cf423b64c082d8ec0f21e8b2398d2896b3b4f5ec0b7ba28972",
+       7
+      ],
+      [
+       "PREMIER6/managpre.exe",
+       "695e8dc9b030e89275ff5320bd828998e2f1caf2fd57f6c5507525e15210f2cd",
+       2836992
+      ],
+      [
+       "PREMIER6/Inst_100.nfo",
+       "99a5a2f9cb73014bf002490930948e5b68b9ffe49613d71414b5290880ad15b3",
+       568
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ],
+      [
+       "nfo",
+       "INST_105.NFO"
+      ]
+     ],
+     "copiar": [
+      "PREMIER6"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ],
+     "base": "PREMIER6"
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managpre.exe",
+     "tam": 2836992,
+     "sha256": "695e8dc9b030e89275ff5320bd828998e2f1caf2fd57f6c5507525e15210f2cd",
+     "origen": [
+      [
+       "cd",
+       "managpre.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGPRE.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasepre.exe",
+     "tam": 630272,
+     "sha256": "3caa22b283d0dadd2b668f397ebc726a940c4da727110f43dbe30fdfafead42c",
+     "origen": [
+      [
+       "cd",
+       "Dbasepre.exe"
+      ],
+      [
+       "instalacion",
+       "DBASEPRE.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 448512,
+     "sha256": "e5774b3e3935ac2dbcdfe38eb982d1c1993fa7bc97dce4a33d77bfe71566a46a",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGPRE.EXE",
+      "695e8dc9b030e89275ff5320bd828998e2f1caf2fd57f6c5507525e15210f2cd",
+      2836992
+     ],
+     [
+      "DBASEPRE.EXE",
+      "3caa22b283d0dadd2b668f397ebc726a940c4da727110f43dbe30fdfafead42c",
+      630272
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcfrance",
+   "nombre": "PC France",
+   "detalle": "PC France 5.0, temporada 97/98",
+   "anio": 1998,
+   "corto": "FRANCE",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PCF",
+   "carpeta": "PCFRANCE",
+   "programas": [
+    "pcfrance",
+    "pcfrance-dbasewin",
+    "pcfrance-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC France y PC Premier 6.0",
+     "firmas": [
+      [
+       "disk.id",
+       "3c8a9a2cfce5e3d659e43f7c955f84d6b66e410d4b73b446b06ecbe4a7b22966",
+       7
+      ],
+      [
+       "Manager.exe",
+       "8e26a1eab9ef1cde122ef556be22a58802e95a59b7447392928cf0d82296893a",
+       2346496
+      ],
+      [
+       "AUTORUN.INF",
+       "e49da2de580d326daf2218fad53facb6372358565d62c9282fc34f426c0866b5",
+       49
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "Aviso022.022",
+      "CURSORES",
+      "DAT.pkf",
+      "DATSIM.pkf",
+      "DBDat",
+      "disk.id",
+      "fondo.bmp",
+      "fondo2.bmp",
+      "FRANCE.BMP",
+      "Img.pkf",
+      "Infofut",
+      "infosurf",
+      "infosurf.cfg",
+      "MUSICAS.PKF",
+      "premier.BMP",
+      "Rc_dbase.pkf",
+      "Recursos.pkf",
+      "sfx",
+      "SONIDOS",
+      "Texto.txt",
+      "videos",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "Mfc42.dll",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2346496,
+     "sha256": "8e26a1eab9ef1cde122ef556be22a58802e95a59b7447392928cf0d82296893a",
+     "origen": [
+      [
+       "cd",
+       "Manager.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 647680,
+     "sha256": "46ded7a6d856bfbea8ac7172234afec7c052055fc56fd30131695a408bc3f84e",
+     "origen": [
+      [
+       "cd",
+       "DBaseWin.exe"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 448512,
+     "sha256": "e5774b3e3935ac2dbcdfe38eb982d1c1993fa7bc97dce4a33d77bfe71566a46a",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "Mfc42.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "8e26a1eab9ef1cde122ef556be22a58802e95a59b7447392928cf0d82296893a",
+      2346496
+     ],
+     [
+      "DBASEWIN.EXE",
+      "46ded7a6d856bfbea8ac7172234afec7c052055fc56fd30131695a408bc3f84e",
+      647680
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcriver",
+   "nombre": "PC River",
+   "detalle": "Clausura 2000",
+   "anio": 2000,
+   "corto": "PC RIVER",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "CARP",
+   "carpeta": "PCRIVER",
+   "programas": [
+    "pcriver",
+    "pcriver-dbaseriver",
+    "pcriver-historia"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC River",
+     "firmas": [
+      [
+       "DISK.ID",
+       "94fd9ee805468d83c6a8a81abebc76a19b40650bffb81c98aa177c05d707cfc3",
+       7
+      ],
+      [
+       "MANAGRIVER.EXE",
+       "e4fd991a91793cdbb1c7eaee4e551e8f6bb3c3587d2e9fdc37b8c142072670bc",
+       3309056
+      ],
+      [
+       "AUTORUN.INF",
+       "941aaaf9426c8bc0200778ee438e6494fe27c8cbf9e1e416768d04eac25314dc",
+       53
+      ]
+     ],
+     "instalar": [
+      [
+       "nfc",
+       "INST_100.NFC"
+      ],
+      [
+       "nfc",
+       "INST_101.NFC"
+      ],
+      [
+       "nfc",
+       "INST_103.NFC"
+      ],
+      [
+       "nfc",
+       "INST_104.NFC"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "AVISO003.003",
+      "CURSORES",
+      "DAT.PKF",
+      "DBDAT",
+      "DISK.ID",
+      "FONDO.BMP",
+      "HISTORIA",
+      "IMG.PKF",
+      "INFOFUT",
+      "LONGITUD.DAT",
+      "MUSICAS.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SIMULDAT.PKF",
+      "SONIDOS",
+      "TEXTO.TXT",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "SYSTEM/MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "SYSTEM/MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "SYSTEM/MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managriver.exe",
+     "tam": 3309056,
+     "sha256": "e4fd991a91793cdbb1c7eaee4e551e8f6bb3c3587d2e9fdc37b8c142072670bc",
+     "origen": [
+      [
+       "cd",
+       "MANAGRIVER.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGRIVER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbaseriver.exe",
+     "tam": 628736,
+     "sha256": "bb09788f0389c712733e8e7a01a45556efbb303efd1953c87f8c40e5062c2414",
+     "origen": [
+      [
+       "cd",
+       "DBASERIVER.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASERIVER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "historia.exe",
+     "tam": 323584,
+     "sha256": "77b91bb02ab87ec3e7d004142880cbca5846d3516a8bd6f8c659e8dda587321a",
+     "origen": [
+      [
+       "cd",
+       "HISTORIA.EXE"
+      ],
+      [
+       "instalacion",
+       "HISTORIA.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 995383,
+     "sha256": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 266293,
+     "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 77878,
+     "sha256": "647f7534aaaedffa93534e4cb9b24bfcf91524828ff0364d88973be58139e255",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGRIVER.EXE",
+      "e4fd991a91793cdbb1c7eaee4e551e8f6bb3c3587d2e9fdc37b8c142072670bc",
+      3309056
+     ],
+     [
+      "DBASERIVER.EXE",
+      "bb09788f0389c712733e8e7a01a45556efbb303efd1953c87f8c40e5062c2414",
+      628736
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcf4arg",
+   "nombre": "PC Fútbol 4.0 Apertura 96",
+   "detalle": "Apertura 96, edición argentina (MS-DOS)",
+   "anio": 1996,
+   "corto": "4.0 ARG",
+   "portada": "",
+   "etiqueta": "Argentina",
+   "sigla": "PCF",
+   "carpeta": "FUTBOL4A",
+   "programas": [
+    "pcf4arg",
+    "pcf4arg-pcmanag",
+    "pcf4arg-promanag"
+   ],
+   "dos": true,
+   "necesita_cd": false,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Fútbol 4.0 Apertura 96",
+     "firmas": [
+      [
+       "FILES/FUTBOL4A.EXE",
+       "0615898f30467dd183df25041d2ed7383cb441df37a5106b80ac6fac607df316",
+       278451
+      ],
+      [
+       "AUTORUN.INF",
+       "1c155e6f428a6324741e6688ea5505a67b9131d118ce20c1c949d9acb0d765b9",
+       53
+      ]
+     ],
+     "instalar": [
+      [
+       "arbol",
+       "FILES",
+       ""
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF"
+     ],
+     "sistema": []
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "FUTBOL4A.EXE",
+     "tam": 278451,
+     "sha256": "0615898f30467dd183df25041d2ed7383cb441df37a5106b80ac6fac607df316",
+     "origen": [
+      [
+       "cd",
+       "FILES/FUTBOL4A.EXE"
+      ],
+      [
+       "instalacion",
+       "FUTBOL4A.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "PCMANAG.DAT",
+     "tam": 652851,
+     "sha256": "576367e4c40ac86fcf2870fc800a183335461660eb02ed8826c501f26ca71248",
+     "origen": [
+      [
+       "cd",
+       "FILES/PCMANAG.DAT"
+      ],
+      [
+       "instalacion",
+       "PCMANAG.DAT"
+      ]
+     ]
+    },
+    {
+     "nombre": "PROMANAG.DAT",
+     "tam": 675535,
+     "sha256": "0c438c24f5bfd5d1e274f2b728992731db1e48f7ca886f6c779c1d322ad635d9",
+     "origen": [
+      [
+       "cd",
+       "FILES/PROMANAG.DAT"
+      ],
+      [
+       "instalacion",
+       "PROMANAG.DAT"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "FUTBOL4A.EXE",
+      "0615898f30467dd183df25041d2ed7383cb441df37a5106b80ac6fac607df316",
+      278451
+     ],
+     [
+      "PCMANAG.DAT",
+      "576367e4c40ac86fcf2870fc800a183335461660eb02ed8826c501f26ca71248",
+      652851
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio4it",
+   "nombre": "PC Calcio 4.0 (Italia)",
+   "detalle": "stagione 95/96, edición italiana (MS-DOS)",
+   "anio": 1996,
+   "corto": "CALCIO 4.0",
+   "portada": "",
+   "etiqueta": "Italia",
+   "sigla": "PCC",
+   "carpeta": "CALCIO4",
+   "programas": [
+    "pccalcio4it",
+    "pccalcio4it-historia",
+    "pccalcio4it-pcmanag",
+    "pccalcio4it-promanag"
+   ],
+   "dos": true,
+   "necesita_cd": false,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 4.0 (Italia)",
+     "firmas": [
+      [
+       "FILES/PCFUTBOL.DAT",
+       "e348c23ddb6f63e4d74f838affd31eafdc3d6423ca87da54f6a6a713fe600c18",
+       307467
+      ],
+      [
+       "INSTALL.DAT",
+       "549466bb47b75b5f0c1ac8e8ec5a1abc82e6c849939b71a665be6124018f2b67",
+       22659
+      ]
+     ],
+     "instalar": [
+      [
+       "arbol",
+       "FILES",
+       ""
+      ]
+     ],
+     "copiar": [
+      "INSTALL.DAT"
+     ],
+     "sistema": []
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "PCFUTBOL.DAT",
+     "tam": 307467,
+     "sha256": "e348c23ddb6f63e4d74f838affd31eafdc3d6423ca87da54f6a6a713fe600c18",
+     "origen": [
+      [
+       "cd",
+       "FILES/PCFUTBOL.DAT"
+      ],
+      [
+       "instalacion",
+       "PCFUTBOL.DAT"
+      ]
+     ]
+    },
+    {
+     "nombre": "HISTORIA.DAT",
+     "tam": 140947,
+     "sha256": "aa500c914321376d5d5d9c1ae0815e4d8bd7a7c8fceb52acb47e8bda0066e2ac",
+     "origen": [
+      [
+       "cd",
+       "FILES/HISTORIA.DAT"
+      ],
+      [
+       "instalacion",
+       "HISTORIA.DAT"
+      ]
+     ]
+    },
+    {
+     "nombre": "PCMANAG.DAT",
+     "tam": 747181,
+     "sha256": "17c62c1ba8cd0fee3c2b9fec59bf44247add48e081503a53a1a4bbd584f59a7c",
+     "origen": [
+      [
+       "cd",
+       "FILES/PCMANAG.DAT"
+      ],
+      [
+       "instalacion",
+       "PCMANAG.DAT"
+      ]
+     ]
+    },
+    {
+     "nombre": "PROMANAG.DAT",
+     "tam": 776099,
+     "sha256": "2b4c9defaee0d101313ac733431f95824fa0bb6d8018f8fc5dfc2da578d41b12",
+     "origen": [
+      [
+       "cd",
+       "FILES/PROMANAG.DAT"
+      ],
+      [
+       "instalacion",
+       "PROMANAG.DAT"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "PCFUTBOL.DAT",
+      "e348c23ddb6f63e4d74f838affd31eafdc3d6423ca87da54f6a6a713fe600c18",
+      307467
+     ],
+     [
+      "HISTORIA.DAT",
+      "aa500c914321376d5d5d9c1ae0815e4d8bd7a7c8fceb52acb47e8bda0066e2ac",
+      140947
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio5it",
+   "nombre": "PC Calcio 5.0 (Italia)",
+   "detalle": "stagione 96/97, edición italiana",
+   "anio": 1997,
+   "corto": "CALCIO 5.0",
+   "portada": "",
+   "etiqueta": "Italia",
+   "sigla": "PCC",
+   "carpeta": "CALCIO5",
+   "programas": [
+    "pccalcio5it",
+    "pccalcio5it-dbasewin",
+    "pccalcio5it-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 5.0 (Italia)",
+     "firmas": [
+      [
+       "MANAGER.EXE",
+       "55ff1c7760b48de17712e40cca2555f4ff7ee4ec21eebc712e401be9a6e64503",
+       2753536
+      ],
+      [
+       "AUTORUN.INF",
+       "014aee3b9cdfc8a6c05cce28b59870b3a123c3d7de09edc6b3c2d6cdd5af5c58",
+       53
+      ],
+      [
+       "INST_100.NFO",
+       "83074f573ec54742178e99a6b1065425e60ad8da83a1ae5ba11160ec554d1e18",
+       192
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ],
+      [
+       "nfo",
+       "INST_105.NFO"
+      ],
+      [
+       "nfo",
+       "INST_106.NFO"
+      ],
+      [
+       "nfo",
+       "INST_107.NFO"
+      ],
+      [
+       "nfo",
+       "INST_108.NFO"
+      ],
+      [
+       "nfo",
+       "INST_109.NFO"
+      ],
+      [
+       "nfo",
+       "INST_110.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "BMP.PKF",
+      "CACHE",
+      "CURSORES",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "DBDAT",
+      "FUT5WIN.BMP",
+      "IMG.PKF",
+      "INFOFUT",
+      "INFOSURF.ARG",
+      "MUSICAS.PKF",
+      "NOTAS",
+      "PCF5DAT.PKF",
+      "PLAYERS",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "TACTICS",
+      "TEXTO.TXT",
+      "WINFONTS",
+      "INFOSURF.EXE"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2753536,
+     "sha256": "55ff1c7760b48de17712e40cca2555f4ff7ee4ec21eebc712e401be9a6e64503",
+     "origen": [
+      [
+       "cd",
+       "MANAGER.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 858112,
+     "sha256": "a413713cd1cbe811338ff2462b9b548e9f2e0923d8bd9380c4180ac0d467ccb2",
+     "origen": [
+      [
+       "cd",
+       "DBASEWIN.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 458240,
+     "sha256": "648741a18a2b9787127795a12424c7329fc398dc01904130692bc79dd38ced7c",
+     "origen": [
+      [
+       "cd",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 941840,
+     "sha256": "14da43da48f0a2fadd7b5f508b8946c28c3eeb86d64770ebdcd369557367fe13",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 271632,
+     "sha256": "d398de0da85572ae6e40254f93ffe0ab0bc4bfcb77681b4a0c358493552707bb",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "55ff1c7760b48de17712e40cca2555f4ff7ee4ec21eebc712e401be9a6e64503",
+      2753536
+     ],
+     [
+      "DBASEWIN.EXE",
+      "a413713cd1cbe811338ff2462b9b548e9f2e0923d8bd9380c4180ac0d467ccb2",
+      858112
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio6it",
+   "nombre": "PC Calcio 6.0 (Italia)",
+   "detalle": "stagione 97/98, edición italiana",
+   "anio": 1998,
+   "corto": "CALCIO 6.0",
+   "portada": "",
+   "etiqueta": "Italia",
+   "sigla": "PCC",
+   "carpeta": "CALCIO6",
+   "programas": [
+    "pccalcio6it",
+    "pccalcio6it-dbasecal",
+    "pccalcio6it-infosurf"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 6.0 (Italia)",
+     "firmas": [
+      [
+       "disk.id",
+       "f7f7041285a9dc65dca00e8c414c66bd888ef56dc696c3d7639a8bec12f70bfd",
+       7
+      ],
+      [
+       "managcal.exe",
+       "141dcad6256872d0f02b5c3ae56ec364c9df3a7f54afeb2e23ab053784098a09",
+       2552320
+      ],
+      [
+       "AUTORUN.INF",
+       "763e856de1e459da17b1f368862782e90a80f7ce811d0c434f51262eed0374c2",
+       50
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "HMIDEMO.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_102.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_103.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_104.nfo"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "Aviso036.036",
+      "CURSORES",
+      "dat.pkf",
+      "Dbdat",
+      "disk.id",
+      "img.pkf",
+      "INFOFUT",
+      "infosurf",
+      "MUSICAS.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.pkf",
+      "SFX",
+      "Simuldat.pkf",
+      "SONIDOS",
+      "Texto.txt",
+      "WINFONTS",
+      "InfoSurf.exe"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managcal.exe",
+     "tam": 2552320,
+     "sha256": "141dcad6256872d0f02b5c3ae56ec364c9df3a7f54afeb2e23ab053784098a09",
+     "origen": [
+      [
+       "cd",
+       "managcal.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGCAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecal.exe",
+     "tam": 804864,
+     "sha256": "b6f880029fbbca5661620020cb7a6e54595d6650bff28b3ec3e139ef1fa681ab",
+     "origen": [
+      [
+       "cd",
+       "Dbasecal.exe"
+      ],
+      [
+       "instalacion",
+       "DBASECAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 540160,
+     "sha256": "2edcad7c41a156f61d427c62062893dcc72eaa0830b6a7ba6ed0f6b8872b9f9c",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGCAL.EXE",
+      "141dcad6256872d0f02b5c3ae56ec364c9df3a7f54afeb2e23ab053784098a09",
+      2552320
+     ],
+     [
+      "DBASECAL.EXE",
+      "b6f880029fbbca5661620020cb7a6e54595d6650bff28b3ec3e139ef1fa681ab",
+      804864
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio6plusit",
+   "nombre": "PC Calcio 6.0 Plus (Italia)",
+   "detalle": "PC Calcio 6.0 con el CD del Plus (noviembre de 1998, stagione 98/99)",
+   "anio": 1998,
+   "corto": "CALCIO 6.0 PLUS",
+   "portada": "",
+   "etiqueta": "Plus",
+   "sigla": "PCC",
+   "carpeta": "CALCIO6",
+   "programas": [
+    "pccalcio6plusit",
+    "pccalcio6plusit-dbasecal",
+    "pccalcio6plusit-infosurf",
+    "pccalcio6plusit-managca2"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "nota": "Hacen falta los dos CD: el de PC Calcio 6.0 (Italia), que es el que el juego lee, y el de PC Calcio 6.0 Plus (valen sus ISO).",
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 6.0 (Italia)",
+     "firmas": [
+      [
+       "disk.id",
+       "f7f7041285a9dc65dca00e8c414c66bd888ef56dc696c3d7639a8bec12f70bfd",
+       7
+      ],
+      [
+       "AUTORUN.INF",
+       "763e856de1e459da17b1f368862782e90a80f7ce811d0c434f51262eed0374c2",
+       50
+      ],
+      [
+       "Inst_100.nfo",
+       "9320d248c5e65ca1e2b0b24625422024c293124f18279b07c35290a3c585fab9",
+       612
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "HMIDEMO.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "Inst_102.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_103.nfo"
+      ],
+      [
+       "nfo",
+       "Inst_104.nfo"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "Aviso036.036",
+      "CURSORES",
+      "dat.pkf",
+      "Dbdat",
+      "disk.id",
+      "img.pkf",
+      "INFOFUT",
+      "infosurf",
+      "MUSICAS.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.pkf",
+      "SFX",
+      "Simuldat.pkf",
+      "SONIDOS",
+      "Texto.txt",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    },
+    {
+     "rol": "cd2",
+     "nombre": "CD de PC Calcio 6.0 Plus (Italia)",
+     "firmas": [
+      [
+       "disk.id",
+       "1b483fea8e311b2c92d1b29fb448d9a6bfbb1696fc4524c99f8c9d43153dfa49",
+       7
+      ],
+      [
+       "managcal.exe",
+       "4dd232faa4cef08c2e82b433e6e3dbc26b3e53895b6e9e18e949951682c6693c",
+       2601472
+      ],
+      [
+       "AUTORUN.INF",
+       "f38fe159e9dad11e7a6d44421ae8b821b76fdb2cced0852ed8810086e178d63e",
+       50
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "Inst_100.nfo"
+      ]
+     ],
+     "copiar": [],
+     "sistema": [],
+     "solo_instalar": true
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managcal.exe",
+     "tam": 2601472,
+     "sha256": "4dd232faa4cef08c2e82b433e6e3dbc26b3e53895b6e9e18e949951682c6693c",
+     "origen": [
+      [
+       "cd2",
+       "managcal.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGCAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecal.exe",
+     "tam": 804864,
+     "sha256": "b6f880029fbbca5661620020cb7a6e54595d6650bff28b3ec3e139ef1fa681ab",
+     "origen": [
+      [
+       "cd",
+       "Dbasecal.exe"
+      ],
+      [
+       "instalacion",
+       "DBASECAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "infosurf.exe",
+     "tam": 540160,
+     "sha256": "2edcad7c41a156f61d427c62062893dcc72eaa0830b6a7ba6ed0f6b8872b9f9c",
+     "origen": [
+      [
+       "cd",
+       "InfoSurf.exe"
+      ],
+      [
+       "cd2",
+       "InfoSurf.exe"
+      ],
+      [
+       "instalacion",
+       "INFOSURF.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "managca2.exe",
+     "tam": 2578432,
+     "sha256": "c0238128c195814c416c28314028ae5fd0cdc1aea466ebab4ee735b9dd847ca4",
+     "origen": [
+      [
+       "cd2",
+       "managca2.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGCA2.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGCAL.EXE",
+      "4dd232faa4cef08c2e82b433e6e3dbc26b3e53895b6e9e18e949951682c6693c",
+      2601472
+     ],
+     [
+      "DBASECAL.EXE",
+      "b6f880029fbbca5661620020cb7a6e54595d6650bff28b3ec3e139ef1fa681ab",
+      804864
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio7it",
+   "nombre": "PC Calcio 7 (Italia)",
+   "detalle": "stagione 98/99, edición italiana",
+   "anio": 1999,
+   "corto": "CALCIO 7",
+   "portada": "",
+   "etiqueta": "Italia",
+   "sigla": "PCC",
+   "carpeta": "CALCIO7",
+   "programas": [
+    "pccalcio7it",
+    "pccalcio7it-dbasecal"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "extra": "pccalcio7it",
+   "extra_copias": [],
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 7 (Italia)",
+     "firmas": [
+      [
+       "DISK.ID",
+       "7873bda1bbd72e59588732ec25aff69f3c679224667d1fe3da0921ee785dba36",
+       7
+      ],
+      [
+       "MANAGCAL.EXE",
+       "429af8849f100e159ef93349ff5b3f8e788ed0484025497baa9c9d76225d3f4b",
+       4635648
+      ],
+      [
+       "AUTORUN.INF",
+       "6ee707e11b9b43914761b9ef73c39b61b7c1995a927923b4c3c28868626cf8d1",
+       52
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "AVISO036.036",
+      "AYUDA.PKF",
+      "CURSORES",
+      "DAT.PKF",
+      "DBDAT",
+      "DISK.ID",
+      "IMG.PKF",
+      "MUSICAS.PKF",
+      "NGI.PKF",
+      "RC_DBASE.PKF",
+      "SFX",
+      "SIMULDAT",
+      "SONIDOS",
+      "TACTICS",
+      "ANIMVID.CTL",
+      "GOALVID.CTL",
+      "INTRVID.CTL"
+     ],
+     "sistema": [
+      [
+       "SYSTEM/MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "SYSTEM/MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managcal.exe",
+     "tam": 4635648,
+     "sha256": "429af8849f100e159ef93349ff5b3f8e788ed0484025497baa9c9d76225d3f4b",
+     "origen": [
+      [
+       "cd",
+       "MANAGCAL.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGCAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecal.exe",
+     "tam": 903680,
+     "sha256": "4cb2a5eac8201073079bd6f9c15afacb765dab56d3d51232b15eb09aa84e5894",
+     "origen": [
+      [
+       "cd",
+       "DBASECAL.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASECAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGCAL.EXE",
+      "429af8849f100e159ef93349ff5b3f8e788ed0484025497baa9c9d76225d3f4b",
+      4635648
+     ],
+     [
+      "DBASECAL.EXE",
+      "4cb2a5eac8201073079bd6f9c15afacb765dab56d3d51232b15eb09aa84e5894",
+      903680
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio7plusit",
+   "nombre": "PC Calcio 7 Plus (Italia)",
+   "detalle": "PC Calcio 7 con el CD del Plus (agosto de 1999, stagione 99/00)",
+   "anio": 1999,
+   "corto": "CALCIO 7 PLUS",
+   "portada": "",
+   "etiqueta": "Plus",
+   "sigla": "PCC",
+   "carpeta": "CALCIO7",
+   "programas": [
+    "pccalcio7plusit",
+    "pccalcio7plusit-dbasecal"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "nota": "Hacen falta los dos CD: el de PC Calcio 7 (Italia), que es el que el juego lee, y el de PC Calcio 7 Plus (valen sus ISO).",
+   "extra": "pccalcio7plusit",
+   "extra_copias": [],
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 7 (Italia)",
+     "firmas": [
+      [
+       "DISK.ID",
+       "7873bda1bbd72e59588732ec25aff69f3c679224667d1fe3da0921ee785dba36",
+       7
+      ],
+      [
+       "AUTORUN.INF",
+       "6ee707e11b9b43914761b9ef73c39b61b7c1995a927923b4c3c28868626cf8d1",
+       52
+      ],
+      [
+       "INST_100.NFO",
+       "000a2fac2c7d1dbb8a48df947a4af34b06dd97aa33dee9ed05dafaf72fabd33e",
+       762
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "AVISO036.036",
+      "AYUDA.PKF",
+      "CURSORES",
+      "DAT.PKF",
+      "DBDAT",
+      "DISK.ID",
+      "IMG.PKF",
+      "MUSICAS.PKF",
+      "NGI.PKF",
+      "RC_DBASE.PKF",
+      "SFX",
+      "SIMULDAT",
+      "SONIDOS",
+      "TACTICS",
+      "ANIMVID.CTL",
+      "GOALVID.CTL",
+      "INTRVID.CTL"
+     ],
+     "sistema": [
+      [
+       "SYSTEM/MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "SYSTEM/MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "rol": "cd2",
+     "nombre": "CD de PC Calcio 7 Plus (Italia)",
+     "firmas": [
+      [
+       "MANAGCAL.EXE",
+       "c6f767b73c9ec7e2be7c19f2dc9d3827a989225208ff899cb5ae263f4a3a4ac5",
+       4808704
+      ],
+      [
+       "AUTORUN.INF",
+       "6ee707e11b9b43914761b9ef73c39b61b7c1995a927923b4c3c28868626cf8d1",
+       52
+      ],
+      [
+       "INST_100.NFO",
+       "26d74c3cec262f2130b344bd18c0f37b3af7cc1382eba6f1deb36d8723005c91",
+       95
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ]
+     ],
+     "copiar": [],
+     "sistema": [],
+     "solo_instalar": true
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managcal.exe",
+     "tam": 4808704,
+     "sha256": "c6f767b73c9ec7e2be7c19f2dc9d3827a989225208ff899cb5ae263f4a3a4ac5",
+     "origen": [
+      [
+       "cd2",
+       "MANAGCAL.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGCAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecal.exe",
+     "tam": 903680,
+     "sha256": "4cb2a5eac8201073079bd6f9c15afacb765dab56d3d51232b15eb09aa84e5894",
+     "origen": [
+      [
+       "cd",
+       "DBASECAL.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASECAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "SYSTEM/MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGCAL.EXE",
+      "c6f767b73c9ec7e2be7c19f2dc9d3827a989225208ff899cb5ae263f4a3a4ac5",
+      4808704
+     ],
+     [
+      "DBASECAL.EXE",
+      "4cb2a5eac8201073079bd6f9c15afacb765dab56d3d51232b15eb09aa84e5894",
+      903680
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio2000it",
+   "nombre": "PC Calcio 2000 (Italia)",
+   "detalle": "edición italiana del PC Fútbol 2000 (InstallShield)",
+   "anio": 1999,
+   "corto": "CALCIO 2000",
+   "portada": "",
+   "etiqueta": "Italia",
+   "sigla": "PCC",
+   "carpeta": "PCC2000",
+   "programas": [
+    "pccalcio2000it",
+    "pccalcio2000it-dbasecal"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 2000",
+     "firmas": [
+      [
+       "DISK.ID",
+       "555bf137c007580ac9a780734f4371580c86477b7eaa8f851731e2531ddf3261",
+       7
+      ],
+      [
+       "AUTORUN.INF",
+       "411e7d5963e07cbb54d955ebecc1ee2a77832269a02f128470e9fdc363333733",
+       49
+      ],
+      [
+       "LAYOUT.BIN",
+       "5fdad978c2a5200f50124df6b4f89d13d11e9aca1671284fcd4f12c141546826",
+       902
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "Program DLLs",
+       ""
+      ],
+      [
+       "is6",
+       "Program Executable Files",
+       ""
+      ],
+      [
+       "is6",
+       "Help Files",
+       "AYUDA"
+      ]
+     ],
+     "copiar": [
+      "DISK.ID",
+      "GRAFICOS.PAK",
+      "NGI.PAK",
+      "IMG.PAK",
+      "RC_DBASE.PAK",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX",
+      "2KSCORE.SC0",
+      "ARRCALC.OBJ",
+      "BDRVISA.DRV",
+      "GPCALCIO.INM",
+      "GPRINTER.DLL",
+      "HSTADIUM.IPX",
+      "OMANAGER.ODL",
+      "OPUBLIC.001",
+      "SPLAND.SC0",
+      "UQPRIME.IPX",
+      "VD3DRIV.DLL",
+      "XCONTROL"
+     ],
+     "sistema": [
+      [
+       "is6:Shared DLLs",
+       ""
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managcal.exe",
+     "tam": 4911104,
+     "sha256": "df9067e5eab808845278188f3a5649ed5e1582e862b42b69e6ec20cdfc4d4a23",
+     "origen": [
+      [
+       "instalacion",
+       "managcal.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecal.exe",
+     "tam": 819200,
+     "sha256": "d302c32a02b76d6707672eef4a6779f40d42c926c3030122709da6a04ab0ba23",
+     "origen": [
+      [
+       "instalacion",
+       "Dbasecal.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "utils.dll",
+     "tam": 253952,
+     "sha256": "8d6a813c007e02d232356189f58471377a015c28d2bede76d4666dc6ffd573a3",
+     "origen": [
+      [
+       "instalacion",
+       "Utils.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "gfxwin.dll",
+     "tam": 1036288,
+     "sha256": "f048f5e25df79e1dcde49740b200b34182aa704223775a11c262de7fb5690330",
+     "origen": [
+      [
+       "instalacion",
+       "gfxwin.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "d2s2.dll",
+     "tam": 319488,
+     "sha256": "27affffa1bff4591ba99877a6fc05be6865f246064738e8d4ca0336ccb8db364",
+     "origen": [
+      [
+       "instalacion",
+       "d2s2.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsf.dll",
+     "tam": 86016,
+     "sha256": "e88b5b6c030e15bd7204ec81f718adf7d6d6d4103afbca859da114b7e7ce944a",
+     "origen": [
+      [
+       "instalacion",
+       "DCSF.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsfx.dll",
+     "tam": 69632,
+     "sha256": "87de3ec57ef8d601b61fc9868ef37c3f6f6276897a7974e394a2022ce06520ec",
+     "origen": [
+      [
+       "instalacion",
+       "DCSFX.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcd3d.dll",
+     "tam": 65536,
+     "sha256": "c55053cfdff827f9974532cc9ae4a8327e72b161c900c8f31a060d5b72d11e17",
+     "origen": [
+      [
+       "instalacion",
+       "dcd3d.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 995383,
+     "sha256": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+     "origen": [
+      [
+       "sistema",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 266293,
+     "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+     "origen": [
+      [
+       "sistema",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "managcal.exe",
+      "df9067e5eab808845278188f3a5649ed5e1582e862b42b69e6ec20cdfc4d4a23",
+      4911104
+     ],
+     [
+      "Dbasecal.exe",
+      "d302c32a02b76d6707672eef4a6779f40d42c926c3030122709da6a04ab0ba23",
+      819200
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio2000plusit",
+   "nombre": "PC Calcio 2000 Plus (Italia)",
+   "detalle": "PC Calcio 2000 con el CD del Plus (septiembre de 2000)",
+   "anio": 2000,
+   "corto": "CALCIO 2000 PLUS",
+   "portada": "",
+   "etiqueta": "Italia · Plus",
+   "sigla": "PCC",
+   "carpeta": "PCC2000",
+   "programas": [
+    "pccalcio2000plusit",
+    "pccalcio2000plusit-dbasecal"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "nota": "Hacen falta los dos CD: el de PC Calcio 2000 y el de PC Calcio 2000 Plus (valen sus ISO).",
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 2000",
+     "firmas": [
+      [
+       "DISK.ID",
+       "555bf137c007580ac9a780734f4371580c86477b7eaa8f851731e2531ddf3261",
+       7
+      ],
+      [
+       "AUTORUN.INF",
+       "411e7d5963e07cbb54d955ebecc1ee2a77832269a02f128470e9fdc363333733",
+       49
+      ],
+      [
+       "LAYOUT.BIN",
+       "5fdad978c2a5200f50124df6b4f89d13d11e9aca1671284fcd4f12c141546826",
+       902
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "Program DLLs",
+       ""
+      ],
+      [
+       "is6",
+       "Program Executable Files",
+       ""
+      ],
+      [
+       "is6",
+       "Help Files",
+       "AYUDA"
+      ]
+     ],
+     "copiar": [
+      "DISK.ID",
+      "GRAFICOS.PAK",
+      "NGI.PAK",
+      "IMG.PAK",
+      "RC_DBASE.PAK",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX",
+      "2KSCORE.SC0",
+      "ARRCALC.OBJ",
+      "BDRVISA.DRV",
+      "GPCALCIO.INM",
+      "GPRINTER.DLL",
+      "HSTADIUM.IPX",
+      "OMANAGER.ODL",
+      "OPUBLIC.001",
+      "SPLAND.SC0",
+      "UQPRIME.IPX",
+      "VD3DRIV.DLL",
+      "XCONTROL"
+     ],
+     "sistema": [
+      [
+       "is6:Shared DLLs",
+       ""
+      ]
+     ]
+    },
+    {
+     "rol": "ext",
+     "nombre": "CD de PC Calcio 2000 Plus",
+     "firmas": [
+      [
+       "Autorun.inf",
+       "9416e2872ffb64f4d67e04829608ad75c0ff393b881a1826f1058fb549cbe015",
+       49
+      ],
+      [
+       "layout.bin",
+       "7c179441f035783fefc0f3a3ebd4e61e3af28868104c78ecaccbe5e65acf8e39",
+       609
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "DataBase Files",
+       "DBDAT"
+      ],
+      [
+       "is6",
+       "Dll Extension",
+       "Extension"
+      ],
+      [
+       "is6",
+       "Exe Extension",
+       "Extension"
+      ],
+      [
+       "is6",
+       "SimulDat",
+       "Simuldat"
+      ],
+      [
+       "is6",
+       "Graphics Files",
+       ""
+      ],
+      [
+       "is6",
+       "Root Extension",
+       ""
+      ],
+      [
+       "is6",
+       "Help Files",
+       "AYUDA"
+      ],
+      [
+       "copia",
+       "MMX/Utils.dll",
+       "Extension/Utils.dll"
+      ]
+     ],
+     "copiar": [],
+     "sistema": [],
+     "solo_instalar": true
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managcal.exe",
+     "tam": 5558272,
+     "sha256": "352d5e131020bc3fd15a2a18aad1046c2b6aa9fb9b4b4d69be7a86509c53b7fa",
+     "origen": [
+      [
+       "instalacion",
+       "Extension/MANAGCAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecal.exe",
+     "tam": 851968,
+     "sha256": "ab644d0a162ae016c8b09d748e2a7a31ee73ff0dd5650d4e8790d18c8700cb64",
+     "origen": [
+      [
+       "instalacion",
+       "Extension/DBASECAL.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "utils.dll",
+     "tam": 262144,
+     "sha256": "060c923784fe39bbec72b641ead2d06278f95b7640580677b71f2d2856acf616",
+     "origen": [
+      [
+       "ext",
+       "MMX/Utils.dll"
+      ],
+      [
+       "instalacion",
+       "Extension/Utils.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "gfxwin.dll",
+     "tam": 1085496,
+     "sha256": "2ed0420cb94761ed134689a1048a05fefb21a10b9ca4f0f8c1a575e4077862ab",
+     "origen": [
+      [
+       "instalacion",
+       "Extension/gfxwin.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "d2s2.dll",
+     "tam": 335872,
+     "sha256": "3e34486809e4e37f83dfc6cdde16be91b6860e54ce02a644fc049fac0b2b6e81",
+     "origen": [
+      [
+       "instalacion",
+       "Extension/d2s2.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsf.dll",
+     "tam": 86016,
+     "sha256": "d1af7e50411f81f344ff9b2ecb8fa36daa6da576f6212c0abe44bf55214b716e",
+     "origen": [
+      [
+       "instalacion",
+       "Extension/DCSF.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsfx.dll",
+     "tam": 69632,
+     "sha256": "2954af45e2592dba5230d270ffd0a29640a1276bb6546c105c824ded5648b27f",
+     "origen": [
+      [
+       "instalacion",
+       "Extension/DCSFX.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcd3d.dll",
+     "tam": 65536,
+     "sha256": "121c5f59bedc2bae33d7e70896d28c3ac260b17c67ca2da35a902daa197717ff",
+     "origen": [
+      [
+       "instalacion",
+       "Extension/dcd3d.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 995383,
+     "sha256": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+     "origen": [
+      [
+       "sistema",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 266293,
+     "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+     "origen": [
+      [
+       "sistema",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "Extension/MANAGCAL.EXE",
+      "352d5e131020bc3fd15a2a18aad1046c2b6aa9fb9b4b4d69be7a86509c53b7fa",
+      5558272
+     ],
+     [
+      "Extension/DBASECAL.EXE",
+      "ab644d0a162ae016c8b09d748e2a7a31ee73ff0dd5650d4e8790d18c8700cb64",
+      851968
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio2000eurit",
+   "nombre": "PC Calcio 2000 Europei (Italia)",
+   "detalle": "Europei 2000, edición italiana del Selección Española Europa 2000 (InstallShield)",
+   "anio": 2000,
+   "corto": "EUROPEI 2000",
+   "portada": "",
+   "etiqueta": "Italia",
+   "sigla": "PCC",
+   "carpeta": "PCSE2000",
+   "programas": [
+    "pccalcio2000eurit"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 2000 Europei",
+     "firmas": [
+      [
+       "disk.id",
+       "6ecee41b7e00d20e38b3763bd78436a9c6dafa6bdde2b8566a33d8bd99bed58c",
+       7
+      ],
+      [
+       "Autorun.inf",
+       "e56d1b29e351a9de51238ea42ee69c3108daff34ebc5854dea61f10cde3d273a",
+       50
+      ],
+      [
+       "layout.bin",
+       "88459b61c8070ad973628cbf70baf013cf8990292ece7aefc05b7d0b834c56d9",
+       925
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "Program DLLs",
+       ""
+      ],
+      [
+       "is6",
+       "Program Executable Files",
+       ""
+      ],
+      [
+       "is6",
+       "Help Files",
+       "AYUDA"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "DISK.ID",
+      "GRAFICOS.PAK",
+      "NGI.PAK",
+      "IMG.PAK",
+      "RC_DBASE.PAK",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX"
+     ],
+     "sistema": [
+      [
+       "is6:Shared DLLs",
+       ""
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 4243456,
+     "sha256": "abba39e9805e827b977872f9cb3e38c3be14e459070fb89eb968dd35347ca94b",
+     "origen": [
+      [
+       "instalacion",
+       "manager.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "utils.dll",
+     "tam": 253952,
+     "sha256": "60f175376868e782ae025a72e221945c546bda95818323dac3af3ce8e4d9f5b7",
+     "origen": [
+      [
+       "cd",
+       "MMX/Utils.dll"
+      ],
+      [
+       "instalacion",
+       "Utils.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "gfxwin.dll",
+     "tam": 1081416,
+     "sha256": "e44d5fe0f76e5bdec2ddc843c1493d25de821e4f4de4f287d5eb4c574f302cb7",
+     "origen": [
+      [
+       "instalacion",
+       "gfxwin.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "d2s2.dll",
+     "tam": 335872,
+     "sha256": "3e34486809e4e37f83dfc6cdde16be91b6860e54ce02a644fc049fac0b2b6e81",
+     "origen": [
+      [
+       "instalacion",
+       "d2s2.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsf.dll",
+     "tam": 86016,
+     "sha256": "9262086b0c0507b92ee9f47e64481627eb7153b5836d88f265894277a6d086d3",
+     "origen": [
+      [
+       "instalacion",
+       "DCSF.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsfx.dll",
+     "tam": 69632,
+     "sha256": "86b42f6fb36cef3221ab65781e5acabf2365aa638bdb379d894eb7b69389ba20",
+     "origen": [
+      [
+       "instalacion",
+       "DCSFX.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcd3d.dll",
+     "tam": 65536,
+     "sha256": "908a50e7d53ac7abd6336410a81fb68db466ea1c0add6ba5ffad409050dc86cd",
+     "origen": [
+      [
+       "instalacion",
+       "dcd3d.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 995383,
+     "sha256": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+     "origen": [
+      [
+       "sistema",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 266293,
+     "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+     "origen": [
+      [
+       "sistema",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "manager.exe",
+      "abba39e9805e827b977872f9cb3e38c3be14e459070fb89eb968dd35347ca94b",
+      4243456
+     ],
+     [
+      "Utils.dll",
+      "60f175376868e782ae025a72e221945c546bda95818323dac3af3ce8e4d9f5b7",
+      253952
+     ]
+    ]
+   }
+  },
+  {
+   "id": "elf",
+   "nombre": "Euro League Football",
+   "detalle": "edición inglesa del PC Fútbol 2000 (febrero de 2000)",
+   "anio": 2000,
+   "corto": "EURO LEAGUE",
+   "portada": "",
+   "etiqueta": "Inglaterra",
+   "sigla": "ELF",
+   "carpeta": "ELF",
+   "programas": [
+    "elf",
+    "elf-dbasepre"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de Euro League Football",
+     "firmas": [
+      [
+       "disk.id",
+       "a18867b03f83093db5a656753d2ee618a222b4676d17f3463136e0c28474bdc2",
+       7
+      ],
+      [
+       "Autorun.inf",
+       "788b9c24282565e1036041c4f0be9427e1fbf6f6e44afa65e3267eee9410985e",
+       45
+      ],
+      [
+       "layout.bin",
+       "b95985c548627d0b51429d9d72584770d2ddcd0e8c8b67b8d1c6fd8b8e152e57",
+       898
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "Program DLLs",
+       ""
+      ],
+      [
+       "is6",
+       "Program Executable Files",
+       ""
+      ],
+      [
+       "is6",
+       "Help Files",
+       "AYUDA"
+      ]
+     ],
+     "copiar": [
+      "disk.id",
+      "Graficos.pak",
+      "NGI.pak",
+      "img.pak",
+      "rc_dbase.pak",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX"
+     ],
+     "sistema": [
+      [
+       "is6:Shared DLLs",
+       ""
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managpre.exe",
+     "tam": 4939776,
+     "sha256": "f44e31bdb806b79e4d127375e203c5469c219a02f2de8566ecb4ed5d4c173824",
+     "origen": [
+      [
+       "instalacion",
+       "managpre.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasepre.exe",
+     "tam": 847872,
+     "sha256": "ffb16033a61808fc2fe69e91e8f85f8c08603b17c1458b5c9121da6275262908",
+     "origen": [
+      [
+       "instalacion",
+       "Dbasepre.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "utils.dll",
+     "tam": 253952,
+     "sha256": "60f175376868e782ae025a72e221945c546bda95818323dac3af3ce8e4d9f5b7",
+     "origen": [
+      [
+       "instalacion",
+       "Utils.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "gfxwin.dll",
+     "tam": 1036288,
+     "sha256": "681ac3dfac66665b7a2cb5ec800391b8ee8a2c1f64fc2318913f1188e4069a74",
+     "origen": [
+      [
+       "instalacion",
+       "gfxwin.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "d2s2.dll",
+     "tam": 319488,
+     "sha256": "1c0c089481c12aceb83790981837667013af40749d6723cdb0a6ab9964cfec66",
+     "origen": [
+      [
+       "instalacion",
+       "d2s2.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsf.dll",
+     "tam": 86016,
+     "sha256": "8544e18a88c239ee3d16de861db67ae652a35055899394cb8709ab1af3299b72",
+     "origen": [
+      [
+       "instalacion",
+       "DCSF.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsfx.dll",
+     "tam": 69632,
+     "sha256": "69f15d41e22b3907cd2241f18b1807552dca5bdcb39b394fa4a218490a44030f",
+     "origen": [
+      [
+       "instalacion",
+       "DCSFX.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcd3d.dll",
+     "tam": 86070,
+     "sha256": "17b37df2836a07b41ad90fd906fcede97f62f6fa36bf2ea824142f05e3b3bc5d",
+     "origen": [
+      [
+       "instalacion",
+       "dcd3d.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 995383,
+     "sha256": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+     "origen": [
+      [
+       "sistema",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 266293,
+     "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+     "origen": [
+      [
+       "sistema",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "managpre.exe",
+      "f44e31bdb806b79e4d127375e203c5469c219a02f2de8566ecb4ed5d4c173824",
+      4939776
+     ],
+     [
+      "Dbasepre.exe",
+      "ffb16033a61808fc2fe69e91e8f85f8c08603b17c1458b5c9121da6275262908",
+      847872
+     ]
+    ]
+   }
+  },
+  {
+   "id": "elf2000",
+   "nombre": "Euro League Football 2000 (Alemania)",
+   "detalle": "edición alemana del PC Fútbol 2000 (septiembre de 2000)",
+   "anio": 2000,
+   "corto": "EURO LEAGUE 2000",
+   "portada": "",
+   "etiqueta": "Alemania",
+   "sigla": "ELF",
+   "carpeta": "ELF2000",
+   "programas": [
+    "elf2000",
+    "elf2000-dbasewin"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de Euro League Football 2000",
+     "firmas": [
+      [
+       "DISK.ID",
+       "110e02972f4d1a608768a61ff838c63ab98929ba354255b98c6aee14e546ce53",
+       7
+      ],
+      [
+       "AUTORUN.INF",
+       "a081cff8ccdf537c76158bc70284ac2dbccabe87af921577f0f0e74aa1ade5d6",
+       51
+      ],
+      [
+       "LAYOUT.BIN",
+       "b0b2f956d5f0722b532ba1be60e3917bf74cfb63df142c7486fee0c7c094d9cd",
+       441
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "Exe & Dll",
+       ""
+      ],
+      [
+       "is6",
+       "Root",
+       ""
+      ],
+      [
+       "copia",
+       "MMX/UTILS.DLL",
+       "Utils.dll"
+      ]
+     ],
+     "copiar": [
+      "DISK.ID",
+      "GRAFICOS.PAK",
+      "NGI.PAK",
+      "IMG.PAK",
+      "RC_DBASE.PAK",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX"
+     ],
+     "sistema": [
+      [
+       "is6:Shared DLLs",
+       ""
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 5365760,
+     "sha256": "ab576d7937ad79cba31790352d3cd0a0d74767cbad8e15a6eda8fd5cb3ec7f5c",
+     "origen": [
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 851968,
+     "sha256": "bc58f6dff44c2ad56bf57af923d39052f7e9914f9f4218b541d5dacad6fa27d2",
+     "origen": [
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "utils.dll",
+     "tam": 262144,
+     "sha256": "060c923784fe39bbec72b641ead2d06278f95b7640580677b71f2d2856acf616",
+     "origen": [
+      [
+       "cd",
+       "MMX/UTILS.DLL"
+      ],
+      [
+       "instalacion",
+       "Utils.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "gfxwin.dll",
+     "tam": 1085496,
+     "sha256": "2ed0420cb94761ed134689a1048a05fefb21a10b9ca4f0f8c1a575e4077862ab",
+     "origen": [
+      [
+       "instalacion",
+       "gfxwin.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "d2s2.dll",
+     "tam": 335872,
+     "sha256": "3e34486809e4e37f83dfc6cdde16be91b6860e54ce02a644fc049fac0b2b6e81",
+     "origen": [
+      [
+       "instalacion",
+       "d2s2.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsf.dll",
+     "tam": 86016,
+     "sha256": "d1af7e50411f81f344ff9b2ecb8fa36daa6da576f6212c0abe44bf55214b716e",
+     "origen": [
+      [
+       "instalacion",
+       "DCSF.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsfx.dll",
+     "tam": 69632,
+     "sha256": "2954af45e2592dba5230d270ffd0a29640a1276bb6546c105c824ded5648b27f",
+     "origen": [
+      [
+       "instalacion",
+       "DCSFX.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcd3d.dll",
+     "tam": 65536,
+     "sha256": "121c5f59bedc2bae33d7e70896d28c3ac260b17c67ca2da35a902daa197717ff",
+     "origen": [
+      [
+       "instalacion",
+       "dcd3d.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 995383,
+     "sha256": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+     "origen": [
+      [
+       "sistema",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 266293,
+     "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+     "origen": [
+      [
+       "sistema",
+       "MSVCRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "ab576d7937ad79cba31790352d3cd0a0d74767cbad8e15a6eda8fd5cb3ec7f5c",
+      5365760
+     ],
+     [
+      "DBASEWIN.EXE",
+      "bc58f6dff44c2ad56bf57af923d39052f7e9914f9f4218b541d5dacad6fa27d2",
+      851968
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pccalcio2001it",
+   "nombre": "PC Calcio 2001 (Italia)",
+   "detalle": "edición italiana del PC Fútbol 2001 (InstallShield)",
+   "anio": 2000,
+   "corto": "CALCIO 2001",
+   "portada": "",
+   "etiqueta": "Italia",
+   "sigla": "PCC",
+   "carpeta": "PCC2001",
+   "programas": [
+    "pccalcio2001it",
+    "pccalcio2001it-dbasecal"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Calcio 2001",
+     "firmas": [
+      [
+       "disk.id",
+       "af2e3643ecd8d59a161f4f5b801ff48840aa9d5b422733a35f950b7ca6778bf9",
+       7
+      ],
+      [
+       "AUTORUN.INF",
+       "96ca712146b81224bed2771342b2da3171b73a367712e78099d48ff04a67bede",
+       51
+      ],
+      [
+       "layout.bin",
+       "7dd15fc9d039b2f0200bab86af039271793256f545211c26745648aaefb6a29b",
+       441
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "Exe & Dll",
+       ""
+      ],
+      [
+       "is6",
+       "Root",
+       ""
+      ],
+      [
+       "arbol",
+       "DBDAT",
+       "DBDAT"
+      ],
+      [
+       "arbol",
+       "SIMULDAT",
+       "Simuldat"
+      ],
+      [
+       "arbol",
+       "SFX",
+       "SFX"
+      ],
+      [
+       "copia",
+       "GRAFICOS.PAK",
+       "GRAFICOS.PAK"
+      ],
+      [
+       "copia",
+       "RC_DBASE.PAK",
+       "rc_dbase.pak"
+      ],
+      [
+       "copia",
+       "MMX/Utils.dll",
+       "utils.dll"
+      ]
+     ],
+     "copiar": [
+      "DISK.ID"
+     ],
+     "sistema": [
+      [
+       "is6:Shared DLLs",
+       ""
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managcal.exe",
+     "tam": 7647232,
+     "sha256": "beae9eb63bbcf81f835aa66f9309fd9966980c3e9f54e0cdd7f18b3b55c55ca1",
+     "origen": [
+      [
+       "instalacion",
+       "managcal.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasecal.exe",
+     "tam": 827392,
+     "sha256": "b301125c57fd9654abdea06801950cb99ec7fd187199ebdff6228ccf144555e1",
+     "origen": [
+      [
+       "instalacion",
+       "dbasecal.exe"
+      ]
+     ]
+    },
+    {
+     "nombre": "utils.dll",
+     "tam": 262144,
+     "sha256": "eea61d2407fef93a56fb2f0291b8da8e7a0f68fec3bb59a05a2faad7c755ca6e",
+     "origen": [
+      [
+       "cd",
+       "MMX/Utils.dll"
+      ],
+      [
+       "instalacion",
+       "utils.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "gfxwin.dll",
+     "tam": 1097792,
+     "sha256": "6043144ba50fd7ec1527df3933570c90fa61af53bc16f1c20971d792f6bc30ca",
+     "origen": [
+      [
+       "instalacion",
+       "gfxwin.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "d2s2.dll",
+     "tam": 417792,
+     "sha256": "4ff012714ce8cdd0cfdcad6b8cc1fae4765bcd3eed3cc4413b529eab1a82c6f2",
+     "origen": [
+      [
+       "instalacion",
+       "d2s2.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsf.dll",
+     "tam": 86016,
+     "sha256": "ec581d48fda3221d2544d154434862613d7c860b64c0ed3eb3209fde1d9a1fff",
+     "origen": [
+      [
+       "instalacion",
+       "DCSF.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcsfx.dll",
+     "tam": 69632,
+     "sha256": "583aa62bda79ceda553e748de59cf0f79c6d29583cb37a413a2d497943126bc6",
+     "origen": [
+      [
+       "instalacion",
+       "dcsfx.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "dcd3d.dll",
+     "tam": 86070,
+     "sha256": "0254c55b7a84177925fcccf0e5dbfc67b0968e2110f7f9cc92280314af111aa8",
+     "origen": [
+      [
+       "instalacion",
+       "dcd3d.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 995383,
+     "sha256": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+     "origen": [
+      [
+       "sistema",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 266293,
+     "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+     "origen": [
+      [
+       "sistema",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCP60.DLL",
+     "tam": 401462,
+     "sha256": "2b6b93c2d66969eb00258e2b5ad6172decebada096e3b1b077a3380c80e4a072",
+     "origen": [
+      [
+       "sistema",
+       "MSVCP60.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 77878,
+     "sha256": "647f7534aaaedffa93534e4cb9b24bfcf91524828ff0364d88973be58139e255",
+     "origen": [
+      [
+       "sistema",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "managcal.exe",
+      "beae9eb63bbcf81f835aa66f9309fd9966980c3e9f54e0cdd7f18b3b55c55ca1",
+      7647232
+     ],
+     [
+      "dbasecal.exe",
+      "b301125c57fd9654abdea06801950cb99ec7fd187199ebdff6228ccf144555e1",
+      827392
+     ]
+    ]
+   }
+  },
+  {
+   "id": "premiermanager97",
+   "nombre": "Premier Manager 97",
+   "detalle": "temporada 1996/97, en inglés (abril de 1997)",
+   "anio": 1997,
+   "corto": "PREMIER MANAGER 97",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PM",
+   "carpeta": "PM97",
+   "programas": [
+    "premiermanager97",
+    "premiermanager97-dbasewin"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de Premier Manager 97",
+     "firmas": [
+      [
+       "MANAGER.EXE",
+       "46e743b938337a77bb7d52a26f22303ace39c09695866e88ed8200bb5784028c",
+       2785280
+      ],
+      [
+       "AUTORUN.INF",
+       "905c4c92850090de4ae50e6143a8cba1cec132709708f9192a306ced96581616",
+       49
+      ],
+      [
+       "INST_100.NFO",
+       "5bade0b6ca8993bc6ff908dd096a9841591ffaa2610e1020936c61c7f5f6e608",
+       202
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ],
+      [
+       "nfo",
+       "INST_105.NFO"
+      ],
+      [
+       "nfo",
+       "INST_106.NFO"
+      ],
+      [
+       "nfo",
+       "INST_107.NFO"
+      ],
+      [
+       "nfo",
+       "INST_108.NFO"
+      ],
+      [
+       "nfo",
+       "INST_109.NFO"
+      ],
+      [
+       "nfo",
+       "INST_110.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "CURSORES",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "DBDAT",
+      "IMG.PKF",
+      "MUSICAS.PKF",
+      "NOTAS",
+      "PCF5DAT.PKF",
+      "PLAYERS",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "TACTICS",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2785280,
+     "sha256": "46e743b938337a77bb7d52a26f22303ace39c09695866e88ed8200bb5784028c",
+     "origen": [
+      [
+       "cd",
+       "MANAGER.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 767488,
+     "sha256": "ef42b72dba04f78024cddd31721d02a19f08bd11b07c12be5169c8a6b46b4a79",
+     "origen": [
+      [
+       "cd",
+       "DBASEWIN.EXE"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 941840,
+     "sha256": "14da43da48f0a2fadd7b5f508b8946c28c3eeb86d64770ebdcd369557367fe13",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 271632,
+     "sha256": "d398de0da85572ae6e40254f93ffe0ab0bc4bfcb77681b4a0c358493552707bb",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "46e743b938337a77bb7d52a26f22303ace39c09695866e88ed8200bb5784028c",
+      2785280
+     ],
+     [
+      "DBASEWIN.EXE",
+      "ef42b72dba04f78024cddd31721d02a19f08bd11b07c12be5169c8a6b46b4a79",
+      767488
+     ]
+    ]
+   }
+  },
+  {
+   "id": "premiermanager98",
+   "nombre": "Premier Manager 98",
+   "detalle": "temporada 1997/98, en inglés (junio de 1998)",
+   "anio": 1998,
+   "corto": "PREMIER MANAGER 98",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PM",
+   "carpeta": "PM98",
+   "programas": [
+    "premiermanager98",
+    "premiermanager98-dbasewin"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de Premier Manager 98",
+     "firmas": [
+      [
+       "MANAGER.EXE",
+       "c5216176700b29bc23a9fbf5e3d6b1e77437310404887fbcec2b6a6876c8c2a2",
+       2519040
+      ],
+      [
+       "AUTORUN.INF",
+       "cfc8f63d40902bea8d396bea85c6560db78a34a1df0928eedbef67443d646f51",
+       46
+      ],
+      [
+       "INST_100.NFO",
+       "64776dd73901c18ee3afc135dc67bded7b6dc765e68c7cb17852f9a2360fd1fe",
+       165
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ],
+      [
+       "nfo",
+       "INST_105.NFO"
+      ],
+      [
+       "nfo",
+       "INST_106.NFO"
+      ],
+      [
+       "nfo",
+       "INST_107.NFO"
+      ],
+      [
+       "nfo",
+       "INST_108.NFO"
+      ],
+      [
+       "nfo",
+       "INST_109.NFO"
+      ],
+      [
+       "nfo",
+       "INST_110.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "CURSORES",
+      "DAT.PKF",
+      "DATSIM.PKF",
+      "DBDAT",
+      "GFX.DAT",
+      "IMG.PKF",
+      "MUSICAS.PKF",
+      "PCF5DAT.PKF",
+      "RC_DBASE.PKF",
+      "RECURSOS.PKF",
+      "SFX",
+      "SONIDOS",
+      "WINFONTS"
+     ],
+     "sistema": [
+      [
+       "MFC42.DLL",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "manager.exe",
+     "tam": 2519040,
+     "sha256": "c5216176700b29bc23a9fbf5e3d6b1e77437310404887fbcec2b6a6876c8c2a2",
+     "origen": [
+      [
+       "cd",
+       "MANAGER.EXE"
+      ],
+      [
+       "instalacion",
+       "MANAGER.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasewin.exe",
+     "tam": 618496,
+     "sha256": "5d23b622a07b0855207df04ba6e522ecf8bd9157798d751e4b8bd79d6ac86014",
+     "origen": [
+      [
+       "cd",
+       "Dbasewin.exe"
+      ],
+      [
+       "instalacion",
+       "DBASEWIN.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "MFC42.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGER.EXE",
+      "c5216176700b29bc23a9fbf5e3d6b1e77437310404887fbcec2b6a6876c8c2a2",
+      2519040
+     ],
+     [
+      "DBASEWIN.EXE",
+      "5d23b622a07b0855207df04ba6e522ecf8bd9157798d751e4b8bd79d6ac86014",
+      618496
+     ]
+    ]
+   }
+  },
+  {
+   "id": "premiermanager99",
+   "nombre": "Premier Manager 99",
+   "detalle": "temporada 1998/99, en inglés (febrero de 1999)",
+   "anio": 1999,
+   "corto": "PREMIER MANAGER 99",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PM",
+   "carpeta": "PM99",
+   "programas": [
+    "premiermanager99",
+    "premiermanager99-dbasepre"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de Premier Manager 99",
+     "firmas": [
+      [
+       "disk.id",
+       "713155b08787b3cf423b64c082d8ec0f21e8b2398d2896b3b4f5ec0b7ba28972",
+       7
+      ],
+      [
+       "managpre.exe",
+       "6e2fccce2a8a8e95537904b5fb76856aad87a8832345461d3cae2ca526eb6eed",
+       3442176
+      ],
+      [
+       "AUTORUN.INF",
+       "81e76ca45ddbc3667a26552d0028f1429bab5f02e554a63c9401583e44c53518",
+       46
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ],
+      [
+       "nfo",
+       "INST_103.NFO"
+      ],
+      [
+       "nfo",
+       "INST_104.NFO"
+      ],
+      [
+       "nfo",
+       "INST_105.NFO"
+      ],
+      [
+       "nfo",
+       "INST_106.NFO"
+      ],
+      [
+       "nfo",
+       "INST_107.NFO"
+      ],
+      [
+       "nfo",
+       "INST_108.NFO"
+      ],
+      [
+       "nfo",
+       "INST_109.NFO"
+      ],
+      [
+       "nfo",
+       "INST_110.NFO"
+      ]
+     ],
+     "copiar": [
+      "AUTORUN.INF",
+      "CURSORES",
+      "dat.pkf",
+      "DbDat",
+      "disk.id",
+      "Img.pkf",
+      "Musicas.pkf",
+      "RC_DBASE.PKF",
+      "Recursos.pkf",
+      "SFX",
+      "Simuldat",
+      "SONIDOS",
+      "Tactics",
+      "aviso030.030"
+     ],
+     "sistema": [
+      [
+       "Mfc42.dll",
+       "MFC42.DLL"
+      ],
+      [
+       "MSVCRT.DLL",
+       "MSVCRT.DLL"
+      ],
+      [
+       "MSVCIRT.DLL",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "managpre.exe",
+     "tam": 3442176,
+     "sha256": "6e2fccce2a8a8e95537904b5fb76856aad87a8832345461d3cae2ca526eb6eed",
+     "origen": [
+      [
+       "cd",
+       "managpre.exe"
+      ],
+      [
+       "instalacion",
+       "MANAGPRE.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "dbasepre.exe",
+     "tam": 701952,
+     "sha256": "4b21b2051e3583031addd9ae8b87849c9308615120cf3643914038085ff610e9",
+     "origen": [
+      [
+       "cd",
+       "Dbasepre.exe"
+      ],
+      [
+       "instalacion",
+       "DBASEPRE.EXE"
+      ]
+     ]
+    },
+    {
+     "nombre": "MFC42.DLL",
+     "tam": 954640,
+     "sha256": "85ce7d2d0444f4b37a4d056c55c9e734bfa077ba48e72a5683d35968e6bf4772",
+     "origen": [
+      [
+       "cd",
+       "Mfc42.dll"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCRT.DLL",
+     "tam": 277776,
+     "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+     "origen": [
+      [
+       "cd",
+       "MSVCRT.DLL"
+      ]
+     ]
+    },
+    {
+     "nombre": "MSVCIRT.DLL",
+     "tam": 70656,
+     "sha256": "9717c95654d34a8e78d712f9c5a3aa82351ec04c6318e7b4aca9e6a4ad701a34",
+     "origen": [
+      [
+       "cd",
+       "MSVCIRT.DLL"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MANAGPRE.EXE",
+      "6e2fccce2a8a8e95537904b5fb76856aad87a8832345461d3cae2ca526eb6eed",
+      3442176
+     ],
+     [
+      "DBASEPRE.EXE",
+      "4b21b2051e3583031addd9ae8b87849c9308615120cf3643914038085ff610e9",
+      701952
+     ]
+    ]
+   }
+  },
+  {
+   "id": "justicieros",
+   "nombre": "Los Justicieros",
+   "detalle": "Zorton Brothers, febrero de 1996 (MS-DOS)",
+   "anio": 1996,
+   "corto": "LOS JUSTICIEROS",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "DM",
+   "carpeta": "JUSTIC",
+   "programas": [
+    "justicieros"
+   ],
+   "dos": true,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de Los Justicieros",
+     "firmas": [
+      [
+       "ZORTON.EXE",
+       "29e9fa5e38a01cc94d528c393262106b0a00f819e068b01174d073c9b523e189",
+       206208
+      ]
+     ],
+     "instalar": [
+      [
+       "arbol",
+       "FILES",
+       ""
+      ],
+      [
+       "escribe",
+       "ZORTON.CFG",
+       "D:\\sn00002.VIP"
+      ]
+     ],
+     "copiar": [
+      "SN00002.VIP",
+      "ZORTON.EXE"
+     ],
+     "sistema": []
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "zorton.exe",
+     "tam": 206208,
+     "sha256": "29e9fa5e38a01cc94d528c393262106b0a00f819e068b01174d073c9b523e189",
+     "origen": [
+      [
+       "cd",
+       "ZORTON.EXE"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": []
+   }
+  },
+  {
+   "id": "eurotour",
+   "nombre": "EuroTour Cycling",
+   "detalle": "abril de 2001 (InstallShield)",
+   "anio": 2001,
+   "corto": "EUROTOUR CYCLING",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "DM",
+   "carpeta": "EUROTOUR",
+   "programas": [
+    "eurotour"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "extra": "eurotour",
+   "extra_copias": [],
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de EuroTour Cycling",
+     "firmas": [
+      [
+       "DISK.ID",
+       "462499c8ca1de96c1b96f131b2b179b0e592fdf2919ea7479afaa6459e577f62",
+       7
+      ],
+      [
+       "AUTORUN.INF",
+       "a72a86a5fb94d273d082f6dfc22418cdfc6d2e2995c6941146e2776645f083a9",
+       50
+      ],
+      [
+       "LAYOUT.BIN",
+       "910e28b424fad82aa06e4c8c287ce77ece8ee4e512eb25aed8572ff04d587d3d",
+       441
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "root",
+       ""
+      ]
+     ],
+     "copiar": [
+      "DISK.ID"
+     ],
+     "sistema": []
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "eurotour.exe",
+     "tam": 1236992,
+     "sha256": "b23b0a3ad87ae4d8e80ed34c2f14ba03acd138d99027d69efd116efcf6e3dd9b",
+     "origen": [
+      [
+       "instalacion",
+       "eurotour.exe"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "eurotour.exe",
+      "b23b0a3ad87ae4d8e80ed34c2f14ba03acd138d99027d69efd116efcf6e3dd9b",
+      1236992
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcatletismo2000",
+   "nombre": "PC Atletismo 2000",
+   "detalle": "noviembre de 1999 (InstallShield)",
+   "anio": 1999,
+   "corto": "PC ATLETISMO 2000",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "PCA",
+   "carpeta": "PCA2000",
+   "programas": [
+    "pcatletismo2000"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Atletismo 2000",
+     "firmas": [
+      [
+       "AUTORUN.INF",
+       "6d5ee9cd586be480160d4a50e73c192d89318de949023944bd5f56b3a01ef2f2",
+       45
+      ],
+      [
+       "LAYOUT.BIN",
+       "03c6b5144cf65c2afdcd513e3776af94962b8b22a39433e77e74c2742ddfc469",
+       754
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "Program Executable Files",
+       ""
+      ],
+      [
+       "is6",
+       "Data",
+       ""
+      ],
+      [
+       "is6",
+       "Manager",
+       "Manager"
+      ],
+      [
+       "is6",
+       "Models",
+       "Models"
+      ],
+      [
+       "is6",
+       "Sonidos",
+       "Sonidos"
+      ],
+      [
+       "is6",
+       "SaveGame",
+       "SaveGame"
+      ]
+     ],
+     "copiar": [
+      "MUSICA"
+     ],
+     "sistema": []
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "pca.exe",
+     "tam": 1028096,
+     "sha256": "8325fad5ca32ce4d981a72425937eadd82bb91d445da75a283afce5abe24a791",
+     "origen": [
+      [
+       "instalacion",
+       "PCA.exe"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "PCA.exe",
+      "8325fad5ca32ce4d981a72425937eadd82bb91d445da75a283afce5abe24a791",
+      1028096
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pcatletismo2000ext",
+   "nombre": "PC Atletismo 2000 Extended Edition",
+   "detalle": "Extended Edition, septiembre de 2000 (InstallShield)",
+   "anio": 2000,
+   "corto": "PC ATLETISMO 2000",
+   "portada": "",
+   "etiqueta": "Extended Edition",
+   "sigla": "PCA",
+   "carpeta": "PCA2000",
+   "programas": [
+    "pcatletismo2000ext"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "nota": "Hacen falta los dos CD: el de PC Atletismo 2000 y el de la Extended Edition (valen sus ISO). Si ya lo tienes instalado, también vale la carpeta C:\\PCA2000 de la instalación con la Extended Edition, junto con el CD de la Extended Edition.",
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de PC Atletismo 2000 Extended Edition",
+     "firmas": [
+      [
+       "Autorun.inf",
+       "7d8f623bfb9f478704a6436985e46a8ab405b558b7c09012c079b539658f8134",
+       46
+      ],
+      [
+       "layout.bin",
+       "b70ba331c248feb159ac399d0f626515eeb0a83a23e2ec68d802c01f20576fd6",
+       586
+      ]
+     ],
+     "instalar": [
+      [
+       "de",
+       "base",
+       "is6",
+       "Program Executable Files",
+       ""
+      ],
+      [
+       "de",
+       "base",
+       "is6",
+       "Data",
+       ""
+      ],
+      [
+       "de",
+       "base",
+       "is6",
+       "Manager",
+       "Manager"
+      ],
+      [
+       "de",
+       "base",
+       "is6",
+       "Models",
+       "Models"
+      ],
+      [
+       "de",
+       "base",
+       "is6",
+       "Sonidos",
+       "Sonidos"
+      ],
+      [
+       "de",
+       "base",
+       "is6",
+       "SaveGame",
+       "SaveGame"
+      ],
+      [
+       "is6",
+       "Program Executable Files",
+       ""
+      ],
+      [
+       "is6",
+       "Data",
+       ""
+      ],
+      [
+       "is6",
+       "Manager",
+       "Manager"
+      ],
+      [
+       "is6",
+       "Models",
+       "Models"
+      ],
+      [
+       "is6",
+       "Models2",
+       "Models2"
+      ],
+      [
+       "is6",
+       "Sonidos",
+       "Sonidos"
+      ]
+     ],
+     "copiar": [
+      "musica"
+     ],
+     "sistema": []
+    },
+    {
+     "rol": "base",
+     "nombre": "CD de PC Atletismo 2000",
+     "firmas": [
+      [
+       "AUTORUN.INF",
+       "6d5ee9cd586be480160d4a50e73c192d89318de949023944bd5f56b3a01ef2f2",
+       45
+      ],
+      [
+       "LAYOUT.BIN",
+       "03c6b5144cf65c2afdcd513e3776af94962b8b22a39433e77e74c2742ddfc469",
+       754
+      ]
+     ],
+     "instalar": [],
+     "copiar": [],
+     "sistema": [],
+     "solo_instalar": true
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "pca2000.exe",
+     "tam": 1380352,
+     "sha256": "24fc81a327699cf1e334919c129edb8bb504991bd6e8d6e537bab280090703a2",
+     "origen": [
+      [
+       "instalacion",
+       "PCA2000.exe"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "PCA2000.exe",
+      "24fc81a327699cf1e334919c129edb8bb504991bd6e8d6e537bab280090703a2",
+      1380352
      ]
     ]
    }

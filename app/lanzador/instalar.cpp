@@ -7,6 +7,7 @@
 // copia la carpeta FILES del CD entera. 2000 y 2001 (InstallShield) aún no se reproducen: se copia la carpeta instalada.
 #include <strings.h>
 #include "instalar.h"
+#include "programas.h"
 
 #include "is6.h"
 #include "mscab.h"
@@ -229,6 +230,10 @@ struct Ejecutor {
             for (auto &ch : dir) if (ch == '\\') ch = '/';
             std::string dst = destino + (dir.empty() ? "" : "/" + dir) + "/" + f.nombre;
             pr.pon(f.nombre);
+            // el mismo nombre con otras mayúsculas (una ampliación encima del juego original: 100m.dat y 100M.DAT): se
+            // sustituye (en un disco que distingue mayúsculas quedarían los dos)
+            for (const std::string &n : util::listar(util::carpeta_de(dst)))
+                if (n != f.nombre && strcasecmp(n.c_str(), f.nombre.c_str()) == 0) util::borrar_arbol(util::carpeta_de(dst) + "/" + n);
             if (!is6_->extraer(i, dst, error, &pr)) return fallo(error);
             n++;
         }
@@ -246,12 +251,9 @@ struct Ejecutor {
         std::string pd = t.destino + "/drive_c/WINDOWS/PARCHES";
         if (contar) { for (const Parche &pa : P.ficheros) pr.total += pa.tam * 4; return true; }   // (estimación: lo que tarda en aplicarse)
         log("== actualizaciones: " + src);
-        std::vector<std::string> orden = util::orden_programa(P.programa);
+        std::vector<std::string> orden = programas::orden(P.programa);
         std::string exe = orden[0];
-        if (!util::existe(exe)) return fallo("falta el parcheador " + exe);
-#ifdef _WIN32
-        if (!util::existe(util::dir_ejecutables() + "/programas/" + P.programa + ".dll")) return fallo("falta el parcheador programas/" + P.programa + ".dll");
-#endif
+        if (programas::ruta(P.programa).empty() || !util::existe(exe)) return fallo("falta el parcheador " + P.programa);
         util::mkdirs(pd);
         bool parcheador = false;
         int n = 0;
@@ -328,12 +330,30 @@ struct Ejecutor {
     bool disco(const Disco &d) {
         auto it = t.fuentes.find(d.rol);
         if (it == t.fuentes.end()) return fallo("falta " + d.nombre);
-        const std::string &cd = it->second;
+        const std::string &raiz = it->second;   // la raíz del CD (D:)
+        std::string cd = raiz;                  // de donde se instala: la raíz o, si el juego ocupa una subcarpeta del CD, esa
+        if (!d.base.empty()) {
+            cd = util::resolver(raiz, d.base);
+            if (cd.empty()) return fallo("falta la carpeta " + d.base + " en el " + d.nombre);
+        }
         log("== " + d.nombre + ": " + cd);
         // con la carpeta instalada no se repite la instalación desde el disco: solo las DLL de sistema y lo que se lee como D:
-        for (const auto &op : con_instalada ? std::vector<std::vector<std::string>>() : d.instalar) {
+        const std::string &cd_disco = cd;
+        for (auto op : con_instalada ? std::vector<std::vector<std::string>>() : d.instalar) {
             if (cancelado()) return false;
             if (op.empty()) continue;
+            std::string cd = cd_disco;
+            // «de <rol> <operación…>»: la operación se hace con otro disco de la versión (una ampliación que se instala
+            // encima del juego original: primero lo del CD original, que solo hace falta para instalar)
+            if (op[0] == "de" && op.size() > 2) {
+                auto otro = t.fuentes.find(op[1]);
+                if (otro == t.fuentes.end()) return fallo("falta " + t.v->nombre_rol(op[1]));
+                cd = otro->second;
+                op.erase(op.begin(), op.begin() + 2);
+            }
+            if (op[0] == "escribe" && op.size() > 2) {   // un fichero de texto que el instalador original escribía (configuración)
+                if (!contar) { util::mkdirs(util::carpeta_de(game + "/" + op[1])); if (!util::escribir(game + "/" + op[1], op[2])) return fallo("no se puede escribir " + op[1]); }
+            } else
             if (op[0] == "nfo" || op[0] == "nfc") { if (!guion(cd, op[1])) return false; }
             else if (op[0] == "arbol") {
                 std::string src = util::resolver(cd, op[1]);
@@ -360,9 +380,9 @@ struct Ejecutor {
         if (d.solo_instalar) return true;
         if (t.cd_desde_iso()) { log("  el CD se usará desde la ISO " + t.isos.at(d.rol)); return true; }
         std::string iso = t.destino + "/iso";
-        if (d.copiar_todo) { if (!copia_arbol(cd, iso)) return false; }
+        if (d.copiar_todo) { if (!copia_arbol(raiz, iso)) return false; }
         else for (const std::string &e : d.copiar) {
-            std::string src = util::resolver(cd, e);
+            std::string src = util::resolver(raiz, e);
             if (src.empty()) { log("  no está en el CD: " + e); continue; }
             bool ok = util::es_dir(src) ? copia_arbol(src, iso + "/" + util::nombre_base(src)) : copia_fichero(src, iso + "/" + util::nombre_base(src));
             if (!ok) return false;
@@ -419,6 +439,26 @@ bool busca(const std::string &dir, const Binario &b, int prof) {
 void instalar(const Tarea &t, util::Progreso &pr) {
     pr.hecho = 0; pr.total = 0; pr.ok = false;
     std::string registro;
+    {   // los programas del juego (y el parcheador, si lleva actualizaciones), que no van con la app: se bajan ahora
+        std::vector<std::string> paquetes;
+        for (const std::string &p : t.v->programas) paquetes.push_back(programas::paquete_de(p));
+        if (!t.v->parches.ficheros.empty()) paquetes.push_back(programas::paquete_de(t.v->parches.programa));
+        for (size_t i = 0; i < paquetes.size(); i++) {
+            bool repetido = false;
+            for (size_t k = 0; k < i; k++) if (paquetes[k] == paquetes[i]) repetido = true;
+            if (repetido || programas::listo(paquetes[i])) continue;
+            pr.pon("Bajando el programa del juego (" + util::humano(programas::tam_descarga(paquetes[i])) + ")…");
+            std::string error;
+            if (!programas::asegurar(paquetes[i], error, &pr)) {
+                pr.falla(error);
+                util::mkdirs(t.destino);
+                util::escribir(t.destino + "/instalacion.log", "fallida: " + error + "\n");
+                pr.ok = false; pr.terminado = true;
+                return;
+            }
+        }
+        pr.hecho = 0; pr.total = 0; pr.pon("");
+    }
     {
         Ejecutor cuenta(t, pr, true);
         cuenta.todo();

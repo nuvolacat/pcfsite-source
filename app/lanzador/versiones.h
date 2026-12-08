@@ -16,6 +16,7 @@ struct Disco {
     std::vector<std::string> copiar;                 // si no es todo: entradas de la raíz que van a D:
     std::vector<std::pair<std::string, std::string>> sistema;   // (ruta en el CD, NOMBRE.DLL) → C:\WINDOWS\SYSTEM
     bool solo_instalar = false;   // solo hace falta para instalar (el juego no lo lee como D:): lo sustituye la carpeta instalada
+    std::string base;      // el juego ocupa una subcarpeta del CD (PC Calcio 6.0 en Calcio6\ del suyo): guiones, orígenes y DLL de sistema salen de ahí; D: sigue siendo la raíz
 };
 
 struct Binario { std::string nombre, sha256; uint64_t tam = 0; bool solo_sistema = false; };
