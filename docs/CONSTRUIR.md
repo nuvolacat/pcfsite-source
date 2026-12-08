@@ -10,6 +10,9 @@ Requisitos, traducción de un juego, app de escritorio, sitio, pruebas y ramas (
 - Ghidra 12 (Homebrew, `JAVA_HOME` openjdk@21) solo para analizar un binario nuevo: las funciones que encontró en los ya
   traducidos van en el repo (`core/juegos/<id>/funciones/`, `core/tools/funciones.py`), y sin Ghidra sale el mismo C.
 - Emscripten (`emcmake`) para la web; llvm-mingw y SDL3 cruzada para Windows (los baja `app/win/preparar.sh`).
+- FFmpeg solo para Runaway (sus vídeos): en nativo, `brew install ffmpeg` y `-DPCF_FFMPEG_DIR=/opt/homebrew` al configurar;
+  para la web, `core/tools/ffmpeg_web.sh` una vez (deja `core/build/ffmpeg-web/`, que CMake encuentra solo). Sin él, el
+  juego compila y los vídeos se saltan.
 - La carpeta de trabajo de cada juego, con el CD, la instalación y los binarios (`core/juegos/README.md`). No está en el repo.
 
 ## Un juego, de principio a fin

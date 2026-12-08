@@ -65,15 +65,26 @@ std::vector<ModName> &translated() {
     }();
     return v;
 }
+// DirectX 8 (Runaway): mira qué DirectX hay con LoadLibrary de DINPUT.DLL (y GetProcAddress de DirectInputCreateA) y
+// de D3D8.DLL, como la muestra GetDXVersion de Microsoft. De momento solo para ese juego: los PC Fútbol que prueban
+// DINPUT.DLL con LoadLibrary se han validado sin ella.
+extern "C" const char JUEGO_ID[];
+ModName MODNAMES_DX8[] = {
+    {"dinput.dll", 0x7EA00000, "C:\\WINDOWS\\SYSTEM\\DINPUT.DLL"},
+    {"d3d8.dll", 0x7EB00000, "C:\\WINDOWS\\SYSTEM\\D3D8.DLL"},
+};
+bool dx8() { static const bool si = std::strcmp(JUEGO_ID, "runaway") == 0; return si; }
 const ModName *mod_by_name(const std::string &n) {
     std::string l = lower_base_name(n);
     for (auto &m : translated()) if (l == m.name) return &m;
     for (auto &m : MODNAMES) if (l == m.name) return &m;
+    if (dx8()) for (auto &m : MODNAMES_DX8) if (l == m.name) return &m;
     return nullptr;
 }
 const ModName *mod_by_base(u32 b) {
     for (auto &m : translated()) if (m.base == b) return &m;
     for (auto &m : MODNAMES) if (m.base == b) return &m;
+    if (dx8()) for (auto &m : MODNAMES_DX8) if (m.base == b) return &m;
     return nullptr;
 }
 }  // namespace
@@ -359,10 +370,13 @@ STUB(ext_kernel32_dll_ReleaseMutex) {
 }
 STUB(ext_kernel32_dll_CreateSemaphoreA) { RET(handles().add(std::make_shared<KEvent>()), 4); }
 STUB(ext_kernel32_dll_ReleaseSemaphore) { RET(1, 3); }
+void kevent_set(u32 h) { if (auto e = handles().get<KEvent>(h)) e->signaled = true; }
+void dsound_avisos();   // dsound.cpp: los eventos de IDirectSoundNotify pendientes
 STUB(ext_kernel32_dll_WaitForSingleObject) {
     u32 h = arg(0), timeout = arg(1);
     u32 until = ticks_ms() + timeout;
     for (;;) {
+        dsound_avisos();
         bool ready;
         if (is_thread_handle(h)) ready = thread_done(h, nullptr);
         else if (auto e = handles().get<KEvent>(h)) { ready = e->signaled; if (ready && !e->manual) e->signaled = false; }
@@ -387,6 +401,7 @@ STUB(ext_kernel32_dll_WaitForMultipleObjects) {
         return true;
     };
     for (;;) {
+        dsound_avisos();
         if (all) {
             bool todos = true;
             for (u32 i = 0; i < n && todos; i++) todos = ready(rd32(ph + 4 * i), false);

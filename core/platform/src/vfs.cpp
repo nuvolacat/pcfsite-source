@@ -187,6 +187,18 @@ static void mkdirs(const std::string &p) {
 #endif
 
 // Ruta para escribir: en el navegador, el fichero original se copia antes a la capa escribible
+// Fichero «parche» de un fichero de datos (kfile.cpp): dónde se guardan las escrituras pequeñas que el juego hace
+// sobre un fichero grande de solo lectura, o "" si ese fichero se escribe normalmente. En la web, los datos de
+// /pcf7/ro; en nativo solo con PCF7_PARCHES (pruebas), al lado del fichero.
+std::string parche_de(const std::string &hostpath) {
+#ifdef __EMSCRIPTEN__
+    if (hostpath.compare(0, RO.size() + 1, RO + "/") == 0) return RW + hostpath.substr(RO.size()) + ".parche";
+    return "";
+#else
+    static const bool si = std::getenv("PCF7_PARCHES") != nullptr;
+    return si ? hostpath + ".parche" : "";
+#endif
+}
 std::string host_path_w(const std::string &winpath) {
     std::string p = host_path(winpath);
 #ifdef __EMSCRIPTEN__

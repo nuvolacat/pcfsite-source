@@ -121,6 +121,8 @@ def precarga(lineas):
             caliente = [l.strip() for l in fh if l.strip() and not l.startswith("#")]
     orden = ["mem.bin"] + [f for f in ficheros if f.startswith("fonts/")]
     grandes = [f for f in caliente if f in existe and tam(f) > 50 << 20]   # los muy grandes, al final
+    if J.CFG.get("web", {}).get("precarga_en_orden"):   # salvo que el juego los lea nada más arrancar (Runaway: RESOURCE.000)
+        grandes = []
     orden += [f for f in caliente if f in existe and f not in grandes]
     vistos = set(orden) | set(grandes)
     orden += [f for f in ficheros if f not in vistos and not f.startswith(PRECARGA_NO)] + grandes

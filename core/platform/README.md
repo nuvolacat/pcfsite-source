@@ -28,7 +28,7 @@ gen/winapi_sigs.h     firmas de las APIs (lo genera recomp/winapi_sigs.py)
 | | `vfs.cpp` | rutas de Windows → host: `C:\<carpeta>` (instalación), `D:` (CD), resto de `C:` (disco aislado); en la web, capas `/pcf7/ro` y `/pcf7/rw` |
 | | `web.cpp` | solo Emscripten: WasmFS por red (Range), restaurar y persistir las partidas |
 | KERNEL32 | `kernel32.cpp` | proceso, módulos (`LoadLibrary`/`GetProcAddress` de lo traducido y de lo del host), memoria virtual, TLS, eventos y esperas, tiempo, locale, SEH (`RaiseException`, `RtlUnwind`), recursos |
-| | `kfile.cpp` | ficheros, directorios, unidades, ficheros mapeados, `.INI` |
+| | `kfile.cpp` | ficheros, directorios, unidades, ficheros mapeados, `.INI`; los «parches»: lo que un juego escribe dentro de un fichero grande de datos se guarda aparte (`<fichero>.parche`: registros desplazamiento, longitud, bytes) y se superpone al leer, sin copiar el fichero |
 | | `registry.cpp` | ADVAPI32 `Reg*`: un árbol en memoria guardado en texto (`registro.txt` de la carpeta de trabajo) |
 | | `winextra.cpp` | variantes W, ficheros de 16 bits, fechas, perfiles, VERSION, SHELL32 (los usa el runtime de VB de ProQuinielas) |
 | USER32 | `user32.cpp` | clases, ventanas, mensajes, ganchos, entrada, temporizadores, cursor, rectángulos |
@@ -36,11 +36,12 @@ gen/winapi_sigs.h     firmas de las APIs (lo genera recomp/winapi_sigs.py)
 | GDI | `gdi32.cpp`, `text.cpp` | DC, bitmaps de 8 bits sobre la paleta del sistema, dibujo, paletas, texto con fuentes TrueType libres en monocromo |
 | DirectX | `ddraw.cpp` | DirectDraw 1-7: superficies en `MEM`, paletas, Blt/Flip, color alto para el 2000/2001 |
 | | `d3d.cpp` | Direct3D 3/5/6/7 por software: dispositivos, viewports, luces, texturas, búferes de vértices; el rasterizador que pinta los partidos 3D (y, en el 2000/2001, todo, menús incluidos) |
-| | `dsound.cpp` | DirectSound sobre SDL: búferes en `MEM`, mezcla con remuestreo, volumen, pan, 3D posicional |
-| | `dinput.cpp` | DirectInput 5 (teclado y ratón; lo usa el 7 Plus en el partido) |
+| | `dsound.cpp` | DirectSound sobre SDL: búferes en `MEM`, mezcla con remuestreo, volumen, pan, 3D posicional; `IDirectSoundNotify` (eventos al pasar la reproducción por una posición) |
+| | `dinput.cpp` | DirectInput 5 a 8 (teclado y ratón; lo usan el 7 Plus en el partido y Runaway para todo) |
 | | `dmusic.cpp`, `reverb.h` | DirectMusic 7 para la música MIDI del 2000: puertos, Performance, Loader, Segment; sintetizador TinySoundFont con banco GS; reverberación por `IKsControl` |
 | | `video.cpp` | DirectShow para los vídeos MPEG-1 de los CD (pl_mpeg): FilterGraph, IMediaControl, IVideoWindow… |
 | | `dshow.cpp` | DirectShow para la música MP3 del 2001: el grafo con la fuente IAsyncReader y el renderer PCM del juego, decodificando con minimp3 |
+| | `amstream.cpp` | DirectShow «multimedia streaming» (`AMMultiMediaStream`) para los vídeos de Runaway: el juego pide cada fotograma sobre una superficie de DirectDraw (`IDirectDrawStreamSample::Update`) y se mueve por fotogramas (`IMediaSeeking`). Decodifica FFmpeg (`PCF_FFMPEG`: MS-MPEG4 v3 y MPEG-1), leyendo por `parche_aplicar` para ver lo que el juego acaba de escribir en el fichero |
 | COM/OLE | `ole32.cpp` | COM en proceso sobre el registro (los OCX de ProQuinielas), BSTR/VARIANT, flujos; reparte las clases propias (FilterGraph, DirectMusic, WebBrowser, filtros MPEG) |
 | | `webbrowser.cpp` | control WebBrowser falso para el panel de ayuda del 2000/2001: dibuja el texto de los `.htm` |
 | WINMM | `misc.cpp` | tiempo, `mmio`, joystick; COMDLG32 |
@@ -115,6 +116,8 @@ Diagnóstico (todo opcional; lo habitual es `PCF7_WATCH` y `PCF7_TRACE_FILES`):
 | `PCF7_HEAPTRACE=n`, `PCF7_LECTURA_LENTA=ms`, `PCF7_NO_SURF_FREE`, `PCF7_SIN_KS`, `PCF7_SIN_IRQ` | montículo, simular lecturas lentas (como la web), no liberar superficies, sin `IKsControl` (reverberación), sin IRQ de la Sound Blaster |
 | `PCF7_FATAL_LISTA`, `PCF7_DUMPMEM`, `PCF7_HASHES`, `PCF7_MEMFIND` | al morir: volcar una lista, la memoria entera, los hashes por bloque (comparar nativo y web), buscar un valor |
 | `PCF7_UNRESOLVED=fichero` | ir apuntando las llamadas indirectas sin traducir (para `juegos/<id>/unresolved.txt`) |
+| `PCF7_PARCHES=1` | en nativo, guardar como «parche» (`<fichero>.parche`) lo que el juego escribe en sus ficheros de datos grandes, como hace siempre la web, en vez de modificarlos (Runaway: probar siempre así, o la carpeta de trabajo deja de estar recién instalada) |
+| `PCF7_TRACE_SURF` | DirectDraw: cada superficie que se crea y cada `Release` con quién lo pide |
 
 ## Cómo se depura un fallo
 

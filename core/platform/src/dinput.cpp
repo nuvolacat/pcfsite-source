@@ -207,3 +207,12 @@ STUB(ext_dinput_dll_DirectInputCreateEx) {
     plog("DirectInputCreateEx(versión 0x%x) -> 0x%x", arg(1), o);
     RET(DI_OK, 5);
 }
+
+// quien la carga con LoadLibrary y GetProcAddress en vez de importarla (Runaway)
+void register_dynamic_export(const char *dll, const char *name, void (*f)(void));
+static struct RegistrarDInput {
+    RegistrarDInput() {
+        register_dynamic_export("dinput.dll", "DirectInputCreateA", ext_dinput_dll_DirectInputCreateA);
+        register_dynamic_export("dinput.dll", "DirectInputCreateEx", ext_dinput_dll_DirectInputCreateEx);
+    }
+} g_registrar_dinput;

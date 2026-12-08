@@ -28,7 +28,7 @@ La carpeta de despliegue tiene que estar en el home de quien despliega y en `700
 |---|---|
 | `/` | `dist/` (las páginas `/<juego>` son `<juego>.html`), con las cabeceras comunes de pcfsite y la CSP del sitio |
 | `/pcf/` | el diseño (css, js, imágenes, capturas), con caché larga |
-| `/pcf[0-9]+` (fichas) | aisladas con COOP/COEP para que el `iframe` del juego también lo esté |
+| `/pcf[0-9]+` y las demás fichas con juego | aisladas con COOP/COEP para que el `iframe` del juego también lo esté. La expresión enumera las familias de id (`pcf…`, `pcbasket…`, `justicieros`, `eurotour`, `runaway`…): un juego con un id nuevo hay que añadirlo, o no arranca |
 | `/jugar/` | `/var/www/source-jugar/`: `juego.js`/`.wasm` (con `.gz` precalculado), COOP/COEP, CSP con `wasm-unsafe-eval`, `worker-src blob:` y `connect-src` a `datos.pcfsite.com` |
 | `/partidas/` | el servicio de partidas en `127.0.0.1:8870` (valida la sesión él mismo) |
 | `/cuenta/yo` | el foro dice quién es (mismo origen para que viaje la cookie de pcfsite.com) |

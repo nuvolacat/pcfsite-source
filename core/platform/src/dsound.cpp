@@ -47,11 +47,17 @@ struct Buffer {
     float vol = 1, pan_l = 1, pan_r = 1;
     i32 vol_db = 0, pan_db = 0;
     u32 caps = 0;
+    // IDirectSoundNotify (DSBCAPS_CTRLPOSITIONNOTIFY): al pasar el cursor por cada posición (en bytes) se señala su
+    // evento; así rellena Runaway sus búferes de voces y música, con un hilo que espera esos eventos
+    std::vector<std::pair<u32, u32>> avisos;   // (posición en bytes, o 0xFFFFFFFF al parar; HANDLE del evento)
 };
 
 std::mutex g_mx;
 std::map<u32, Buffer> g_bufs;
 std::map<u32, u32> g_3d_of;     // interfaz IDirectSound3DBuffer → búfer
+std::map<u32, u32> g_notify_of; // interfaz IDirectSoundNotify → búfer
+std::vector<u32> g_avisos_pend; // eventos que ha señalado el mezclador: los pone el hilo del juego (dsound_avisos)
+u32 g_vt_notify = 0;
 SDL_AudioStream *g_stream = nullptr;
 u32 g_vt_ds = 0, g_vt_buf = 0, g_vt_l3d = 0, g_vt_b3d = 0, g_ds = 0, g_listener = 0;
 
@@ -62,6 +68,7 @@ struct Listener {
 } g_lis;
 
 const ComGuid IID_IDirectSound3DListener = {0x279AFA84, 0x4981, 0x11CE, {0xA5, 0x21, 0x00, 0x20, 0xAF, 0x0B, 0xE5, 0x60}};
+const ComGuid IID_IDirectSoundNotify = {0xB0210783, 0x89CD, 0x11D0, {0xAF, 0x08, 0x00, 0xA0, 0xC9, 0x25, 0xCD, 0x16}};
 const ComGuid IID_IDirectSound3DBuffer = {0x279AFA86, 0x4981, 0x11CE, {0xA5, 0x21, 0x00, 0x20, 0xAF, 0x0B, 0xE5, 0x60}};
 
 bool tracing() { static bool on = std::getenv("PCF7_TRACE_AUDIO") != nullptr; return on; }
@@ -121,10 +128,12 @@ void mix_frames(std::vector<float> &out, int n) {
         u32 frames = b.size / frame_bytes(b);
         if (!frames) continue;
         double step = (double)b.rate / OUT_RATE;
+        const double pos0 = b.pos;
+        bool vuelta = false;
         for (int i = 0; i < n; i++) {
             u32 f = (u32)b.pos;
             if (f >= frames) {
-                if (b.looping) { b.pos -= frames; f = (u32)b.pos; }
+                if (b.looping) { b.pos -= frames; f = (u32)b.pos; vuelta = true; }
                 else { b.playing = false; b.pos = 0; break; }
             }
             if (b.looping && b.unlocks_sonando >= 2 && b.nueva.size() == frames) {
@@ -135,6 +144,15 @@ void mix_frames(std::vector<float> &out, int n) {
             out[2 * i] += l * b.vol * b.pan_l * b.g3d_l;
             out[2 * i + 1] += r * b.vol * b.pan_r * b.g3d_r;
             b.pos += step;
+        }
+        if (!b.avisos.empty()) {   // posiciones por las que ha pasado el cursor en esta tanda
+            const double fb = frame_bytes(b), a = pos0 * fb, z = b.pos * fb;
+            for (auto &av : b.avisos) {
+                if (av.first == 0xFFFFFFFFu) { if (!b.playing) g_avisos_pend.push_back(av.second); continue; }
+                const double o = av.first;
+                const bool paso = b.playing ? (vuelta ? (o >= a || o < z) : (o >= a && o < z)) : o >= a;
+                if (paso) g_avisos_pend.push_back(av.second);
+            }
         }
     }
 }
@@ -219,10 +237,28 @@ void m_Release() {
     RET(n, 1);
 }
 void m_QI() { wr32(arg(2), 0); RET(E_NOINTERFACE, 3); }
+// IDirectSoundNotify::SetNotificationPositions(this, n, DSBPOSITIONNOTIFY[n] = {dwOffset, hEventNotify})
+void n_SetNotificationPositions() {
+    u32 n = arg(1), p = arg(2);
+    std::lock_guard<std::mutex> lk(g_mx);
+    auto it = g_notify_of.find(arg(0));
+    Buffer *b = it == g_notify_of.end() ? nullptr : buf(it->second);
+    if (!b) RET(DSERR_INVALIDPARAM, 3);
+    b->avisos.clear();
+    for (u32 i = 0; i < n && p; i++) b->avisos.emplace_back(rd32(p + 8 * i), rd32(p + 8 * i + 4));
+    if (tracing()) plog("DirectSound: %u avisos de posición en 0x%x", n, b->obj);
+    RET(DS_OK, 3);
+}
 void b_QueryInterface() {
     u32 o = arg(0), iid = arg(1), out = arg(2);
     std::lock_guard<std::mutex> lk(g_mx);
     Buffer *b = buf(o);
+    if (b && !b->primary && com_guid_eq(iid, IID_IDirectSoundNotify)) {
+        u32 n = com_object(g_vt_notify);
+        g_notify_of[n] = o;
+        wr32(out, n);
+        RET(DS_OK, 3);
+    }
     if (b && b->primary && com_guid_eq(iid, IID_IDirectSound3DListener)) {
         if (!g_listener) g_listener = com_object(g_vt_l3d); else com_addref(g_listener);
         wr32(out, g_listener);
@@ -482,6 +518,7 @@ void init_vtables() {
                          b3_GetZero, b3_GetMaxDistance, b3_GetMinDistance, b3_GetMode, b3_GetPosition, b3_GetVelocity,
                          b3_SetAllParameters, b3_SetConeAngles, b3_SetConeOrientation, b3_SetConeOutsideVolume,
                          b3_SetMaxDistance, b3_SetMinDistance, b3_SetMode, b3_SetPosition, b3_SetVelocity});
+    g_vt_notify = com_vtbl({m_QI, m_AddRef, m_Release, n_SetNotificationPositions});
     g_vt_buf = com_vtbl({b_QueryInterface, m_AddRef, m_Release, b_GetCaps, b_GetCurrentPosition, b_GetFormat, b_GetVolume, b_GetPan,
                          b_GetFrequency, b_GetStatus, m_Ok3, b_Lock, b_Play, b_SetCurrentPosition, b_SetFormat,
                          b_SetVolume, b_SetPan, b_SetFrequency, b_Stop, b_Unlock, m_Ok1});
@@ -514,6 +551,20 @@ struct Registrar {
 } g_registrar;
 
 }  // namespace
+
+// Los eventos de IDirectSoundNotify que el mezclador (hilo de audio) ha dejado pendientes: los señala el hilo del
+// juego, desde sus esperas (kernel32.cpp). Antes pone los cursores al día por si el dispositivo no está tirando.
+void kevent_set(u32 h);
+void dsound_avisos() {
+    std::vector<u32> v;
+    {
+        std::lock_guard<std::mutex> lk(g_mx);
+        if (g_bufs.empty()) return;
+        catch_up();
+        v.swap(g_avisos_pend);
+    }
+    for (u32 h : v) kevent_set(h);
+}
 
 // importada por ordinal (dsound.dll!#1 = DirectSoundCreate: EuroTour Cycling)
 STUB(ext_dsound_dll_ord1) { DirectSoundCreate(); }

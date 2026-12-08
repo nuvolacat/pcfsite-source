@@ -11,6 +11,7 @@
 #include <memory>
 #include <vector>
 
+u32 amstream_create(u32 clsid, u32 iid);   // amstream.cpp (Runaway: CLSID_AMMultiMediaStream)
 u32 video_create(u32 clsid, u32 iid);   // video.cpp (DirectShow: CLSID_FilterGraph)
 u32 webbrowser_class_object(u32 clsid, u32 iid);   // webbrowser.cpp (PCF2000: control del panel de ayuda)
 u32 dmusic_create(u32 clsid, u32 iid);
@@ -622,6 +623,7 @@ STUB(ext_ole32_dll_CoCreateInstance) {   // (clsid, outer, ctx, iid, ppv)
     init();
     u32 clsid = arg(0), outer = arg(1), iid = arg(3), out = arg(4);
     if (u32 o = video_create(clsid, iid)) { plog("CoCreateInstance(FilterGraph) -> 0x%x", o); wr32(out, o); RET(S_OK, 5); }
+    if (u32 o = amstream_create(clsid, iid)) { plog("CoCreateInstance(AMMultiMediaStream) -> 0x%x", o); wr32(out, o); RET(S_OK, 5); }
     if (u32 o = dmusic_create(clsid, iid)) { wr32(out, o); RET(S_OK, 5); }
     if (u32 o = dshow_create_filter(clsid, iid)) { wr32(out, o); RET(S_OK, 5); }
     RET(create_instance(clsid, outer, iid, out), 5);

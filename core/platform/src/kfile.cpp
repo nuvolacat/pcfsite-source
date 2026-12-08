@@ -18,8 +18,11 @@ static const u64 EPOCH_DIFF_FT = 116444736000000000ull;   // 1601 → 1970 en un
 #include <cerrno>
 #include <cstdlib>
 #include <fstream>
+#include <cstring>
 #include <map>
+#include <mutex>
 #include <set>
+#include <vector>
 #include <sstream>
 
 Handles &handles() { static Handles h; return h; }
@@ -69,12 +72,103 @@ static ssize_t read_full(int fd, u8 *buf, u32 n, int64_t off = -1) {
     return hecho;
 }
 
+// ---------------------------------------------------------------- parches
+// Runaway guarda el capítulo alcanzado y las opciones en los diez primeros bytes de RESOURCE\RESOURCE.000 (109 MB), y
+// usa otra zona del mismo fichero como espacio de intercambio mientras enseña el menú. En la web los datos son de
+// solo lectura y lo que se escribe es la partida del usuario: copiar el fichero entero para cambiarle diez bytes no
+// es viable. Un fichero de datos grande abierto para escribir (sin crearlo ni truncarlo) no se copia: las escrituras
+// van a un «parche» en memoria que las lecturas ven encima del fichero. Las pequeñas se guardan además en
+// <fichero>.parche (es lo que viaja con las partidas); las grandes son intercambio y no sobreviven a la sesión.
+std::string parche_de(const std::string &hostpath);   // vfs.cpp
+void web_sucio(const std::string &hostpath);
+struct Parche {
+    std::string fichero;   // el .parche
+    bool volatil = false;  // nunca se guarda (Runaway: la cabecera que pone y quita a cada vídeo)
+    std::mutex mx;
+    std::vector<std::pair<u64, std::vector<u8>>> trozos;   // en orden de escritura: los últimos mandan
+    static constexpr size_t GUARDAR_HASTA = 64 * 1024;
+    void guardar() {
+        if (volatil) return;
+        std::string tmp;
+        for (auto &t : trozos) {
+            if (t.second.size() > GUARDAR_HASTA) continue;
+            u32 c[2] = {(u32)t.first, (u32)t.second.size()};
+            tmp.append((const char *)c, 8);
+            tmp.append((const char *)t.second.data(), t.second.size());
+        }
+        for (size_t i = fichero.find('/', 1); i != std::string::npos; i = fichero.find('/', i + 1)) ::mkdir(fichero.substr(0, i).c_str(), 0755);
+        if (FILE *fh = std::fopen(fichero.c_str(), "wb")) { std::fwrite(tmp.data(), 1, tmp.size(), fh); std::fclose(fh); }
+        web_sucio(fichero);
+    }
+    void cargar() {
+        FILE *fh = std::fopen(fichero.c_str(), "rb");
+        if (!fh) return;
+        u32 c[2];
+        while (std::fread(c, 1, 8, fh) == 8 && c[1] <= GUARDAR_HASTA) {
+            std::vector<u8> d(c[1]);
+            if (std::fread(d.data(), 1, d.size(), fh) != d.size()) break;
+            trozos.emplace_back(c[0], std::move(d));
+        }
+        std::fclose(fh);
+    }
+    void escribir(u64 pos, const u8 *p, size_t n) {
+        std::lock_guard<std::mutex> lk(mx);
+        for (auto &t : trozos)
+            if (t.first == pos && t.second.size() == n) { std::memcpy(t.second.data(), p, n); if (n <= GUARDAR_HASTA) guardar(); return; }
+        trozos.emplace_back(pos, std::vector<u8>(p, p + n));
+        if (n <= GUARDAR_HASTA) guardar();
+    }
+    void aplicar(u64 pos, u8 *p, size_t n) {
+        std::lock_guard<std::mutex> lk(mx);
+        for (auto &t : trozos) {
+            u64 a = std::max(pos, t.first), z = std::min(pos + n, t.first + t.second.size());
+            if (a < z) std::memcpy(p + (a - pos), t.second.data() + (a - t.first), (size_t)(z - a));
+        }
+    }
+};
+// El parche de un fichero (uno por fichero, compartido por todos los que lo tienen abierto); con crear = false, solo
+// si ya hay algo escrito
+static std::shared_ptr<Parche> parche(const std::string &hostpath, bool crear) {
+    static std::mutex mx;
+    static std::map<std::string, std::shared_ptr<Parche>> todos;
+    std::string f = parche_de(hostpath);
+    if (f.empty()) return nullptr;
+    std::lock_guard<std::mutex> lk(mx);
+    auto it = todos.find(hostpath);
+    if (it != todos.end()) return it->second;
+    if (!crear && ::access(f.c_str(), F_OK) != 0) return nullptr;
+    auto p = std::make_shared<Parche>();
+    p->fichero = f;
+    p->cargar();
+    return todos[hostpath] = p;
+}
+
+// para quien lee un fichero de datos por su cuenta (amstream.cpp: los vídeos)
+void parche_aplicar(const std::string &hostpath, u64 pos, u8 *buf, size_t n) {
+    if (auto p = parche(hostpath, false)) p->aplicar(pos, buf, n);
+}
+
 STUB(ext_kernel32_dll_CreateFileA) {
     std::string w = gstr(arg(0));
     TK("CreateFileA(%s, acceso=%x, disp=%u)", w.c_str(), arg(1), arg(4));
     u32 access = arg(1), disp = arg(4);
     bool writes = (access & 0x40000000u) || disp == 1 || disp == 2 || disp == 4 || disp == 5;
+    std::shared_ptr<Parche> par;
+    if (writes && disp == 3) {   // ¿un fichero de datos grande? se escribe en su parche
+        std::string q = host_path(w);
+        struct stat sq;
+        // Runaway escribe la cabecera de cada vídeo (0x400 bytes, que en el disco están cifrados) antes de abrirlo y la
+        // vuelve a cifrar al cerrarlo: tampoco es una partida, y se queda en memoria
+        bool video = std::strcmp(JUEGO_ID, "runaway") == 0 && (w.find("DATAV") != std::string::npos || w.find("datav") != std::string::npos);
+        if (!parche_de(q).empty() && ::stat(q.c_str(), &sq) == 0 && S_ISREG(sq.st_mode) && (video || sq.st_size > (4 << 20))) {
+            par = parche(q, true);
+            if (video) par->volatil = true;
+            writes = false;
+            access &= ~0x40000000u;
+        }
+    }
     std::string p = writes ? host_path_w(w) : host_path(w);
+    if (!par && !writes) par = parche(p, false);
     int flags = (access & 0x40000000u) ? ((access & 0x80000000u) ? O_RDWR : O_WRONLY) : O_RDONLY;
     switch (disp) {
         case 1: flags |= O_CREAT | O_EXCL; break;   // CREATE_NEW
@@ -84,6 +178,12 @@ STUB(ext_kernel32_dll_CreateFileA) {
         case 5: flags |= O_TRUNC; break;            // TRUNCATE_EXISTING
     }
     flags |= O_BINARY;
+    // En el CD no se pueden crear ficheros (ERROR_WRITE_PROTECT). Runaway reconoce así cuál de las unidades es el CD:
+    // intenta crear X:\RESOURCE\RESOURCE.CFG y la unidad en la que falla es el disco.
+    if ((flags & O_CREAT) && w.size() > 1 && w[1] == ':' && std::toupper((unsigned char)w[0]) == 'D' && ::access(p.c_str(), F_OK) != 0) {
+        set_last_error(19);
+        RET(0xFFFFFFFFu, 7);
+    }
     int fd = ::open(p.c_str(), flags, 0644);
     if (fd < 0 && errno == ENOENT && (flags & O_CREAT)) {
         // carpetas que creaba el instalador original (save\manager\022-0…): se crean al escribir
@@ -99,7 +199,7 @@ STUB(ext_kernel32_dll_CreateFileA) {
     struct stat st;
     if (fstat(fd, &st) == 0 && S_ISDIR(st.st_mode)) { ::close(fd); set_last_error(5); RET(0xFFFFFFFFu, 7); }
     auto f = std::make_shared<KFile>();
-    f->fd = fd; f->path = p;
+    f->fd = fd; f->path = p; f->parche = par;
     if (writes) { f->escribe = true; web_abierto(p, +1); }
     set_last_error(disp == 2 || disp == 4 ? 0 : 0);
     RET(handles().add(f), 7);
@@ -113,7 +213,9 @@ STUB(ext_kernel32_dll_ReadFile) {
     if (!f) { set_last_error(6); RET(0, 5); }
     volcar_vistas_de(f->path);
     if ((u64)buf + n > MEMSZ) n = MEMSZ - buf;
+    off_t pos0 = f->parche ? ::lseek(f->fd, 0, SEEK_CUR) : 0;
     ssize_t r = read_full(f->fd, MEM + buf, n);
+    if (f->parche && r > 0 && pos0 >= 0) f->parche->aplicar((u64)pos0, MEM + buf, (size_t)r);
     if (pread_) wr32(pread_, r > 0 ? (u32)r : 0);
     RET(r >= 0, 5);
 }
@@ -128,6 +230,12 @@ STUB(ext_kernel32_dll_WriteFile) {
     }
     auto f = handles().get<KFile>(h);
     if (!f) { set_last_error(6); RET(0, 5); }
+    if (f->parche) {   // fichero de datos: la escritura va a su parche y la posición avanza igual
+        off_t pos = ::lseek(f->fd, 0, SEEK_CUR);
+        if (pos >= 0) { f->parche->escribir((u64)pos, MEM + buf, n); ::lseek(f->fd, (off_t)n, SEEK_CUR); }
+        if (pw) wr32(pw, pos >= 0 ? n : 0);
+        RET(pos >= 0, 5);
+    }
     ssize_t r = ::write(f->fd, MEM + buf, n);
     if (pw) wr32(pw, r > 0 ? (u32)r : 0);
     RET(r >= 0, 5);

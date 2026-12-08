@@ -13,6 +13,7 @@ struct KFile : KObj {
     int fd = -1;
     std::string path;      // ruta del host
     bool escribe = false;  // abierto para escribir (web: la partida se guarda al cerrarlo)
+    std::shared_ptr<struct Parche> parche;   // escrituras sobre un fichero de datos que no se copia (kfile.cpp)
     ~KFile() override;
 };
 

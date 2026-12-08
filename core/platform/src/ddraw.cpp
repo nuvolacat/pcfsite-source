@@ -124,6 +124,7 @@ u32 new_surface(int w, int h, int bpp, u32 caps, u32 mem = 0) {
     s.mem = mem ? mem : heap_alloc((u32)s.pitch * (u32)std::max(h, 1), true);
     u32 o = s.obj;
     g_surf[o] = s;
+    if (std::getenv("PCF7_TRACE_SURF")) plog("superficie 0x%x %dx%dx%d caps 0x%x", o, w, h, bpp, caps);
     return o;
 }
 
@@ -150,6 +151,7 @@ static void com_cuarentena(u32 o) {
 }
 u32 surface_release(u32 o) {
     u32 n = release(o);
+    if (std::getenv("PCF7_TRACE_SURF")) plog("Release superficie 0x%x -> %u (desde 0x%x, f_%x)", o, n, rd32(esp), cur_fn);
     auto it = g_surf.find(o);
     if (n || it == g_surf.end()) return n;
     Surface &s = it->second;
@@ -703,6 +705,7 @@ u32 dd_get_dd7() {
     if (!g_dd7) g_dd7 = com_new(g_vt_dd7); else addref(g_dd7);
     return g_dd7;
 }
+u32 dd_new_surface(int w, int h, int bpp) { init_vtables(); return new_surface(w, h, bpp, 0x40 | 0x800); }   // amstream.cpp
 u32 dd_surface_addref(u32 obj) { return addref(obj); }
 u32 dd_surface_release(u32 obj) { return surface_release(obj); }
 

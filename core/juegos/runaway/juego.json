@@ -1,0 +1,22 @@
+{
+  "id": "runaway",
+  "nombre": "Runaway: A Road Adventure",
+  "carpeta": "RUNAWAY",
+  "trabajo": "~/runaway-work",
+  "principal": "Runaway.exe",
+  "dlls": [],
+  "temporizadores": true,
+  "origen_notas": "los tres CD originales de Dinamic Multimedia (2001), InstallShield 6; instalación completa: RESOURCE, DATAA y DATAV de los tres discos en la carpeta del juego",
+  "web": {
+    "excluir": [
+      "game/RUNAWAY/Configuracion.exe"
+    ],
+    "precarga_no": [
+      "RESOURCE/",
+      "DATAA/",
+      "DATAV/"
+    ],
+    "precarga_en_orden": true
+  },
+  "cd_etiqueta": "RUNAWAY"
+}

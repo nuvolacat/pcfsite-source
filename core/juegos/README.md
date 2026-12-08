@@ -10,7 +10,8 @@ DirectX, `web/` es el reproductor del navegador). Aquí va solo lo propio de cad
 - `funciones/<binario>.txt`: las funciones que encontró Ghidra («dirección tamaño [marca]», `tools/funciones.py`). El
   traductor las usa cuando no está la exportación de Ghidra (`decomp/<binario>/functions.tsv`): así se traduce igual
   sin Ghidra. Sin ninguna de las dos, las funciones se descubren al traducir y los cortes salen distintos (no funciona).
-- `precarga-caliente.txt`: ficheros que la web descarga primero (ver `tools/web_datos.py`).
+- `precarga-caliente.txt`: ficheros que la web descarga primero (ver `tools/web_datos.py`). Con `web.precarga_en_orden` en `juego.json`
+  se respeta su orden también con los de más de 50 MB, que si no van al final (Runaway lee dos de 100 MB nada más arrancar).
 
 Se elige con `PCF_JUEGO=<id>` (por defecto `pcf7`) al traducir (`recomp/build.py`) y con `-DPCF_JUEGO=<id>` en CMake.
 El C traducido va a `build/gen*` para `pcf7` y a `build/<id>/gen*` para los demás.
@@ -70,7 +71,7 @@ Las rutas se pueden cambiar sin tocar `juego.json`: `PCF7_WORK` (toda la carpeta
 | `ddraw_activa` | `true`: `SetCooperativeLevel` en modo exclusivo activa la aplicación (`WM_ACTIVATEAPP`) en ese momento, como en Windows, y no al mostrar la ventana (EuroTour Cycling) |
 | `dialogo_ejecuta` | `true`: `DialogBoxParamA` ejecuta el procedimiento del diálogo sin ventana (`WM_INITDIALOG` y Aceptar) en vez de darlo por aceptado; además DirectDraw anuncia `DDCAPS_3D` (PC Atletismo 2000: su diálogo de configuración enumera ahí tarjetas y modos de vídeo) |
 | `dinput_raton` | `{"x": dir, "y": dir}`: dónde guarda el juego su puntero. El ratón de DirectInput da entonces el movimiento y los botones del host, ajustado para que ese puntero quede debajo del del sistema (PC Atletismo 2000) |
-| `temporizadores` | `true`: `timeSetEvent` crea temporizadores de verdad, cada uno un hilo del juego (PC Atletismo 2000: su reproductor de MP3) |
+| `temporizadores` | `true`: `timeSetEvent` crea temporizadores de verdad, cada uno un hilo del juego (PC Atletismo 2000: su reproductor de MP3; Runaway) |
 | `pila` | (hex, opcional) tamaño de la pila del hilo principal si el juego necesita más |
 | `parches` | `{binario: [[dirección, bytes hex, motivo]]}`: parches de bytes al binario antes de traducir (lo mínimo: anticopia) |
 | `mod_de`, `mod_nombre` | en un mod con programa propio: la versión sobre la que va y su nombre. `app/tools/versiones.py` lo apunta en la ficha de esa versión (`mods_programa`) y la app, si el mod activo trae este EXE principal, arranca esta traducción en vez de la de la versión |

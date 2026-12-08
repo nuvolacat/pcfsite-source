@@ -15,6 +15,13 @@ STUB(ext_winmm_dll_timeGetSystemTime) {
     RET(0, 2);
 }
 STUB(ext_winmm_dll_timeBeginPeriod) { RET(0, 1); }
+// timeGetDevCaps(LPTIMECAPS, cb): resolución del temporizador multimedia, de 1 ms a 1.000.000 ms como en Windows
+STUB(ext_winmm_dll_timeGetDevCaps) {
+    u32 p = arg(0);
+    if (!p || arg(1) < 8) RET(97, 2);   // TIMERR_NOCANDO
+    wr32(p, 1); wr32(p + 4, 1000000);
+    RET(0, 2);
+}
 STUB(ext_winmm_dll_timeEndPeriod) { RET(0, 1); }
 
 // ---------------------------------------------------------------- WINMM: mmio (lectura de RIFF/WAV)

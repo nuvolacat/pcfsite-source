@@ -119,6 +119,17 @@ function(pcf7_program exe gendir)
   target_include_directories(${exe} PRIVATE platform/include platform/src "${gendir}")
   target_compile_options(${exe} PRIVATE -Wall -Wno-unused-function)
   target_link_libraries(${exe} PRIVATE SDL3::SDL3)
+  # Vídeo de AMStream (Runaway: AVI con MS-MPEG4 v3) con FFmpeg: -DPCF_FFMPEG_DIR=<prefijo> (include/ y lib/). En la
+  # web, el mínimo que compila tools/ffmpeg_web.sh en build/ffmpeg-web, si está.
+  if(EMSCRIPTEN AND NOT PCF_FFMPEG_DIR AND EXISTS "${CMAKE_SOURCE_DIR}/build/ffmpeg-web/lib/libavcodec.a")
+    set(PCF_FFMPEG_DIR "${CMAKE_SOURCE_DIR}/build/ffmpeg-web")
+  endif()
+  if(PCF_FFMPEG_DIR)
+    target_compile_definitions(${exe} PRIVATE PCF_FFMPEG=1)
+    target_include_directories(${exe} PRIVATE "${PCF_FFMPEG_DIR}/include")
+    target_link_directories(${exe} PRIVATE "${PCF_FFMPEG_DIR}/lib")
+    target_link_libraries(${exe} PRIVATE avformat avcodec swscale avutil)
+  endif()
 endfunction()
 
 pcf7_program(${PCF_JUEGO} "${PCF7_BUILD}/gen")

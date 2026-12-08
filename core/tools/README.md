@@ -12,6 +12,8 @@ Todas se lanzan desde `core/` con `PCF_JUEGO=<id>` cuando dependen del juego.
 | `web_servir.py [puerto]` | Servidor local de `web-site/` con las cabeceras COOP/COEP (hilos de WebAssembly) y peticiones Range, como nginx y R2. |
 | `web_probar.py SALIDA SEGUNDOS [CADA] [GUION]` | Prueba automática de la web en Chromium (Playwright): consola a `SALIDA/consola.txt`, capturas cada `CADA` s, guion en coordenadas 640×480. |
 | `web_guion.py SALIDA SEGUNDOS CADA "guion"` | Lo mismo con el guion nativo (coordenadas del juego, ops `click/move/key/char/ifpx/shot/reload`). `PCF7_WEB_URL` (por defecto `http://127.0.0.1:8797/`) y `PCF7_WEB_DESP` (ms que se suman a todos los pasos). |
+| `ffmpeg_web.sh` | Baja FFmpeg y lo compila con Emscripten en `build/ffmpeg-web/` con lo mínimo para los vídeos de Runaway (decodificadores `msmpeg4v3` y `mpeg1video`, contenedores AVI y MPEG, sin hilos ni ensamblador). `CMakeLists.txt` lo enlaza solo si está. |
+| `runaway_videos.py` | Runaway: escribe en cada vídeo de `DATAV` su cabecera descifrada con la tabla de `DATAVC00.001` (lo que hace el juego al abrirlo). Para mirar los vídeos fuera del juego; el juego no lo necesita. |
 | `dls2sf2.py` | Convierte un banco DLS nivel 1 (el General MIDI/GS de Windows 98, `GM.DLS`) en SoundFont 2 (regiones, bucles, ganancia, envolventes, LFO): el banco `platform/fonts/gm.sf2` del DirectMusic del 2000. |
 
 Playwright va en el `.venv` del núcleo (`.venv/bin/pip install playwright && .venv/bin/playwright install chromium`).
