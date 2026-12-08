@@ -15,7 +15,7 @@
     ]
    ],
    "sha256": "7656888614182c83874ef21f790c27bc8212414d9c0549e8fdd608b0d7ff130a",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 52298364
   },
   "elf2000": {
@@ -33,7 +33,7 @@
     ]
    ],
    "sha256": "17ff88c65aab57c2395695e72bf4c8db72f6b7992db1982d151bc1d488150ed8",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 56039680
   },
   "eurotour": {
@@ -46,7 +46,7 @@
     ]
    ],
    "sha256": "2f638f87be920beeecceb652111ec4ba8e4010dde0f93ea7ba91c23955d6eb34",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 6810450
   },
   "justicieros": {
@@ -59,7 +59,7 @@
     ]
    ],
    "sha256": "9ccb8461599c2a43bbf6056808559b2aca81915d368ccc87cb97e8c2644634e5",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 1409229
   },
   "pcarg5": {
@@ -82,7 +82,7 @@
     ]
    ],
    "sha256": "d7863f288c74c2a4e377bd39e4f012d3ffc655c498d18c46872dfc5988bdedd7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 35736841
   },
   "pcatletismo2000": {
@@ -95,7 +95,7 @@
     ]
    ],
    "sha256": "75eb6c307ce349461cb8426964247952028cfbda072fec30d016e0c19c424496",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 4917597
   },
   "pcatletismo2000ext": {
@@ -108,7 +108,7 @@
     ]
    ],
    "sha256": "9b6857f1c75e2f1f700b4996243871e6d2f49af8277ba6089b6570648b6c1514",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 6364778
   },
   "pcatm2000": {
@@ -131,7 +131,7 @@
     ]
    ],
    "sha256": "d40e16772ca588c12f5f0ef5cbed5e35688749f4b2cadbfaa37fc2b7d9c94ee7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 48982477
   },
   "pcbarca": {
@@ -159,7 +159,7 @@
     ]
    ],
    "sha256": "f208813e77e404e61a387278d1747a3c9e768193ace8f9de312faae07734c80c",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 46201506
   },
   "pcbarca99": {
@@ -187,7 +187,7 @@
     ]
    ],
    "sha256": "4708a65f295b5abd7a79b46f9a36659fc244fdf26fc1a088294e90718ef2b874",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 48938307
   },
   "pcbarca99cat": {
@@ -215,7 +215,7 @@
     ]
    ],
    "sha256": "5eca991dae0c53a3dd7ec687c68c8a9f168a8dc94616d7b43365b735f2ae2628",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 47966038
   },
   "pcbarcabasket99": {
@@ -238,7 +238,7 @@
     ]
    ],
    "sha256": "c5f4ff8b165a7eea418fb9b3e8920fa51f5880edbd13bbd0c0342694234358bf",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 39519478
   },
   "pcbarcabasket99cat": {
@@ -266,7 +266,7 @@
     ]
    ],
    "sha256": "e7f59b1b32b3e16d998a349b28073a3106ec844f44b9bbdb77268d448a5d8931",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 48999912
   },
   "pcbarcacat": {
@@ -294,7 +294,7 @@
     ]
    ],
    "sha256": "2afc8c8124bd71ca241f2cc9224f765de6c15728ef9426798919ccadf115e26f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 46269438
   },
   "pcbasket45": {
@@ -312,7 +312,7 @@
     ]
    ],
    "sha256": "2a0822fdbc6b51802b5df09c75e245388c97afb1d0eb67414672b30c47f4b54a",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 7939411
   },
   "pcbasket6": {
@@ -330,7 +330,7 @@
     ]
    ],
    "sha256": "22b1ecb5aed687217db1addbef8d9472b17d7de2e10f67e3cb14374037941a3c",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 28176134
   },
   "pcbasket65": {
@@ -348,7 +348,7 @@
     ]
    ],
    "sha256": "1f2f55d4aeec4db9e1853107bcc6305af7507c646e28551e5b4dcd4ca7172d7f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 28351573
   },
   "pccalcio2000eurit": {
@@ -361,7 +361,7 @@
     ]
    ],
    "sha256": "900623f628c6fb1f6ec6640fe2f473fe934214e3c52765f85c4d21e0e6c0ebb0",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 32519450
   },
   "pccalcio2000it": {
@@ -379,7 +379,7 @@
     ]
    ],
    "sha256": "dfaf50dd882048f095c8567c9659409f6dc334f14b9093b9c3cd80104cf60396",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 54804731
   },
   "pccalcio2000plusit": {
@@ -397,7 +397,7 @@
     ]
    ],
    "sha256": "b7567eeccd4263e14fd73a0acb615405e4ade7613cc4d616195b109e0dc32d4d",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 70958968
   },
   "pccalcio2001it": {
@@ -415,7 +415,7 @@
     ]
    ],
    "sha256": "cf89cf0b624df17aef331ede981a399857c72387a9519c27410df72e4e410b1b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 69806524
   },
   "pccalcio4": {
@@ -443,7 +443,7 @@
     ]
    ],
    "sha256": "1576e9eda553f59171db1a68f924b4e31c3f57eb2e411f6c35f035648c601243",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 22104013
   },
   "pccalcio4it": {
@@ -471,7 +471,7 @@
     ]
    ],
    "sha256": "4f01b7f9a5ccb3735632b399215e1d17f73ecb8a16895815265b45d2dda5181d",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 23696129
   },
   "pccalcio5": {
@@ -494,7 +494,7 @@
     ]
    ],
    "sha256": "a3d6cc5682e33bc7f43ee316a9c140dfd2d05323f6237a0cfc486a266a5f2048",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 42378802
   },
   "pccalcio5it": {
@@ -517,7 +517,7 @@
     ]
    ],
    "sha256": "ae041ff5d0b3d6c3d41f047b168e2155fbf368ec830eb4dea2a6446e4dda5aee",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 41884785
   },
   "pccalcio6": {
@@ -540,7 +540,7 @@
     ]
    ],
    "sha256": "c00c87d65ecdcf70348b5a849ce2b01a454e4d6891aac3337ffa38cdc96dfcca",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 37743505
   },
   "pccalcio6it": {
@@ -563,7 +563,7 @@
     ]
    ],
    "sha256": "4282aecf8474c2723b10ea5bd97610bb8def1c4c13827d0fd5b38b10446be38d",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 42052911
   },
   "pccalcio6plusit": {
@@ -591,7 +591,7 @@
     ]
    ],
    "sha256": "ffef2fb823bef19fbf4e29d9a08696f8188e45ec8a3fbddb4ba6fd173a4fb08b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 64164549
   },
   "pccalcio7it": {
@@ -609,7 +609,7 @@
     ]
    ],
    "sha256": "30fc7ba032b5eba3adcd163b94d246d9615dd646b78fcaa9d7a22ce29c0ac9e3",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 42728089
   },
   "pccalcio7plusit": {
@@ -627,7 +627,7 @@
     ]
    ],
    "sha256": "9ea371534b35be0afcc76a419e85052153b3c906e33bda86d87d7ff3cd8e014c",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 41798090
   },
   "pcf2000": {
@@ -645,7 +645,7 @@
     ]
    ],
    "sha256": "52ec653f7d469687dcb73735531facd75f651be3344169e0421e372e4f38d1c2",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 72218065
   },
   "pcf2001": {
@@ -663,7 +663,7 @@
     ]
    ],
    "sha256": "ed264819f9a3638632c41af792d3c9ebcb78e5b9be749de4807f47e07ab11372",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 71392699
   },
   "pcf2001act": {
@@ -681,7 +681,7 @@
     ]
    ],
    "sha256": "f6a66c8dca96d614fc87e6598e4e9bf260049852accba08bc961164de9a0faf8",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 71377338
   },
   "pcf4": {
@@ -709,7 +709,7 @@
     ]
    ],
    "sha256": "64031987162facdc09559f62513178eb605274422fb76e182b9f45bf64eb5265",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 20537367
   },
   "pcf4arg": {
@@ -732,7 +732,7 @@
     ]
    ],
    "sha256": "e55aeca665ac85ed214d73883e9c91f566a92f3e7d608df0a71d2e365c27bc80",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 17351858
   },
   "pcf5": {
@@ -755,7 +755,7 @@
     ]
    ],
    "sha256": "883038f9b86942a8c48ed9c7e005d8b01ed54c36961b38cd1084e24159af93c0",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 41299049
   },
   "pcf5arg": {
@@ -778,7 +778,7 @@
     ]
    ],
    "sha256": "1e55456535febd97f4c1581f5a3a8bd6b0c219e2dadf8289c3b1b70bd14f7c09",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 39729414
   },
   "pcf5oro": {
@@ -801,7 +801,7 @@
     ]
    ],
    "sha256": "75707436cab964dad91010638ed65897932f69431f22a1166a670aa810cace27",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 39386316
   },
   "pcf6": {
@@ -834,7 +834,7 @@
     ]
    ],
    "sha256": "2428ee1a30bbc88bd27c45ba5061274e6845a5593f69d80779267b7e0f820680",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 58938979
   },
   "pcf6arg": {
@@ -857,7 +857,7 @@
     ]
    ],
    "sha256": "44ee6c257ee89e2ac07e9399210a5c60033036a0a990a6863e56a8d880443b38",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 38030747
   },
   "pcf6oro": {
@@ -895,7 +895,7 @@
     ]
    ],
    "sha256": "088dd4449cbef495a933023b5e85ec1ed89c29019bd5d71feb3f3967e6cde664",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 76163374
   },
   "pcf7": {
@@ -928,7 +928,7 @@
     ]
    ],
    "sha256": "28b99c8d0221f602fd05c2de705b9e11332727a14cc388891ab197f087fc30d7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 68905088
   },
   "pcf7plus": {
@@ -961,7 +961,7 @@
     ]
    ],
    "sha256": "5bdd084eb2ea88565387068599b1f9a6b21e7df2b91f4ccb89f2e42e370ffb2f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 69105147
   },
   "pcfpatch": {
@@ -974,7 +974,7 @@
     ]
    ],
    "sha256": "a203417a1824b5553b86d54a8e23379e99cadfb331c4a124d09169e729a43ed7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 1376212
   },
   "pcfpatch98": {
@@ -987,7 +987,7 @@
     ]
    ],
    "sha256": "5ec3b965ae048a96816a6ed28649307a70c7ce43a5da25deddd8af32dc1bc6b0",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 1540967
   },
   "pcfrance": {
@@ -1010,7 +1010,7 @@
     ]
    ],
    "sha256": "85fef7be5651299608bfc1b39529090ee71964ccd891fbf9768aef0ae542b93f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 36553392
   },
   "pcpremier5": {
@@ -1033,7 +1033,7 @@
     ]
    ],
    "sha256": "ab60187d324d51a35939e95bf70262ccb0d6145f03ddf3bee4ffb2f1c5a65218",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 39662078
   },
   "pcpremier6": {
@@ -1056,7 +1056,7 @@
     ]
    ],
    "sha256": "fbfe56de4ff7e48b390fcc63b649f39a1b1afdee56eb3ca79071810b7c1634cc",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 39163056
   },
   "pcriver": {
@@ -1079,7 +1079,7 @@
     ]
    ],
    "sha256": "63385a5d107ec6ac778935e2ab93b97a84e3979d142547392025cc6492fbfb1f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 35466902
   },
   "pcrm": {
@@ -1107,7 +1107,7 @@
     ]
    ],
    "sha256": "00551d4e97f854400a8eebc8cf2565a2160166abc6a918a7aa42185832660279",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 47712295
   },
   "pcrm2000": {
@@ -1130,7 +1130,7 @@
     ]
    ],
    "sha256": "a898cdf1c9d3369c4f74920743f3164c7c144eb3362d255e5cf697b38487ed62",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 51192066
   },
   "pcrmbasket99": {
@@ -1153,7 +1153,7 @@
     ]
    ],
    "sha256": "1baf98a0b9ec287ce61f3be7a8f9bc7d87d43c4cf6eb7020384cd9f4337913e9",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 38227583
   },
   "pcsel2000": {
@@ -1166,7 +1166,7 @@
     ]
    ],
    "sha256": "a9be4c0038693efebf179d56c584bf3fa0ad7d396790cc98220b9a6817c7cd2d",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 34886644
   },
   "pcsel96": {
@@ -1199,7 +1199,7 @@
     ]
    ],
    "sha256": "1afb0af9ce17afb0e72474a0b519c3fd10ba01704a3005184d262ff8ebff4042",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 13901985
   },
   "pcsel98": {
@@ -1222,7 +1222,7 @@
     ]
    ],
    "sha256": "3869ebc7a85283f6ec582a21df79c467cb334f96d748a3b14a81fb0ba9bbe1a0",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 35933805
   },
   "pcsel98act": {
@@ -1245,7 +1245,7 @@
     ]
    ],
    "sha256": "8f95d4d46ad10f8215c13ee22e8f626e2cb6c5585f44a53dd96e3a4384133580",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 35933950
   },
   "premiermanager97": {
@@ -1263,7 +1263,7 @@
     ]
    ],
    "sha256": "502edce89ec3ff7fb4e68996567ec1dea5c21c705c74f27156fed59f52acd9a7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 32304608
   },
   "premiermanager98": {
@@ -1281,7 +1281,7 @@
     ]
    ],
    "sha256": "75ae553a560e85858a0b029a23bcf7df76f0a6d211abc7f980fc9647b00f0a71",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 31710436
   },
   "premiermanager99": {
@@ -1299,7 +1299,7 @@
     ]
    ],
    "sha256": "f56091be7b9bc01a03a48a5f52e3fe6c73df916b27e06fe8c48dba1371385a0a",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 33992980
   }
  },
@@ -1319,7 +1319,7 @@
     ]
    ],
    "sha256": "e25b1ecfd99f2d6504245f8cc995b2b15644084bfe6e3212a9308e4abd364761",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 68733532
   },
   "elf2000": {
@@ -1337,7 +1337,7 @@
     ]
    ],
    "sha256": "84630879bbae9b6332c95263afd9dc44b4eebe93c599aa1196a80fd4cb404465",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 74060949
   },
   "eurotour": {
@@ -1350,7 +1350,7 @@
     ]
    ],
    "sha256": "157f39a816b6d152f67dd13322b6358f3c609fe00bd8ba2c4de0696b720da532",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 8642133
   },
   "justicieros": {
@@ -1363,7 +1363,7 @@
     ]
    ],
    "sha256": "421a4a8c006d00b394f33e7fae29d713df3385023b4d3156466f0e8507d590a9",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 1630852
   },
   "pcarg5": {
@@ -1386,7 +1386,7 @@
     ]
    ],
    "sha256": "d04782fb6f00f6f57965be266c676d56c8de2172fc18f85511aefdd697af83a7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 45745149
   },
   "pcatletismo2000": {
@@ -1399,7 +1399,7 @@
     ]
    ],
    "sha256": "a96a681e9e5d24f582dfaae3926536d4b4737f420fab5d184c70f37456fcf76b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 6272999
   },
   "pcatletismo2000ext": {
@@ -1412,7 +1412,7 @@
     ]
    ],
    "sha256": "8f79ec191f3fc46dc47d94e68b3a1591afdd33645808abb5e579176aa3355abf",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 8162080
   },
   "pcatm2000": {
@@ -1435,7 +1435,7 @@
     ]
    ],
    "sha256": "507278fa4e3f799555803c55b73da7a24637e42cb5ecffe8909613d6b48a040f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 64315914
   },
   "pcbarca": {
@@ -1463,7 +1463,7 @@
     ]
    ],
    "sha256": "e7995aaffff7a78eb3b60db9192c7d3df67aa7cc7264f3fd8bb762567afcbf40",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 59244671
   },
   "pcbarca99": {
@@ -1491,7 +1491,7 @@
     ]
    ],
    "sha256": "a433325566bea19b7d88c2bd349fefe6ca3a9acc980780856b482bb3a4c463ce",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 62932471
   },
   "pcbarca99cat": {
@@ -1519,7 +1519,7 @@
     ]
    ],
    "sha256": "6c631db4a3ef884c23597b38a501fc668f38af275c4259f12155d499849c0e99",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 61493785
   },
   "pcbarcabasket99": {
@@ -1542,7 +1542,7 @@
     ]
    ],
    "sha256": "eb550fdac2271e33a96f2eb6680d5f87b0b6bcb42d590d9c7c41a254aabcbd66",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 50541661
   },
   "pcbarcabasket99cat": {
@@ -1570,7 +1570,7 @@
     ]
    ],
    "sha256": "21c635aaf3c85679bc5c8bd6c386d655c9196af64b70c17bf0db4daf58072ff7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 62179669
   },
   "pcbarcacat": {
@@ -1598,7 +1598,7 @@
     ]
    ],
    "sha256": "615ec10e0865c4778ab7baaafdb5e271dcf80090c78bb64ac44a79503aa38019",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 59326177
   },
   "pcbasket45": {
@@ -1616,7 +1616,7 @@
     ]
    ],
    "sha256": "7591a12f0137fc2ea668673fba653dbbb54786d6ffe577bdcfbc703af2bdd1f7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 10010320
   },
   "pcbasket6": {
@@ -1634,7 +1634,7 @@
     ]
    ],
    "sha256": "c19f65c1c96b7a74576dd419bd5cae451ffec76fae3175ebb626d2b22504b269",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 36310110
   },
   "pcbasket65": {
@@ -1652,7 +1652,7 @@
     ]
    ],
    "sha256": "3fb82e5a68a8fdd2523bf302199343bc4fda66885d367fc1bf2dede9dcb1cbef",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 36539823
   },
   "pccalcio2000eurit": {
@@ -1665,7 +1665,7 @@
     ]
    ],
    "sha256": "e5abe55ea2f4c05c521a78d9744c4428434ebe0a97ffcfee1ac1ddb685041508",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 43207963
   },
   "pccalcio2000it": {
@@ -1683,7 +1683,7 @@
     ]
    ],
    "sha256": "8cf251c9969a43410af18402410f1cbff15d721d22ae698f8276ce226d44a408",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 72490710
   },
   "pccalcio2000plusit": {
@@ -1701,7 +1701,7 @@
     ]
    ],
    "sha256": "2011d950aff871b78888e6a52ee587869eba4c911cbd8e3b2842ea3e73c6f78f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 101423308
   },
   "pccalcio2001it": {
@@ -1719,7 +1719,7 @@
     ]
    ],
    "sha256": "cc9cc0e8eba54dcbb999e5fe723907a069153196c55758348608157de704d362",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 92024804
   },
   "pccalcio4": {
@@ -1747,7 +1747,7 @@
     ]
    ],
    "sha256": "5196b8fd7d950cc992ffeb9fbb53cd37e65d1bef41430ee6e4bd2a14b4fdf042",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 28271245
   },
   "pccalcio4it": {
@@ -1775,7 +1775,7 @@
     ]
    ],
    "sha256": "3a1d7b48652c786c71bb10f43230f6b8aacb3b051bb933818751684c4b429c84",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 30227076
   },
   "pccalcio5": {
@@ -1798,7 +1798,7 @@
     ]
    ],
    "sha256": "894db710862f85159a275f4192574e8c97d2f0b713544f86ec5bd790528c6038",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 54592560
   },
   "pccalcio5it": {
@@ -1821,7 +1821,7 @@
     ]
    ],
    "sha256": "145c8b71e51a2707a9a63479098f5c02be6c302da90bc5f57046793dbf5f9923",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 53734936
   },
   "pccalcio6": {
@@ -1844,7 +1844,7 @@
     ]
    ],
    "sha256": "922b1044c10659caf6b67212e15fe87f09b8bb8444551fd65cd6939945e8ec03",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 48489257
   },
   "pccalcio6it": {
@@ -1867,7 +1867,7 @@
     ]
    ],
    "sha256": "d6a5de8afe322bd6600367d83425346be2f3cda7baf9b523864e1c0a31b4934b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 54142997
   },
   "pccalcio6plusit": {
@@ -1895,7 +1895,7 @@
     ]
    ],
    "sha256": "fdd2b767883d12cbfef9107823624178f72a9f0b72ad41f8dab81f54f640c1aa",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 83450189
   },
   "pccalcio7it": {
@@ -1913,7 +1913,7 @@
     ]
    ],
    "sha256": "b5d40bcfac19543b98c56b57a0f34011af1c3531515cfcc5ea9a31ddfc6f2415",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 56499090
   },
   "pccalcio7plusit": {
@@ -1931,7 +1931,7 @@
     ]
    ],
    "sha256": "eba3b44bd0e947f2dbc3d2ecc0d611692e47c3fff5c1256f4c707b625f8212c7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 55361953
   },
   "pcf2000": {
@@ -1949,7 +1949,7 @@
     ]
    ],
    "sha256": "d94d92b024a6e6e9acf46329b75da2dd630cde1869fc464fea913aacad43d9ca",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 103448122
   },
   "pcf2001": {
@@ -1967,7 +1967,7 @@
     ]
    ],
    "sha256": "bd01ce27a9bc6631a2280550cdbd58dbda049f262e63d32f6b2d386c8f8bfecb",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 94540788
   },
   "pcf2001act": {
@@ -1985,7 +1985,7 @@
     ]
    ],
    "sha256": "9f33c4cf61834a8180e02020ee2e991556147ad37e8b1b5047bb751e66496a17",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 94484609
   },
   "pcf4": {
@@ -2013,7 +2013,7 @@
     ]
    ],
    "sha256": "4de79b3413e6de76a8ef26cf368833e0f70afa507144addd5920197d349a2790",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 26231355
   },
   "pcf4arg": {
@@ -2036,7 +2036,7 @@
     ]
    ],
    "sha256": "8816f5f2a501907ab024420ec6c7d6e0fab0cab7c9bbcd234b1f91c5faa3a0f0",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 22050041
   },
   "pcf5": {
@@ -2059,7 +2059,7 @@
     ]
    ],
    "sha256": "031c7dbb6cf60cdcc41eb735cec3066c4848faa2affef12ba3497e0b4190239b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 52782793
   },
   "pcf5arg": {
@@ -2082,7 +2082,7 @@
     ]
    ],
    "sha256": "bf3167925240ff44cdc49be5925719f6450116fe9671ebd04b6860bbcbe88286",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 52276177
   },
   "pcf5oro": {
@@ -2105,7 +2105,7 @@
     ]
    ],
    "sha256": "d497f8bc842d7287eb4b9d0bdfdd225d3354d4dfbaf7615936a7354c42278a42",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 51284186
   },
   "pcf6": {
@@ -2138,7 +2138,7 @@
     ]
    ],
    "sha256": "d8c167661b177600fa92fe4d590f126408dc326771477b011adc2283e2aea84f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 75127906
   },
   "pcf6arg": {
@@ -2161,7 +2161,7 @@
     ]
    ],
    "sha256": "788678be378e760e5eb9d99ea7555f3dea5e0d1326932e1ab92ba14ef355c0e2",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 48548498
   },
   "pcf6oro": {
@@ -2199,7 +2199,7 @@
     ]
    ],
    "sha256": "de6ae52d5fe82b23cf49758b22500be11c66f049c2b0de563dc0037203eba624",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 98067319
   },
   "pcf7": {
@@ -2232,7 +2232,7 @@
     ]
    ],
    "sha256": "45cad6cdb0f8716d4400299365eb35f419d0f88896a44be89e8ad3e79a8705f4",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 89026161
   },
   "pcf7plus": {
@@ -2265,7 +2265,7 @@
     ]
    ],
    "sha256": "accf4fd1ee224d282dc29902b79df72f2d582ff0074f357e2ec962dd90eed504",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 89520803
   },
   "pcfpatch": {
@@ -2278,7 +2278,7 @@
     ]
    ],
    "sha256": "3138abb3daf3ca97c700e1b8e8c7fcc4acef58733fbce3f7edda9b775aed97da",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 1667127
   },
   "pcfpatch98": {
@@ -2291,7 +2291,7 @@
     ]
    ],
    "sha256": "d9cef9180a3a315fbf3789f723d4bfbe1d1944cba35787a9acc3dde43d788a93",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 1852885
   },
   "pcfrance": {
@@ -2314,7 +2314,7 @@
     ]
    ],
    "sha256": "67f7e9d2b75f2b73c26f2ac2e69ac888e2ce0a2950e86d42e15e4154675b4bb6",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 46969309
   },
   "pcpremier5": {
@@ -2337,7 +2337,7 @@
     ]
    ],
    "sha256": "343898f3115fa861329c4c0f798bc3b0c8137821067baf2dde96ab748bc2791a",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 51666335
   },
   "pcpremier6": {
@@ -2360,7 +2360,7 @@
     ]
    ],
    "sha256": "5b67c151fa15048b9d97e3fa3f028cae6e9505c37ac08b9acfeb82148a10df5a",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 50455544
   },
   "pcriver": {
@@ -2383,7 +2383,7 @@
     ]
    ],
    "sha256": "259341e55f0fc37e7d482fa4960fd633a875315386945fb80bd15169cfd868e7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 45565522
   },
   "pcrm": {
@@ -2411,7 +2411,7 @@
     ]
    ],
    "sha256": "5c50ad9f3a8be1a3918bf6a4459700a208041683e861837864c4bf921a75d06b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 61081506
   },
   "pcrm2000": {
@@ -2434,7 +2434,7 @@
     ]
    ],
    "sha256": "e70b979325db8367a46170d4660270829ef953a6697c85eb8dc4c999ac892f73",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 67489831
   },
   "pcrmbasket99": {
@@ -2457,7 +2457,7 @@
     ]
    ],
    "sha256": "e2d47be0ed8b874662208f4efa972945222b58137948bb7125f50abdba0e6b80",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 48638072
   },
   "pcsel2000": {
@@ -2470,7 +2470,7 @@
     ]
    ],
    "sha256": "0e933121c591b59fb0dff376604ba9980e32f48b066831502b7e6194621c4b48",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 46550956
   },
   "pcsel96": {
@@ -2503,7 +2503,7 @@
     ]
    ],
    "sha256": "907903a0755b1286593e95a93697e264796cef871275354a0433fc15cd0499b3",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 17086843
   },
   "pcsel98": {
@@ -2526,7 +2526,7 @@
     ]
    ],
    "sha256": "c800551776bb09d90756febc3f1caad6d57bc4fe7fcafcb135d97293a268d9e2",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 45805579
   },
   "pcsel98act": {
@@ -2549,7 +2549,7 @@
     ]
    ],
    "sha256": "9ed11f27c4e62b11d5e1a203d05202933f5492b11800666b4e67ebdbfccf1541",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 45805663
   },
   "premiermanager97": {
@@ -2567,7 +2567,7 @@
     ]
    ],
    "sha256": "df35be2237ce1668f80b96021451beef1b2e5b7b0170b3838134665ccb851a23",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 41851134
   },
   "premiermanager98": {
@@ -2585,7 +2585,7 @@
     ]
    ],
    "sha256": "503368e6b691d2dcf76617bf630b128f37c12691f58033f11a6eee6579a787ef",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 41806129
   },
   "premiermanager99": {
@@ -2603,7 +2603,7 @@
     ]
    ],
    "sha256": "3c124369258c9ff1989a1b838e763a576f4fd2d777d7fa578f38a1e1f4b12a05",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 44285503
   }
  },
@@ -2623,7 +2623,7 @@
     ]
    ],
    "sha256": "f9f2f67b582e219df9979304d74b97b219a69e0fdebbf0955a80c5904f0537b8",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 60993523
   },
   "elf2000": {
@@ -2641,7 +2641,7 @@
     ]
    ],
    "sha256": "29c9994ff79ddf046d3a6833c186188ff315b65d43c558059711abeb3b156f11",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 65180433
   },
   "eurotour": {
@@ -2654,7 +2654,7 @@
     ]
    ],
    "sha256": "ca2d12afa1f0ec70ec13fa80b84ff5b7db3dc2b653dc31aec0247c3e67784c4c",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 8283840
   },
   "justicieros": {
@@ -2667,7 +2667,7 @@
     ]
    ],
    "sha256": "f2476cbc88e0b0b2a8fb840e438aac8e44bb93bc5bc5684b93b7e49612e09025",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 1847758
   },
   "pcarg5": {
@@ -2690,7 +2690,7 @@
     ]
    ],
    "sha256": "899aefc398d5d9923461a485c84ac5faa9f5f68159cbc7c284d0155bf1a4006d",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 42309805
   },
   "pcatletismo2000": {
@@ -2703,7 +2703,7 @@
     ]
    ],
    "sha256": "c1cb15a3beae939237727c4aca0ddd387dde96720380b8ec707d1c93d9ca3fa0",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 5938934
   },
   "pcatletismo2000ext": {
@@ -2716,7 +2716,7 @@
     ]
    ],
    "sha256": "015dad2aa36d3b125d7d55ea2c738a0b1046aeb83cc468a0569464cc5549717b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 7648487
   },
   "pcatm2000": {
@@ -2739,7 +2739,7 @@
     ]
    ],
    "sha256": "51591924e308309d183cb470a0b898cb32c2e349959dcd8120a67eddd0995056",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 57639926
   },
   "pcbarca": {
@@ -2767,7 +2767,7 @@
     ]
    ],
    "sha256": "d29e5e53fa8d9336938ade4ed63ab02aef5a4a7d1c7ff4eef99f409f42638ea5",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 54704124
   },
   "pcbarca99": {
@@ -2795,7 +2795,7 @@
     ]
    ],
    "sha256": "179c3375aac849aa905a014161b983320553c52315cac71d052348d7e019d17e",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 57861808
   },
   "pcbarca99cat": {
@@ -2823,7 +2823,7 @@
     ]
    ],
    "sha256": "699427bb72ec5923d52e267e82b9160db8efb459f7002a8489c3e5f2d4325650",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 56755036
   },
   "pcbarcabasket99": {
@@ -2846,7 +2846,7 @@
     ]
    ],
    "sha256": "ec4d0c5e71946fa265e2c97993c21c09904c3cf4bd0b9e74c768c1f4b194d2fb",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 46765568
   },
   "pcbarcabasket99cat": {
@@ -2874,7 +2874,7 @@
     ]
    ],
    "sha256": "97030ae560e1a4a6e8cf1c53ef0c99b637724af1e2c801a66efafec7bbb6e8a1",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 58081814
   },
   "pcbarcacat": {
@@ -2902,7 +2902,7 @@
     ]
    ],
    "sha256": "bd0aaf32a115b750380211e43f20e40d35cb9fd20d0e4e7ac09adb9f588ce918",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 54809285
   },
   "pcbasket45": {
@@ -2920,7 +2920,7 @@
     ]
    ],
    "sha256": "b5eff278ea1f5674cf5d9dc149d9e181297f40ba27e36575914d9b7f8480b4b5",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 9707211
   },
   "pcbasket6": {
@@ -2938,7 +2938,7 @@
     ]
    ],
    "sha256": "4f02408808f61e502ff2fb5af8d749bd57c854c8e1d1096357e84958da2455b0",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 33174363
   },
   "pcbasket65": {
@@ -2956,7 +2956,7 @@
     ]
    ],
    "sha256": "f5ded1a40a57d05107ffba3b190c1b0d7ecf044039370bc5885b024eca6d0996",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 33431104
   },
   "pccalcio2000eurit": {
@@ -2969,7 +2969,7 @@
     ]
    ],
    "sha256": "ef4d142cd738f3987a431b5d6c925f1d87d96b4fddb5a405d3eb0549ee2497a6",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 37705166
   },
   "pccalcio2000it": {
@@ -2987,7 +2987,7 @@
     ]
    ],
    "sha256": "7b647e0b581d5aba936a45689d6dc4438c43356f68a86ce89578472ebfa343c6",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 63809470
   },
   "pccalcio2000plusit": {
@@ -3005,7 +3005,7 @@
     ]
    ],
    "sha256": "727c1c66479e811d0193fad334d7ecdeeec7f9671ea01fdb312123dd74878570",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 80674537
   },
   "pccalcio2001it": {
@@ -3023,7 +3023,7 @@
     ]
    ],
    "sha256": "80f7cbf239b6bff6a338b0ccda33a19d52d1e2f6151d09cd70304d30639c8a25",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 80745729
   },
   "pccalcio4": {
@@ -3051,7 +3051,7 @@
     ]
    ],
    "sha256": "e335f6fc20aa170e953d4b4f1673d324c3dee267bda35494360fd0dc45e081ed",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 26997682
   },
   "pccalcio4it": {
@@ -3079,7 +3079,7 @@
     ]
    ],
    "sha256": "d829e6ee1029f96fe2986df4ab8d44b24a352dc7636844e7c39980d2c0bb9d46",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 28938765
   },
   "pccalcio5": {
@@ -3102,7 +3102,7 @@
     ]
    ],
    "sha256": "c2a5dd1ab9f4829b696f4eac00de69dabaa19a161ae96e22e2b174a45bd98fe5",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 49817589
   },
   "pccalcio5it": {
@@ -3125,7 +3125,7 @@
     ]
    ],
    "sha256": "26bc411f69bd24573a8369fe3bef71306cb79fc4e7eaa887807f426fe44cfd9d",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 49359784
   },
   "pccalcio6": {
@@ -3148,7 +3148,7 @@
     ]
    ],
    "sha256": "e841cd5f7afb49914a42a4aa1add8184e0c6d07fa838587549c1f8e9e5da1a87",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 44562882
   },
   "pccalcio6it": {
@@ -3171,7 +3171,7 @@
     ]
    ],
    "sha256": "d669a20e855de82073b5f4fb0679c75c739db7dd4445c8c6826646083d783fab",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 49626068
   },
   "pccalcio6plusit": {
@@ -3199,7 +3199,7 @@
     ]
    ],
    "sha256": "9b9466a1307ef223852b6fb4cadb177f09577fe3817d385689cc7b859e40081c",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 75532724
   },
   "pccalcio7it": {
@@ -3217,7 +3217,7 @@
     ]
    ],
    "sha256": "86adddc638f65955b0e45dc254457ceb129e92366d127f91e76349f24712a329",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 49985025
   },
   "pccalcio7plusit": {
@@ -3235,7 +3235,7 @@
     ]
    ],
    "sha256": "d436c1b361d4a190b3a9db887b1f71995228adde97962d238cc434e55161c077",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 49009111
   },
   "pcf2000": {
@@ -3253,7 +3253,7 @@
     ]
    ],
    "sha256": "9ac418e8d3e2045ffa40532a11f828e6b0f3ab7179e7111a265dc648046ba91f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 81968346
   },
   "pcf2001": {
@@ -3271,7 +3271,7 @@
     ]
    ],
    "sha256": "27c60203458cdc76d81a5eaa65507ffe449dba0c21d0e9205717af06e0f049c7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 82592458
   },
   "pcf2001act": {
@@ -3289,7 +3289,7 @@
     ]
    ],
    "sha256": "42fb91d46fb13e1d3b2ad195291038e66c45bd3622b476b3db5b4681942de53d",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 82559206
   },
   "pcf4": {
@@ -3317,7 +3317,7 @@
     ]
    ],
    "sha256": "569cc761a2a3b7d7f9d9788aed989a4aca534cc79abff3f0a4e65636f94fdb8e",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 25006266
   },
   "pcf4arg": {
@@ -3340,7 +3340,7 @@
     ]
    ],
    "sha256": "be2fa84c929e36662bebd1c3ee1b0a20a03be15d11bd3277c69b2fa46580295f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 21217197
   },
   "pcf5": {
@@ -3363,7 +3363,7 @@
     ]
    ],
    "sha256": "40cb809b1c52ca2b9c93385422b376832d60fb4139b1f860da72c2eb7c867614",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 48303958
   },
   "pcf5arg": {
@@ -3386,7 +3386,7 @@
     ]
    ],
    "sha256": "b33b971d29b86b7dde6f50b6f8bafe9eb36cdd07b651c21d5f0a0553b24d622c",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 46619181
   },
   "pcf5oro": {
@@ -3409,7 +3409,7 @@
     ]
    ],
    "sha256": "d01a634ff912447ac79bd046c62e59b85d5787384777706397ec8846d95238b0",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 46282636
   },
   "pcf6": {
@@ -3442,7 +3442,7 @@
     ]
    ],
    "sha256": "70aed774f88defc4f5e09e6eb3f95ac2ebfca18c720449becec64f986f6c0f9e",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 69524772
   },
   "pcf6arg": {
@@ -3465,7 +3465,7 @@
     ]
    ],
    "sha256": "e555d61b195b816bb02a503849b1a1efb0837f3b52904fd8a4d11b593509186f",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 44867444
   },
   "pcf6oro": {
@@ -3503,7 +3503,7 @@
     ]
    ],
    "sha256": "21594d9797d28b3a26b0311ff49961778308052239d7f4e0ceb26e965a9b5dbd",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 89684638
   },
   "pcf7": {
@@ -3536,7 +3536,7 @@
     ]
    ],
    "sha256": "4aba6e66deff82b00f16520d310705982f608d5f630a75c71c6e04a5733eacb4",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 81072504
   },
   "pcf7plus": {
@@ -3569,7 +3569,7 @@
     ]
    ],
    "sha256": "a49e180a5bdbff695402167b4229fb19aab4fe4f750d63fd0882c92804830c16",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 81326547
   },
   "pcfpatch": {
@@ -3582,7 +3582,7 @@
     ]
    ],
    "sha256": "299f714502a32073de5fb8644b13de75fd6057dae93bdf03db677e6d27cebb9e",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 1842574
   },
   "pcfpatch98": {
@@ -3595,7 +3595,7 @@
     ]
    ],
    "sha256": "f4e716275f7418ac10d59f737bc57db41ff8b4fcc2a4635a2efbc9e5c94f87af",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 2048618
   },
   "pcfrance": {
@@ -3618,7 +3618,7 @@
     ]
    ],
    "sha256": "d6887f82f059aa2965736c3b6df386f930a79e94faadcfd4370041c2d4139a6b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 43235016
   },
   "pcpremier5": {
@@ -3641,7 +3641,7 @@
     ]
    ],
    "sha256": "78ebd8c2186c9608115dadf963fb9f1ce1e8703b31d9dea3f3e2708bb5649f40",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 46672148
   },
   "pcpremier6": {
@@ -3664,7 +3664,7 @@
     ]
    ],
    "sha256": "afe50fa9f72b8fcfbdb64ecc7e23535759b4b547fbc1163d1ef044422c0aba7c",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 46194252
   },
   "pcriver": {
@@ -3687,7 +3687,7 @@
     ]
    ],
    "sha256": "c1d31fb53bb9d215dda1f6be531db35a1a7be2c4c1e44325000aff0a71aca4b5",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 41850074
   },
   "pcrm": {
@@ -3715,7 +3715,7 @@
     ]
    ],
    "sha256": "b838d576d8165e1fc94086471d124baf2132fc923e9c0ced463e35ccb799ccff",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 56480146
   },
   "pcrm2000": {
@@ -3738,7 +3738,7 @@
     ]
    ],
    "sha256": "c820a270b2bad578530eed4aab4e62cef3ad91702c0e55e86a06c926b187c569",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 60233110
   },
   "pcrmbasket99": {
@@ -3761,7 +3761,7 @@
     ]
    ],
    "sha256": "29bbacff783cac15390982dde121f0a8bf59872c22ceca42620a702141804103",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 45256402
   },
   "pcsel2000": {
@@ -3774,7 +3774,7 @@
     ]
    ],
    "sha256": "33a6a3e716258161c83dc89a6bc99776588635588407d0856ac9a977957671c6",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 40313678
   },
   "pcsel96": {
@@ -3807,7 +3807,7 @@
     ]
    ],
    "sha256": "46b8949a4a2fa14178c4901233b9d2ffd8c4e2a12a23a7ad4eb3201fed391908",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 17331802
   },
   "pcsel98": {
@@ -3830,7 +3830,7 @@
     ]
    ],
    "sha256": "707067716741e886558bf92e21ab54ca4235fba7b7dbfadc927a0f889e15dcdb",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 42580524
   },
   "pcsel98act": {
@@ -3853,7 +3853,7 @@
     ]
    ],
    "sha256": "d471d41344a90d701f26b7b2983cfab10a0d7db1388689aa0cc80250b265ee9e",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 42580753
   },
   "premiermanager97": {
@@ -3871,7 +3871,7 @@
     ]
    ],
    "sha256": "027bfc5e915498040a0b61d42cb13548a223d389dade09146babec39e776d93a",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 37846643
   },
   "premiermanager98": {
@@ -3889,7 +3889,7 @@
     ]
    ],
    "sha256": "af622ca5390089470e52119c39103e80b593e8e5dd0b6ee4695b306c90917917",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 37261204
   },
   "premiermanager99": {
@@ -3907,7 +3907,7 @@
     ]
    ],
    "sha256": "da16880d94e30c3d7a958dac9f89f1b7e564db3d0d30aeddd212edbfc2ec92cd",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 39959475
   }
  },
@@ -3927,7 +3927,7 @@
     ]
    ],
    "sha256": "266dece01b27997c64a9361c92536e7f540c2797b7bc22cd05ac3c9630ec80a7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 63310149
   },
   "elf2000": {
@@ -3945,7 +3945,7 @@
     ]
    ],
    "sha256": "ed72f04aab161815a0f3de8f3151ef4083e6a7e24ba357f391c466710184ef5b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 68020316
   },
   "eurotour": {
@@ -3958,7 +3958,7 @@
     ]
    ],
    "sha256": "2aaba0155213de55e34c6a754d1e8554250edf1a9efd63a619e706a29fb91b38",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 8363398
   },
   "justicieros": {
@@ -3971,7 +3971,7 @@
     ]
    ],
    "sha256": "7fd2acc98bf6ae4c0473085407506d3813d6af2d4939b8f2ee03342609bfe4de",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 2040323
   },
   "pcarg5": {
@@ -3994,7 +3994,7 @@
     ]
    ],
    "sha256": "27268d2671f4a023d5d659f3e5b6268e313fbd349c395cbbec2cb3cd01e9d990",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 43133401
   },
   "pcatletismo2000": {
@@ -4007,7 +4007,7 @@
     ]
    ],
    "sha256": "c4be87893521b5df3bd485709ea0998cfb28739d4d544426ec234f96c0d6005a",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 6131592
   },
   "pcatletismo2000ext": {
@@ -4020,7 +4020,7 @@
     ]
    ],
    "sha256": "b7011f0f945405d20e04138dd3224a04f21c9ffbd65a7a70d623d8a009a87028",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 7790072
   },
   "pcatm2000": {
@@ -4043,7 +4043,7 @@
     ]
    ],
    "sha256": "08bcb74929a8cd76e706b4937028cc606d1d741ff68ce796c8e3804cc4e4318a",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 59631546
   },
   "pcbarca": {
@@ -4071,7 +4071,7 @@
     ]
    ],
    "sha256": "f141514e8163ef635a9c67350fc9eee8b26addd9a8bf6467d8e34b479562c7ce",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 55728050
   },
   "pcbarca99": {
@@ -4099,7 +4099,7 @@
     ]
    ],
    "sha256": "30f8eacf234d2298a8323451c90bd5f3059d80627b02a103ca81494b0027b4fc",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 59097203
   },
   "pcbarca99cat": {
@@ -4127,7 +4127,7 @@
     ]
    ],
    "sha256": "5fd70167c4b4a1e2c80cfbf337bca7d99fe485054249b6382053d159d1fcc038",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 57854169
   },
   "pcbarcabasket99": {
@@ -4150,7 +4150,7 @@
     ]
    ],
    "sha256": "967b2d6530cce5e77343ae21ac492f95a84fd307a7e10353313c68cd54fcec60",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 47441980
   },
   "pcbarcabasket99cat": {
@@ -4178,7 +4178,7 @@
     ]
    ],
    "sha256": "89ddb831ede60a93dd804a09f1a8ec53243f7e2d04301a2170096ae4817c455b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 58638581
   },
   "pcbarcacat": {
@@ -4206,7 +4206,7 @@
     ]
    ],
    "sha256": "5270a3402264584943b9efbb2e30981a3d476066c07bd4276acc3e3cd742a064",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 55843598
   },
   "pcbasket45": {
@@ -4224,7 +4224,7 @@
     ]
    ],
    "sha256": "e74fd78193d43d7a127c36c8a6319e69edcf9568ca597bd25c76b22cb54dd420",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 10295396
   },
   "pcbasket6": {
@@ -4242,7 +4242,7 @@
     ]
    ],
    "sha256": "07553da4a5099ee68f1c4af72f6ec51ad55baf01b024c54d6eece93697de0008",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 33919283
   },
   "pcbasket65": {
@@ -4260,7 +4260,7 @@
     ]
    ],
    "sha256": "6243b64450c42cc2832c457b7062a0bb703417564c72276a8a3e860dc9366234",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 34089341
   },
   "pccalcio2000eurit": {
@@ -4273,7 +4273,7 @@
     ]
    ],
    "sha256": "fdddbb0f6244902b31938d67538e568dc8cdbc36f4fe874c0ecbb68f670c8b25",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 39551424
   },
   "pccalcio2000it": {
@@ -4291,7 +4291,7 @@
     ]
    ],
    "sha256": "6f43b7a89110e4f87464f116ea553432fbd426bf7d07bd9e53b2c7e4e7dff53e",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 66679638
   },
   "pccalcio2000plusit": {
@@ -4309,7 +4309,7 @@
     ]
    ],
    "sha256": "de3b2a704c9e9bf78ab67e6fc33b92cc75ccf3f364df471694f6ce4c6524147b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 92107847
   },
   "pccalcio2001it": {
@@ -4327,7 +4327,7 @@
     ]
    ],
    "sha256": "921ee7cd974da3bb5c9a1c23bdc264f81c84d25029feecb7580b03ef0ed5c489",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 84489893
   },
   "pccalcio4": {
@@ -4355,7 +4355,7 @@
     ]
    ],
    "sha256": "242db3a517a79d919d404aa77e7b9577864cbe831dcdb89ac7cdf5da3b998b59",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 28040434
   },
   "pccalcio4it": {
@@ -4383,7 +4383,7 @@
     ]
    ],
    "sha256": "2edbc32d3455e7ddcc35de139ffa32c7f24bd64af347fb790a6fbbec6fa026a7",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 29834743
   },
   "pccalcio5": {
@@ -4406,7 +4406,7 @@
     ]
    ],
    "sha256": "d475b1b419675fcf4bc8189a6444b33449794c0dbaf1f00f3123327ff72c4ae6",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 50954009
   },
   "pccalcio5it": {
@@ -4429,7 +4429,7 @@
     ]
    ],
    "sha256": "b6de20818d1c66d89a4ac9d87bec03aca3884131306ddeb8dae95a1a9c2bbd7b",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 50199111
   },
   "pccalcio6": {
@@ -4452,7 +4452,7 @@
     ]
    ],
    "sha256": "66bb7ddb8b00e8d933bcd8cd96ae11a26e640d523a52d034b3e63d2dce6ace14",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 45579479
   },
   "pccalcio6it": {
@@ -4475,7 +4475,7 @@
     ]
    ],
    "sha256": "31f1f6ab85761380bb81bef84fb083ec8731ddda1c583a2a8195712af85c742c",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 50651945
   },
   "pccalcio6plusit": {
@@ -4503,7 +4503,7 @@
     ]
    ],
    "sha256": "0f13d1804e14571e92b3cbe7b8f6d280b7c7f5021e329a52b0ec4b4ba38b9c17",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 77607574
   },
   "pccalcio7it": {
@@ -4521,7 +4521,7 @@
     ]
    ],
    "sha256": "d7b599fa6c22bdb7b2918a406d2523449ce05185f8ecfe60737fc233cee3f755",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 52146958
   },
   "pccalcio7plusit": {
@@ -4539,7 +4539,7 @@
     ]
    ],
    "sha256": "b482932a94c70ef535d67e07d32b84a3bb8f7ad411e3b10ef7425f0b4466b2f2",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 51057821
   },
   "pcf2000": {
@@ -4557,7 +4557,7 @@
     ]
    ],
    "sha256": "e8e06fc448d2d9fd3c5f6ea48d5c317227f66be5e1ed2a402e66b5b031b66ae6",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 93843987
   },
   "pcf2001": {
@@ -4575,7 +4575,7 @@
     ]
    ],
    "sha256": "0e14b13c4f10f901f953039c44c9ff3aaf3a8a34a31709b8b354149da8027251",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 86623288
   },
   "pcf2001act": {
@@ -4593,7 +4593,7 @@
     ]
    ],
    "sha256": "1cd41c56ab24ccc0fae950a1c84f291a72df5a43bd4b7d67e354658320e55005",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 86575114
   },
   "pcf4": {
@@ -4621,7 +4621,7 @@
     ]
    ],
    "sha256": "703b569ffeafe1c0efbf6da41dd7e51b9994e70de649dfc7a91f000daba7b44a",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 25940010
   },
   "pcf4arg": {
@@ -4644,7 +4644,7 @@
     ]
    ],
    "sha256": "3cdc40a6ab37b731fb7a74ae4cb6321e0655fb51dad441a132ca2c213c03a926",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 21762985
   },
   "pcf5": {
@@ -4667,7 +4667,7 @@
     ]
    ],
    "sha256": "4e05dd758c1d72b36ba2fe60e67c566475bd5b4bac88fc733d8e305afc246909",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 49115185
   },
   "pcf5arg": {
@@ -4690,7 +4690,7 @@
     ]
    ],
    "sha256": "8d9978563602752e1a9c36cbef109654ecb62ba80a5b725461ddbca9b4a49a78",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 48817349
   },
   "pcf5oro": {
@@ -4713,7 +4713,7 @@
     ]
    ],
    "sha256": "8cfe52e5193dd846860a11c623240e32dc06477e38627026a784bbb172a2273c",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 47783149
   },
   "pcf6": {
@@ -4746,7 +4746,7 @@
     ]
    ],
    "sha256": "1f74a275389b5adfb827ab8fd40ceb9cbd77234b4fd4a9b3d9fb73647253bd4e",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 70639487
   },
   "pcf6arg": {
@@ -4769,7 +4769,7 @@
     ]
    ],
    "sha256": "0591ea3a00562787eda67a02519401bf7822a63c7c292cc2ae0cceaf0dc56bd3",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 45513907
   },
   "pcf6oro": {
@@ -4807,7 +4807,7 @@
     ]
    ],
    "sha256": "ca326d2e3fbce110d9cee9b4e6e0c92b03241c1d6e4160232727398ce7703558",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 91519832
   },
   "pcf7": {
@@ -4840,7 +4840,7 @@
     ]
    ],
    "sha256": "23129b57a7744922a1c898bdfed1f1e8b45dfd1bd5e033e76e04f8e4cee3154e",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 83176948
   },
   "pcf7plus": {
@@ -4873,7 +4873,7 @@
     ]
    ],
    "sha256": "dc854dced12139857e42afaf9b2d6f156235c4ee2a3af5a3f265952973cd03ac",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 83576265
   },
   "pcfpatch": {
@@ -4886,7 +4886,7 @@
     ]
    ],
    "sha256": "4fbc17b6b3c1770118eeffb0cbf2df1f571bea90033a363ed3939efe606be7bc",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 1995660
   },
   "pcfpatch98": {
@@ -4899,7 +4899,7 @@
     ]
    ],
    "sha256": "fe587a197c933fd916eeb194a24e547db6ce9359507c3a7715b63965e6857a18",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 2170113
   },
   "pcfrance": {
@@ -4922,7 +4922,7 @@
     ]
    ],
    "sha256": "7b652fe796383be705e2fdf1c732b0a1e430adba51b436e54b4a775bafcfe5b2",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 44219500
   },
   "pcpremier5": {
@@ -4945,7 +4945,7 @@
     ]
    ],
    "sha256": "4f1a9dc20c3abe659f31af31046a47a510f9ea2b1fdeedcfa80ac55e3d8eb159",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 48282584
   },
   "pcpremier6": {
@@ -4968,7 +4968,7 @@
     ]
    ],
    "sha256": "6ebc7e6e51e6c90fd5a431cc5634ac62cef9a0a257544805f89f2d5f928c82b9",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 47386129
   },
   "pcriver": {
@@ -4991,7 +4991,7 @@
     ]
    ],
    "sha256": "80c96572f54a3287cb440a750623ef2f667265642e622ad6acf402f5320af619",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 42750872
   },
   "pcrm": {
@@ -5019,7 +5019,7 @@
     ]
    ],
    "sha256": "6dc428665d0b6a8c8f62754659fe998dccfac3596397084acf85804de42d8ea9",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 57485352
   },
   "pcrm2000": {
@@ -5042,7 +5042,7 @@
     ]
    ],
    "sha256": "48345da06bc66f2fe05f42583f8de160db0f0f309330fa916f55541b7b7f42ba",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 62429192
   },
   "pcrmbasket99": {
@@ -5065,7 +5065,7 @@
     ]
    ],
    "sha256": "fbd179800ce8b4ca51e23dd8c34e137f0e78fd23543e1303515b45e3101c27df",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 45791418
   },
   "pcsel2000": {
@@ -5078,7 +5078,7 @@
     ]
    ],
    "sha256": "5034dfd79de7fc3e1279233d538ded2ee5254baf712c9da25fd652ed0a0b4dd5",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 42484701
   },
   "pcsel96": {
@@ -5111,7 +5111,7 @@
     ]
    ],
    "sha256": "e6e901cb113d88eaf0f8137f5214013acb8349de7b7803518fac901c2eece07e",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 18161015
   },
   "pcsel98": {
@@ -5134,7 +5134,7 @@
     ]
    ],
    "sha256": "015d0c7d2a6a0e1fc8edf43cff65e3dbb74974ecf07e40560aee51b240ee3272",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 43049160
   },
   "pcsel98act": {
@@ -5157,7 +5157,7 @@
     ]
    ],
    "sha256": "e1a15fa887ffc916de834f437ca12ff992692e4a130ad5812236f2777da9bc20",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 43049663
   },
   "premiermanager97": {
@@ -5175,7 +5175,7 @@
     ]
    ],
    "sha256": "257f625be8f7e47794af219195043be5ad1181a76c21798283814a12a40a2961",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 38833030
   },
   "premiermanager98": {
@@ -5193,7 +5193,7 @@
     ]
    ],
    "sha256": "7608c8715f5e7e31a6f2ad4669c056e9ae50b6c567629aadce169285223f95ee",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 38809750
   },
   "premiermanager99": {
@@ -5211,7 +5211,7 @@
     ]
    ],
    "sha256": "2a20d0a6543ec26ea0c29d761ec7d32b6bc006abb90baa651ce0923d1c7813d9",
-   "tag": "v1.26.1208.1316",
+   "tag": "programas-261208",
    "tam": 41141818
   }
  }

@@ -42,7 +42,8 @@ está en una carpeta sin permiso de escritura, avisa y no toca nada. `PCF_ACT_AP
 Los programas traducidos (un ejecutable por programa en macOS, una DLL en Windows) **no van dentro de la app**: con
 todos, el paquete pasaba de los 2 GB que admite un fichero de una release de GitHub. Cada juego tiene su paquete,
 `programas-<plataforma>-<id>.zip` (plataforma: `macos-apple-silicon`, `macos-intel`, `windows-x64`, `windows-arm64`),
-entre los ficheros de una release, y la app lleva la lista (`programas.json`: fichero, release, tamaño y SHA-256 de
+en una release aparte de la de la app (`programas-AAMMDD`, que no se marca como última: la release de cada versión
+solo lleva los cuatro ficheros de la app), y la app lleva la lista (`programas.json`: fichero, release, tamaño y SHA-256 de
 cada paquete y de cada programa). `lanzador/programas.cpp` baja el paquete con `curl` la primera vez que hace falta
 (al añadir el juego, o al pulsar «Jugar» si no está), lo comprueba y lo desempaqueta en `<base>/programas`. En macOS
 esa carpeta tiene la forma de la app (`Contents/MacOS`, con `Frameworks` y `Resources` enlazados a los de la app), para
@@ -54,7 +55,8 @@ con un `file://`).
 Un paquete que no cambia no se rehace ni se vuelve a subir: sigue apuntando a la release donde se publicó. Lo publicado
 queda apuntado en `app/programas-publicados.json` (versionado). Para publicar: `mac/paquetes.sh` y `win/paquetes.sh`
 firman (y en macOS notarizan) los programas de los juegos que hayan cambiado (`--solo`), hacen sus `.zip` y la lista;
-después `empaquetar.sh` hace la app con esa lista, y se suben a la release la app y los `.zip` nuevos. El nombre de un
+después `empaquetar.sh` hace la app con esa lista; los `.zip` nuevos se suben a una release de programas nueva (el
+`--tag` que se dio, creada con `--latest=false`) y la app a la release de la versión. El nombre de un
 paquete no acaba como el de la app (`-windows-x64.zip`…), que es por donde el actualizador la reconoce.
 
 ## PC Fútbol 2001: InstallShield y las 13 actualizaciones

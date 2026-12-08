@@ -3,6 +3,13 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1208.1359 — 8-dic-2026
+
+- **Los paquetes de programas van en una release aparte de la de la app.** La release de cada versión vuelve a llevar
+  solo los cuatro ficheros de la app; los `programas-…zip` se publican en releases propias (`programas-AAMMDD`), que no
+  salen como «última versión». Para quien usa la app no cambia nada: los baja ella igual. Los paquetes son los mismos,
+  byte a byte, que los de la 1.26.1208.1316.
+
 ## 1.26.1208.1316 — 8-dic-2026
 
 - **La app pesa 40 MB en vez de 1,5 GB: los programas de los juegos se bajan aparte, uno por juego.** Con 56 versiones
