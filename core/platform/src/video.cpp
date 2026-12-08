@@ -55,6 +55,8 @@ struct Graph {
     double t = 0;               // segundos reproducidos
     u32 last_ms = 0;
     bool complete = false, event_pending = false;
+    u32 notify_hwnd = 0, notify_msg = 0, notify_lp = 0;   // IMediaEventEx::SetNotifyWindow
+    bool notify_pending = false;
     // ventana de vídeo
     u32 owner = 0;
     bool visible = true, fullscreen = false;
@@ -284,6 +286,11 @@ void me_WaitForCompletion() {   // (long timeout, long *code): el juego no la us
     RET(S_OK, 3);
 }
 
+void me_SetNotifyWindow() {   // (hwnd, mensaje, lParam): la ventana recibe ese mensaje cuando hay un evento
+    if (Graph *g = self()) { std::lock_guard<std::mutex> lk(g_mx); g->notify_hwnd = arg(1); g->notify_msg = arg(2); g->notify_lp = arg(3); }
+    RET(S_OK, 4);
+}
+
 // ---------------------------------------------------------------- IVideoWindow
 
 void vw_put_Visible() {
@@ -411,7 +418,7 @@ void init_vtables() {
                         m_Ok<2>, m_Ok<2>, m_Ok<1>, m_Ok<3>, gb_Render, gb_RenderFile, m_NotImpl<4>, m_Ok<2>, m_Ok<1>, m_Ok<1>});
     g_vt[I_CONTROL] = mk(disp({mc_Run, mc_Pause, mc_Stop, mc_GetState, mc_RenderFile, m_NotImpl<3>, m_NotImpl<2>,
                                m_NotImpl<2>, mc_Stop}));
-    g_vt[I_EVENT] = mk(disp({me_GetEventHandle, me_GetEvent, me_WaitForCompletion, m_Ok<2>, m_Ok<2>, m_Ok<4>, m_Ok<4>,
+    g_vt[I_EVENT] = mk(disp({me_GetEventHandle, me_GetEvent, me_WaitForCompletion, m_Ok<2>, m_Ok<2>, m_Ok<4>, me_SetNotifyWindow,
                              m_Ok<2>, m_Get0<2>}));
     g_vt[I_WINDOW] = mk(disp({m_Ok<2>, m_Get0<2>, m_Ok<2>, m_Get0<2>, m_Ok<2>, m_Get0<2>, m_Ok<2>, m_Get0<2>, m_Ok<2>,
                               m_Get0<2>, m_Ok<2>, m_Get0<2>, vw_put_Visible, vw_get_Visible, vw_put_Left, vw_get_Left,
@@ -452,6 +459,16 @@ u32 video_create(u32 clsid, u32 iid) {
     return g->obj[I_GRAPH];
 }
 
+// El hilo del juego (user32.cpp, al atender mensajes) recoge el aviso de fin de vídeo para SetNotifyWindow
+bool video_notify_take(u32 *hwnd, u32 *msg, u32 *lp) {
+    std::lock_guard<std::mutex> lk(g_mx);
+    Graph *g = g_active;
+    if (!g || !g->notify_pending) return false;
+    g->notify_pending = false;
+    *hwnd = g->notify_hwnd; *msg = g->notify_msg; *lp = g->notify_lp;
+    return true;
+}
+
 // Hilo del host: avanza el vídeo que suena según el reloj real
 void video_tick() {
     std::lock_guard<std::mutex> lk(g_mx);
@@ -465,6 +482,7 @@ void video_tick() {
     if (plm_has_ended(g->plm)) {
         g->complete = true;
         g->event_pending = true;
+        g->notify_pending = g->notify_hwnd != 0;
         plog("DirectShow: vídeo terminado (%.1f s)", g->t);
     }
 }

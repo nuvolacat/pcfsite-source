@@ -2,7 +2,7 @@
 """Prueba automática de la versión web: abre la página en Chromium (Playwright), guarda la consola y hace capturas.
 
   python3 tools/web_probar.py SALIDA SEGUNDOS [CAPTURA_CADA_S] [GUION]
-  GUION: "ms:click:x:y;ms:key:Enter;…" en coordenadas de la pantalla del juego (640×480)
+  GUION: "ms:click:x:y;ms:down:x:y;ms:up:x:y;ms:key:Enter;…" en coordenadas de la pantalla del juego (640×480)
 Necesita el servidor (tools/web_servir.py) en marcha. La consola va a SALIDA/consola.txt."""
 import os
 import sys
@@ -39,10 +39,15 @@ def main():
                 g = guion[i]
                 if g[1] == "click":   # la pantalla del juego ocupa el lienzo con bandas: 640×480 → 1280×960
                     pg.mouse.click(int(g[2]) * 2, int(g[3]) * 2)
+                elif g[1] in ("down", "up"):   # pulsación mantenida (los juegos que leen el botón por sondeo)
+                    pg.mouse.move(int(g[2]) * 2, int(g[3]) * 2)
+                    pg.mouse.down() if g[1] == "down" else pg.mouse.up()
                 elif g[1] == "move":
                     pg.mouse.move(int(g[2]) * 2, int(g[3]) * 2)
                 elif g[1] == "leave":   # el puntero sale del recuadro del juego
                     pg.evaluate("document.querySelector('canvas').dispatchEvent(new PointerEvent('pointerleave', {bubbles: false, pointerType: 'mouse', pointerId: 1}))")
+                elif g[1] in ("keydown", "keyup"):   # tecla mantenida
+                    pg.keyboard.down(g[2]) if g[1] == "keydown" else pg.keyboard.up(g[2])
                 elif g[1] == "key":
                     pg.keyboard.press(g[2])
                 i += 1

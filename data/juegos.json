@@ -1,11 +1,11 @@
 {
   "cifras": [
     {
-      "valor": "37",
+      "valor": "38",
       "texto": "juegos traducidos"
     },
     {
-      "valor": "50",
+      "valor": "51",
       "texto": "versiones jugables en el navegador"
     },
     {
@@ -2834,6 +2834,82 @@
         {
           "fecha": "2026-12-07",
           "texto": "Los Justicieros se puede jugar en el navegador: el ratón sobre el vídeo y los botones de la barra inferior, cuyas funciones el programa guarda en tablas dentro de sus datos."
+        }
+      ]
+    },
+    {
+      "id": "eurotour",
+      "nombre": "EuroTour Cycling",
+      "anio": 2001,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "grupo": "catalogo",
+      "resumen": "EuroTour Cycling, el mánager de ciclismo que Dinamic Multimedia publicó en 2001, traducido desde el programa original de Windows: se dirige un equipo durante toda la temporada (carreras, inscripciones, fichajes, entrenamientos y finanzas) y las etapas del Giro, el Tour y la Vuelta se disputan en un simulador en 3D. Se juega en el navegador, sin instalar nada.",
+      "portada": "titulo",
+      "versiones": [
+        {
+          "id": "eurotour",
+          "nombre": "EuroTour Cycling",
+          "jugar": "/jugar/eurotour/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "titulo",
+          "texto": "El menú principal"
+        },
+        {
+          "id": "salida",
+          "texto": "La salida de la contrarreloj del Giro, en 3D"
+        },
+        {
+          "id": "equipos",
+          "texto": "Selección de equipos y jugadores"
+        },
+        {
+          "id": "principal",
+          "texto": "La pantalla principal del equipo"
+        },
+        {
+          "id": "carreras",
+          "texto": "Las carreras de la temporada"
+        },
+        {
+          "id": "inscripciones",
+          "texto": "Inscripción de corredores"
+        },
+        {
+          "id": "previa",
+          "texto": "Antes de la etapa"
+        },
+        {
+          "id": "carta",
+          "texto": "La carta de Pedro Delgado"
+        },
+        {
+          "id": "intro",
+          "texto": "La presentación"
+        }
+      ],
+      "funciona": [
+        "La presentación en vídeo, la carta de Pedro Delgado y el menú principal",
+        "El mánager: elegir equipo, calendario de carreras, inscripciones, paso de los días, noticias y clasificaciones",
+        "El simulador en 3D de las etapas (Direct3D 7 dibujado por programa), con el pelotón, el público y el panel de órdenes",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Los botones se pulsan con un clic normal; la presentación se salta con Intro, Espacio o Escape.",
+        "Solo el Giro, el Tour y la Vuelta tienen etapas en 3D; las demás carreras se resuelven en la pantalla de resultados, como en el original.",
+        "Recién traducido: se han probado el arranque de una temporada, las inscripciones, varias carreras y la salida de etapas en 3D, no una temporada entera ni guardar y cargar partidas."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-08",
+          "texto": "Empieza EuroTour Cycling, el segundo juego del Catálogo y el primer programa de Windows de la colección que no trae bibliotecas propias: un solo eurotour.exe con Direct3D 7 y la biblioteca D3DX dentro. El mismo día se ven la presentación, el menú y el mánager."
+        },
+        {
+          "fecha": "2026-12-08",
+          "texto": "La pantalla de resultados salía en negro tras cada etapa: al no haber bibliotecas propias, la memoria del juego empezaba por debajo de su pila y acababa pisándola. Con la memoria en su sitio, clasificaciones y simulador en 3D funcionan, también en el navegador."
         }
       ]
     }

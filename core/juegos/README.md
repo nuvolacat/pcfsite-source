@@ -65,6 +65,9 @@ Las rutas se pueden cambiar sin tocar `juego.json`: `PCF7_WORK` (toda la carpeta
 | `argumentos` | (MS-DOS) los argumentos con que el lanzador original arranca cada programa; por defecto `0 C C` (PC Fútbol 4.0) |
 | `lanzador_borra` | (MS-DOS) ficheros de la instalación que el lanzador original borra al arrancar (el estado de la sesión anterior) |
 | `entorno` | variables de entorno propias del juego, además de las de un Windows 98 recién instalado |
+| `cd_etiqueta` | la etiqueta de volumen del CD, para los juegos que buscan su CD por ella (EuroTour Cycling); por defecto `PCF7` |
+| `registro` | `{clave: {valor: cadena}}`: lo que el instalador dejaba en el registro de Windows y el juego lee (EuroTour Cycling: la carpeta de instalación) |
+| `ddraw_activa` | `true`: `SetCooperativeLevel` en modo exclusivo activa la aplicación (`WM_ACTIVATEAPP`) en ese momento, como en Windows, y no al mostrar la ventana (EuroTour Cycling) |
 | `pila` | (hex, opcional) tamaño de la pila del hilo principal si el juego necesita más |
 | `parches` | `{binario: [[dirección, bytes hex, motivo]]}`: parches de bytes al binario antes de traducir (lo mínimo: anticopia) |
 | `mod_de`, `mod_nombre` | en un mod con programa propio: la versión sobre la que va y su nombre. `app/tools/versiones.py` lo apunta en la ficha de esa versión (`mods_programa`) y la app, si el mod activo trae este EXE principal, arranca esta traducción en vez de la de la versión |

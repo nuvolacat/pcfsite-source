@@ -514,3 +514,6 @@ struct Registrar {
 } g_registrar;
 
 }  // namespace
+
+// importada por ordinal (dsound.dll!#1 = DirectSoundCreate: EuroTour Cycling)
+STUB(ext_dsound_dll_ord1) { DirectSoundCreate(); }

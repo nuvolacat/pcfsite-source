@@ -27,6 +27,9 @@ u32 fourcc(const char *s) { return (u32)(u8)s[0] | (u32)(u8)s[1] << 8 | (u32)(u8
 STUB(ext_winmm_dll_mmioOpenA) {
     std::string w = gstr(arg(0));
     u32 flags = arg(2);
+    // «fichero+elemento» con un procedimiento de E/S propio (MMIOINFO.fccIOProc): el de EuroTour Cycling abre el
+    // fichero de delante del «+» con su capa de ficheros, que para los WAV sueltos es el fichero tal cual
+    if (arg(1) && rd32(arg(1) + 4) && w.find('+') != std::string::npos) w.resize(w.find('+'));
     if (flags & 0xFFFF0000u & ~0x00010000u) plog_once("mmioflags", "mmioOpenA: flags 0x%x", flags);
     int fd = ::open(((flags & 3) ? host_path_w(w) : host_path(w)).c_str(), ((flags & 3) ? O_RDWR : O_RDONLY) | O_BINARY);
     if (fd < 0) { plog("mmioOpenA(\"%s\") -> no existe", w.c_str()); RET(0, 3); }

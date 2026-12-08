@@ -16,6 +16,7 @@
 
 void register_dynamic_export(const char *dll, const char *name, void (*f)(void));
 void user32_fullscreen_window(u32 hwnd);   // user32.cpp
+void user32_activate_app(u32 hwnd);   // user32.cpp
 u32 dd_get_dd7();                          // IDirectDraw7 (abajo)
 
 namespace {
@@ -178,6 +179,24 @@ void m_Unsup4() { RET(DDERR_UNSUPPORTED, 4); }
 void m_Unsup5() { RET(DDERR_UNSUPPORTED, 5); }
 void m_Unsup6() { RET(DDERR_UNSUPPORTED, 6); }
 
+// IDirectDrawSurface4/7: datos privados (D3DX 7 guarda en la textura sus datos y los lee al cargarla)
+std::map<std::pair<u32, std::string>, std::vector<u8>> g_privados;   // (superficie, GUID) → datos
+std::pair<u32, std::string> priv_clave(u32 o, u32 guid) { return {o, std::string((const char *)MEM + guid, 16)}; }
+void s_SetPrivateData() {   // (guid, datos, tamaño, flags)
+    g_privados[priv_clave(arg(0), arg(1))].assign(MEM + arg(2), MEM + arg(2) + arg(3));
+    RET(DD_OK, 5);
+}
+void s_GetPrivateData() {   // (guid, búfer, *tamaño)
+    auto it = g_privados.find(priv_clave(arg(0), arg(1)));
+    if (it == g_privados.end()) RET(0x887600FFu, 4);   // DDERR_NOTFOUND
+    u32 cap = rd32(arg(3)), n = (u32)it->second.size();
+    wr32(arg(3), n);
+    if (!arg(2) || cap < n) RET(0x887601C2u, 4);   // DDERR_MOREDATA
+    std::memcpy(MEM + arg(2), it->second.data(), n);
+    RET(DD_OK, 4);
+}
+void s_FreePrivateData() { g_privados.erase(priv_clave(arg(0), arg(1))); RET(DD_OK, 2); }
+
 // ---------------------------------------------------------------- IDirectDraw / IDirectDraw4
 
 void dd_QueryInterface() {
@@ -314,6 +333,11 @@ void dd_SetCooperativeLevel() {
     g_coop_hwnd = arg(1);
     g_coop_full = (arg(2) & 0x11) == 0x11;   // DDSCL_EXCLUSIVE | DDSCL_FULLSCREEN
     if (g_coop_full) user32_fullscreen_window(arg(1));
+#ifdef PCF_DDRAW_ACTIVA
+    // el modo exclusivo trae la ventana al frente: WM_ACTIVATEAPP llega dentro de SetCooperativeLevel, antes de que el
+    // juego llame a ShowWindow («ddraw_activa» de juego.json: EuroTour Cycling crea su entrada solo si ya está activo)
+    if (g_coop_full) user32_activate_app(arg(1));
+#endif
     plog("SetCooperativeLevel(0x%x, 0x%x)", arg(1), arg(2));
     RET(DD_OK, 3);
 }
@@ -621,7 +645,7 @@ void init_vtables() {
                            s_GetBltStatus, s_GetCaps, s_GetClipper, s_GetColorKey, s_GetDC, s_GetFlipStatus, m_Unsup3,
                            s_GetPalette, s_GetPixelFormat, s_GetSurfaceDesc, m_Ok3, s_IsLost, s_Lock, m_Ok2, s_Restore,
                            s_SetClipper, s_SetColorKey, m_Unsup3, s_SetPalette, s_Unlock, m_Unsup6, m_Unsup2, m_Unsup3,
-                           s_GetDDInterface, m_Ok2, m_Ok2, m_Unsup3, m_Unsup5, m_Unsup4, m_Unsup2, s_GetUniquenessValue,
+                           s_GetDDInterface, m_Ok2, m_Ok2, m_Unsup3, s_SetPrivateData, s_GetPrivateData, s_FreePrivateData, s_GetUniquenessValue,
                            m_Ok1,
                            m_Ok2, m_Ok2, m_Ok2, m_Ok2});   // IDirectDrawSurface7: SetPriority, GetPriority, SetLOD, GetLOD
     g_vt_pal = make_vtbl({dd_QueryInterface, m_AddRef, m_Release, p_GetCaps, p_GetEntries, m_Ok4, p_SetEntries});

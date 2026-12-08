@@ -59,4 +59,10 @@ def juego_c(target: str) -> str:
             + "const char *const JUEGO_BORRAR[] = {" + "".join('"%s", ' % esc(x) for x in CFG.get("lanzador_borra", [])) + "0};\n"
             + "/* variables de entorno propias del juego (además de las de un Windows 98 recién instalado) */\n"
             + "const char *const JUEGO_ENTORNO[] = {"
-            + "".join('"%s=%s", ' % (esc(k), esc(v)) for k, v in CFG.get("entorno", {}).items()) + "0};\n")
+            + "".join('"%s=%s", ' % (esc(k), esc(v)) for k, v in CFG.get("entorno", {}).items()) + "0};\n"
+            + "/* la etiqueta de volumen del CD (los juegos que buscan su CD por ella) */\n"
+            + 'const char JUEGO_CD_ETIQUETA[] = "%s";\n' % esc(CFG.get("cd_etiqueta", "PCF7"))
+            + "/* claves del registro que dejaba el instalador: clave, valor, cadena */\n"
+            + "const char *const JUEGO_REGISTRO[] = {"
+            + "".join('"%s", "%s", "%s", ' % (esc(k), esc(n), esc(v)) for k, vals in CFG.get("registro", {}).items() for n, v in vals.items())
+            + "0};\n")

@@ -22,6 +22,8 @@ static void ensure_system_classes();
 void menu_bar_paint(u32 hwnd, u32 hmenu, u32 window_dc, const Rect &bar);   // menu.cpp
 void menu_bar_click(u32 hwnd, u32 hmenu, const Rect &bar, i32 sx, i32 sy);
 
+bool video_notify_take(u32 *hwnd, u32 *msg, u32 *lp);   // video.cpp: aviso pendiente de IMediaEventEx::SetNotifyWindow
+
 namespace {
 
 // ---------------------------------------------------------------- clases y ventanas
@@ -340,6 +342,7 @@ void joy_event(const InEvent &e) {
 u32 g_mouse_buttons = 0;   // MK_LBUTTON=1, MK_RBUTTON=2, MK_MBUTTON=0x10
 
 void pump_input(bool wait, u32 timeout_ms) {
+    { u32 h, m, l; if (video_notify_take(&h, &m, &l)) post(h, m, 0, l); }
     Display &d = display();
     if (wait && other_threads()) {   // no esperar con el testigo: que corran los demás hilos
         cooperative_sleep(std::min<u32>(timeout_ms, 2));
@@ -1134,6 +1137,12 @@ STUB(ext_user32_dll_ShowWindow) {
         activate_window(arg(0));
     }
     RET(was, 2);
+}
+// la aplicación pasa a primer plano con esta ventana (DirectDraw en modo exclusivo: ddraw.cpp)
+void user32_activate_app(u32 h) {
+    if (g_active || !wnd(h)) return;
+    send(h, WM_ACTIVATEAPP, 1, 0);
+    activate_window(h);
 }
 // pinta ya lo pendiente de una ventana (marco y cliente)
 static void paint_now(u32 h) {

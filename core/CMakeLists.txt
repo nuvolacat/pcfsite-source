@@ -33,6 +33,11 @@ string(JSON PCF_JUEGO_D3D_RGB ERROR_VARIABLE _sin_rgb GET "${PCF_JUEGO_JSON}" d3
 if(PCF_JUEGO_D3D_RGB)
   add_compile_definitions(PCF_D3D_RGB_PRIMERO=1)
 endif()
+# «ddraw_activa»: SetCooperativeLevel en modo exclusivo activa la aplicación (WM_ACTIVATEAPP), como en Windows
+string(JSON PCF_JUEGO_DDRAW_ACTIVA ERROR_VARIABLE _sin_dda GET "${PCF_JUEGO_JSON}" ddraw_activa)
+if(PCF_JUEGO_DDRAW_ACTIVA)
+  add_compile_definitions(PCF_DDRAW_ACTIVA=1)
+endif()
 if(NOT EXISTS "${PCF7_BUILD}/gen/funcs.h")
   message(FATAL_ERROR "Falta ${PCF7_BUILD}/gen: ejecuta antes `PCF_JUEGO=${PCF_JUEGO} .venv/bin/python recomp/build.py`")
 endif()

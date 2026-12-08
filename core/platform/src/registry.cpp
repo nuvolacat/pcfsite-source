@@ -18,6 +18,8 @@
 #include <vector>
 
 void set_last_error(u32 e);
+// «registro» de juego.json (débil: los juego.c generados antes de existir la clave no lo traen)
+extern "C" __attribute__((weak)) const char *const JUEGO_REGISTRO[];
 
 namespace {
 
@@ -98,6 +100,16 @@ void load() {
         if (!cur->values.count(name)) cur->value_order.push_back(name);
         cur->values[name] = v;
     }
+    // lo que dejaba el instalador («registro» de juego.json), si no está ya
+    if (JUEGO_REGISTRO)
+        for (const char *const *p = JUEGO_REGISTRO; p[0]; p += 3) {
+            Key *k = walk(&g_root, p[0], true);
+            if (k->values.count(p[1])) continue;
+            Value v;
+            v.data.assign(p[2], p[2] + std::strlen(p[2]) + 1);
+            k->value_order.push_back(p[1]);
+            k->values[p[1]] = v;
+        }
 }
 
 void dump(std::ostream &o, const Key &k, const std::string &path) {

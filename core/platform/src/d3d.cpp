@@ -37,7 +37,16 @@ inline float rdf(u32 a) { u32 v = rd32(a); float f; std::memcpy(&f, &v, 4); retu
 inline void wrf(u32 a, float f) { u32 v; std::memcpy(&v, &f, 4); wr32(a, v); }
 inline float u2f(u32 v) { float f; std::memcpy(&f, &v, 4); return f; }
 
-bool tracing() { static bool on = std::getenv("PCF7_TRACE_D3D") != nullptr; return on; }
+// PCF7_TRACE_D3D=ms: la traza empieza pasados esos milisegundos desde la primera llamada (1 = desde el principio)
+bool tracing() {
+    static const char *e = std::getenv("PCF7_TRACE_D3D");
+    if (!e) return false;
+    static const auto t0 = std::chrono::steady_clock::now();
+    static const long ms = std::atol(e);
+    static bool on = false;
+    if (!on) on = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count() >= ms;
+    return on;
+}
 std::map<std::string, u64> g_calls;   // PCF7_TRACE_D3D: llamadas por método (d3d_stats)
 void trace(const char *what) {
     if (!tracing()) return;
@@ -1607,6 +1616,8 @@ void d3d_QueryInterface() { trace(__func__);
         u32 o = dd_create_d3d(iid); wr32(out, o); RET(D3D_OK, 3);
     }
     if (com_guid_eq(iid, IID_IDirectDraw4)) { u32 o = dd_get_dd4(); wr32(out, o); RET(D3D_OK, 3); }
+    static const ComGuid IID_IDirectDraw7 = {0x15E65EC0, 0x3B9C, 0x11D2, {0xB9, 0x2F, 0x00, 0x60, 0x97, 0x97, 0xEA, 0x5B}};
+    if (com_guid_eq(iid, IID_IDirectDraw7)) { u32 o = dd_get_dd7(); wr32(out, o); RET(D3D_OK, 3); }   // D3DX 7
     plog_once("d3dqi" + std::to_string(rd32(iid)), "IDirect3D::QueryInterface: interfaz no soportada {%08x-%04x-%04x-%02x%02x}",
               rd32(iid), rd16(iid + 4), rd16(iid + 6), MEM[iid + 8], MEM[iid + 9]);
     wr32(out, 0);

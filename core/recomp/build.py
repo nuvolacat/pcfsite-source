@@ -264,10 +264,14 @@ def lift_all(lk, iat):
 
 
 def patch_eh_prolog(codes, lk):
-    """`__EH_prolog` (MSVCRT) fija el ebp del LLAMANTE (prólogo SEH con `push retaddr; ret`): la
+    """`__EH_prolog` (MSVCRT, o la copia enlazada en el programa) fija el ebp del LLAMANTE (prólogo SEH con `push retaddr; ret`): la
     frontera de llamada no debe restaurar ebp en las llamadas a él ni a sus thunks."""
     msv = lk.by_alias.get("msvcrt.dll")
     eh = {msv.exports["_EH_prolog"]} if msv and "_EH_prolog" in msv.exports else set()
+    # la biblioteca de C enlazada dentro del programa (EuroTour Cycling): el mismo código, buscado por sus bytes
+    pat = bytes.fromhex("6aff5064a100000000508b44240c64892500000000896c240c8d6c240c50c3")
+    for m in lk.mods:
+        eh.update(m.base + x.start() for x in re.finditer(re.escape(pat), bytes(m.image)))
     if not eh:
         return
     for a, c in codes.items():
@@ -572,9 +576,14 @@ def main():
     # la pila del hilo principal va en 0x1000000-0x1F00000 salvo que el juego diga otra cosa (juego.json «pila»:
     # p. ej. el MANAGER.EXE de PCF7 Plus ocupa hasta 0x11FB000)
     pila = int(J.CFG["pila"], 16) if J.CFG.get("pila") else None
+    # el montículo va tras los trampolines; en un programa de Windows sin DLL propias (EuroTour Cycling) eso cae por
+    # debajo de la pila y, al crecer, la pisaría: entonces empieza por encima de ella
+    monticulo = lk.TRAMP_BASE + 0x100000
+    if not J.CFG.get("dos") and monticulo < 0x2000000:
+        monticulo = 0x2000000
     write("layout.h", "/* Generado por recomp/build.py: mapa de memoria de este programa. */\n#pragma once\n"
           "#define PCF7_TRAMP_BASE 0x%xu\n#define PCF7_HOSTFN_BASE 0x%xu\n#define PCF7_HEAP_LO 0x%xu\n"
-          % (lk.TRAMP_BASE, HOSTFN_BASE, lk.TRAMP_BASE + 0x100000)
+          % (lk.TRAMP_BASE, HOSTFN_BASE, monticulo)
           + ("#define PCF7_STACK_LO 0x%xu\n" % pila if pila else "")
           + ("#define PCF7_BAJO 0x%xu\n" % int(os.environ["PCF7_BAJO"], 16) if os.environ.get("PCF7_BAJO") else "")
           + _dos_layout())

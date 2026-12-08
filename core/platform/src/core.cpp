@@ -125,7 +125,7 @@ static void traza(u32 fn) {
 int g_watch = [] {
     const char *w = std::getenv("PCF7_WATCH"), *m = std::getenv("PCF7_MEMWATCH"), *r = std::getenv("PCF7_TRACE_RANGE");
     if (const char *t = std::getenv("PCF7_TRAZA")) std::sscanf(t, "%u:%u:%u", &g_traza_paso, &g_traza_desde, &g_traza_cuantas);
-    return (w && *w) || (m && *m) || (r && *r) || g_traza_paso || std::getenv("PCF7_COBERTURA") || std::getenv("PCF7_SEHCHECK") || std::getenv("PCF7_MEMWATCH_REL") ? 1 : 0;
+    return (w && *w) || (m && *m) || (r && *r) || g_traza_paso || std::getenv("PCF7_COBERTURA") || std::getenv("PCF7_SEHCHECK") || std::getenv("PCF7_MEMWATCH_REL") || std::getenv("PCF7_MEMWATCH_ABS") ? 1 : 0;
 }();
 // PCF7_TRACE_RANGE=inicio-fin (hex): anota cada entrada a una función de ese rango (hasta PCF7_TRACE_MAX, 400000), con su
 // dirección de retorno y los dos primeros argumentos
@@ -228,7 +228,15 @@ static void range_trace(u32 fn) {
         }
     }
     static const int tope = std::getenv("PCF7_TRACE_MAX") ? std::atoi(std::getenv("PCF7_TRACE_MAX")) : 400000;   // entradas que se anotan
-    if (fn >= lo && fn < hi && n < tope) {
+    // PCF7_TRACE_DESDE=ms: no anota nada hasta pasados esos milisegundos desde el arranque
+    static const long desde = std::getenv("PCF7_TRACE_DESDE") ? std::atol(std::getenv("PCF7_TRACE_DESDE")) : 0;
+    static const auto t0 = std::chrono::steady_clock::now();
+    // PCF7_TRACE_TRAS=dirección (hex): no anota nada hasta que se entra en esa función
+    static const u32 tras = std::getenv("PCF7_TRACE_TRAS") ? (u32)std::strtoul(std::getenv("PCF7_TRACE_TRAS"), nullptr, 16) : 0;
+    static bool ya = desde == 0 && tras == 0;
+    if (!ya && tras && fn == tras) ya = true;
+    if (!ya && desde && fn >= lo && fn < hi) ya = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count() >= desde;
+    if (ya && fn >= lo && fn < hi && n < tope) {
         n++;
         static const u32 off = std::getenv("PCF7_TRACE_OFF") ? (u32)std::strtoul(std::getenv("PCF7_TRACE_OFF"), nullptr, 16) : 4;
         u32 o = ecx < MEMSZ - off - 4 ? rd32(ecx + off) : 0, vt = o && o < MEMSZ - 4 ? rd32(o) : 0;   // this->[off] (PCF7_TRACE_OFF, 4) y su vtable
@@ -281,6 +289,11 @@ static void mem_watch(u32 fn) {
     static u32 rel_fn = rel ? (u32)std::strtoul(rel, nullptr, 16) : 0;
     static u32 rel_off = rel && std::strchr(rel, ':') ? (u32)std::strtoul(std::strchr(rel, ':') + 1, nullptr, 16) : 0;
     if (rel_fn && fn == rel_fn && !g_memwatch_dyn) { g_memwatch_dyn = ecx + rel_off; g_memwatch_w = g_memwatch_dyn; plog("memwatch: vigilo %x", g_memwatch_dyn); }
+    // PCF7_MEMWATCH_ABS=función:dirección: la palabra vigilada es esa dirección, desde que se entra en esa función
+    static const char *ab = std::getenv("PCF7_MEMWATCH_ABS");
+    static u32 ab_fn = ab ? (u32)std::strtoul(ab, nullptr, 16) : 0;
+    static u32 ab_dir = ab && std::strchr(ab, ':') ? (u32)std::strtoul(std::strchr(ab, ':') + 1, nullptr, 16) : 0;
+    if (ab_fn && fn == ab_fn && !g_memwatch_dyn) { g_memwatch_dyn = ab_dir; g_memwatch_w = g_memwatch_dyn; plog("memwatch: vigilo %x", g_memwatch_dyn); }
     u32 addr = memwatch_addr();
     static u32 last = 0, prev_fn = 0;
     static int n = 0;

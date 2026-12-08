@@ -408,10 +408,13 @@ STUB(ext_kernel32_dll_GetDriveTypeA) {
     char d = r.empty() ? g_cwd[0] : (char)std::toupper((unsigned char)r[0]);
     RET(d == 'C' ? 3u : d == 'D' ? 5u : 1u, 1);    // FIXED / CDROM / NO_ROOT_DIR
 }
+// la etiqueta del CD: «cd_etiqueta» de juego.json (débil: los juego.c generados antes de existir la clave no la traen)
+extern "C" __attribute__((weak)) const char JUEGO_CD_ETIQUETA[];
+static const char *cd_etiqueta() { const char *e = JUEGO_CD_ETIQUETA; return e ? e : "PCF7"; }
 STUB(ext_kernel32_dll_GetVolumeInformationA) {
     std::string r = gstr(arg(0));
     char d = r.empty() ? g_cwd[0] : (char)std::toupper((unsigned char)r[0]);
-    if (arg(1)) gstrcpy(arg(1), d == 'D' ? "PCF7" : "DISCO_C", arg(2));
+    if (arg(1)) gstrcpy(arg(1), d == 'D' ? cd_etiqueta() : "DISCO_C", arg(2));
     if (arg(3)) wr32(arg(3), d == 'D' ? 0x19981228u : 0x12345678u);
     if (arg(4)) wr32(arg(4), 255);
     if (arg(5)) wr32(arg(5), 0);

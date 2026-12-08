@@ -1,0 +1,27 @@
+{
+  "id": "eurotour",
+  "nombre": "EuroTour Cycling",
+  "carpeta": "EUROTOUR",
+  "trabajo": "~/eurotour-work",
+  "principal": "eurotour.exe",
+  "dlls": [],
+  "cd_etiqueta": "EUROTOUR",
+  "ddraw_activa": true,
+  "registro": {
+    "HKEY_LOCAL_MACHINE\\Software\\Dinamic Multimedia\\PCCiclismo": {
+      "szDirInstall": "C:\\EUROTOUR\\"
+    }
+  },
+  "lanzador": {},
+  "web": {
+    "excluir": [],
+    "cd": [
+      "DISK.ID"
+    ]
+  },
+  "sha256": {
+    "eurotour.exe": "b23b0a3ad87ae4d8e80ed34c2f14ba03acd138d99027d69efd116efcf6e3dd9b"
+  },
+  "instalacion_notas": "CD «EuroTour Cycling» (Dinamic Multimedia, abr-2001; DISK.ID «TOU1 00»), InstallShield 6: `unshield x DATA1.CAB` y el grupo «root» es la instalación entera (eurotour.exe, Scripts, db, gfx, Snd, Savegame, Strings.txt). Un solo programa, eurotour.exe (Visual C++ 6 con la biblioteca de C enlazada dentro): DirectDraw 7 (DirectDrawCreateEx), DirectInput 7, DirectSound, mmio/MCI y CoCreateInstance. Tras instalar se copia `datos_extra/setup.ini` a la carpeta del juego: es lo que deja el diálogo de configuración del original (tarjeta de vídeo y dispositivo 3D), que aquí se da por aceptado.",
+  "estado_notas": "2026-12-08: presentación (gfx/intro.mpg), carta, menú, mánager (equipos, carreras, inscripciones, paso de días, resultados de etapa) y simulador 3D, en nativo y en el navegador. Sin probar: guardar y cargar partidas (savegame\\), base de datos, una temporada entera."
+}

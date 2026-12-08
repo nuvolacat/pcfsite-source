@@ -24,6 +24,7 @@ Surface *dd_surf(u32 obj);
 const u32 *dd_palette_rgb(u32 pal);     // 256 colores 0x00RRGGBB, o nullptr
 const u32 *dd_surface_palette_rgb(Surface *s);   // la de la superficie o, si no tiene, la de la primaria
 void dd_present_if_primary(u32 obj);
+u32 dd_get_dd7();                       // IDirectDraw7 (con una referencia más)
 u32 dd_get_dd4();                       // IDirectDraw4 (con una referencia más)
 u32 dd_surface_addref(u32 obj);
 u32 dd_surface_release(u32 obj);        // a 0 libera la memoria de la superficie
