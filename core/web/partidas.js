@@ -13,8 +13,9 @@
   const JUEGO = (yo && yo.dataset.juego) || document.documentElement.dataset.juego || "pcf7";
   const API = "/partidas/" + JUEGO + "/";
   // ficheros de partida (PCF7 y 2001: save\…; Extensión del 2000: saveext\…; PCF 5 y 6: TACTICS\MANAGER.000,
-  // PROMANAG.000, MANAG022.000, PROMA003.000…; PCF4: TACTICS\LIGA.N, PROLIGA.N; EuroTour Cycling: savegame\…)
-  const ES_PARTIDA = /\/save(ext|game)?\/|\/tactics\/(manager|promanag|manag\d+|proma\d+|liga|proliga)\.\d/i;
+  // PROMANAG.000, MANAG022.000, PROMA003.000…; PCF4: TACTICS\LIGA.N, PROLIGA.N; EuroTour Cycling: savegame\…;
+  // PC Atletismo 2000: sav\…)
+  const ES_PARTIDA = /\/sav(e(ext|game)?)?\/|\/tactics\/(manager|promanag|manag\d+|proma\d+|liga|proliga)\.\d/i;
   const BD = JUEGO + "-partidas";
   let bd = null, cola = [], subiendo = false, sesion = null;   // sesion: null = no se sabe, true / false
   const P = (window.PCF7Partidas = { estado: () => {} });
