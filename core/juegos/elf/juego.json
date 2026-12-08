@@ -1,0 +1,101 @@
+{
+  "id": "elf",
+  "nombre": "Euro League Football",
+  "carpeta": "ELF",
+  "trabajo": "~/elf-work",
+  "principal": "managpre.exe",
+  "salida_menu": "0x8b36b4",
+  "dlls": [
+    [
+      "utils.dll",
+      "0x02000000"
+    ],
+    [
+      "gfxwin.dll",
+      "0x02070000"
+    ],
+    [
+      "d2s2.dll",
+      "0x021f0000"
+    ],
+    [
+      "dcsf.dll",
+      "0x02250000"
+    ],
+    [
+      "dcsfx.dll",
+      "0x02290000"
+    ],
+    [
+      "dcd3d.dll",
+      "0x022d0000"
+    ],
+    [
+      "MFC42.DLL",
+      "0x02310000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02410000"
+    ]
+  ],
+  "programas": {
+    "dbasepre.exe": {}
+  },
+  "lanzador": {
+    "3": [
+      "dbasepre",
+      "0"
+    ],
+    "4": [
+      "dbasepre",
+      "1"
+    ],
+    "5": [
+      "dbasepre",
+      "2"
+    ],
+    "6": [
+      "dbasepre",
+      "3"
+    ],
+    "10": [
+      "dbasepre",
+      "4"
+    ],
+    "13": [
+      "dbasepre",
+      "4"
+    ]
+  },
+  "lanzador_notas": "tabla de ELF.EXE (el DM Loader del PC Fútbol 2000, 20 KB, con DISK.ID «PCP8 00»): 3-6 = DBASEPRE 0-3, A (10) y D (13) = DBASEPRE 4. INFOSURF, ACTWIN y ProQuinielas están en la tabla pero no vienen en el CD.",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "disk.id",
+      "Graficos.pak",
+      "NGI.pak",
+      "img.pak",
+      "rc_dbase.pak",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX"
+    ],
+    "cd_notas": "del CD solo los datos del juego: ni el instalador, ni DirectX, ni IE5 ni INTROELF.MPG"
+  },
+  "instalacion_notas": "CD inglés «Euro League Football» (feb-2000, DISK.ID «PCP8 00», el motor del PC Fútbol 2000 base) instalado con unshield (InstallShield 5) como pcf2000base: Program DLLs y Program Executable Files → raíz, Help Files → AYUDA, Shared DLLs → drive_c/WINDOWS/SYSTEM.",
+  "dlls_notas": "Las seis DLL de Dinamic son compilaciones propias de esta edición (distintas de las de pcf2000base); Utils.dll = la del CAB (no la de MMX). MFC42 y MSVCRT idénticas a las de pcf2000base.",
+  "estado_notas": "2026-12-08: publicado en la web (1.26.1208.0255). Nativo sin ventana: menú, History, Database y League Tracker (DBASEPRE 0, 1 y 3), Euromanager con el Arsenal hasta la oficina, guardar y cargar partida (save\\manager\\030-2) y partido en 3D (Manchester Utd. - Arsenal). Navegador (Chromium sin ventana): menú, Euromanager, oficina, partido en 3D y History. Sin probar: Virtual Competition, Football Quiz (DBASEPRE 4), una temporada entera, y guardar/cargar en el navegador. Sin unresolved ni parches: no hizo falta nada.",
+  "sha256": {
+    "MFC42.DLL": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+    "MSVCRT.DLL": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+    "d2s2.dll": "1c0c089481c12aceb83790981837667013af40749d6723cdb0a6ab9964cfec66",
+    "dbasepre.exe": "ffb16033a61808fc2fe69e91e8f85f8c08603b17c1458b5c9121da6275262908",
+    "dcd3d.dll": "17b37df2836a07b41ad90fd906fcede97f62f6fa36bf2ea824142f05e3b3bc5d",
+    "dcsf.dll": "8544e18a88c239ee3d16de861db67ae652a35055899394cb8709ab1af3299b72",
+    "dcsfx.dll": "69f15d41e22b3907cd2241f18b1807552dca5bdcb39b394fa4a218490a44030f",
+    "gfxwin.dll": "681ac3dfac66665b7a2cb5ec800391b8ee8a2c1f64fc2318913f1188e4069a74",
+    "managpre.exe": "f44e31bdb806b79e4d127375e203c5469c219a02f2de8566ecb4ed5d4c173824",
+    "utils.dll": "60f175376868e782ae025a72e221945c546bda95818323dac3af3ce8e4d9f5b7"
+  }
+}

@@ -43,6 +43,7 @@ JUEGOS_WEB=("pcf7|build/web|PC Fútbol 7" "pcf7plus|build/web-pcf7plus|PC Fútbo
             "pccalcio7it|build/web-pccalcio7it|PC Calcio 7 (Italia)|managcal" "pccalcio7plusit|build/web-pccalcio7plusit|PC Calcio 7 Plus (Italia)|managcal"
             "pccalcio2000it|build/web-pccalcio2000it|PC Calcio 2000 (Italia)|managcal" "pccalcio2000plusit|build/web-pccalcio2000plusit|PC Calcio 2000 Plus (Italia)|managcal"
             "pccalcio2000eurit|build/web-pccalcio2000eurit|PC Calcio 2000 Europei (Italia)|manager" "pccalcio2001it|build/web-pccalcio2001it|PC Calcio 2001 (Italia)|managcal"
+            "elf|build/web-elf|Euro League Football (Inglaterra)|managpre" "elf2000|build/web-elf2000|Euro League Football 2000 (Alemania)|manager"
             "justicieros|build/web-justicieros|Los Justicieros|zorton" "eurotour|build/web-eurotour|EuroTour Cycling|eurotour" "pcatletismo2000|build/web-pcatletismo2000|PC Atletismo 2000|pca" "pcatletismo2000ext|build/web-pcatletismo2000ext|PC Atletismo 2000 Extended Edition|pca2000")
 # --jugar=<id>[,<id>…]: solo esos juegos (los demás se quedan como estén en el servidor)
 SOLO=""

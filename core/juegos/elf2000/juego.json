@@ -1,0 +1,89 @@
+{
+  "id": "elf2000",
+  "nombre": "Euro League Football 2000 (Alemania)",
+  "carpeta": "ELF2000",
+  "trabajo": "~/elf2000-work",
+  "principal": "manager.exe",
+  "salida_menu": "0x91cdd0",
+  "dlls": [
+    [
+      "utils.dll",
+      "0x02000000"
+    ],
+    [
+      "gfxwin.dll",
+      "0x02070000"
+    ],
+    [
+      "d2s2.dll",
+      "0x021d0000"
+    ],
+    [
+      "dcsf.dll",
+      "0x02240000"
+    ],
+    [
+      "dcsfx.dll",
+      "0x02260000"
+    ],
+    [
+      "dcd3d.dll",
+      "0x02280000"
+    ],
+    [
+      "MFC42.DLL",
+      "0x02290000"
+    ],
+    [
+      "MSVCRT.DLL",
+      "0x02390000"
+    ]
+  ],
+  "programas": {
+    "dbasewin.exe": {}
+  },
+  "lanzador": {
+    "3": [
+      "dbasewin",
+      "0"
+    ],
+    "4": [
+      "dbasewin",
+      "1"
+    ],
+    "6": [
+      "dbasewin",
+      "3"
+    ]
+  },
+  "lanzador_notas": "tabla de ELF2000.EXE (DISK.ID «PCD8 00»): PCF53 = DBASEWIN 0, PCF54 = DBASEWIN 1, PCF56 = DBASEWIN 3; cualquier otro, MANAGER.",
+  "web": {
+    "excluir": [],
+    "cd": [
+      "DISK.ID",
+      "GRAFICOS.PAK",
+      "NGI.PAK",
+      "IMG.PAK",
+      "RC_DBASE.PAK",
+      "DBDAT",
+      "SIMULDAT",
+      "SFX"
+    ],
+    "cd_notas": "del CD solo los datos del juego: ni el instalador, ni DirectX, ni IE5 ni INTROELF.MPG; tampoco TPXMM ni UPSOUND (162 MB que el juego no abre: comprobado con PCF7_TRACE_FILES hasta el partido en 3D)"
+  },
+  "instalacion_notas": "CD alemán «Euro League Football» (sept-2000, DISK.ID «PCD8 00», instalador «PC FUSSBALL 2000», InstallShield 6) con unshield: Exe & Dll y Root → raíz, Shared DLLs → drive_c/WINDOWS/SYSTEM. Utils.dll = la versión MMX del CD (MMX\\UTILS.DLL).",
+  "dlls_notas": "Las seis DLL de Dinamic (Utils en su versión MMX), MFC42 y MSVCRT son idénticas a las de pcf2000 (Extensión); solo cambian MANAGER.EXE y DBASEWIN.EXE.",
+  "estado_notas": "2026-12-08: publicado en la web (1.26.1208.0255). Nativo sin ventana: menú, Historie y Liga-Tracker (DBASEWIN 0 y 3), Team-Editor (está dentro de MANAGER.EXE; solo abrirlo), Euromanager con el Berlin hasta la oficina, guardar y cargar partida (save\\manager\\002-2) y partido en 3D (Hamburg - Berlin). Navegador (Chromium sin ventana): menú, Euromanager, oficina, partido en 3D y Liga-Tracker. Sin probar: Virtueller Wettbewerb, una temporada entera, y guardar/cargar en el navegador. Sin unresolved ni parches. No lleva los parches de errores del juego que tiene pcf2000 (estadísticas tras el partido, sorteo de copa): no se ha mirado si este MANAGER.EXE los necesita.",
+  "sha256": {
+    "MFC42.DLL": "aa8c615c8bbcd8ad4a9b624addb512e0702223eb5f266ce8f6a9a005f718a483",
+    "MSVCRT.DLL": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
+    "d2s2.dll": "3e34486809e4e37f83dfc6cdde16be91b6860e54ce02a644fc049fac0b2b6e81",
+    "dbasewin.exe": "bc58f6dff44c2ad56bf57af923d39052f7e9914f9f4218b541d5dacad6fa27d2",
+    "dcd3d.dll": "121c5f59bedc2bae33d7e70896d28c3ac260b17c67ca2da35a902daa197717ff",
+    "dcsf.dll": "d1af7e50411f81f344ff9b2ecb8fa36daa6da576f6212c0abe44bf55214b716e",
+    "dcsfx.dll": "2954af45e2592dba5230d270ffd0a29640a1276bb6546c105c824ded5648b27f",
+    "gfxwin.dll": "2ed0420cb94761ed134689a1048a05fefb21a10b9ca4f0f8c1a575e4077862ab",
+    "manager.exe": "ab576d7937ad79cba31790352d3cd0a0d74767cbad8e15a6eda8fd5cb3ec7f5c",
+    "utils.dll": "060c923784fe39bbec72b641ead2d06278f95b7640580677b71f2d2856acf616"
+  }
+}

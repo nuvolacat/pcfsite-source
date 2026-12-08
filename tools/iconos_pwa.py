@@ -70,6 +70,8 @@ JUEGOS = {
     "pccalcio2000plusit": ("game/PCC2000/managcal.exe", "PC Calcio 2000 Plus (Italia)"),
     "pccalcio2000eurit": ("game/PCSE2000/manager.exe", "PC Calcio 2000 Europei (Italia)"),
     "pccalcio2001it": ("game/PCC2001/managcal.exe", "PC Calcio 2001 (Italia)"),
+    "elf": ("game/ELF/managpre.exe", "Euro League Football"),
+    "elf2000": ("game/ELF2000/MANAGER.EXE", "Euro League Football 2000"),
     "pcbarca99": ("game/PCBAR/PCB6.ICO", "PC Barça '99"),
     "pcbarca99cat": ("game/PCBAR/PCB6.ICO", "PC Barça '99 català"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }

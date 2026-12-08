@@ -1,0 +1,28 @@
+{
+ "name": "Euro League Football",
+ "short_name": "Euro League Football",
+ "lang": "es",
+ "start_url": "/jugar/elf/",
+ "scope": "/jugar/elf/",
+ "id": "/jugar/elf/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "icons": [
+  {
+   "src": "/pcf/pwa/elf-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/pcf/pwa/elf-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

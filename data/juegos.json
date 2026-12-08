@@ -1,11 +1,11 @@
 {
   "cifras": [
     {
-      "valor": "39",
+      "valor": "41",
       "texto": "juegos traducidos"
     },
     {
-      "valor": "53",
+      "valor": "55",
       "texto": "versiones jugables en el navegador"
     },
     {
@@ -1722,6 +1722,146 @@
         {
           "fecha": "2026-12-07",
           "texto": "PC Calcio 2000 Europei, la edición italiana del Europa 2000, traducido y jugable en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "elf",
+      "grupo": "internacional",
+      "nombre": "Euro League Football (Inglaterra)",
+      "temporada": "99/00",
+      "anio": 2000,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "Euro League Football (temporada 1999-2000), la edición inglesa del PC Fútbol 2000 de Dinamic Multimedia, en inglés, traducida desde los programas originales de Windows y las DLL del motor: Euromanager con la Premier League y las divisiones inglesas (y las ligas de Alemania, Italia, España y Francia), oficina, partidos en 3D, History, Database y League Tracker. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "elf",
+          "nombre": "Euro League Football",
+          "jugar": "/jugar/elf/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "historia",
+          "texto": "History: la Copa de Europa de 1956"
+        },
+        {
+          "id": "tracker",
+          "texto": "League Tracker: la Premier League"
+        },
+        {
+          "id": "equipos",
+          "texto": "Nombre y equipo: la Premier League"
+        },
+        {
+          "id": "oficina",
+          "texto": "La oficina del Menú Manager, con el Arsenal"
+        },
+        {
+          "id": "salida",
+          "texto": "Manchester Utd. - Arsenal: la salida"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        },
+        {
+          "id": "partido-3d-2",
+          "texto": "Otra vista del partido"
+        }
+      ],
+      "funciona": [
+        "Menú principal y Euromanager: opciones del mánager, nombre y equipo, equipos en competición, pretemporada y comienzo de la temporada",
+        "Menú Manager (la oficina) y partido en 3D con el motor Direct3D 7 del juego sobre un rasterizador por software",
+        "History, Database y League Tracker: el programa DBASEPRE traducido, encadenado desde el menú",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Está en inglés, como el original.",
+        "Recién traducido: se ha probado el menú, History, Database, League Tracker, el Euromanager con el Arsenal hasta la oficina y un partido en 3D. No se ha probado una temporada entera, ni la Virtual Competition, ni el Football Quiz.",
+        "Guardar y cargar una partida se ha probado en la compilación nativa de pruebas; en el navegador usa el mismo sistema de partidas que el PC Fútbol 2000, pero ahí aún no se ha comprobado con este juego."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-08",
+          "texto": "Euro League Football, la edición inglesa del PC Fútbol 2000, traducido y jugable en el navegador."
+        }
+      ]
+    },
+    {
+      "id": "elf2000",
+      "grupo": "internacional",
+      "nombre": "Euro League Football 2000 (Alemania)",
+      "temporada": "00/01",
+      "anio": 2000,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "Euro League Football «Manager + 3D Fussball» (temporada 2000-01), la edición alemana del PC Fútbol 2000 de Dinamic Multimedia, en alemán, traducida desde los programas originales de Windows y las DLL del motor: Euromanager con la 1. y la 2. Bundesliga y las Regionalligen (y las ligas de España, Italia, Inglaterra, Francia y Argentina), oficina, partidos en 3D, Historie y Liga-Tracker. Se juega en el navegador, sin instalar nada, con las partidas guardadas en tu cuenta.",
+      "portada": "menu",
+      "versiones": [
+        {
+          "id": "elf2000",
+          "nombre": "Euro League Football 2000",
+          "jugar": "/jugar/elf2000/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "menu",
+          "texto": "Menú principal"
+        },
+        {
+          "id": "historia",
+          "texto": "Historie: la Copa de Europa de 1956"
+        },
+        {
+          "id": "tracker",
+          "texto": "Liga-Tracker: la 1. Bundesliga"
+        },
+        {
+          "id": "equipos",
+          "texto": "Nombre y equipo: la 1. Bundesliga"
+        },
+        {
+          "id": "oficina",
+          "texto": "La oficina del Menú Manager, con el Berlin"
+        },
+        {
+          "id": "salida",
+          "texto": "Hamburg - Berlin: la salida"
+        },
+        {
+          "id": "partido-3d",
+          "texto": "Partido en el simulador 3D"
+        },
+        {
+          "id": "partido-3d-2",
+          "texto": "Otra vista del partido"
+        }
+      ],
+      "funciona": [
+        "Menú principal y Euromanager: opciones del mánager, nombre y equipo, equipos en competición, pretemporada y comienzo de la temporada",
+        "Menú Manager (la oficina) y partido en 3D con el motor Direct3D 7 del juego sobre un rasterizador por software",
+        "Historie y Liga-Tracker: el programa DBASEWIN traducido, encadenado desde el menú",
+        "Guarda partidas: en el navegador, en tu cuenta de pcfsite y en una copia que puedes descargar",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Está en alemán, como el original.",
+        "Recién traducido: se ha probado el menú, Historie, Liga-Tracker, el Team-Editor (solo abrirlo), el Euromanager con el Berlin hasta la oficina y un partido en 3D. No se ha probado una temporada entera ni el Virtueller Wettbewerb.",
+        "Guardar y cargar una partida se ha probado en la compilación nativa de pruebas; en el navegador usa el mismo sistema de partidas que el PC Fútbol 2000, pero ahí aún no se ha comprobado con este juego."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-08",
+          "texto": "Euro League Football 2000, la edición alemana del PC Fútbol 2000, traducido y jugable en el navegador."
         }
       ]
     },
