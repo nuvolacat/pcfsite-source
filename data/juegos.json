@@ -5,7 +5,7 @@
       "texto": "juegos traducidos"
     },
     {
-      "valor": "52",
+      "valor": "53",
       "texto": "versiones jugables en el navegador"
     },
     {
@@ -2920,13 +2920,18 @@
       "estado": "completado",
       "estado_texto": "Completado",
       "grupo": "catalogo",
-      "resumen": "PC Atletismo 2000, el juego de atletismo en 3D que Dinamic Multimedia publicó a finales de 1999 con la Real Federación Española de Atletismo, traducido desde el programa original de Windows: se elige selección y prueba y se compite en el estadio, con las carreras, los saltos y los lanzamientos. Se juega en el navegador, sin instalar nada.",
+      "resumen": "PC Atletismo 2000, el juego de atletismo en 3D que Dinamic Multimedia publicó a finales de 1999 con la Real Federación Española de Atletismo, y su Extended Edition de 2000, que añade la natación, la halterofilia y el tiro con arco. Traducidos desde los programas originales de Windows: se elige selección y prueba y se compite en el estadio o en la piscina. Se juega en el navegador, sin instalar nada.",
       "portada": "titulo",
       "versiones": [
         {
           "id": "pcatletismo2000",
           "nombre": "PC Atletismo 2000",
           "jugar": "/jugar/pcatletismo2000/"
+        },
+        {
+          "id": "pcatletismo2000ext",
+          "nombre": "Extended Edition",
+          "jugar": "/jugar/pcatletismo2000ext/"
         }
       ],
       "capturas": [
@@ -2965,23 +2970,49 @@
         {
           "id": "resultados",
           "texto": "Resultados de la prueba"
+        },
+        {
+          "id": "ext-titulo",
+          "texto": "Extended Edition: el menú principal"
+        },
+        {
+          "id": "ext-piscina",
+          "texto": "Extended Edition: la salida de los 50 metros libres"
+        },
+        {
+          "id": "ext-natacion",
+          "texto": "Extended Edition: los 50 metros libres"
+        },
+        {
+          "id": "ext-prueba",
+          "texto": "Extended Edition: selección de prueba"
+        },
+        {
+          "id": "ext-intro",
+          "texto": "Extended Edition: la presentación"
         }
       ],
       "funciona": [
         "El menú principal y el modo Team Arcade: selección de equipo, de prueba y resumen",
         "Las pruebas en 3D en el estadio (Direct3D dibujado por programa), con marcadores y resultados",
         "La música en MP3, con el decodificador del propio juego, y los efectos de sonido",
+        "La Extended Edition, con sus pruebas nuevas: natación, halterofilia y tiro con arco",
         "En el navegador (WebAssembly), sin instalar nada"
       ],
       "notas": [
         "Los menús se manejan con el ratón. En las pruebas se usan las flechas, Mayúsculas y Control (los botones de acción), Intro y Escape.",
-        "Recién traducido: se han jugado los 100 metros lisos y los 800 metros del modo Team Arcade. El resto de pruebas y de modos, guardar y cargar, y las partidas de varios jugadores están sin probar.",
-        "El juego en red del original (DirectPlay) no está disponible."
+        "Recién traducido: se han jugado los 100 metros lisos y los 800 metros del juego original, y el salto de longitud y los 50 metros libres de la Extended Edition, siempre en el modo Team Arcade. El resto de pruebas y de modos, guardar y cargar, y las partidas de varios jugadores están sin probar.",
+        "El juego en red del original (DirectPlay) no está disponible.",
+        "En la Extended Edition no se ve el vídeo de introducción del CD; el juego pasa a su presentación en 3D."
       ],
       "hitos": [
         {
           "fecha": "2026-12-08",
           "texto": "Empieza PC Atletismo 2000, el tercer juego del Catálogo. El mismo día se ven el menú y las pruebas en 3D: hizo falta dar ratón a DirectInput (el juego lleva su propio puntero), ejecutar su diálogo de configuración sin ventana para que eligiera el modo de vídeo y, para la música, temporizadores multimedia y exclusiones mutuas de verdad, porque el juego trae su propio reproductor de MP3."
+        },
+        {
+          "fecha": "2026-12-08",
+          "texto": "Se añade la Extended Edition (2000), que se instala encima del juego original y trae un programa nuevo: funciona con lo ya hecho, moviendo la pila porque el programa ocupa más memoria."
         }
       ]
     }

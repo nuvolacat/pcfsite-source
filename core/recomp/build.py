@@ -581,6 +581,8 @@ def main():
     monticulo = lk.TRAMP_BASE + 0x100000
     if not J.CFG.get("dos") and monticulo < 0x2000000:
         monticulo = 0x2000000
+    if pila and monticulo < pila + 0x1000000:   # pila movida (15 MB desde «pila»): el montículo, por encima de ella
+        monticulo = pila + 0x1000000
     write("layout.h", "/* Generado por recomp/build.py: mapa de memoria de este programa. */\n#pragma once\n"
           "#define PCF7_TRAMP_BASE 0x%xu\n#define PCF7_HOSTFN_BASE 0x%xu\n#define PCF7_HEAP_LO 0x%xu\n"
           % (lk.TRAMP_BASE, HOSTFN_BASE, monticulo)

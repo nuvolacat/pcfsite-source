@@ -1,0 +1,28 @@
+{
+  "id": "pcatletismo2000ext",
+  "nombre": "PC Atletismo 2000 Extended Edition",
+  "carpeta": "PCA2000",
+  "trabajo": "~/atletismoext-work",
+  "principal": "pca2000.exe",
+  "dlls": [],
+  "cd_etiqueta": "PCAEXTEN",
+  "lanzador": {},
+  "web": {
+    "excluir": [],
+    "cd": [
+      "musica"
+    ]
+  },
+  "sha256": {
+    "pca2000.exe": "24fc81a327699cf1e334919c129edb8bb504991bd6e8d6e537bab280090703a2"
+  },
+  "instalacion_notas": "CD «PC Atletismo 2000 Extended Edition» (Dinamic Multimedia, sep-2000; etiqueta PCAEXTEN), InstallShield 6. Se instala ENCIMA del juego original: game/PCA2000 = la instalación de `pcatletismo2000` más los grupos Data (a la raíz), Manager, Models, Models2 y Sonidos de `unshield x data1.cab` y PCA2000.exe (el programa nuevo; PCA.exe ya no se usa). El programa llega hasta 0x1991000: `pila` en 0x01B00000. La música (musica\\*.mp3) se lee del CD; el vídeo video\\intro.mpeg no se reproduce (lo pide a DirectShow, IAMMultiMediaStream, que no está) y el juego sigue con su presentación en 3D.",
+  "estado_notas": "2026-12-08: presentación en 3D, menú, Team Arcade, salto de longitud y 50 m libres (piscina), música; en nativo. Pruebas nuevas vistas en el selector: 50 m libres, halterofilia, tiro con arco.",
+  "dinput_raton": {
+    "x": "0x1670aa8",
+    "y": "0x1670aac"
+  },
+  "dialogo_ejecuta": true,
+  "temporizadores": true,
+  "pila": "0x01B00000"
+}
