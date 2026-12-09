@@ -86,6 +86,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, imagen=None, v="", app=None):
 <script src="/pcf/visor.js?v={v}"></script>
 <script src="/pcf/juego.js?v={v}"></script>
 <script src="/pcf/estado.js?v={v}"></script>
+<script src="/pcf/carrusel.js?v={v}"></script>
 </body>
 </html>
 """
@@ -171,38 +172,65 @@ def collage(juegos):
 
 
 APP_URL = "https://github.com/nuvolacat/pcfsite-source/releases/latest"
-HERO_COL = "pcf5"   # el juego de la cabecera en el diseño Coleccionista
+# El carrusel de la cabecera (diseño Coleccionista): juego, captura de fondo, lo de encima del nombre y el texto (sacado
+# de su ficha, más corto). Un juego que no esté en data/juegos.json o no tenga esa captura se salta.
+CARRUSEL = [
+    ("pcf7", "partido-3d", "Temporada 98/99 · 1998", "PC Fútbol 7 completo, traducido desde el programa original de 1998: el manager, el simulador 3D, la base de datos, InfoFútbol y los vídeos."),
+    ("pcf6", "partido-3d", "Temporada 97/98 · 1997", "Completo, en su edición base y en la Edición de Oro: Liga Manager, Promanager, partidos en 3D, base de datos e historia."),
+    ("pcf5", "partido-3d", "Temporada 96/97 · 1996", "Completo, en su edición base y en la Edición de Oro: Liga Manager, Promanager, partidos en 3D, base de datos e historia, con las partidas guardadas en tu cuenta."),
+    ("pcf2001", "partido-3d", "Temporada 01/02 · 2001", "Con las 13 actualizaciones oficiales (versión 3.6), traducido desde el programa original y sus seis DLL propias: Euromanager, oficina y partidos en modo resultado y en 3D."),
+    ("pcbasket6", "partido", "Temporada 97/98 · 1998", "PC Basket 6.0 y su ampliación, PC Basket 6.5, traducidos desde el programa original de Windows: base de datos, partido amistoso con el simulador en 3D y Liga Manager."),
+    ("hollywoodmonsters", "mansion", "Aventura gráfica · 1997", "La aventura de Péndulo Studios: los periodistas Sue Bergman y Ron Ashman, de The Quill, cubren la fiesta anual de los monstruos del cine, y Sue desaparece esa misma noche."),
+    ("runaway", "callejon", "Aventura gráfica · 2001", "Brian Basco, un estudiante camino de Berkeley, atropella a Gina y acaba huyendo con ella de la mafia por medio Estados Unidos."),
+]
+
+
+def carrusel_diapo(juegos, jid, cap, kick, texto):
+    j = next((x for x in juegos if x["id"] == jid), None)
+    c = j and next((x for x in j.get("capturas", []) if x["id"] == cap), None)
+    if not c:
+        return None
+    nombre = j["nombre"].split(":")[0]
+    return {"id": jid, "nombre": nombre, "kick": kick, "texto": texto, "img": captura(jid, cap), "alt": f'{j["nombre"]}: {c["texto"]}'}
 # las cifras de la cabecera, con el texto corto (caben las tres en una fila)
 CORTO = {"versiones jugables en el navegador": "versiones jugables", "jugadores en línea ahora": "jugando ahora"}
 
 
 def portada_col(juegos, datos):
-    """Portada del diseño Coleccionista (el de por defecto desde el 9-dic-2026): cabecera con un juego y sus capturas, y
-    los botones de cada apartado. Va siempre en la página; la enseña la hoja del tema (/_tema) y la esconde source.css
+    """Portada del diseño Coleccionista (el de por defecto desde el 9-dic-2026): la cabecera es un carrusel de juegos
+    (CARRUSEL; lo mueve site/pcf/carrusel.js), y debajo las cifras y los botones de cada apartado. Va siempre en la página; la enseña la hoja del tema (/_tema) y la esconde source.css
     con el diseño original. Las tarjetas son las mismas de siempre (estado.js las ordena, oculta y cuenta)."""
-    j = next((x for x in juegos if x["id"] == HERO_COL), juegos[0])
-    caps = [c for c in j.get("capturas", []) if "-oro" not in c["id"]]
-    grande = next((c for c in caps if c["id"].startswith("partido")), caps[0] if caps else None)
-    resto = [c for c in caps if c is not grande][:2]
-    fotos = "".join(f'<img class="{"g" if c is grande else "p"}" src="{captura(j["id"], c["id"])}" alt="{e(j["nombre"])}: {e(c["texto"])}">'
-                    for c in ([grande] if grande else []) + resto)
     cifras = "".join(
         f'<div><b{" data-vivo=" + chr(34) + e(c["vivo"]) + chr(34) + " class=" + chr(34) + "rojo" + chr(34) if c.get("vivo") else ""}>'
         f'{e(c["valor"])}</b><span>{e(CORTO.get(c["texto"], c["texto"]))}</span></div>' for c in datos["cifras"])
     nombres = dict(GRUPOS)
     cuenta = [(g, sum(1 for x in juegos if x.get("grupo", "espana") == g)) for g, _ in GRUPOS]
     chips = "".join(f'<a href="#g-{g}">{e(nombres[g].split(" (")[0])} · {n}</a>' for g, n in cuenta if n)
-    return f"""<section class="sc-hero solo-col">
-  <div class="sc-txt">
-    <p class="sc-kick"><span></span>El código de los PC Fútbol</p>
-    <h1>Los clásicos, traducidos desde su propio código</h1>
-    <p class="sc-lead">Recuperamos el programa original de cada juego, instrucción a instrucción, y lo convertimos en código
-       fuente moderno. El mismo juego, sin emuladores, en el navegador o en la app.</p>
-    <div class="sc-acts"><a class="sc-btn" href="/{j["id"]}">Jugar {e(j["nombre"])}</a><a class="sc-btn2" href="{APP_URL}">Descargar la app</a></div>
-    <div class="sc-cifras">{cifras}</div>
+    diapos = [x for x in (carrusel_diapo(juegos, *d) for d in CARRUSEL) if x]
+    fotos = "".join(f'<img class="sl-img{" on" if n == 0 else ""}" src="{d["img"]}" alt="{e(d["alt"])}"{"" if n == 0 else " loading=" + chr(34) + "lazy" + chr(34)}>'
+                    for n, d in enumerate(diapos))
+    textos = "".join(f'''<div class="sl-txt{" on" if n == 0 else ""}" id="sl-{n}" role="tabpanel" aria-roledescription="diapositiva" aria-label="{n + 1} de {len(diapos)}: {e(d["nombre"])}"{"" if n == 0 else " hidden"}>
+      <span class="sl-kick">{e(d["kick"])}</span>
+      <h2 class="sl-nombre">{e(d["nombre"])}</h2>
+      <p>{e(d["texto"])}</p>
+      <div class="sl-acts"><a class="sl-jugar" href="/{d["id"]}#jugar">▶ Jugar en el navegador</a><a class="sl-ficha" href="/{d["id"]}">Ver la ficha</a></div>
+    </div>''' for n, d in enumerate(diapos))
+    puntos = "".join(f'<button type="button" role="tab" class="sl-punto" aria-controls="sl-{n}" aria-label="{e(d["nombre"])}" aria-selected="{"true" if n == 0 else "false"}"><span></span></button>'
+                     for n, d in enumerate(diapos))
+    return f"""<section class="sl solo-col" data-carrusel aria-roledescription="carrusel" aria-label="Juegos destacados">
+  <div class="sl-fotos" aria-hidden="true">{fotos}</div>
+  <div class="sl-in">
+    <h1 class="sl-h1">Los clásicos, traducidos desde su propio código</h1>
+    <div class="sl-textos" aria-live="polite">{textos}</div>
+    <div class="sl-mandos">
+      <button type="button" class="sl-flecha" data-paso="-1" aria-label="Juego anterior"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="sl-puntos" role="tablist" aria-label="Elegir juego">{puntos}</div>
+      <button type="button" class="sl-flecha" data-paso="1" aria-label="Juego siguiente"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="sl-cuenta">1 / {len(diapos)}</span>
+    </div>
   </div>
-  <div class="sc-fotos" style="--lomo:{LOMOS.get(j["anio"], "#5d6166")}">{fotos}</div>
 </section>
+<div class="sc-cifras solo-col">{cifras}<a class="sc-btn2" href="{APP_URL}">Descargar la app</a></div>
 <nav class="sc-chips solo-col" aria-label="Apartados"><a href="#g-{GRUPOS[0][0]}" aria-current="true">Todos · {len(juegos)}</a>{chips}</nav>
 """
 
