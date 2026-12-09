@@ -125,3 +125,7 @@
 /* aviso de la portada que pone el Admin (estado.js) */
 .aviso-site{position:relative;margin:0 0 18px;padding:12px 16px;border:1px solid var(--color-accent);background:var(--color-accent-100);color:var(--color-accent-800);font-weight:500}
 .aviso-site a{color:inherit;text-decoration:underline}
+
+/* Diseño Coleccionista (9-dic-2026, el de por defecto): sus piezas de la portada van siempre en el HTML; aquí se
+   esconden, y la hoja del tema (/_tema, admin/app/tema/coleccionista.css) las enseña y esconde las .solo-orig */
+.solo-col,.card-g .lomo,.card-g .anio{display:none}

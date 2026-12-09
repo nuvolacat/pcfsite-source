@@ -118,6 +118,11 @@ def jugable(j):
     return any(x.get("jugar") for x in j.get("versiones", []))
 
 
+# Diseño Coleccionista (9-dic-2026): cada juego lleva bajo la captura el «lomo» del color de su temporada
+LOMOS = {1994: "#2d3c48", 1995: "#8a6a35", 1996: "#4a5c43", 1997: "#5a55a0", 1998: "#405b72", 1999: "#1f4a5a",
+         2000: "#4f7d1f", 2001: "#1d324f"}
+
+
 def tarjeta(j):
     prox = j["estado"] == "proximamente"
     if j.get("portada"):
@@ -128,9 +133,9 @@ def tarjeta(j):
     # jugadores en línea de este juego (todas sus versiones): lo rellena site/pcf/estado.js con /estado.json
     ids = " ".join(dict.fromkeys([j["id"]] + [v["id"] for v in j.get("versiones", []) if v.get("id")]))
     enlinea = "" if prox else '<span class="enlinea" title="Jugadores en línea ahora"><i></i><b>0</b></span>'
-    return (f'<a class="card-g blueprint{" prox" if prox else ""}" href="/{j["id"]}" data-ids="{e(ids)}">{CORNERS}'
-            f'<div class="cover">{cover}<div class="tags">{tag}</div>{enlinea}</div>'
-            f'<div class="body"><span class="name">{e(j["nombre"])}</span>'
+    return (f'<a class="card-g blueprint{" prox" if prox else ""}" href="/{j["id"]}" data-ids="{e(ids)}" style="--lomo:{LOMOS.get(j["anio"], "#5d6166")}">{CORNERS}'
+            f'<div class="cover">{cover}<div class="tags">{tag}</div>{enlinea}</div><span class="lomo" aria-hidden="true"></span>'
+            f'<div class="body"><span class="name">{e(j["nombre"])}</span><span class="anio">{j["anio"]}</span>'
             f'<span class="meta">{temporada(j)}{j["anio"]}</span>'
             f'<p class="meta resumen">{e(j["resumen"])}</p></div></a>')
 
@@ -144,10 +149,10 @@ def temporada(j):
 GRUPOS = [("pcbasket", "PC Basket"), ("espana", "PC Fútbol (Dinamic Multimedia)"), ("seleccion", "Selección Española"), ("internacional", "Internacional"), ("clubes", "Clubes"), ("catalogo", "Catálogo")]
 
 
-def grupo(titulo, juegos):
+def grupo(titulo, juegos, gid=""):
     if not juegos:
         return ""
-    return (f'<section class="cat cat-juegos">\n  <div class="cat-head"><h2>{titulo}</h2><span class="cnt">{len(juegos)} en el proyecto</span></div>\n'
+    return (f'<section class="cat cat-juegos" id="g-{gid}">\n  <div class="cat-head"><h2>{titulo}</h2><span class="cnt">{len(juegos)} en el proyecto</span></div>\n'
             f'  <div class="grid">{"".join(tarjeta(j) for j in juegos)}</div>\n</section>\n')
 
 
@@ -165,6 +170,53 @@ def collage(juegos):
             f'<span class="hero-collage-pie"><span>{len(colas)} juegos · {len(orden)} capturas</span><span>reales, de la versión traducida</span></span></div>')
 
 
+APP_URL = "https://github.com/nuvolacat/pcfsite-source/releases/latest"
+HERO_COL = "pcf5"   # el juego de la cabecera en el diseño Coleccionista
+# las cifras de la cabecera, con el texto corto (caben las tres en una fila)
+CORTO = {"versiones jugables en el navegador": "versiones jugables", "jugadores en línea ahora": "jugando ahora"}
+
+
+def portada_col(juegos, datos):
+    """Portada del diseño Coleccionista (el de por defecto desde el 9-dic-2026): cabecera con un juego y sus capturas, y
+    los botones de cada apartado. Va siempre en la página; la enseña la hoja del tema (/_tema) y la esconde source.css
+    con el diseño original. Las tarjetas son las mismas de siempre (estado.js las ordena, oculta y cuenta)."""
+    j = next((x for x in juegos if x["id"] == HERO_COL), juegos[0])
+    caps = [c for c in j.get("capturas", []) if "-oro" not in c["id"]]
+    grande = next((c for c in caps if c["id"].startswith("partido")), caps[0] if caps else None)
+    resto = [c for c in caps if c is not grande][:2]
+    fotos = "".join(f'<img class="{"g" if c is grande else "p"}" src="{captura(j["id"], c["id"])}" alt="{e(j["nombre"])}: {e(c["texto"])}">'
+                    for c in ([grande] if grande else []) + resto)
+    cifras = "".join(
+        f'<div><b{" data-vivo=" + chr(34) + e(c["vivo"]) + chr(34) + " class=" + chr(34) + "rojo" + chr(34) if c.get("vivo") else ""}>'
+        f'{e(c["valor"])}</b><span>{e(CORTO.get(c["texto"], c["texto"]))}</span></div>' for c in datos["cifras"])
+    nombres = dict(GRUPOS)
+    cuenta = [(g, sum(1 for x in juegos if x.get("grupo", "espana") == g)) for g, _ in GRUPOS]
+    chips = "".join(f'<a href="#g-{g}">{e(nombres[g].split(" (")[0])} · {n}</a>' for g, n in cuenta if n)
+    return f"""<section class="sc-hero solo-col">
+  <div class="sc-txt">
+    <p class="sc-kick"><span></span>El código de los PC Fútbol</p>
+    <h1>Los clásicos, traducidos desde su propio código</h1>
+    <p class="sc-lead">Recuperamos el programa original de cada juego, instrucción a instrucción, y lo convertimos en código
+       fuente moderno. El mismo juego, sin emuladores, en el navegador o en la app.</p>
+    <div class="sc-acts"><a class="sc-btn" href="/{j["id"]}">Jugar {e(j["nombre"])}</a><a class="sc-btn2" href="{APP_URL}">Descargar la app</a></div>
+    <div class="sc-cifras">{cifras}</div>
+  </div>
+  <div class="sc-fotos" style="--lomo:{LOMOS.get(j["anio"], "#5d6166")}">{fotos}</div>
+</section>
+<nav class="sc-chips solo-col" aria-label="Apartados"><a href="#g-{GRUPOS[0][0]}" aria-current="true">Todos · {len(juegos)}</a>{chips}</nav>
+"""
+
+
+def como_col():
+    return """<section class="sc-como solo-col">
+  <div><p>Cómo se hace</p><h2>Nada se reescribe a mano</h2><a href="/como-funciona">Leer más →</a></div>
+  <div><b>01 · Traducir</b><span>Cada función del programa original se traduce a C: las mismas operaciones, en el mismo orden.</span></div>
+  <div><b>02 · Reconstruir Windows</b><span>Lo que el juego le pedía a Windows 98 (ventanas, DirectX, sonido, vídeo) se hace de nuevo sobre SDL.</span></div>
+  <div><b>03 · Comprobar</b><span>Guiones automáticos y capturas, comparando con el original, hasta que todo funciona igual.</span></div>
+</section>
+"""
+
+
 def portada(datos, v):
     juegos = datos["juegos"]
     destacado = next((j for j in juegos if j.get("destacado")), next(j for j in juegos if j["estado"] != "proximamente"))
@@ -172,7 +224,7 @@ def portada(datos, v):
     cifras = "".join(f'<div><span class="big num"{" data-vivo=" + chr(34) + e(c["vivo"]) + chr(34) if c.get("vivo") else ""}>{e(c["valor"])}</span><span class="label">{e(c["texto"])}</span></div>'
                      for c in datos["cifras"])
     cuerpo = f"""
-<section class="hero blueprint">{CORNERS}
+<section class="hero blueprint solo-orig">{CORNERS}
   <div class="hero-txt">
     <span class="kicker">El código de los PC Fútbol</span>
     <h1>Los clásicos, traducidos desde su propio código</h1>
@@ -185,10 +237,11 @@ def portada(datos, v):
   {collage(juegos)}
 </section>
 
-<div class="cifras">{cifras}</div>
+<div class="cifras solo-orig">{cifras}</div>
 
-{"".join(grupo(t, [j for j in juegos if j.get("grupo", "espana") == g]) for g, t in GRUPOS)}
-<section class="cat">
+{portada_col(juegos, datos)}
+{"".join(grupo(t, [j for j in juegos if j.get("grupo", "espana") == g], g) for g, t in GRUPOS)}
+<section class="cat solo-orig">
   <div class="cat-head"><h2>Cómo se hace</h2><a class="cnt lnk" href="/como-funciona">Leer más →</a></div>
   <div class="pasos">
     <div class="paso blueprint">{CORNERS}<span class="n">01</span><h3>Traducir</h3>
@@ -203,6 +256,7 @@ def portada(datos, v):
   </div>
 </section>
 
+{como_col()}
 <p class="aviso-cd">Los juegos ya traducidos se pueden jugar aquí mismo, en el navegador: el mismo programa de 1998,
 sin emuladores ni instalaciones.</p>
 """
