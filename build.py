@@ -182,6 +182,46 @@ CARRUSEL = [
     ("pcbasket6", "partido", "Temporada 97/98 · 1998", "PC Basket 6.0 y su ampliación, PC Basket 6.5, traducidos desde el programa original de Windows: base de datos, partido amistoso con el simulador en 3D y Liga Manager."),
     ("hollywoodmonsters", "mansion", "Aventura gráfica · 1997", "La aventura de Péndulo Studios: los periodistas Sue Bergman y Ron Ashman, de The Quill, cubren la fiesta anual de los monstruos del cine, y Sue desaparece esa misma noche."),
     ("runaway", "callejon", "Aventura gráfica · 2001", "Brian Basco, un estudiante camino de Berkeley, atropella a Gina y acaba huyendo con ella de la mafia por medio Estados Unidos."),
+    ("pcf2000", "partido-3d", "Temporada 00/01 · 2000", "La edición base y la Extensión, con el motor Direct3D de Dinamic reimplementado por software: Euromanager, partidos en 3D, Historia, Base de datos y FutbolQuiz."),
+    ("pcf4", "partido", "Temporada 95/96 · 1995", "La versión 4.1 del CD-ROM, traducida desde el programa original de MS-DOS: Liga Manager, Liga Promanager, partidos, base de datos e historia."),
+    ("pcbarca", "partido", "Temporada 97/98 · 1997", "La primera edición dedicada al F.C. Barcelona: la Liga Barça, partido amistoso en 3D, la historia del club y la base de datos, en castellano y en catalán."),
+    ("pcbarca99", "partido", "Temporada 98/99 · 1998", "La edición del centenario del Barça: la Liga Barça 98/99, partido amistoso en 3D, la historia del club, la base de datos y los vídeos, en castellano y en catalán."),
+    ("pcbarcabasket99", "partido", "Temporada 98/99 · 1998", "La sección de baloncesto del Barça: la Liga Barça 98/99, partido amistoso en 3D en el Palau Blaugrana, la historia y el Barça All-Stars, en castellano y en catalán."),
+    ("pcrm", "partido", "Temporada 98/99 · 1998", "La edición dedicada al Real Madrid: la Liga Real Madrid 98/99, partido amistoso en 3D, la historia del club, la base de datos y «Real Madrid, Rey de Europa»."),
+    ("pcrmbasket99", "partido", "Temporada 98/99 · 1998", "La sección de baloncesto del Real Madrid: la Liga Real Madrid 98/99, partido amistoso en 3D, la historia, la base de datos y el Real Madrid All-Stars."),
+    ("pcrm2000", "partido", "Temporada 99/00 · 1999", "El Real Madrid con el motor del PC Fútbol 7: la historia del club, la base de datos 1999-2000, los vídeos, el Trofeo Santiago Bernabéu y la Liga Real Madrid en 3D."),
+    ("pcatm2000", "partido", "Temporada 99/00 · 1999", "El Atlético de Madrid con el motor del PC Fútbol 7: la historia del club, la base de datos 1999-2000, los vídeos, el Trofeo Villa de Madrid y la Liga Atlético en 3D."),
+    ("pcriver", "partido-3d", "Clausura 2000 · 2000", "River Plate en la familia del PC Fútbol 6: la historia del club, la base de datos, el partido amistoso y el Torneo Manager al frente de River, con el simulador 3D."),
+    ("pccalcio4", "partido", "Temporada 95/96 · 1996", "El PC Fútbol 4.0 de la liga italiana, en castellano: Serie A y Serie B, con Liga Manager, Promanager, partidos, base de datos e historia."),
+    ("pccalcio5", "partido-3d", "Temporada 96/97 · 1997", "El PC Fútbol 5.0 de la liga italiana, en castellano: Serie A y Serie B, con Liga Manager, Promanager, partidos en 3D, base de datos e historia."),
+    ("pcarg5", "partido-3d", "Apertura 97 · 1998", "El PC Fútbol 5.0 del Torneo Apertura 97, en la revisión 1.6 con el Desafío América-Europa: Primera A y Nacional B, con las partidas guardadas en tu cuenta."),
+    ("pcpremier5", "partido-3d", "Temporada 96/97 · 1997", "El PC Fútbol 5.0 de la liga inglesa, en castellano: la Premier League y las tres divisiones de abajo, con Liga Manager, Promanager y partidos en 3D."),
+    ("pcfrance", "partido-3d", "Temporada 97/98 · 1998", "El PC Fútbol de la liga francesa, en castellano: Primera y Segunda División, Liga Manager, Promanager, Desafío América-Europa y partidos en 3D."),
+    ("pccalcio6", "partido-3d", "Temporada 97/98 · 1998", "El PC Fútbol 6.0 de la liga italiana, en castellano: Serie A y Serie B, Liga Manager, Promanager, Desafío América-Europa y partidos en 3D."),
+    ("pcpremier6", "partido-3d", "Temporada 97/98 · 1998", "El PC Fútbol 6.0 de la liga inglesa, en castellano: la Premier League y las tres divisiones de abajo, Liga Manager, Promanager y partidos en 3D."),
+    ("pcf4arg", "partido", "Apertura 96 · 1996", "La edición argentina del PC Fútbol 4.0, con los equipos de Primera A del Apertura 96: Torneo Manager, Torneo Pro-Manager, partidos y base de datos."),
+    ("pcf5arg", "partido-3d", "Apertura 97 · 1997", "La edición argentina del PC Fútbol 5.0, con el Torneo Apertura 97 y los equipos y jugadores del fútbol argentino: Torneo Manager y partidos en 3D."),
+    ("pcf6arg", "partido-3d", "Apertura 98 · 1998", "La edición argentina del PC Fútbol 6.0, con el Torneo Apertura 98: Torneo Manager, partidos en 3D, base de datos y seguimiento."),
+    ("pccalcio4it", "partido", "Temporada 95/96 · 1996", "La edición italiana original del PC Calcio 4.0, en italiano: Serie A y Serie B, Campionato Manager, Manager-Pro, partidos e historia."),
+    ("pccalcio5it", "partido-3d", "Temporada 96/97 · 1997", "La edición italiana original del PC Calcio 5.0, en italiano: Campionato Manager, Manager-Pro, partidos en 3D y banco de datos."),
+    ("pccalcio6it", "partido-3d", "Temporada 97/98 · 1998", "PC Calcio 6.0 y su ampliación Plus, las ediciones italianas originales, en italiano: Campionato Manager, Manager-Pro y partidos en 3D."),
+    ("pccalcio7it", "partido-3d", "Temporada 98/99 · 1999", "PC Calcio 7 y PC Calcio 7 Plus, las ediciones italianas del PC Fútbol 7, en italiano: Campionato Manager, Promanager y partidos en 3D."),
+    ("pccalcio2000it", "partido-3d", "Temporada 99/00 · 1999", "PC Calcio 2000 y su ampliación Plus, las ediciones italianas del PC Fútbol 2000, en italiano: Euromanager, partidos en 3D, Storia y Quiz."),
+    ("pccalcio2000eurit", "partido-3d", "Temporada 99/00 · 2000", "La edición italiana del Selección Española Europa 2000, con la selección italiana: fase final, clasificación, historia y partido amistoso en 3D."),
+    ("pccalcio2001it", "partido-3d", "Temporada 00/01 · 2000", "La edición italiana del PC Fútbol 2001, en italiano: Euromanager, oficina, partidos en 3D, Storia, Banca dati y Quiz."),
+    ("elf", "partido-3d", "Temporada 99/00 · 2000", "La edición inglesa del PC Fútbol 2000, en inglés: Euromanager con la Premier League y las divisiones inglesas, partidos en 3D, History y League Tracker."),
+    ("elf2000", "partido-3d", "Temporada 00/01 · 2000", "La edición alemana del PC Fútbol 2000, en alemán: Euromanager con la Bundesliga y las Regionalligen, partidos en 3D, Historie y Liga-Tracker."),
+    ("premiermanager97", "partido-3d", "Temporada 96/97 · 1997", "El mánager de Gremlin Interactive hecho sobre el programa del PC Fútbol 5.0: la liga inglesa 96/97, en inglés, con Manager League y partidos en 3D."),
+    ("premiermanager98", "partido-3d", "Temporada 97/98 · 1998", "La segunda entrega de Gremlin sobre el PC Fútbol 5.0: la liga inglesa 97/98, en inglés, con Manager League, Pro-Manager League y partidos en 3D."),
+    ("premiermanager99", "partido-3d", "Temporada 98/99 · 1999", "Gremlin pasa al programa del PC Fútbol 6.0 y su simulador 3D: la liga inglesa 98/99, en inglés, con Manager League y ProManager League."),
+    ("pcsel96", "partido", "Eurocopa '96 · 1996", "La Eurocopa de Inglaterra con la selección española: historia del torneo, base de datos, seguimiento, partido de preparación y el Seleccionador Nacional."),
+    ("pcsel98", "partido", "Mundial '98 · 1998", "El Mundial de Francia con la selección española: sedes, seguimiento, partido de preparación en 3D, Seleccionador Nacional y la Actualización Era Camacho."),
+    ("pcsel2000", "partido", "Europa 2000 · 2000", "La Eurocopa 2000 con el motor del PC Fútbol 2000: fase final, fase de clasificación, historia de la selección y partido amistoso en 3D."),
+    ("pcbasket45", "partido", "Temporada 96/97 · 1996", "El baloncesto de Dinamic con la liga ACB, traducido desde el programa de MS-DOS: base de datos, estadística comparada, partido amistoso y el simulador original."),
+    ("igor", "llegada", "Aventura gráfica · 1994", "La primera aventura de Péndulo Studios: Igor Parker quiere apuntarse al viaje de fin de curso a Uikokahonia para acercarse a Laura, con sus voces en castellano."),
+    ("justicieros", "duelo", "Película interactiva · 1996", "La película del Oeste de Picmatic, rodada con actores: se avanza a golpe de ratón, desenfundando antes que los forajidos."),
+    ("pcatletismo2000", "carrera", "Atletismo en 3D · 1999", "Con la Real Federación Española de Atletismo, y su Extended Edition con natación, halterofilia y tiro con arco: eliges selección y prueba, y a competir."),
+    ("eurotour", "salida", "Ciclismo · 2001", "El mánager de ciclismo de Dinamic: diriges un equipo toda la temporada, y las etapas del Giro, el Tour y la Vuelta se corren en 3D."),
 ]
 
 
@@ -215,7 +255,7 @@ def portada_col(juegos, datos):
       <p>{e(d["texto"])}</p>
       <div class="sl-acts"><a class="sl-jugar" href="/{d["id"]}#jugar">▶ Jugar en el navegador</a><a class="sl-ficha" href="/{d["id"]}">Ver la ficha</a></div>
     </div>''' for n, d in enumerate(diapos))
-    puntos = "".join(f'<button type="button" role="tab" class="sl-punto" aria-controls="sl-{n}" aria-label="{e(d["nombre"])}" aria-selected="{"true" if n == 0 else "false"}"><span></span></button>'
+    puntos = "" if len(diapos) > 12 else "".join(f'<button type="button" role="tab" class="sl-punto" aria-controls="sl-{n}" aria-label="{e(d["nombre"])}" aria-selected="{"true" if n == 0 else "false"}"><span></span></button>'
                      for n, d in enumerate(diapos))
     return f"""<section class="sl solo-col" data-carrusel aria-roledescription="carrusel" aria-label="Juegos destacados">
   <div class="sl-fotos" aria-hidden="true">{fotos}</div>
