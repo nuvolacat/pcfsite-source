@@ -309,6 +309,11 @@ def portada(datos, v):
 
 {portada_col(juegos, datos)}
 {"".join(grupo(t, [j for j in juegos if j.get("grupo", "espana") == g], g) for g, t in GRUPOS)}
+<section class="mas-juegos">
+  <div><b>¿Buscas más juegos?</b><span>Algunos juegos que no han pasado a Source siguen en el catálogo antiguo,
+  emulados en el navegador, hasta el 1 de enero de 2027.</span></div>
+  <a class="btn btn-secondary" href="https://juegos.pcfsite.com/">Ver el catálogo antiguo →</a>
+</section>
 <section class="cat solo-orig">
   <div class="cat-head"><h2>Cómo se hace</h2><a class="cnt lnk" href="/como-funciona">Leer más →</a></div>
   <div class="pasos">

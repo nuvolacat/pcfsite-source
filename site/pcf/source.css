@@ -129,3 +129,7 @@
 /* Diseño Coleccionista (9-dic-2026, el de por defecto): sus piezas de la portada van siempre en el HTML; aquí se
    esconden, y la hoja del tema (/_tema, admin/app/tema/coleccionista.css) las enseña y esconde las .solo-orig */
 .solo-col,.card-g .lomo,.card-g .anio{display:none}
+/* «¿Buscas más juegos?»: el catálogo antiguo de juegos.pcfsite.com (emulado; cierra el 1-ene-2027), discreto, al final de la lista */
+.mas-juegos{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:0 0 40px;padding:16px 20px;border:1px solid var(--color-divider);font-size:14px;line-height:1.5}
+.mas-juegos b{display:block;font-size:16px;margin-bottom:2px}
+.mas-juegos span{opacity:.75}
