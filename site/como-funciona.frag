@@ -102,7 +102,8 @@ hace en tres capas, por este orden:</p>
       Es el mismo contenido que las dos capas anteriores, en texto, sin cifrar.</li>
 </ol>
 <p>Se hace una copia diaria de las partidas guardadas en la cuenta, cifrada, y se conservan 14 días. Si borras tu
-cuenta del foro, tus partidas se borran con ella (lo explica pcfsite.com/legal).</p>
+cuenta del foro, tus partidas se borran con ella (lo explica pcfsite.com/legal). Nada de esto es una garantía: lee
+las <a href="/condiciones">condiciones de uso</a> y descarga tu copia de las partidas que te importen.</p>
 <p>Lo que se graba es exactamente lo que grababa el juego original: los mismos ficheros, en el mismo formato. Una
 partida guardada aquí se puede abrir en el juego original en un PC de 1998, y al revés.</p>
 

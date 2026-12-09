@@ -4,7 +4,7 @@
   python3 build.py            → dist/ listo para publicar
   python3 -m http.server -d dist 8000   → vista previa en http://localhost:8000/
 
-Páginas: portada (/), ficha de cada juego (/<id>), /como-funciona y /diario. La barra, las secciones y el pie los
+Páginas: portada (/), ficha de cada juego (/<id>), /como-funciona, /diario y /condiciones. La barra, las secciones y el pie los
 pinta site/topbar.js (generado aquí desde topbar.src.js), igual que en las demás zonas de pcfsite.com.
 """
 import datetime
@@ -262,7 +262,8 @@ def ficha(j, v):
       <button class="btn btn-secondary juego-completa" type="button" hidden>Pantalla completa</button>
     </span></div>
   <p class="juego-partidas meta">Las partidas se guardan en este navegador y, si entras con tu cuenta de pcfsite, también
-    en el servidor: así las recuperas desde cualquier ordenador. Puedes descargar una copia cuando quieras.{
+    en el servidor: así las recuperas desde cualquier ordenador. No se garantiza que se conserven: si una partida te
+    importa, descarga tu copia (<a href="/condiciones">condiciones</a>).{
     de_juegos(j)}</p>
 </section>""")
     if j.get("capturas"):
@@ -318,6 +319,13 @@ def como_funciona(v):
                   "/pcf/img/og/como-funciona.jpg", v)
 
 
+def condiciones(v):
+    with open(os.path.join(SITE, "condiciones.frag"), encoding="utf-8") as f:
+        cuerpo = f.read()
+    return pagina("/condiciones", "Condiciones de uso · source.pcfsite.com",
+                  "Condiciones de uso de source.pcfsite.com: sin garantías, y qué pasa con las partidas guardadas.", cuerpo, None, v)
+
+
 def main():
     with open(os.path.join(HERE, "data", "juegos.json"), encoding="utf-8") as f:
         datos = json.load(f)
@@ -331,7 +339,8 @@ def main():
     with open(os.path.join(DIST, "topbar.js"), "w", encoding="utf-8") as f:
         f.write(tb)
 
-    paginas = {"index.html": portada(datos, v), "diario.html": diario(datos, v), "como-funciona.html": como_funciona(v)}
+    paginas = {"index.html": portada(datos, v), "diario.html": diario(datos, v), "como-funciona.html": como_funciona(v),
+               "condiciones.html": condiciones(v)}
     os.makedirs(os.path.join(DIST, "og"), exist_ok=True)
     for j in datos["juegos"]:
         paginas[j["id"] + ".html"] = ficha(j, v)
