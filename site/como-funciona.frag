@@ -93,7 +93,7 @@ hace en tres capas, por este orden:</p>
   <li><strong>En tu cuenta de pcfsite.</strong> Si has entrado con tu cuenta, cada fichero se sube además, comprimido, a
       un servicio nuestro (<code>/partidas/&lt;juego&gt;/…</code>), y al arrancar se juntan las dos copias: de cada
       fichero gana la más reciente, y lo que falte en un lado se copia al otro. Así puedes seguir la misma liga desde
-      otro ordenador. El servicio guarda, por usuario y por juego, el fichero actual y sus 10 últimas versiones (por si
+      otro ordenador. El servicio guarda, por usuario y por juego, el fichero actual y sus 3 últimas versiones (por si
       una partida se estropea y hay que recuperar la anterior). Para saber quién eres, el servicio le pasa al foro la
       cookie de tu sesión y el foro responde con tu identificador; no guarda tu contraseña, tu correo ni ningún dato
       personal: solo los ficheros que escribe el juego, con su nombre y su fecha.</li>

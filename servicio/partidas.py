@@ -34,7 +34,7 @@ Admin (solo desde la propia máquina, con el JWT firmado del Admin: pcf_interno.
   DELETE /internal/v1/partidas/<uid>/<juego>                         (source.saves:write; va a la papelera 30 días)
 
 Disco: DATOS/<id usuario>/<juego>/actual/<ruta> + meta.json; cada versión sustituida o borrada se guarda en
-historial/<ruta>/<fecha> (las 10 últimas), para poder recuperar una partida estropeada (Admin › Source › Partidas).
+historial/<ruta>/<fecha> (las 3 últimas), para poder recuperar una partida estropeada (Admin › Source › Partidas).
 DATOS/acceso.json y DATOS/ajustes.json son el estado del sitio; DATOS/estadisticas.sqlite, los arranques."""
 import contextlib
 import datetime
@@ -100,7 +100,7 @@ def ocupado(carpeta):
             pass
     return total
 MAX_FICHEROS = 2000
-HISTORIAL = 10
+HISTORIAL = 3
 MAX_PCFSAVE = 128 << 20        # .pcfsave de juegos.pcfsite.com (sectores del disco de Windows 98: hasta ~100 MB)
 _conversiones = threading.Semaphore(1)   # de una en una: cada una puede ocupar ~200 MB
 MADRID = zoneinfo.ZoneInfo("Europe/Madrid")
