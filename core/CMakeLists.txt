@@ -28,6 +28,11 @@ string(JSON PCF_JUEGO_DOS16 ERROR_VARIABLE _sin_dos16 GET "${PCF_JUEGO_JSON}" do
 if(PCF_JUEGO_DOS16)
   add_compile_definitions(PCF_DOS16=1)
 endif()
+# …o en modo protegido de 16 bits («dos16p»: true): un NE de Borland Pascal con el extensor RTM
+string(JSON PCF_JUEGO_DOS16P ERROR_VARIABLE _sin_dos16p GET "${PCF_JUEGO_JSON}" dos16p)
+if(PCF_JUEGO_DOS16P)
+  add_compile_definitions(PCF_DOS16P=1)
+endif()
 # «d3d_rgb_primero»: EnumDevices da antes el dispositivo RGB por software que el acelerado (platform/src/d3d.cpp)
 string(JSON PCF_JUEGO_D3D_RGB ERROR_VARIABLE _sin_rgb GET "${PCF_JUEGO_JSON}" d3d_rgb_primero)
 if(PCF_JUEGO_D3D_RGB)

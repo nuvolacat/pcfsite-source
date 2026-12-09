@@ -1,0 +1,4 @@
+# lo que Igor lee al arrancar: las voces (IGOR.DAT) se piden por trozos, frase a frase; la música, pista a pista
+cd/CDAUDIO/TOC.TXT
+cd/CDAUDIO/TRACK15.MP3
+cd/CDAUDIO/TRACK11.MP3

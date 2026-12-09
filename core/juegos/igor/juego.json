@@ -1,0 +1,33 @@
+{
+  "id": "igor",
+  "nombre": "Igor: Objetivo Uikokahonia",
+  "carpeta": "IGOR",
+  "trabajo": "~/igor-work",
+  "principal": "igor.exe",
+  "dos": true,
+  "dos16": true,
+  "dos16p": true,
+  "dlls": [],
+  "argumentos": "",
+  "cd_etiqueta": "IGOR",
+  "instalacion_notas": "CD «Igor: Objetivo Uikokahonia» de La Colección de Videojuegos para PC (Dinamic Multimedia, 1998; Péndulo Studios, 1994). IGOR.NFO copia a C:\\IGOR el juego (IGOR.EXE, IGOR.DAT, RTM.EXE, DPMI16BI.OVL) y los añadidos de la reedición (IRQ.EXE, SND.EXE, el lanzador de Windows LIGOR.EXE…). IGOR.EXE es un NE de 16 bits en modo protegido (Borland Pascal 7 con el extensor RTM/DPMI16BI de Borland). IGOR.CFG («IRQ = 5») es el que escribe IRQ.EXE, la utilidad de Windows de la reedición, para una Sound Blaster en la IRQ 5. La música son las 15 pistas de audio del CD: tools/cd_pistas.py las saca de la imagen a <trabajo>/iso/CDAUDIO (MP3 y TOC.TXT). El juego busca su CD como la unidad donde está \\\\IGOR\\\\IGOR.DAT y no se puede crear un fichero: <trabajo>/iso/IGOR/IGOR.DAT.",
+  "web": {
+    "cd": [
+      "IGOR",
+      "CDAUDIO"
+    ],
+    "excluir": [
+      "game/IGOR/DPMI16BI.OVL",
+      "game/IGOR/HMIDI0.DLL",
+      "game/IGOR/HMIDIVD.VXD",
+      "game/IGOR/IGOR.EXE",
+      "game/IGOR/IGOR.ICO",
+      "game/IGOR/IGOR.PIF",
+      "game/IGOR/IRQ.EXE",
+      "game/IGOR/LIGOR.EXE",
+      "game/IGOR/RTM.EXE",
+      "game/IGOR/SND.EXE",
+      "game/IGOR/IGOR.SAV"
+    ]
+  }
+}

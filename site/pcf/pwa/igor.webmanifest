@@ -1,0 +1,28 @@
+{
+ "name": "Igor",
+ "short_name": "Igor",
+ "lang": "es",
+ "start_url": "/jugar/igor/",
+ "scope": "/jugar/igor/",
+ "id": "/jugar/igor/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "icons": [
+  {
+   "src": "/pcf/pwa/igor-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/pcf/pwa/igor-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

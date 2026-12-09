@@ -27,7 +27,16 @@ void dos16_bios(u32 n);                /* el manejador original de la interrupci
 #define G8H(r) (((r) >> 8) & 0xFFu)
 #define S8L(r, v) ((r) = ((r) & 0xFFFFFF00u) | ((u32)(v) & 0xFFu))
 #define S8H(r, v) ((r) = ((r) & 0xFFFF00FFu) | (((u32)(v) & 0xFFu) << 8))
-#define SEGLOAD(i, v) do { sreg[i] = (u32)(v) & 0xFFFFu; sbase[i] = sreg[i] << 4; } while (0)
+#ifdef PCF_DOS16P   /* modo protegido: la base la da el descriptor del selector (platform/src/dos.cpp) */
+u32 ne16_selbase(u32 sel);
+void ne16_import(u32 k);               /* función importada número k (KERNEL, RTM) */
+void ne16_import_n(const char *mod, u32 ord);
+extern const u32 NE16_SELS[], NE16_NSELS;
+#define SEGBASE16(s) ne16_selbase((u32)(s) & 0xFFFFu)
+#else
+#define SEGBASE16(s) (((u32)(s) & 0xFFFFu) << 4)
+#endif
+#define SEGLOAD(i, v) do { sreg[i] = (u32)(v) & 0xFFFFu; sbase[i] = SEGBASE16(sreg[i]); } while (0)
 #define SX8(v) ((u32)(i32)(i8)(v))
 #define SX16(v) ((u32)(i32)(i16)(v))
 

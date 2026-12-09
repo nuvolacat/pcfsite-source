@@ -78,6 +78,7 @@ JUEGOS = {
     "premiermanager99": ("game/PM99/PM99.EXE", "Premier Manager 99"),
     "runaway": ("game/RUNAWAY/Runaway.exe", "Runaway"),
     "hollywoodmonsters": ("game/MONSTERS/MONSTERS.ICO", "Hollywood Monsters"),   # el programa no lleva icono: el .ICO de la instalación
+    "igor": ("game/IGOR/IGOR.ICO", "Igor"),   # MS-DOS: el icono que trae la reedición para Windows 95
     "pcbarca99cat": ("game/PCBAR/PCB6.ICO", "PC Barça '99 català"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }
 # tamaño del PNG → aumento entero del icono de 32 px (el resto, fondo negro alrededor)

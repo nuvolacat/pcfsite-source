@@ -1,11 +1,11 @@
 {
   "cifras": [
     {
-      "valor": "44",
+      "valor": "45",
       "texto": "juegos traducidos"
     },
     {
-      "valor": "58",
+      "valor": "59",
       "texto": "versiones jugables en el navegador"
     },
     {
@@ -3057,6 +3057,85 @@
       ]
     },
     {
+      "id": "igor",
+      "nombre": "Igor: Objetivo Uikokahonia",
+      "anio": 1994,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "grupo": "catalogo",
+      "resumen": "Igor: Objetivo Uikokahonia, la primera aventura gráfica de Péndulo Studios (1994): Igor Parker, estudiante, quiere apuntarse al viaje de fin de curso a Uikokahonia para acercarse a Laura, y antes tiene que aprobar Biología, conseguir el dinero y quitarse de en medio a Philip. Traducida desde el programa de MS-DOS del CD que Dinamic Multimedia reeditó en 1998, con sus voces en castellano y la música de las pistas de audio del disco. Se juega en el navegador, sin instalar nada.",
+      "portada": "logo",
+      "versiones": [
+        {
+          "id": "igor",
+          "nombre": "Igor: Objetivo Uikokahonia",
+          "jugar": "/jugar/igor/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "logo",
+          "texto": "El título, al final de la presentación"
+        },
+        {
+          "id": "dinamic",
+          "texto": "La reedición de Dinamic Multimedia"
+        },
+        {
+          "id": "pendulo",
+          "texto": "Péndulo Studios"
+        },
+        {
+          "id": "puente",
+          "texto": "La presentación: Laura y Philip en el puente"
+        },
+        {
+          "id": "llegada",
+          "texto": "Igor los mira desde las rocas"
+        },
+        {
+          "id": "juego",
+          "texto": "Empieza la aventura: los verbos y el inventario"
+        },
+        {
+          "id": "menu",
+          "texto": "El menú: salvar, cargar, salir y opciones (barra espaciadora)"
+        },
+        {
+          "id": "salvar",
+          "texto": "Salvar una partida"
+        }
+      ],
+      "funciona": [
+        "La presentación completa, con sus voces, y el principio de la aventura",
+        "Las voces en castellano: el juego trae dentro el controlador de Creative que las lee del disco, y la plataforma hace de ese controlador",
+        "La música: las quince pistas de audio del CD, que el juego pide a MSCDEX",
+        "El ratón, los verbos y el inventario",
+        "El menú (barra espaciadora): salvar y cargar partidas, que en la web se guardan en el navegador",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "La barra espaciadora abre el menú (salvar, cargar, salir, opciones). En el menú no hay puntero: la opción se elige moviendo el ratón a los lados (o arriba y abajo) y se acepta con Intro o con el botón, como en el original.",
+        "La presentación dura algo más de minuto y medio hasta que empieza el juego.",
+        "Recién traducido: se han probado la presentación, el principio del juego, el menú y salvar y cargar una partida. Falta por recorrer el resto de la aventura.",
+        "El programa es de 16 bits en modo protegido (Borland Pascal 7 con el extensor de DOS de Borland): el primero de ese tipo en la colección."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-09",
+          "texto": "Empieza Igor: Objetivo Uikokahonia (Péndulo Studios, 1994), desde el CD que Dinamic Multimedia reeditó en 1998. Es el primer programa de 16 bits en modo protegido de la colección (un ejecutable segmentado de Borland Pascal 7 con su extensor de DOS): el traductor de 16 bits aprende a cargar sus 232 segmentos con selectores, y la plataforma, los servicios del extensor. El mismo día corre la presentación y se puede jugar."
+        },
+        {
+          "fecha": "2026-12-09",
+          "texto": "Las voces y la música. Igor lleva dentro, cifrado, el controlador de Creative que reproduce ficheros de voz desde el disco, y lo llama en modo real: la plataforma hace de ese controlador. La música son las pistas de audio del CD, que el juego pide a MSCDEX: la plataforma gana un reproductor de CD de audio."
+        },
+        {
+          "fecha": "2026-12-09",
+          "texto": "Igor se puede jugar en el navegador."
+        }
+      ]
+    },
+    {
       "id": "justicieros",
       "nombre": "Los Justicieros",
       "anio": 1996,
@@ -3136,102 +3215,6 @@
         {
           "fecha": "2026-12-07",
           "texto": "Los Justicieros se puede jugar en el navegador: el ratón sobre el vídeo y los botones de la barra inferior, cuyas funciones el programa guarda en tablas dentro de sus datos."
-        }
-      ]
-    },
-    {
-      "id": "runaway",
-      "nombre": "Runaway: A Road Adventure",
-      "anio": 2001,
-      "estado": "completado",
-      "estado_texto": "Completado",
-      "grupo": "catalogo",
-      "resumen": "Runaway: A Road Adventure, la aventura gráfica de Péndulo Studios que Dinamic Multimedia publicó en 2001 en tres CD: Brian Basco, un estudiante camino de Berkeley, atropella a Gina y acaba huyendo con ella de la mafia por medio Estados Unidos. Traducida desde el programa original de Windows, con sus vídeos, sus voces en castellano y sus fondos a 1024×768. Se juega en el navegador, sin instalar nada.",
-      "portada": "logo",
-      "versiones": [
-        {
-          "id": "runaway",
-          "nombre": "Runaway: A Road Adventure",
-          "jugar": "/jugar/runaway/"
-        }
-      ],
-      "capturas": [
-        {
-          "id": "logo",
-          "texto": "El logotipo, en el vídeo de la presentación"
-        },
-        {
-          "id": "habitacion",
-          "texto": "La primera escena: la habitación del hospital"
-        },
-        {
-          "id": "brian",
-          "texto": "Brian cuenta la historia"
-        },
-        {
-          "id": "afueras",
-          "texto": "«En las afueras de Nueva York»"
-        },
-        {
-          "id": "gina",
-          "texto": "Gina huye por el callejón"
-        },
-        {
-          "id": "gustav",
-          "texto": "Los hombres de Sandretti"
-        },
-        {
-          "id": "callejon",
-          "texto": "El callejón del club"
-        },
-        {
-          "id": "capitulo",
-          "texto": "Capítulo 1: «Despiértame antes de morir»"
-        },
-        {
-          "id": "hospital",
-          "texto": "Brian y Gina en el hospital"
-        },
-        {
-          "id": "club",
-          "texto": "El recuerdo de Gina"
-        },
-        {
-          "id": "creditos",
-          "texto": "Los créditos, sobre Nueva York"
-        },
-        {
-          "id": "opciones",
-          "texto": "El menú: cargar, salvar y las opciones (tecla Esc)"
-        }
-      ],
-      "funciona": [
-        "La presentación completa: los logotipos, Brian contando la historia, los vídeos y los créditos",
-        "Los vídeos del juego (MS-MPEG4 y MPEG-1), que el programa descifra al abrirlos, a 24 imágenes por segundo",
-        "El capítulo 1 hasta la habitación del hospital, con el ratón: botón izquierdo para actuar y derecho para cambiar entre mirar y coger o usar",
-        "El menú (Esc) con cargar, salvar y las opciones",
-        "Los tres CD a la vez: no hay que cambiar de disco",
-        "Los 2 GB del juego se leen según hacen falta: no se descargan enteros",
-        "En el navegador (WebAssembly), sin instalar nada"
-      ],
-      "notas": [
-        "El botón derecho del ratón cambia la acción del cursor (mirar o coger/usar); el izquierdo la ejecuta. Esc abre el menú.",
-        "La presentación no se puede saltar la primera vez: dura unos cinco minutos hasta el capítulo 1.",
-        "Recién traducido: se han probado la presentación, los vídeos y el principio del capítulo 1. Faltan por recorrer el resto del juego, guardar y cargar partidas y los capítulos de los discos 2 y 3.",
-        "Al entrar en una escena nueva sus gráficos y sus voces se bajan en ese momento; con una conexión lenta puede tardar unos segundos."
-      ],
-      "hitos": [
-        {
-          "fecha": "2026-12-08",
-          "texto": "Empieza Runaway: A Road Adventure (Péndulo Studios, 2001), la primera aventura gráfica de la colección y el programa más reciente traducido hasta ahora: 1024×768 a 16 bits, DirectX 7 y ocho hilos de sonido. El mismo día arranca con los logotipos y la presentación."
-        },
-        {
-          "fecha": "2026-12-08",
-          "texto": "Los vídeos: cada fichero trae la cabecera cifrada y el juego la escribe justo antes de abrirlo con DirectShow (AMMultiMediaStream), fotograma a fotograma sobre una superficie de DirectDraw. La plataforma gana ese reproductor, con decodificador de MS-MPEG4 v3, y los avisos de posición de DirectSound con los que el juego va cargando voces y música."
-        },
-        {
-          "fecha": "2026-12-09",
-          "texto": "Runaway se puede jugar en el navegador. El juego guarda el capítulo alcanzado y las opciones dentro de un fichero de recursos de 109 MB: en la web solo se guardan con la partida los bytes que cambia, no el fichero."
         }
       ]
     },
@@ -3328,78 +3311,98 @@
       ]
     },
     {
-      "id": "eurotour",
-      "nombre": "EuroTour Cycling",
+      "id": "runaway",
+      "nombre": "Runaway: A Road Adventure",
       "anio": 2001,
       "estado": "completado",
       "estado_texto": "Completado",
       "grupo": "catalogo",
-      "resumen": "EuroTour Cycling, el mánager de ciclismo que Dinamic Multimedia publicó en 2001, traducido desde el programa original de Windows: se dirige un equipo durante toda la temporada (carreras, inscripciones, fichajes, entrenamientos y finanzas) y las etapas del Giro, el Tour y la Vuelta se disputan en un simulador en 3D. Se juega en el navegador, sin instalar nada.",
-      "portada": "titulo",
+      "resumen": "Runaway: A Road Adventure, la aventura gráfica de Péndulo Studios que Dinamic Multimedia publicó en 2001 en tres CD: Brian Basco, un estudiante camino de Berkeley, atropella a Gina y acaba huyendo con ella de la mafia por medio Estados Unidos. Traducida desde el programa original de Windows, con sus vídeos, sus voces en castellano y sus fondos a 1024×768. Se juega en el navegador, sin instalar nada.",
+      "portada": "logo",
       "versiones": [
         {
-          "id": "eurotour",
-          "nombre": "EuroTour Cycling",
-          "jugar": "/jugar/eurotour/"
+          "id": "runaway",
+          "nombre": "Runaway: A Road Adventure",
+          "jugar": "/jugar/runaway/"
         }
       ],
       "capturas": [
         {
-          "id": "titulo",
-          "texto": "El menú principal"
+          "id": "logo",
+          "texto": "El logotipo, en el vídeo de la presentación"
         },
         {
-          "id": "salida",
-          "texto": "La salida de la contrarreloj del Giro, en 3D"
+          "id": "habitacion",
+          "texto": "La primera escena: la habitación del hospital"
         },
         {
-          "id": "equipos",
-          "texto": "Selección de equipos y jugadores"
+          "id": "brian",
+          "texto": "Brian cuenta la historia"
         },
         {
-          "id": "principal",
-          "texto": "La pantalla principal del equipo"
+          "id": "afueras",
+          "texto": "«En las afueras de Nueva York»"
         },
         {
-          "id": "carreras",
-          "texto": "Las carreras de la temporada"
+          "id": "gina",
+          "texto": "Gina huye por el callejón"
         },
         {
-          "id": "inscripciones",
-          "texto": "Inscripción de corredores"
+          "id": "gustav",
+          "texto": "Los hombres de Sandretti"
         },
         {
-          "id": "previa",
-          "texto": "Antes de la etapa"
+          "id": "callejon",
+          "texto": "El callejón del club"
         },
         {
-          "id": "carta",
-          "texto": "La carta de Pedro Delgado"
+          "id": "capitulo",
+          "texto": "Capítulo 1: «Despiértame antes de morir»"
         },
         {
-          "id": "intro",
-          "texto": "La presentación"
+          "id": "hospital",
+          "texto": "Brian y Gina en el hospital"
+        },
+        {
+          "id": "club",
+          "texto": "El recuerdo de Gina"
+        },
+        {
+          "id": "creditos",
+          "texto": "Los créditos, sobre Nueva York"
+        },
+        {
+          "id": "opciones",
+          "texto": "El menú: cargar, salvar y las opciones (tecla Esc)"
         }
       ],
       "funciona": [
-        "La presentación en vídeo, la carta de Pedro Delgado y el menú principal",
-        "El mánager: elegir equipo, calendario de carreras, inscripciones, paso de los días, noticias y clasificaciones",
-        "El simulador en 3D de las etapas (Direct3D 7 dibujado por programa), con el pelotón, el público y el panel de órdenes",
+        "La presentación completa: los logotipos, Brian contando la historia, los vídeos y los créditos",
+        "Los vídeos del juego (MS-MPEG4 y MPEG-1), que el programa descifra al abrirlos, a 24 imágenes por segundo",
+        "El capítulo 1 hasta la habitación del hospital, con el ratón: botón izquierdo para actuar y derecho para cambiar entre mirar y coger o usar",
+        "El menú (Esc) con cargar, salvar y las opciones",
+        "Los tres CD a la vez: no hay que cambiar de disco",
+        "Los 2 GB del juego se leen según hacen falta: no se descargan enteros",
         "En el navegador (WebAssembly), sin instalar nada"
       ],
       "notas": [
-        "Los botones se pulsan con un clic normal; la presentación se salta con Intro, Espacio o Escape.",
-        "Solo el Giro, el Tour y la Vuelta tienen etapas en 3D; las demás carreras se resuelven en la pantalla de resultados, como en el original.",
-        "Recién traducido: se han probado el arranque de una temporada, las inscripciones, varias carreras y la salida de etapas en 3D, no una temporada entera ni guardar y cargar partidas."
+        "El botón derecho del ratón cambia la acción del cursor (mirar o coger/usar); el izquierdo la ejecuta. Esc abre el menú.",
+        "La presentación no se puede saltar la primera vez: dura unos cinco minutos hasta el capítulo 1.",
+        "Recién traducido: se han probado la presentación, los vídeos y el principio del capítulo 1. Faltan por recorrer el resto del juego, guardar y cargar partidas y los capítulos de los discos 2 y 3.",
+        "Al entrar en una escena nueva sus gráficos y sus voces se bajan en ese momento; con una conexión lenta puede tardar unos segundos."
       ],
       "hitos": [
         {
           "fecha": "2026-12-08",
-          "texto": "Empieza EuroTour Cycling, el segundo juego del Catálogo y el primer programa de Windows de la colección que no trae bibliotecas propias: un solo eurotour.exe con Direct3D 7 y la biblioteca D3DX dentro. El mismo día se ven la presentación, el menú y el mánager."
+          "texto": "Empieza Runaway: A Road Adventure (Péndulo Studios, 2001), la primera aventura gráfica de la colección y el programa más reciente traducido hasta ahora: 1024×768 a 16 bits, DirectX 7 y ocho hilos de sonido. El mismo día arranca con los logotipos y la presentación."
         },
         {
           "fecha": "2026-12-08",
-          "texto": "La pantalla de resultados salía en negro tras cada etapa: al no haber bibliotecas propias, la memoria del juego empezaba por debajo de su pila y acababa pisándola. Con la memoria en su sitio, clasificaciones y simulador en 3D funcionan, también en el navegador."
+          "texto": "Los vídeos: cada fichero trae la cabecera cifrada y el juego la escribe justo antes de abrirlo con DirectShow (AMMultiMediaStream), fotograma a fotograma sobre una superficie de DirectDraw. La plataforma gana ese reproductor, con decodificador de MS-MPEG4 v3, y los avisos de posición de DirectSound con los que el juego va cargando voces y música."
+        },
+        {
+          "fecha": "2026-12-09",
+          "texto": "Runaway se puede jugar en el navegador. El juego guarda el capítulo alcanzado y las opciones dentro de un fichero de recursos de 109 MB: en la web solo se guardan con la partida los bytes que cambia, no el fichero."
         }
       ]
     },
@@ -3503,6 +3506,82 @@
         {
           "fecha": "2026-12-08",
           "texto": "Se añade la Extended Edition (2000), que se instala encima del juego original y trae un programa nuevo: funciona con lo ya hecho, moviendo la pila porque el programa ocupa más memoria."
+        }
+      ]
+    },
+    {
+      "id": "eurotour",
+      "nombre": "EuroTour Cycling",
+      "anio": 2001,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "grupo": "catalogo",
+      "resumen": "EuroTour Cycling, el mánager de ciclismo que Dinamic Multimedia publicó en 2001, traducido desde el programa original de Windows: se dirige un equipo durante toda la temporada (carreras, inscripciones, fichajes, entrenamientos y finanzas) y las etapas del Giro, el Tour y la Vuelta se disputan en un simulador en 3D. Se juega en el navegador, sin instalar nada.",
+      "portada": "titulo",
+      "versiones": [
+        {
+          "id": "eurotour",
+          "nombre": "EuroTour Cycling",
+          "jugar": "/jugar/eurotour/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "titulo",
+          "texto": "El menú principal"
+        },
+        {
+          "id": "salida",
+          "texto": "La salida de la contrarreloj del Giro, en 3D"
+        },
+        {
+          "id": "equipos",
+          "texto": "Selección de equipos y jugadores"
+        },
+        {
+          "id": "principal",
+          "texto": "La pantalla principal del equipo"
+        },
+        {
+          "id": "carreras",
+          "texto": "Las carreras de la temporada"
+        },
+        {
+          "id": "inscripciones",
+          "texto": "Inscripción de corredores"
+        },
+        {
+          "id": "previa",
+          "texto": "Antes de la etapa"
+        },
+        {
+          "id": "carta",
+          "texto": "La carta de Pedro Delgado"
+        },
+        {
+          "id": "intro",
+          "texto": "La presentación"
+        }
+      ],
+      "funciona": [
+        "La presentación en vídeo, la carta de Pedro Delgado y el menú principal",
+        "El mánager: elegir equipo, calendario de carreras, inscripciones, paso de los días, noticias y clasificaciones",
+        "El simulador en 3D de las etapas (Direct3D 7 dibujado por programa), con el pelotón, el público y el panel de órdenes",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "Los botones se pulsan con un clic normal; la presentación se salta con Intro, Espacio o Escape.",
+        "Solo el Giro, el Tour y la Vuelta tienen etapas en 3D; las demás carreras se resuelven en la pantalla de resultados, como en el original.",
+        "Recién traducido: se han probado el arranque de una temporada, las inscripciones, varias carreras y la salida de etapas en 3D, no una temporada entera ni guardar y cargar partidas."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-08",
+          "texto": "Empieza EuroTour Cycling, el segundo juego del Catálogo y el primer programa de Windows de la colección que no trae bibliotecas propias: un solo eurotour.exe con Direct3D 7 y la biblioteca D3DX dentro. El mismo día se ven la presentación, el menú y el mánager."
+        },
+        {
+          "fecha": "2026-12-08",
+          "texto": "La pantalla de resultados salía en negro tras cada etapa: al no haber bibliotecas propias, la memoria del juego empezaba por debajo de su pila y acababa pisándola. Con la memoria en su sitio, clasificaciones y simulador en 3D funcionan, también en el navegador."
         }
       ]
     }

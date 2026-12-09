@@ -35,21 +35,146 @@ GEN = J.gen_dir(J.PRINCIPAL.rsplit(".", 1)[0])
 
 # ---------------------------------------------------------------- imagen
 d = open(EXE, "rb").read()
-(_sig, _last, _pages, NREL, _hdr, _minal, _maxal, SS0, SP0, _ck, IP0, CS0, _relo, _ovl) = struct.unpack_from("<2s13H", d, 0)
-HDR = _hdr * 16
-TAM = _pages * 512 - ((512 - _last) if _last else 0) - HDR
-BASE = CARGA * 16
-M = bytearray(0x110000)
-M[BASE:BASE + TAM] = d[HDR:HDR + TAM]
-RELOCS = []
-for i in range(NREL):
-    off, seg = struct.unpack_from("<HH", d, _relo + 4 * i)
-    lin = BASE + seg * 16 + off
-    v = (struct.unpack_from("<H", M, lin)[0] + CARGA) & 0xFFFF
-    struct.pack_into("<H", M, lin, v)
-    RELOCS.append(lin)
-RELSET = set(RELOCS)
-FIN = BASE + TAM
+NE = bool(J.CFG.get("dos16p"))   # NE de 16 bits en modo protegido (Borland Pascal 7 con RTM/DPMI)
+if not NE:
+    (_sig, _last, _pages, NREL, _hdr, _minal, _maxal, SS0, SP0, _ck, IP0, CS0, _relo, _ovl) = struct.unpack_from("<2s13H", d, 0)
+    HDR = _hdr * 16
+    TAM = _pages * 512 - ((512 - _last) if _last else 0) - HDR
+    BASE = CARGA * 16
+    M = bytearray(0x110000)
+    M[BASE:BASE + TAM] = d[HDR:HDR + TAM]
+    RELOCS = []
+    for i in range(NREL):
+        off, seg = struct.unpack_from("<HH", d, _relo + 4 * i)
+        lin = BASE + seg * 16 + off
+        v = (struct.unpack_from("<H", M, lin)[0] + CARGA) & 0xFFFF
+        struct.pack_into("<H", M, lin, v)
+        RELOCS.append(lin)
+    RELSET = set(RELOCS)
+    FIN = BASE + TAM
+
+    def SEGB(seg):
+        return seg * 16
+else:
+    # Cada segmento del NE tiene su selector (seguidos, en el orden del fichero: el arranque de Borland llega al de
+    # datos sumando __AHINCR al de código) y su sitio en la memoria lineal, a partir de BASE. Las reubicaciones se
+    # aplican aquí: las internas con el selector y el desplazamiento del destino; las importadas (KERNEL y RTM, que
+    # atiende la plataforma: platform/src/dos16p.cpp) con constantes o con una dirección del segmento de importaciones.
+    NE_OFF = struct.unpack_from("<I", d, 0x3C)[0]
+    if d[NE_OFF:NE_OFF + 2] != b"NE":
+        raise SystemExit("%s no es un NE" % EXE)
+    _H = lambda o: struct.unpack_from("<H", d, NE_OFF + o)[0]
+    NSEG, NMOD, _sh = _H(0x1C), _H(0x1E), _H(0x32)
+    IP0, CS0, SP0, SS0, AUTODATA = _H(0x14), _H(0x16), _H(0x18), _H(0x1A), _H(0x0E)
+    SEL0 = 0x1007                       # selector del segmento 1; el n: SEL0 + 16*(n-1). El siguiente (+8, __AHINCR)
+                                        # es su alias de datos: el arranque de Borland escribe con él en el código
+    SEL_IMP = 0x0FF7                    # «segmento» de las importaciones: 4 bytes por función
+    BASE = 0x10000                      # la imagen: desde los segmentos de memoria convencional hasta el último
+    IMP_LIN = 0x10F000
+    SEGS = []                           # (fichero, longitud, flags, tamaño en memoria, lineal)
+    # Los segmentos marcados con 0004h van a la memoria convencional (por debajo de 1 MB, en un párrafo): el programa
+    # saca su segmento de modo real de la base del selector (Igor: su controlador de sonido y los búferes de MSCDEX)
+    lin, bajo = 0x110000, BASE
+    for i in range(NSEG):
+        off, ln, fl, mn = struct.unpack_from("<4H", d, NE_OFF + _H(0x22) + 8 * i)
+        ln = (ln or 0x10000) if off else 0
+        mem = max(ln, mn or 0x10000)
+        if fl & 4:
+            SEGS.append((off << _sh, ln, fl, mem, bajo))
+            bajo += (mem + 15) & ~15
+            if bajo > 0x20000:
+                raise SystemExit("los segmentos de memoria convencional no caben")
+        else:
+            SEGS.append((off << _sh, ln, fl, mem, lin))
+            lin += (mem + 15) & ~15
+    FIN = TAM = lin
+    TAM -= BASE
+    M = bytearray(FIN)
+    SELBASE = {SEL0 + 16 * i: sg[4] for i, sg in enumerate(SEGS)}
+    SELBASE[SEL_IMP] = IMP_LIN
+    SELLEN = {SEL0 + 16 * i: sg[3] for i, sg in enumerate(SEGS)}
+    SELCOD = {SEL0 + 16 * i for i, sg in enumerate(SEGS) if not sg[2] & 1}
+    for (off, ln, fl, mem, lin) in SEGS:
+        M[lin:lin + ln] = d[off:off + ln]
+    MODS = []
+    for i in range(NMOD):
+        o = struct.unpack_from("<H", d, NE_OFF + _H(0x28) + 2 * i)[0]
+        n = d[NE_OFF + _H(0x2A) + o]
+        MODS.append(d[NE_OFF + _H(0x2A) + o + 1:NE_OFF + _H(0x2A) + o + 1 + n].decode())
+    # constantes de KERNEL: __AHINCR y los selectores fijos de la memoria baja (su base, para la plataforma)
+    SEL_FIJOS = {193: (0x0F87, 0x400), 174: (0x0F8F, 0xA0000), 181: (0x0F97, 0xB0000), 182: (0x0F9F, 0xB8000),
+                 183: (0x0FA7, 0), 173: (0x0FAF, 0xF0000), 194: (0x0FAF, 0xF0000), 195: (0x0FB7, 0xC0000),
+                 179: (0x0FBF, 0xD0000), 190: (0x0FC7, 0xE0000)}
+    IMPORTS = []                        # (módulo, ordinal) de las funciones importadas, en orden de aparición
+    RELOCS, DIFS = [], []               # palabras con un selector; todas las palabras cambiadas (para imagen.c)
+    PUNT_FAR = []                       # (lineal del puntero, selector, desplazamiento) de los punteros lejanos internos
+
+    def _imp(mod, ordn):
+        k = (mod, ordn)
+        if k not in IMPORTS:
+            IMPORTS.append(k)
+        return IMPORTS.index(k) * 4
+
+    def _pon(lin, v):
+        struct.pack_into("<H", M, lin, v & 0xFFFF)
+        DIFS.append(lin)
+
+    for i, (off, ln, fl, mem, lin0) in enumerate(SEGS):
+        if not (fl & 0x100) or not off:
+            continue
+        p = off + ln
+        nr = struct.unpack_from("<H", d, p)[0]
+        p += 2
+        for k in range(nr):
+            st, rt, so, a, b = struct.unpack_from("<BBHHH", d, p + 8 * k)
+            if rt & 4:
+                raise SystemExit("reubicación aditiva en el segmento %d: sin hacer" % (i + 1))
+            tipo = rt & 3
+            if tipo == 0:
+                if a == 0xFF:
+                    raise SystemExit("reubicación a una entrada movible (segmento %d): sin hacer" % (i + 1))
+                val_sel, val_off, cte = SEL0 + 16 * (a - 1), b, None
+            elif tipo == 1:
+                mod = MODS[a - 1]
+                if mod == "KERNEL" and b == 114:
+                    val_sel, val_off, cte = 0, 8, 8
+                elif mod == "KERNEL" and b in SEL_FIJOS:
+                    val_sel, val_off, cte = SEL_FIJOS[b][0], SEL_FIJOS[b][0], SEL_FIJOS[b][0]
+                else:
+                    val_sel, val_off, cte = SEL_IMP, _imp(mod, b), None
+            else:
+                raise SystemExit("reubicación de tipo %d (segmento %d): sin hacer" % (tipo, i + 1))
+            visto = set()
+            while so != 0xFFFF and so not in visto:   # cadena: cada sitio guarda el desplazamiento del siguiente
+                visto.add(so)
+                sig = struct.unpack_from("<H", d, off + so)[0]
+                lin = lin0 + so
+                if st == 3:      # puntero lejano 16:16
+                    _pon(lin, val_off)
+                    _pon(lin + 2, val_sel)
+                    RELOCS.append(lin + 2)
+                    if tipo == 0:
+                        PUNT_FAR.append((lin, val_sel, val_off))
+                elif st == 2:    # selector
+                    _pon(lin, cte if cte is not None else val_sel)
+                    RELOCS.append(lin)
+                elif st == 5:    # desplazamiento (de una importación: la constante)
+                    _pon(lin, val_off)
+                elif st == 0:    # byte bajo
+                    M[lin] = val_off & 0xFF
+                    DIFS.append(lin)
+                else:
+                    raise SystemExit("reubicación con origen %d (segmento %d): sin hacer" % (st, i + 1))
+                so = sig
+    RELSET = set(RELOCS)
+    CS0, SS0 = SEL0 + 16 * (CS0 - 1), SEL0 + 16 * (SS0 - 1)
+    CARGA = 0
+    _minal = 0
+    print("NE: %d segmentos (%d de código), %d importaciones %s, %d reubicaciones; imagen 0x%x-0x%x"
+          % (NSEG, sum(1 for sg in SEGS if not sg[2] & 1), len(IMPORTS), IMPORTS, len(DIFS), BASE, FIN))
+
+    def SEGB(seg):
+        return SELBASE.get(seg, -0x40000000)   # un selector que no es del programa: fuera de la imagen
 
 
 def u16(lin):
@@ -86,7 +211,7 @@ class Ctx:
 
     def __init__(self, cs, ins):
         self.cs, self.ins = cs, ins
-        self.csbase = cs * 16
+        self.csbase = SEGB(cs)
         self.lin = self.csbase + ins.address
         self.next = (ins.address + ins.size) & 0xFFFF
 
@@ -207,10 +332,9 @@ def lift(c: Ctx, fn):
             if ins.addr_size != 2:
                 raise Unsupported("cadena con direcciones de 32 bits")
             seg = SEGPFX.get(ins.prefix[1], 3)
-            if seg == 1:
-                raise Unsupported("cadena con cs:")
             if s in ("movs", "lods", "cmps", "outs"):
-                return ["s_%s(%d, %d, %d);" % (s, sz, rep, seg)]
+                pre = "sreg[1] = 0x%xu; sbase[1] = 0x%xu; " % (c.cs, c.csbase) if seg == 1 else ""   # (cs es fijo en cada función)
+                return ["%ss_%s(%d, %d, %d);" % (pre, s, sz, rep, seg)]
             return ["s_%s(%d, %d);" % (s, sz, rep)]
     if mn in BIN:
         a, b = c.rop(ops[0]), c.rop(ops[1], n)
@@ -363,28 +487,39 @@ def lift(c: Ctx, fn):
     if mn == "ljmp":
         if ins.opcode[0] == 0xEA:
             off, seg = struct.unpack_from("<HH", ins.bytes, len(ins.bytes) - 4)
-            return ["%s(); return;" % fname(seg * 16 + off)]
-        return ["{ u32 _a = %s; u32 _t = (rd16(_a + 2) << 4) + rd16(_a); cur_fn = 0x%xu; if (!icall_try(_t)) g_retj = _t; return; }" % (c.addr(ops[0]), c.lin)]
+            return ["%s return;" % far_call(seg, off)]
+        return ["{ u32 _a = %s; u32 _t = SEGBASE16(rd16(_a + 2)) + rd16(_a); cur_fn = 0x%xu; if (!icall_try(_t)) g_retj = _t; return; }" % (c.addr(ops[0]), c.lin)]
     if mn == "call":
         ret = "0x%xu" % c.next
         if ops[0].type == X86_OP_IMM:
             t = ops[0].imm & 0xFFFF
             if t == c.next:   # call $+3: deja su dirección en la pila y sigue (pop reg)
                 return ["push16(%s);" % ret]
+            if c.csbase + t not in FUNCS:
+                raise Unsupported("llamada a algo que no es una función")
             return ["push16(%s); %s(); RETJ(0x%xu);" % (ret, fname(c.csbase + t), c.csbase + c.next)]
         return ["{ u32 _t = %s; push16(%s); cur_fn = 0x%xu; icall(0x%xu + _t); } RETJ(0x%xu);" % (c.rop(ops[0], 16), ret, c.lin, c.csbase, c.csbase + c.next)]
     if mn == "lcall":
         ret = "0x%xu" % c.next
         if ins.opcode[0] == 0x9A:
             off, seg = struct.unpack_from("<HH", ins.bytes, len(ins.bytes) - 4)
-            return ["push16(0x%xu); push16(%s); %s(); RETJ(0x%xu);" % (c.cs, ret, fname(seg * 16 + off), c.csbase + c.next)]
-        return ["{ u32 _a = %s; u32 _t = (rd16(_a + 2) << 4) + rd16(_a); push16(0x%xu); push16(%s); cur_fn = 0x%xu; icall(_t); } RETJ(0x%xu);"
+            return ["push16(0x%xu); push16(%s); %s RETJ(0x%xu);" % (c.cs, ret, far_call(seg, off), c.csbase + c.next)]
+        return ["{ u32 _a = %s; u32 _t = SEGBASE16(rd16(_a + 2)) + rd16(_a); push16(0x%xu); push16(%s); cur_fn = 0x%xu; icall(_t); } RETJ(0x%xu);"
                 % (c.addr(ops[0]), c.cs, ret, c.lin, c.csbase + c.next)]
     raise Unsupported(mn)
 
 
 def fname(lin):
     return "f_%x" % lin
+
+
+def far_call(seg, off):
+    """La llamada (sin apilar la vuelta) a seg:off: una función traducida o, en un NE, una importación."""
+    if NE and seg == SEL_IMP:
+        return "ne16_import(%d);" % (off // 4)
+    if NE and SEGB(seg) + off not in FUNCS:
+        raise Unsupported("llamada lejana a algo que no es una función")
+    return "%s();" % fname(SEGB(seg) + off)
 
 
 # ---------------------------------------------------------------- funciones
@@ -396,8 +531,8 @@ NOSUP = {}
 
 
 def add_func(cs, ip):
-    lin = cs * 16 + ip
-    if lin < BASE or lin >= FIN:
+    lin = SEGB(cs) + ip
+    if lin < BASE or lin >= FIN or (NE and (cs not in SELLEN or ip >= SELLEN[cs] or cs == SEL_IMP)):
         return False
     if lin not in FUNCS:
         FUNCS[lin] = cs
@@ -406,7 +541,7 @@ def add_func(cs, ip):
 
 
 def decode(cs, ip):
-    lin = cs * 16 + ip
+    lin = SEGB(cs) + ip
     if lin < BASE or lin >= FIN:
         return None
     for ins in MD.disasm(bytes(M[lin:lin + 16]), ip, 1):
@@ -420,7 +555,7 @@ ENDS = ("ret", "retf", "iret", "jmp", "ljmp")
 class Func:
     def __init__(self, lin):
         self.lin, self.cs = lin, FUNCS[lin]
-        self.ip0 = lin - self.cs * 16
+        self.ip0 = lin - SEGB(self.cs)
         self.ins = {}
         self.labels = set()
         self.tablas = {}     # ip del jmp → destinos
@@ -439,7 +574,7 @@ class Func:
         if busca:   # switch disperso: N valores en cs:TAB y sus N destinos detrás (mov cx,N / mov bx,TAB / … / jmp cs:[bx+2N])
             ncx, tab = busca
             if ncx and tab is not None and t in (2 * ncx, 4 * ncx):
-                dst = [u16(self.cs * 16 + tab + t + 2 * i) for i in range(ncx)]
+                dst = [u16(SEGB(self.cs) + tab + t + 2 * i) for i in range(ncx)]
                 return dst if all(decode(self.cs, v) for v in dst) else None
         if t < ins.address:
             return None
@@ -447,7 +582,7 @@ class Func:
         lim = (ult_cmp + 1) if ult_cmp is not None else 512
         dst, lo = [], None
         for i in range(lim):
-            a = self.cs * 16 + t + 2 * i
+            a = SEGB(self.cs) + t + 2 * i
             if a + 2 > FIN:
                 break
             if ult_cmp is None and lo is not None and t + 2 * i >= lo > t:
@@ -506,14 +641,14 @@ class Func:
                             work.append((nxt + sig.size) & 0xFFFF)
                 elif mn in ("lcall", "ljmp") and ins.opcode[0] in (0x9A, 0xEA):
                     off, seg = struct.unpack_from("<HH", ins.bytes, len(ins.bytes) - 4)
-                    if self.cs * 16 + ip + ins.size - 2 in RELSET:   # el segmento lleva reubicación: es código de verdad
+                    if SEGB(self.cs) + ip + ins.size - 2 in RELSET:   # el segmento lleva reubicación: es código de verdad
                         add_func(seg, off)
                     else:
                         self.ins[ip] = None
                         break
                 elif mn == "jmp" and ops[0].type == X86_OP_IMM:
                     t = ops[0].imm & 0xFFFF
-                    if self.cs * 16 + t in FUNCS and t != self.ip0:
+                    if SEGB(self.cs) + t in FUNCS and t != self.ip0:
                         self.colas.add(t)
                     else:
                         self.labels.add(t)
@@ -534,8 +669,10 @@ class Func:
                 ip = nxt
 
     def goto(self, c, t):
+        if t in self.colas and SEGB(self.cs) + t not in FUNCS:
+            raise Unsupported("salto a algo que no es una función")
         if t in self.colas:
-            return "{ %s(); return; }" % fname(self.cs * 16 + t)
+            return "{ %s(); return; }" % fname(SEGB(self.cs) + t)
         if t <= c.ins.address:
             return "{ DOS_POLL(); goto L_%x; }" % t
         return "goto L_%x;" % t
@@ -561,7 +698,7 @@ class Func:
             if ip in self.labels:
                 out.append("L_%x: ;" % ip)
             if ins is None:
-                out.append("js_unsup16(0x%xu); return;" % (self.cs * 16 + ip))
+                out.append("js_unsup16(0x%xu); return;" % (SEGB(self.cs) + ip))
                 continue
             c = Ctx(self.cs, ins)
             try:
@@ -577,7 +714,7 @@ class Func:
                         self.labels.add(nxt)   # (ya emitida antes: salto hacia atrás)
                         out.append("goto L_%x;" % nxt)
                     else:
-                        out.append("js_unsup16(0x%xu); return;" % (self.cs * 16 + nxt))
+                        out.append("js_unsup16(0x%xu); return;" % (SEGB(self.cs) + nxt))
         out.append("}")
         # etiquetas añadidas tarde (saltos a instrucciones ya emitidas)
         txt = "\n".join(out)
@@ -588,7 +725,40 @@ class Func:
         return txt
 
 
+def semillas_ne():
+    """NE: toda referencia lejana interna lleva reubicación con su destino. Las de las llamadas (9A/EA) son funciones
+    seguras; las demás que apuntan a un segmento de código (variables de procedimiento, tablas de métodos) lo son si el
+    destino empieza como una función de Borland Pascal."""
+    add_func(CS0, IP0)
+    n = m = 0
+    for (lin, sel, off) in PUNT_FAR:
+        if sel not in SELCOD:
+            continue
+        if M[lin - 1] in (0x9A, 0xEA):
+            n += add_func(sel, off)
+        else:
+            t = SELBASE[sel] + off
+            if (M[t] == 0x55 and M[t + 1] == 0x89 and M[t + 2] == 0xE5) or M[t] == 0xC8 or (M[t] == 0x45 and M[t + 1] == 0x55):
+                m += add_func(sel, off)
+    k = 0
+    extra = os.path.join(J.ROOT, "juegos", J.ID, "funciones16.txt")
+    if os.path.exists(extra):
+        for l in open(extra):
+            l = l.split("#")[0].strip()
+            if ":" in l:      # «segmento:desplazamiento» (número de segmento del NE, en decimal)
+                sg, o = l.split(":")
+                k += add_func(SEL0 + 16 * (int(sg) - 1), int(o, 16))
+            elif l:           # dirección lineal en ejecución
+                lin = int(l, 16)
+                for sel in SELCOD:
+                    if SELBASE[sel] <= lin < SELBASE[sel] + SELLEN[sel]:
+                        k += add_func(sel, lin - SELBASE[sel])
+    print("semillas: entrada, %d llamadas lejanas, %d punteros a procedimiento, %d de funciones16.txt" % (n, m, k))
+
+
 def semillas():
+    if NE:
+        return semillas_ne()
     add_func(CARGA + CS0, IP0)
     # Ghidra
     tsv = os.path.join(W, "decomp", J.PRINCIPAL, "functions.tsv")
@@ -647,6 +817,25 @@ def semillas():
           % (n, m, k, len(cods)))
 
 
+def ne_tablas():
+    """Para la plataforma (dos.cpp, modo protegido de 16 bits): los selectores del programa y sus importaciones."""
+    if not NE:
+        return ""
+    sels = []
+    for i, sg in enumerate(SEGS):
+        sels.append((SEL0 + 16 * i, sg[4], sg[3] - 1))
+        sels.append((SEL0 + 16 * i + 8, sg[4], sg[3] - 1))
+    for sel, base in sorted(set(SEL_FIJOS.values())):
+        sels.append((sel, base, 0xFFFF))
+    return ("const u32 NE16_SELS[] = {%s};\nconst u32 NE16_NSELS = %d;\n" % (",".join("0x%xu,0x%xu,0x%xu" % t for t in sels), len(sels))
+            + "const struct { const char *mod; u32 ord; } NE16_IMPORTS[] = {%s};\n" % ",".join('{"%s",%d}' % k for k in IMPORTS)
+            + "void ne16_import_n(const char *mod, u32 ord);\nvoid ne16_import(u32 k){ ne16_import_n(NE16_IMPORTS[k].mod, NE16_IMPORTS[k].ord); }\n")
+
+
+ENTRADA = (SEGB(CS0) + IP0) if NE else (CARGA + CS0) * 16 + IP0
+HOSTFN = ((FIN + 0xFFFF) & ~0xFFFF) + 0x80000 if NE else 0x580000
+
+
 def main():
     os.makedirs(GEN, exist_ok=True)
     for f in os.listdir(GEN):
@@ -666,6 +855,8 @@ def main():
     # punteros a función que el código carga a mano: `mov reg, SEG` / `push SEG` (con reubicación) o `mov dx, cs` /
     # `push cs` junto a un inmediato de 16 bits cuyo destino empieza como una función (o un manejador de interrupción)
     INICIO = (0x55, 0xC8, 0x1E, 0x50, 0x60, 0x9C, 0xFA, 0x06, 0x53, 0x56, 0x57, 0x52, 0x51)
+    if NE:   # la biblioteca de Borland Pascal: mov bx,sp / sti / cld / xor ax,ax / inc bp (marco de llamada lejana)
+        INICIO += (0x8B, 0xFB, 0xFC, 0x33, 0x31, 0x45, 0xB8)
     npunt = 0
     while True:
         antes = len(FUNCS)
@@ -675,7 +866,7 @@ def main():
                 ins = f.ins[ip]
                 segs = set()
                 for o in range(ins.size - 1):
-                    if f.cs * 16 + ip + o in RELSET and not (ins.mnemonic in ("lcall", "ljmp") and ins.opcode[0] in (0x9A, 0xEA)):
+                    if SEGB(f.cs) + ip + o in RELSET and not (ins.mnemonic in ("lcall", "ljmp") and ins.opcode[0] in (0x9A, 0xEA)):
                         segs.add(struct.unpack_from("<H", ins.bytes, o)[0])
                 if ins.mnemonic in ("mov", "push") and ins.operands and ins.operands[-1].type == X86_OP_REG and ins.operands[-1].reg == X86_REG_CS:
                     segs.add(f.cs)
@@ -685,11 +876,11 @@ def main():
                     i2 = f.ins[v]
                     if i2 is ins or i2.mnemonic not in ("mov", "push") or not i2.operands or i2.operands[-1].type != X86_OP_IMM or i2.operands[-1].size != 2:
                         continue
-                    if any(f.cs * 16 + v + o in RELSET for o in range(i2.size - 1)):
+                    if any(SEGB(f.cs) + v + o in RELSET for o in range(i2.size - 1)):
                         continue
                     off = i2.operands[-1].imm & 0xFFFF
                     for sg in segs:
-                        lin = sg * 16 + off
+                        lin = SEGB(sg) + off
                         if BASE <= lin < FIN and lin not in FUNCS and M[lin] in INICIO and decode(sg, off) is not None:
                             # dentro de una función ya traducida de ese segmento no (sería un dato cualquiera)
                             if any(g.cs == sg and off in g.ins for g in hechas.values()):
@@ -732,32 +923,44 @@ def main():
           "u32 ftab_count(void){ return (u32)(sizeof(FTAB)/sizeof(FTAB[0])); }\n"
           "void (*HOSTFN[4096])(void);\nu32 g_thunk_base;\n"
           "u32 icall_try(u32 x){\n"
-          "  if(x-0xF0000u < 0x400u){ dos16_bios(x-0xF0000u); return 1u; }\n"
-          "  if(x-0x580000u < 0x10000u && !(x&15u)){ void (*h)(void)=HOSTFN[(x-0x580000u)>>4]; if(!h) return 0u; h(); return 1u; }\n"
+          "  if(x-0xF0000u < 0x400u){ dos16_bios(x-0xF0000u); return 1u; }\n" +
+          "  if(x-0x%xu < 0x10000u && !(x&15u)){ void (*h)(void)=HOSTFN[(x-0x%xu)>>4]; if(!h) return 0u; h(); return 1u; }\n" % (HOSTFN, HOSTFN) +
           "  int lo=0, hi=(int)(sizeof(FTAB)/sizeof(FTAB[0]))-1;\n"
           "  while(lo<=hi){ int m=(lo+hi)>>1; if(FTAB[m].a==x){ FTAB[m].f(); return 1u; } if(FTAB[m].a<x) lo=m+1; else hi=m-1; }\n"
           "  return dos16_thunk(x); }\n"
           "void icall(u32 x){ if(!icall_try(x)) js_missing(x); }\n"
           "_Thread_local pcf7_land *g_land;\n_Thread_local u32 g_land_now;\n"
-          "void land_to(u32 x){ (void)x; }\nvoid ijmp(u32 x){ icall(x); }\n")
+          "void land_to(u32 x){ (void)x; }\nvoid ijmp(u32 x){ icall(x); }\n" + ne_tablas())
     write("modinfo.c", '#include "rt.h"\ntypedef struct { const char *name; u32 base, size, entry, tls_dir; int is_dll, is_static; int deps[16]; } MODINFO;\n'
           'const MODINFO MODS[] = {\n  {"%s", 0x%xu, 0x%xu, 0x%xu, 0x0u, 0, 1, {-1}},\n};\nconst unsigned NMODS = 1;\nconst char TARGET_EXE[] = "%s";\n'
-          % (J.PRINCIPAL, BASE, TAM, (CARGA + CS0) * 16 + IP0, J.PRINCIPAL))
+          % (J.PRINCIPAL, BASE, TAM, ENTRADA, J.PRINCIPAL))
     write("juego.c", J.juego_c(J.PRINCIPAL))
     write("layout.h", "/* Generado por recomp/build16.py: mapa de memoria de este programa. */\n#pragma once\n"
-          "#define PCF7_TRAMP_BASE 0x500000u\n#define PCF7_HOSTFN_BASE 0x580000u\n#define PCF7_HEAP_LO 0x600000u\n"
+          "#define PCF7_TRAMP_BASE 0x%xu\n#define PCF7_HOSTFN_BASE 0x%xu\n#define PCF7_HEAP_LO 0x%xu\n" % (HOSTFN - 0x80000, HOSTFN, HOSTFN + 0x80000) +
           "#define PCF_DOS_PILA 0x%xu\n#define PCF_DOS_ENTRADA 0x%xu\n#define PCF_DOS16_SS 0x%xu\n#define PCF_DOS16_CS 0x%xu\n"
           "#define PCF_DOS16_CARGA 0x%xu\n#define PCF_DOS16_FIN 0x%xu\n#define PCF_DOS16_MINALLOC 0x%xu\n"
-          % (SP0, (CARGA + CS0) * 16 + IP0, CARGA + SS0, CARGA + CS0, CARGA, FIN, _minal))
+          % (SP0, ENTRADA, CARGA + SS0, CARGA + CS0, CARGA, FIN, _minal)
+          + ("#define PCF_NE16_SEL_BIOS 0x%xu\n#define PCF_NE16_SEL_DATOS 0x%xu\n" % (SEL_FIJOS[194][0], SEL0 + 16 * (AUTODATA - 1)) if NE else ""))
     # imagen: en desarrollo, mem.bin; para la app, la receta (imagen.c, ver platform/src/imagen.cpp): un módulo, el
     # fichero MZ, con una copia (su módulo de carga al segmento CARGA) y, como diferencias, las palabras relocalizadas
     dif = bytearray()
-    for i in range(NREL):
-        off, seg = struct.unpack_from("<HH", d, _relo + 4 * i)
-        lin = BASE + seg * 16 + off
-        dif += struct.pack("<IH", lin - BASE, 2) + bytes(M[lin:lin + 2])
+    if NE:
+        copias = []
+        for (off, ln, fl, mem, lin) in SEGS:
+            if ln:
+                copias += [off, lin - BASE, ln]
+        for lin in sorted(set(DIFS)):
+            t = 2
+            dif += struct.pack("<IH", lin - BASE, t) + bytes(M[lin:lin + t])
+    else:
+        copias = [HDR, 0, TAM]
+        for i in range(NREL):
+            off, seg = struct.unpack_from("<HH", d, _relo + 4 * i)
+            lin = BASE + seg * 16 + off
+            dif += struct.pack("<IH", lin - BASE, 2) + bytes(M[lin:lin + 2])
     R = bytearray(FIN)   # comprobación: copia + diferencias = la imagen
-    R[BASE:BASE + TAM] = d[HDR:HDR + TAM]
+    for k in range(0, len(copias), 3):
+        R[BASE + copias[k + 1]:BASE + copias[k + 1] + copias[k + 2]] = d[copias[k]:copias[k] + copias[k + 2]]
     o = 0
     while o < len(dif):
         a, t = struct.unpack_from("<IH", dif, o)
@@ -767,10 +970,10 @@ def main():
     if bytes(R) != bytes(M[:FIN]):
         raise SystemExit("la receta de la imagen (imagen.c) no reproduce mem.bin")
     write("imagen.c", '#include "rt.h"\ntypedef struct { const char *fichero, *sha256; u32 tam, base, size; const u32 *copias; u32 ncopias; const unsigned char *dif; u32 ndif; } ImgModulo;\n'
-          "static const u32 copias_0[] = {0x%xu, 0x0u, 0x%xu};\nstatic const unsigned char dif_0[] = {%s};\n"
-          'const ImgModulo IMAGEN_MODS[] = {{"%s", "%s", %du, 0x%xu, 0x%xu, copias_0, 1, dif_0, %du}};\nconst unsigned IMAGEN_NMODS = 1;\nconst u32 IMAGEN_FIN = 0x%xu;\n'
-          'const char IMAGEN_SHA256[] = "%s";\n' % (HDR, TAM, ",".join(str(b) for b in dif), J.PRINCIPAL, hashlib.sha256(d).hexdigest(), len(d), BASE, TAM, len(dif), FIN,
-                                                  hashlib.sha256(bytes(M[:FIN])).hexdigest()))
+          "static const u32 copias_0[] = {%s};\nstatic const unsigned char dif_0[] = {%s};\n"
+          'const ImgModulo IMAGEN_MODS[] = {{"%s", "%s", %du, 0x%xu, 0x%xu, copias_0, %d, dif_0, %du}};\nconst unsigned IMAGEN_NMODS = 1;\nconst u32 IMAGEN_FIN = 0x%xu;\n'
+          'const char IMAGEN_SHA256[] = "%s";\n' % (",".join("0x%xu" % c for c in copias), ",".join(str(b) for b in dif), J.PRINCIPAL, hashlib.sha256(d).hexdigest(), len(d), BASE, TAM,
+                                                  len(copias) // 3, len(dif), FIN, hashlib.sha256(bytes(M[:FIN])).hexdigest()))
     with open(os.path.join(GEN, "mem.bin"), "wb") as f:
         f.write(bytes(M[:FIN]))
     print("%s: %d funciones, %d instrucciones, %d ficheros; imagen 0x%x-0x%x, entrada %04x:%04x, pila %04x:%04x"

@@ -1,0 +1,9 @@
+# Funciones de IGOR.EXE que solo se alcanzan por punteros (segmento del NE en decimal : desplazamiento en hexadecimal)
+# unidad System (segmento 230): manejadores de excepciones y de interrupciones que instala el arranque
+230:14f
+230:155
+230:15b
+230:18f
+230:1a2
+230:1c8
+230:1d8
