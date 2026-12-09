@@ -553,7 +553,11 @@ bool host_frame() {
                 bool outside = lx < 0 || ly < 0 || lx >= H.tex_w || ly >= H.tex_h;
                 if (outside != H.host_cursor_shown) { H.host_cursor_shown = outside; if (outside) SDL_ShowCursor(); else SDL_HideCursor(); }
                 if (ev.type != SDL_EVENT_MOUSE_MOTION) e.button = ev.button.button == SDL_BUTTON_LEFT ? 0 : ev.button.button == SDL_BUTTON_RIGHT ? 1 : 2;
-                { std::lock_guard<std::mutex> lk(d.mx); d.mouse_x = e.x; d.mouse_y = e.y; }
+                {   // donde se pinta el puntero hasta que el juego lea el evento (con su desplazamiento: SetCursorPos)
+                    std::lock_guard<std::mutex> lk(d.mx);
+                    d.mouse_x = std::max(0, std::min(H.tex_w - 1, e.x + d.raton_dx));
+                    d.mouse_y = std::max(0, std::min(H.tex_h - 1, e.y + d.raton_dy));
+                }
                 d.push(e);
                 break;
             }

@@ -1,0 +1,9 @@
+# lo que Hollywood Monsters lee del CD al arrancar y durante la presentación, en ese orden (traza de ficheros de
+# una sesión). Las voces (RESOURCE.004, 265 MB) van al final: se bajan en segundo plano con su porcentaje.
+cd/MONSTERS/RESOURCE.I04
+cd/MONSTERS/RESOURCE.I00
+cd/MONSTERS/RESOURCE.I01
+cd/MONSTERS/RESOURCE.I02
+cd/MONSTERS/RESOURCE.I03
+cd/MONSTERS/RESOURCE.I10
+cd/MONSTERS/RESOURCE.004

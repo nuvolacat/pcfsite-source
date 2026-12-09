@@ -53,6 +53,10 @@ struct Display {
     std::deque<InEvent> input;
     bool keys[256] = {};       // estado de teclas (GetAsyncKeyState)
     int mouse_x = 0, mouse_y = 0;
+    // SetCursorPos: el puntero del sistema no se puede mover (en el navegador, nunca), así que el del juego va
+    // desplazado respecto a él. raton_x/y es la última posición del sistema que el juego ha visto; ver raton_juego().
+    int raton_x = 0, raton_y = 0, raton_dx = 0, raton_dy = 0;
+    bool raton_visto = false;  // ya ha llegado algún evento de ratón: se sabe dónde está el puntero del sistema
     u32 cursor = 0;            // HCURSOR actual (lo pinta el host)
     bool cursor_visible = true;
     int mandos = 0;            // mandos conectados en el host (joySetCapture)

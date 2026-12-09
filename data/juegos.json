@@ -3140,6 +3140,194 @@
       ]
     },
     {
+      "id": "runaway",
+      "nombre": "Runaway: A Road Adventure",
+      "anio": 2001,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "grupo": "catalogo",
+      "resumen": "Runaway: A Road Adventure, la aventura gráfica de Péndulo Studios que Dinamic Multimedia publicó en 2001 en tres CD: Brian Basco, un estudiante camino de Berkeley, atropella a Gina y acaba huyendo con ella de la mafia por medio Estados Unidos. Traducida desde el programa original de Windows, con sus vídeos, sus voces en castellano y sus fondos a 1024×768. Se juega en el navegador, sin instalar nada.",
+      "portada": "logo",
+      "versiones": [
+        {
+          "id": "runaway",
+          "nombre": "Runaway: A Road Adventure",
+          "jugar": "/jugar/runaway/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "logo",
+          "texto": "El logotipo, en el vídeo de la presentación"
+        },
+        {
+          "id": "habitacion",
+          "texto": "La primera escena: la habitación del hospital"
+        },
+        {
+          "id": "brian",
+          "texto": "Brian cuenta la historia"
+        },
+        {
+          "id": "afueras",
+          "texto": "«En las afueras de Nueva York»"
+        },
+        {
+          "id": "gina",
+          "texto": "Gina huye por el callejón"
+        },
+        {
+          "id": "gustav",
+          "texto": "Los hombres de Sandretti"
+        },
+        {
+          "id": "callejon",
+          "texto": "El callejón del club"
+        },
+        {
+          "id": "capitulo",
+          "texto": "Capítulo 1: «Despiértame antes de morir»"
+        },
+        {
+          "id": "hospital",
+          "texto": "Brian y Gina en el hospital"
+        },
+        {
+          "id": "club",
+          "texto": "El recuerdo de Gina"
+        },
+        {
+          "id": "creditos",
+          "texto": "Los créditos, sobre Nueva York"
+        },
+        {
+          "id": "opciones",
+          "texto": "El menú: cargar, salvar y las opciones (tecla Esc)"
+        }
+      ],
+      "funciona": [
+        "La presentación completa: los logotipos, Brian contando la historia, los vídeos y los créditos",
+        "Los vídeos del juego (MS-MPEG4 y MPEG-1), que el programa descifra al abrirlos, a 24 imágenes por segundo",
+        "El capítulo 1 hasta la habitación del hospital, con el ratón: botón izquierdo para actuar y derecho para cambiar entre mirar y coger o usar",
+        "El menú (Esc) con cargar, salvar y las opciones",
+        "Los tres CD a la vez: no hay que cambiar de disco",
+        "Los 2 GB del juego se leen según hacen falta: no se descargan enteros",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "El botón derecho del ratón cambia la acción del cursor (mirar o coger/usar); el izquierdo la ejecuta. Esc abre el menú.",
+        "La presentación no se puede saltar la primera vez: dura unos cinco minutos hasta el capítulo 1.",
+        "Recién traducido: se han probado la presentación, los vídeos y el principio del capítulo 1. Faltan por recorrer el resto del juego, guardar y cargar partidas y los capítulos de los discos 2 y 3.",
+        "Al entrar en una escena nueva sus gráficos y sus voces se bajan en ese momento; con una conexión lenta puede tardar unos segundos."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-08",
+          "texto": "Empieza Runaway: A Road Adventure (Péndulo Studios, 2001), la primera aventura gráfica de la colección y el programa más reciente traducido hasta ahora: 1024×768 a 16 bits, DirectX 7 y ocho hilos de sonido. El mismo día arranca con los logotipos y la presentación."
+        },
+        {
+          "fecha": "2026-12-08",
+          "texto": "Los vídeos: cada fichero trae la cabecera cifrada y el juego la escribe justo antes de abrirlo con DirectShow (AMMultiMediaStream), fotograma a fotograma sobre una superficie de DirectDraw. La plataforma gana ese reproductor, con decodificador de MS-MPEG4 v3, y los avisos de posición de DirectSound con los que el juego va cargando voces y música."
+        },
+        {
+          "fecha": "2026-12-09",
+          "texto": "Runaway se puede jugar en el navegador. El juego guarda el capítulo alcanzado y las opciones dentro de un fichero de recursos de 109 MB: en la web solo se guardan con la partida los bytes que cambia, no el fichero."
+        }
+      ]
+    },
+    {
+      "id": "hollywoodmonsters",
+      "nombre": "Hollywood Monsters",
+      "anio": 1997,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "grupo": "catalogo",
+      "resumen": "Hollywood Monsters, la aventura gráfica de Péndulo Studios que Dinamic Multimedia publicó en 1997: los periodistas Sue Bergman y Ron Ashman, de The Quill, cubren la fiesta anual de los monstruos del cine y Sue desaparece esa misma noche. Traducida desde el programa de Windows de la segunda edición del CD, con sus voces en castellano y su música. Se juega en el navegador, sin instalar nada.",
+      "portada": "logo",
+      "versiones": [
+        {
+          "id": "hollywoodmonsters",
+          "nombre": "Hollywood Monsters",
+          "jugar": "/jugar/hollywoodmonsters/"
+        }
+      ],
+      "capturas": [
+        {
+          "id": "logo",
+          "texto": "El cartel del título, al final de la presentación"
+        },
+        {
+          "id": "repartidor",
+          "texto": "La primera escena: el repartidor de periódicos"
+        },
+        {
+          "id": "periodico",
+          "texto": "The Quill anuncia la noche de los monstruos"
+        },
+        {
+          "id": "quill",
+          "texto": "El edificio de The Quill"
+        },
+        {
+          "id": "redaccion",
+          "texto": "La redacción de The Quill"
+        },
+        {
+          "id": "ron",
+          "texto": "Ron Ashman"
+        },
+        {
+          "id": "jefe",
+          "texto": "El director del periódico"
+        },
+        {
+          "id": "sue",
+          "texto": "Sue Bergman"
+        },
+        {
+          "id": "rosalita",
+          "texto": "«Rosalita Road, horas después»"
+        },
+        {
+          "id": "mansion",
+          "texto": "La mansión de la fiesta"
+        },
+        {
+          "id": "opciones",
+          "texto": "El menú: cargar, salvar y los volúmenes (tecla Esc)"
+        }
+      ],
+      "funciona": [
+        "La presentación completa: los logotipos, la redacción de The Quill, el viaje de Sue, los créditos y el cartel del título",
+        "Las voces en castellano, la música y los efectos, en los seis hilos de sonido del juego",
+        "El juego con el ratón: botón izquierdo para actuar y derecho para elegir la acción",
+        "El menú (Esc) con cargar, salvar y los volúmenes",
+        "Las escenas y las voces se leen del CD según hacen falta, como en el original",
+        "En el navegador (WebAssembly), sin instalar nada"
+      ],
+      "notas": [
+        "El botón derecho del ratón abre el selector de acciones: se elige moviendo el ratón a los lados. Esc abre el menú.",
+        "La presentación dura unos siete minutos hasta que empieza el juego.",
+        "Recién traducido: se han probado la presentación entera, el menú y el principio del juego. Faltan por recorrer el resto de la aventura y guardar y cargar partidas en el navegador.",
+        "Si al arrancar se queda en negro más de medio minuto, hay que recargar la página: el juego original baraja unos números al empezar y, muy de vez en cuando, no termina.",
+        "Al entrar en una escena nueva sus gráficos se bajan en ese momento; las voces (250 MB) se van bajando en segundo plano."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-09",
+          "texto": "Empieza Hollywood Monsters (Péndulo Studios, 1997), la segunda aventura gráfica de la colección, desde la segunda edición del CD (el programa de Windows, de abril de 1999). El programa se traduce y arranca a la primera con lo que la plataforma ya tenía de Runaway: el mismo día corre la presentación entera."
+        },
+        {
+          "fecha": "2026-12-09",
+          "texto": "Tres arreglos en la plataforma, todos a imitación de Windows: DirectSound rechaza los volúmenes fuera de rango (el juego pide uno sin sentido con las primeras voces y saturaba el sonido), los temporizadores multimedia ya no acumulan retraso y SetCursorPos mueve el puntero del juego, que es como el selector de acciones del botón derecho sabe hacia dónde se mueve el ratón."
+        },
+        {
+          "fecha": "2026-12-09",
+          "texto": "Hollywood Monsters se puede jugar en el navegador."
+        }
+      ]
+    },
+    {
       "id": "eurotour",
       "nombre": "EuroTour Cycling",
       "anio": 2001,
@@ -3315,102 +3503,6 @@
         {
           "fecha": "2026-12-08",
           "texto": "Se añade la Extended Edition (2000), que se instala encima del juego original y trae un programa nuevo: funciona con lo ya hecho, moviendo la pila porque el programa ocupa más memoria."
-        }
-      ]
-    },
-    {
-      "id": "runaway",
-      "nombre": "Runaway: A Road Adventure",
-      "anio": 2001,
-      "estado": "completado",
-      "estado_texto": "Completado",
-      "grupo": "catalogo",
-      "resumen": "Runaway: A Road Adventure, la aventura gráfica de Péndulo Studios que Dinamic Multimedia publicó en 2001 en tres CD: Brian Basco, un estudiante camino de Berkeley, atropella a Gina y acaba huyendo con ella de la mafia por medio Estados Unidos. Traducida desde el programa original de Windows, con sus vídeos, sus voces en castellano y sus fondos a 1024×768. Se juega en el navegador, sin instalar nada.",
-      "portada": "logo",
-      "versiones": [
-        {
-          "id": "runaway",
-          "nombre": "Runaway: A Road Adventure",
-          "jugar": "/jugar/runaway/"
-        }
-      ],
-      "capturas": [
-        {
-          "id": "logo",
-          "texto": "El logotipo, en el vídeo de la presentación"
-        },
-        {
-          "id": "habitacion",
-          "texto": "La primera escena: la habitación del hospital"
-        },
-        {
-          "id": "brian",
-          "texto": "Brian cuenta la historia"
-        },
-        {
-          "id": "afueras",
-          "texto": "«En las afueras de Nueva York»"
-        },
-        {
-          "id": "gina",
-          "texto": "Gina huye por el callejón"
-        },
-        {
-          "id": "gustav",
-          "texto": "Los hombres de Sandretti"
-        },
-        {
-          "id": "callejon",
-          "texto": "El callejón del club"
-        },
-        {
-          "id": "capitulo",
-          "texto": "Capítulo 1: «Despiértame antes de morir»"
-        },
-        {
-          "id": "hospital",
-          "texto": "Brian y Gina en el hospital"
-        },
-        {
-          "id": "club",
-          "texto": "El recuerdo de Gina"
-        },
-        {
-          "id": "creditos",
-          "texto": "Los créditos, sobre Nueva York"
-        },
-        {
-          "id": "opciones",
-          "texto": "El menú: cargar, salvar y las opciones (tecla Esc)"
-        }
-      ],
-      "funciona": [
-        "La presentación completa: los logotipos, Brian contando la historia, los vídeos y los créditos",
-        "Los vídeos del juego (MS-MPEG4 y MPEG-1), que el programa descifra al abrirlos, a 24 imágenes por segundo",
-        "El capítulo 1 hasta la habitación del hospital, con el ratón: botón izquierdo para actuar y derecho para cambiar entre mirar y coger o usar",
-        "El menú (Esc) con cargar, salvar y las opciones",
-        "Los tres CD a la vez: no hay que cambiar de disco",
-        "Los 2 GB del juego se leen según hacen falta: no se descargan enteros",
-        "En el navegador (WebAssembly), sin instalar nada"
-      ],
-      "notas": [
-        "El botón derecho del ratón cambia la acción del cursor (mirar o coger/usar); el izquierdo la ejecuta. Esc abre el menú.",
-        "La presentación no se puede saltar la primera vez: dura unos cinco minutos hasta el capítulo 1.",
-        "Recién traducido: se han probado la presentación, los vídeos y el principio del capítulo 1. Faltan por recorrer el resto del juego, guardar y cargar partidas y los capítulos de los discos 2 y 3.",
-        "Al entrar en una escena nueva sus gráficos y sus voces se bajan en ese momento; con una conexión lenta puede tardar unos segundos."
-      ],
-      "hitos": [
-        {
-          "fecha": "2026-12-08",
-          "texto": "Empieza Runaway: A Road Adventure (Péndulo Studios, 2001), la primera aventura gráfica de la colección y el programa más reciente traducido hasta ahora: 1024×768 a 16 bits, DirectX 7 y ocho hilos de sonido. El mismo día arranca con los logotipos y la presentación."
-        },
-        {
-          "fecha": "2026-12-08",
-          "texto": "Los vídeos: cada fichero trae la cabecera cifrada y el juego la escribe justo antes de abrirlo con DirectShow (AMMultiMediaStream), fotograma a fotograma sobre una superficie de DirectDraw. La plataforma gana ese reproductor, con decodificador de MS-MPEG4 v3, y los avisos de posición de DirectSound con los que el juego va cargando voces y música."
-        },
-        {
-          "fecha": "2026-12-09",
-          "texto": "Runaway se puede jugar en el navegador. El juego guarda el capítulo alcanzado y las opciones dentro de un fichero de recursos de 109 MB: en la web solo se guardan con la partida los bytes que cambia, no el fichero."
         }
       ]
     }

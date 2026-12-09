@@ -371,6 +371,10 @@ void ds_CreateSoundBuffer() {
     if (!b.primary) {
         b.size = bytes;
         b.mem = heap_alloc(bytes ? bytes : 16, true);
+        // Un búfer de 8 bits recién creado está en silencio, que sin signo es 0x80 y no 0. Con ceros, uno que suena
+        // antes de que el juego lo rellene es una continua a fondo de escala: en una tarjeta no se oye, pero en la
+        // mezcla satura todo lo demás (Hollywood Monsters arranca en bucle sus búferes de voz vacíos).
+        if (b.bits == 8 && bytes) std::memset(MEM + b.mem, 0x80, bytes);
     }
     update_gain(b);
     u32 o = b.obj;
@@ -503,8 +507,24 @@ void b_SetCurrentPosition() {
     RET(DS_OK, 2);
 }
 void b_SetFormat() { std::lock_guard<std::mutex> lk(g_mx); if (Buffer *b = buf(arg(0))) read_format(*b, arg(1)); RET(DS_OK, 2); }
-void b_SetVolume() { std::lock_guard<std::mutex> lk(g_mx); if (Buffer *b = buf(arg(0))) { b->vol_db = (i32)arg(1); update_gain(*b); } RET(DS_OK, 2); }
-void b_SetPan() { std::lock_guard<std::mutex> lk(g_mx); if (Buffer *b = buf(arg(0))) { b->pan_db = (i32)arg(1); update_gain(*b); } RET(DS_OK, 2); }
+// Fuera de rango (volumen de -10000 a 0, panorámica de -10000 a 10000, en centésimas de dB) DirectSound rechaza la
+// llamada y el búfer se queda como estaba. Hollywood Monsters, en la primera escena (las voces del repartidor), llama
+// a SetVolume con un valor sin sentido que cambia en cada arranque (-2726973, 14998290…): aceptado, uno positivo era
+// una ganancia enorme y la mezcla salía saturada a fondo de escala.
+void b_SetVolume() {
+    i32 v = (i32)arg(1);
+    if (v > 0 || v < -10000) { plog_once("dsound_vol", "DirectSound: SetVolume(%d) fuera de rango, rechazado", v); RET(0x80070057u, 2); }
+    std::lock_guard<std::mutex> lk(g_mx);
+    if (Buffer *b = buf(arg(0))) { b->vol_db = v; update_gain(*b); }
+    RET(DS_OK, 2);
+}
+void b_SetPan() {
+    i32 v = (i32)arg(1);
+    if (v > 10000 || v < -10000) { plog_once("dsound_pan", "DirectSound: SetPan(%d) fuera de rango, rechazado", v); RET(0x80070057u, 2); }
+    std::lock_guard<std::mutex> lk(g_mx);
+    if (Buffer *b = buf(arg(0))) { b->pan_db = v; update_gain(*b); }
+    RET(DS_OK, 2);
+}
 void b_SetFrequency() { std::lock_guard<std::mutex> lk(g_mx); if (Buffer *b = buf(arg(0)); b && arg(1)) b->rate = (int)arg(1); RET(DS_OK, 2); }
 
 void init_vtables() {

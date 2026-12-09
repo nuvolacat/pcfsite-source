@@ -112,10 +112,18 @@ void *thread_main(void *p) {
     FPUCW = 0x027F;
     TOP = 0;
     if (t->timer_id) {   // temporizador multimedia: LPTIMECALLBACK(id, msg, user, dw1, dw2) cada timer_ms
+        // Cada llamada tiene su hora, contada desde la anterior prevista y no desde que la rutina termina: si no,
+        // lo que tarda la rutina se suma a cada periodo y un juego que mide el tiempo contando llamadas va más
+        // lento que su sonido (Hollywood Monsters). Con mucho retraso acumulado no se recupera: se vuelve a contar.
+        u32 periodo = t->timer_ms ? t->timer_ms : 1, hora = ticks_ms() + periodo;
         do {
-            cooperative_sleep(t->timer_ms ? t->timer_ms : 1);
+            u32 ahora = ticks_ms();
+            if ((int32_t)(hora - ahora) > 0) cooperative_sleep(hora - ahora);
+            else if (ahora - hora > 4 * periodo + 100) hora = ahora;
+            else cooperative_sleep(0);
             if (t->timer_fin) break;
             guest_call(t->start, {t->timer_id, 0, t->timer_user, 0, 0});
+            hora += periodo;
         } while (t->timer_periodico && !t->timer_fin);
         thread_exit(0);
         return nullptr;

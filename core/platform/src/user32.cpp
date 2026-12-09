@@ -339,6 +339,20 @@ void joy_event(const InEvent &e) {
     }
 }
 
+// Posición del puntero para el juego a partir de la del sistema (x, y, de un evento): la del sistema más el
+// desplazamiento que dejó el último SetCursorPos. El desplazamiento se va cuando no hace falta: contra un borde de
+// la pantalla del juego se recorta, y si el puntero del sistema está en su borde (o ha salido de la ventana, que
+// llega como un movimiento al borde) se anula, para que el del juego alcance siempre todos los bordes.
+static void raton_juego(Display &d, int &x, int &y) {
+    const int w = d.screen.w > 0 ? d.screen.w : 640, h = d.screen.h > 0 ? d.screen.h : 480;
+    d.raton_x = x; d.raton_y = y; d.raton_visto = true;
+    if (x <= 0 || x >= w - 1) d.raton_dx = 0;
+    if (y <= 0 || y >= h - 1) d.raton_dy = 0;
+    int gx = std::max(0, std::min(w - 1, x + d.raton_dx)), gy = std::max(0, std::min(h - 1, y + d.raton_dy));
+    d.raton_dx = gx - x; d.raton_dy = gy - y;
+    x = gx; y = gy;
+}
+
 u32 g_mouse_buttons = 0;   // MK_LBUTTON=1, MK_RBUTTON=2, MK_MBUTTON=0x10
 
 void pump_input(bool wait, u32 timeout_ms) {
@@ -365,6 +379,7 @@ void pump_input(bool wait, u32 timeout_ms) {
             case InKind::MouseDown:
             case InKind::MouseUp:
             case InKind::Wheel: {
+                raton_juego(d, e.x, e.y);
                 d.mouse_x = e.x; d.mouse_y = e.y;
                 // siguiendo una barra de desplazamiento
                 if (e.kind != InKind::Wheel && sb_track_event(e.kind == InKind::MouseUp ? 1 : e.kind == InKind::MouseMove ? 0 : 3, e.x, e.y)) break;
@@ -1363,7 +1378,18 @@ STUB(ext_user32_dll_GetKeyState) {
     RET(down ? 0xFF80u : 0u, 1);
 }
 STUB(ext_user32_dll_GetCursorPos) { wr32(arg(0), (u32)display().mouse_x); wr32(arg(0) + 4, (u32)display().mouse_y); RET(1, 1); }
-STUB(ext_user32_dll_SetCursorPos) { display().mouse_x = (i32)arg(0); display().mouse_y = (i32)arg(1); RET(1, 2); }
+// SetCursorPos: desde aquí el puntero del juego va desplazado respecto al del sistema (raton_juego). Los juegos lo
+// usan para medir movimientos: Hollywood Monsters, en el selector de acciones del botón derecho, lo recoloca sobre
+// la acción elegida y pasa a la siguiente cuando se aparta; sin moverlo de verdad se iba solo hasta la última.
+STUB(ext_user32_dll_SetCursorPos) {
+    Display &d = display();
+    d.mouse_x = (i32)arg(0); d.mouse_y = (i32)arg(1);
+    // sin saber aún dónde está el puntero del sistema (al arrancar) no hay desplazamiento que calcular; tampoco en
+    // las pruebas con guion, que dan las coordenadas de la pantalla del juego
+    static const bool guion = std::getenv("PCF7_SCRIPT") != nullptr;
+    if (d.raton_visto && !guion) { d.raton_dx = d.mouse_x - d.raton_x; d.raton_dy = d.mouse_y - d.raton_y; }
+    RET(1, 2);
+}
 STUB(ext_user32_dll_ClipCursor) { RET(1, 1); }
 STUB(ext_user32_dll_SetCursor) {
     u32 old = display().cursor;

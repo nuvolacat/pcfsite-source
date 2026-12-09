@@ -46,7 +46,8 @@ JUEGOS_WEB=("pcf7|build/web|PC Fútbol 7" "pcf7plus|build/web-pcf7plus|PC Fútbo
             "elf|build/web-elf|Euro League Football (Inglaterra)|managpre" "elf2000|build/web-elf2000|Euro League Football 2000 (Alemania)|manager"
             "premiermanager97|build/web-premiermanager97|Premier Manager 97|manager" "premiermanager98|build/web-premiermanager98|Premier Manager 98|manager" "premiermanager99|build/web-premiermanager99|Premier Manager 99|managpre"
             "justicieros|build/web-justicieros|Los Justicieros|zorton" "eurotour|build/web-eurotour|EuroTour Cycling|eurotour" "pcatletismo2000|build/web-pcatletismo2000|PC Atletismo 2000|pca" "pcatletismo2000ext|build/web-pcatletismo2000ext|PC Atletismo 2000 Extended Edition|pca2000"
-            "runaway|build/web-runaway|Runaway: A Road Adventure|runaway")
+            "runaway|build/web-runaway|Runaway: A Road Adventure|runaway"
+            "hollywoodmonsters|build/web-hollywoodmonsters|Hollywood Monsters|monsters")
 # --jugar=<id>[,<id>…]: solo esos juegos (los demás se quedan como estén en el servidor)
 SOLO=""
 for a in "$@"; do case "$a" in --nginx) NG=1 ;; --jugar) JUGAR=1 ;; --jugar=*) JUGAR=1; SOLO=",${a#--jugar=}," ;; *) echo "opción desconocida: $a"; exit 1 ;; esac; done

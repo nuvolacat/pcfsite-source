@@ -1,0 +1,21 @@
+{
+  "id": "hollywoodmonsters",
+  "nombre": "Hollywood Monsters",
+  "carpeta": "MONSTERS",
+  "trabajo": "~/hm-work",
+  "principal": "MONSTERS.EXE",
+  "dlls": [],
+  "temporizadores": true,
+  "cd_etiqueta": "MONSTERS",
+  "origen_notas": "el CD de la segunda edición (Dinamic Multimedia, 1999), instalado con los guiones del instalador original (INST_100 a INST_103). Las escenas (RESOURCE.A00 a RESOURCE.I18) y las voces (RESOURCE.004) el juego las lee siempre del CD: se dejan solo en iso/MONSTERS, sin la copia que el instalador hacía en el disco duro",
+  "web": {
+    "cd": [
+      "MONSTERS"
+    ],
+    "excluir": [
+      "game/MONSTERS/SAVEGAME.000",
+      "game/MONSTERS/SAVEGAME.001",
+      "game/MONSTERS/SAVEGAME.002"
+    ]
+  }
+}

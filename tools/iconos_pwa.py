@@ -77,7 +77,7 @@ JUEGOS = {
     "premiermanager98": ("game/PM98/PM98.EXE", "Premier Manager 98"),
     "premiermanager99": ("game/PM99/PM99.EXE", "Premier Manager 99"),
     "runaway": ("game/RUNAWAY/Runaway.exe", "Runaway"),
-    "runaway": ("game/RUNAWAY/Runaway.exe", "Runaway"),
+    "hollywoodmonsters": ("game/MONSTERS/MONSTERS.ICO", "Hollywood Monsters"),   # el programa no lleva icono: el .ICO de la instalación
     "pcbarca99cat": ("game/PCBAR/PCB6.ICO", "PC Barça '99 català"),   # MS-DOS: el icono suelto que trae el CD para Windows 95
 }
 # tamaño del PNG → aumento entero del icono de 32 px (el resto, fondo negro alrededor)
@@ -131,7 +131,11 @@ def main():
     a = ap.parse_args()
     os.makedirs(SALIDA, exist_ok=True)
     for id_, (ruta, nombre) in JUEGOS.items():
-        im = icono(leer(id_, ruta, a.exe)) if ruta else None
+        if ruta and ruta.lower().endswith(".ico"):   # un .ICO suelto (con --exe, <id>.ico en esa carpeta)
+            datos = open(os.path.join(a.exe, id_ + ".ico"), "rb").read() if a.exe else leer(id_, ruta, None)
+            im = Image.open(io.BytesIO(datos)).convert("RGBA").resize((32, 32), Image.NEAREST)
+        else:
+            im = icono(leer(id_, ruta, a.exe)) if ruta else None
         iconos = []
         if im is not None:
             for tam, x in TAMANOS.items():
