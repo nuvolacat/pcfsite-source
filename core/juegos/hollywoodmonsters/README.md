@@ -25,6 +25,9 @@ el 9 de diciembre de 2026; todavía no está en la app de escritorio.
 - **Sonido**: seis hilos que esperan los avisos de `IDirectSoundNotify` y rellenan búferes en bucle (música de 3 s;
   voces de un cuarto de segundo a 22.050 Hz y 8 bits). Con las primeras voces llama a `SetVolume` con un valor sin
   inicializar, distinto en cada arranque: DirectSound lo rechaza por fuera de rango y la plataforma también.
+  El búfer de voces es tan corto que la mezcla tiene que avanzar con el reloj y no a tandas del dispositivo
+  (`catch_up` en `platform/src/dsound.cpp`): en el navegador, donde la tanda es de casi una décima de segundo, las
+  voces sonaban a trompicones.
 - **Ratón**: por mensajes de ventana. El selector de acciones del botón derecho recoloca el puntero con
   `SetCursorPos` sobre la acción elegida y pasa a la siguiente cuando el ratón se aparta; las listas de cargar y
   salvar hacen lo mismo en vertical. Necesita que `SetCursorPos` mueva de verdad el puntero que ve el juego

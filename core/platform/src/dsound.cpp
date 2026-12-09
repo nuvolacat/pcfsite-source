@@ -6,6 +6,7 @@
 // streaming sobre búferes circulares y se guía por él).
 #include "com.h"
 
+#include <deque>
 #include <SDL3/SDL.h>
 
 #include <algorithm>
@@ -157,38 +158,62 @@ void mix_frames(std::vector<float> &out, int n) {
     }
 }
 
-// Último momento en que el dispositivo pidió audio. Si se para (el navegador no deja sonar nada hasta que el
-// usuario toca la página), los cursores avanzan igualmente con el reloj, como en una tarjeta de sonido: el juego
-// sondea GetCurrentPosition y si no se mueve se queda esperando para siempre.
-u32 g_last_pull_ms = 0;
+// La mezcla avanza con el reloj, no con el dispositivo. El dispositivo pide el sonido a tandas (en el navegador, de
+// casi una décima de segundo) y si los cursores saltasen de tanda en tanda, un juego que rellena un búfer corto
+// guiándose por los avisos de posición llegaría siempre tarde (Hollywood Monsters: voces en un búfer de un cuarto de
+// segundo con nueve avisos; sonaba a trompicones). Así que cada vez que el juego pasa por aquí (sus esperas, cada
+// milisegundo; GetCurrentPosition) se mezcla lo que ha transcurrido y se deja en una cola, y el dispositivo saca de
+// la cola con un retraso fijo: una tanda y 30 ms. Si el dispositivo no tira (el navegador no deja sonar nada hasta
+// que el usuario toca la página) los cursores avanzan igual, como en una tarjeta de sonido, y la cola se recorta.
+u32 g_tick_ms = 0;
+double g_tick_resto = 0, g_tick_factor = 1;   // el factor acompasa el reloj con el del dispositivo (±1 %)
+std::deque<float> g_cola;                     // estéreo intercalado
+size_t g_cola_objetivo = 0;                   // tramas que debe haber en la cola cuando el dispositivo viene a por más
 
 void catch_up() {   // con g_mx tomado
     u32 now = ticks_ms();
-    if (!g_last_pull_ms) { g_last_pull_ms = now; return; }
-    // con signo: en el navegador el dispositivo tira desde otro hilo y su reloj puede ir unas décimas de milisegundo
-    // por delante; sin signo la resta daba ~4.000 millones de ms y la mezcla pedía gigas (PC Calcio 7, que sondea
-    // GetCurrentPosition sin parar en la oficina, se quedaba sin memoria)
-    int32_t idle = (int32_t)(now - g_last_pull_ms);
-    if (idle < 100) return;
-    static std::vector<float> scratch;
-    mix_frames(scratch, (int)((u64)idle * OUT_RATE / 1000));
-    g_last_pull_ms = now;
+    if (!g_tick_ms) { g_tick_ms = now; return; }
+    int32_t dt = (int32_t)(now - g_tick_ms);   // con signo: en el navegador el dispositivo tira desde otro hilo
+    if (dt <= 0) return;
+    g_tick_ms = now;
+    if (dt > 500) dt = 500;                    // tras una pausa larga no se recupera
+    double f = dt * (OUT_RATE / 1000.0) * g_tick_factor + g_tick_resto;
+    int n = (int)f;
+    g_tick_resto = f - n;
+    if (n <= 0) return;
+    static std::vector<float> tanda;
+    mix_frames(tanda, n);
+    g_cola.insert(g_cola.end(), tanda.begin(), tanda.end());
+    const size_t tope = 2 * (std::max<size_t>(g_cola_objetivo, 4410) * 4);   // nadie tira: se queda lo último
+    if (g_cola.size() > tope) g_cola.erase(g_cola.begin(), g_cola.begin() + (g_cola.size() - tope));
 }
 
-// Hilo de audio de SDL: mezcla `n` tramas estéreo float
+// Hilo de audio de SDL: entrega `n` tramas estéreo float de la cola
 void SDLCALL mix(void *, SDL_AudioStream *stream, int additional, int) {
     int n = additional / (int)(2 * sizeof(float));
     if (n <= 0) return;
     static std::vector<float> out;
-    if (g_reloj_virtual) {   // con el reloj virtual los cursores solo los mueve catch_up (determinista)
-        out.assign((size_t)n * 2, 0.f);
+    out.assign((size_t)n * 2, 0.f);
+    if (g_reloj_virtual) {   // con el reloj virtual no suena nada: los cursores los mueve el juego (determinista)
         SDL_PutAudioStreamData(stream, out.data(), (int)(out.size() * sizeof(float)));
         return;
     }
     {
         std::lock_guard<std::mutex> lk(g_mx);
-        mix_frames(out, n);
-        g_last_pull_ms = ticks_ms();
+        catch_up();
+        const size_t objetivo = (size_t)n + OUT_RATE * 30 / 1000;
+        if (objetivo > g_cola_objetivo) g_cola_objetivo = objetivo;
+        size_t hay = g_cola.size() / 2;
+        if (hay < (size_t)n) {   // al empezar o si el juego se ha parado: silencio por delante hasta el retraso fijo
+            g_cola.insert(g_cola.begin(), (g_cola_objetivo - hay) * 2, 0.f);
+            hay = g_cola_objetivo;
+        }
+        g_tick_factor = hay > g_cola_objetivo * 3 / 2 ? 0.99 : hay < g_cola_objetivo * 3 / 4 ? 1.01 : 1.0;
+        if (hay > g_cola_objetivo * 3) {   // muy por delante (el dispositivo estuvo parado): se tira lo viejo
+            g_cola.erase(g_cola.begin(), g_cola.begin() + (hay - g_cola_objetivo) * 2);
+        }
+        std::copy(g_cola.begin(), g_cola.begin() + (size_t)n * 2, out.begin());
+        g_cola.erase(g_cola.begin(), g_cola.begin() + (size_t)n * 2);
     }
     for (auto &v : out) v = std::max(-1.f, std::min(1.f, v));
     static FILE *dump = [] { const char *p = std::getenv("PCF7_AUDIO_DUMP"); return p ? std::fopen(p, "wb") : nullptr; }();
