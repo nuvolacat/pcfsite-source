@@ -22,6 +22,11 @@
 #include "third_party/stb_image.h"
 
 #include <cstdio>
+#include <fstream>
+#include <unistd.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 #include <memory>
 #include <cstdlib>
 #include <algorithm>
@@ -418,6 +423,35 @@ struct Ejecutor {
             }
         }
         if (!contar) { util::mkdirs(t.destino + "/iso"); util::mkdirs(t.destino + "/drive_c/WINDOWS/SYSTEM"); }
+        for (const auto &op : t.v->despues) {
+            if (contar || op.size() < 3) continue;
+            if (op[0] == "bytes" && op.size() > 3) {
+                std::string f = util::resolver(game, op[1]);
+                std::fstream io(f, std::ios::in | std::ios::out | std::ios::binary);
+                if (f.empty() || !io) return fallo("no se puede cambiar " + op[1]);
+                std::string b;
+                for (size_t k = 0; k + 1 < op[3].size(); k += 2) b += (char)std::stoi(op[3].substr(k, 2), nullptr, 16);
+                io.seekp((std::streamoff)std::stoll(op[2]));
+                io.write(b.data(), (std::streamsize)b.size());
+                if (!io) return fallo("no se puede cambiar " + op[1]);
+                log("  " + op[1] + " @" + op[2] + " = " + op[3]);
+            } else if (op[0] == "windows") {
+                if (!util::escribir(t.destino + "/drive_c/WINDOWS/" + op[1], op[2])) return fallo("no se puede escribir " + op[1]);
+                log("  WINDOWS/" + op[1]);
+            } else if (op[0] == "enlace_cd") {
+                std::string src = util::resolver(game, op[1]), dst = t.destino + "/iso/" + op[2];
+                if (src.empty()) return fallo("falta " + op[1] + " en la instalación");
+                util::mkdirs(util::carpeta_de(dst));
+                ::unlink(dst.c_str());
+#ifdef _WIN32
+                bool ok = CreateHardLinkA(dst.c_str(), src.c_str(), nullptr) != 0;
+#else
+                bool ok = ::link(src.c_str(), dst.c_str()) == 0;
+#endif
+                if (!ok && !util::copiar_fichero(src, dst)) return fallo("no se puede dejar " + op[2] + " en la carpeta del CD");
+                log(std::string("  CD: ") + op[2] + (ok ? " (enlace)" : " (copia)"));
+            } else log("  operación desconocida: " + op[0]);
+        }
         return true;
     }
 };

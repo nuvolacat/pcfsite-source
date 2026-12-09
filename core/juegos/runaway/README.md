@@ -2,7 +2,8 @@
 
 Aventura gráfica en tres CD, publicada en España por Dinamic Multimedia. Un solo programa, `Runaway.exe` (Windows,
 Visual C++ 6), a 1024×768 y 16 bits con DirectDraw 7, DirectSound, DirectInput y DirectShow. Publicado en la web
-(`/runaway`, grupo Catálogo) el 9 de diciembre de 2026; todavía no está en la app de escritorio.
+(`/runaway`, grupo Catálogo) el 9 de diciembre de 2026. En la app de escritorio se hace la instalación completa desde
+los tres CD (ver «La app» más abajo).
 
 ## La carpeta de trabajo (`~/runaway-work`)
 
@@ -49,6 +50,20 @@ PCF_JUEGO=runaway python3 tools/web_datos.py           # 185 ficheros, 2,1 GB; p
 
 La presentación no se puede saltar la primera vez: hay unos nueve minutos desde el arranque hasta la primera escena
 jugable (la habitación del hospital), así que las pruebas automáticas tienen que ser largas.
+
+## La app
+
+- **Instalación** (`app/tools/versiones.py`): del CAB de InstallShield 6 del primer CD salen los grupos «App
+  Executables», «Resource group», «Dataa group» y «Datav group»; las carpetas `RESOURCE`, `DATAA` y `DATAV` de los
+  tres discos se copian enteras. Después (operaciones `despues` de `versiones.json`): el byte 0 de
+  `RESOURCE\RESOURCE.000` pasa a 3 (instalación completa), se escribe `RUNAWAY.INI` en `C:\WINDOWS` y los tres
+  ficheros testigo se dejan en la carpeta del CD como enlaces duros a los de la instalación. Queda idéntica a la
+  instalación de referencia (salvo `default.pal`, que es del instalador y el juego no usa). Los tres discos son
+  `solo_instalar`: después no hace falta ninguno.
+- **Vídeo**: FFmpeg estático y recortado, `app/tools/ffmpeg.sh` (`"ffmpeg": true` en `juego.json`; CMake lo enlaza con
+  `-DPCF_FFMPEG_APP`, que ponen los `empaquetar.sh`).
+- En la app el juego escribe en sus ficheros como el original (el estado en `RESOURCE.000` y la cabecera de cada
+  vídeo al abrirlo y cerrarlo): no se usan parches.
 
 ## Probado y pendiente
 

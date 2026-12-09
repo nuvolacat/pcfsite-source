@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-08",
+ "generado": "2026-12-09",
  "versiones": [
   {
    "id": "pcf4",
@@ -10896,6 +10896,365 @@
       "PCA2000.exe",
       "24fc81a327699cf1e334919c129edb8bb504991bd6e8d6e537bab280090703a2",
       1380352
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hollywoodmonsters",
+   "nombre": "Hollywood Monsters",
+   "detalle": "segunda edición, abril de 1999 (Windows)",
+   "anio": 1997,
+   "corto": "HOLLYWOOD MONSTERS",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "DM",
+   "carpeta": "MONSTERS",
+   "programas": [
+    "hollywoodmonsters"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de Hollywood Monsters (segunda edición)",
+     "firmas": [
+      [
+       "MONSTERS/MONSTERS.EXE",
+       "153236c5908c9f126a5351885f8d36a3ab1d6dd3c646b83accf89b089e8a793c",
+       1431552
+      ],
+      [
+       "AUTORUN.INF",
+       "21d63be69b4fa358ad697e4d22940edf0b1b9d32c7cec6846c7f75cf3697174f",
+       62
+      ],
+      [
+       "INST_100.NFO",
+       "8c5c75dfecb433a8652c20fafef20e04b332e8dd29cc66b1fd510f887174a9ae",
+       252
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "INST_100.NFO"
+      ],
+      [
+       "nfo",
+       "INST_101.NFO"
+      ],
+      [
+       "nfo",
+       "INST_102.NFO"
+      ]
+     ],
+     "copiar": [
+      "MONSTERS"
+     ],
+     "sistema": []
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "MONSTERS.EXE",
+     "tam": 1431552,
+     "sha256": "153236c5908c9f126a5351885f8d36a3ab1d6dd3c646b83accf89b089e8a793c",
+     "origen": [
+      [
+       "cd",
+       "MONSTERS/MONSTERS.EXE"
+      ],
+      [
+       "instalacion",
+       "MONSTERS.EXE"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "MONSTERS.EXE",
+      "153236c5908c9f126a5351885f8d36a3ab1d6dd3c646b83accf89b089e8a793c",
+      1431552
+     ]
+    ]
+   }
+  },
+  {
+   "id": "igor",
+   "nombre": "Igor: Objetivo Uikokahonia",
+   "detalle": "la reedición de Dinamic Multimedia, 1998 (MS-DOS)",
+   "anio": 1994,
+   "corto": "IGOR",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "DM",
+   "carpeta": "IGOR",
+   "programas": [
+    "igor"
+   ],
+   "dos": true,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "nota": "La música del juego son las pistas de audio del CD: para oírla hace falta una imagen completa del disco (.mdf con su .mds al lado, o .bin con su .cue). Con una ISO, que solo lleva los datos, el juego funciona sin música.",
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD de Igor: Objetivo Uikokahonia",
+     "firmas": [
+      [
+       "igor/IGOR.EXE",
+       "d2dffce947200d4b8c5fb30f80832c177bb93fca5db6c2188007b9f8f2f512bd",
+       9115648
+      ],
+      [
+       "AUTORUN.INF",
+       "4ef6ba0130cd0537aa65142758fd7ea9bb38e9f1b0fcde8364bbaea7a11e6fa6",
+       43
+      ]
+     ],
+     "instalar": [
+      [
+       "nfo",
+       "IGOR.NFO"
+      ],
+      [
+       "escribe",
+       "IGOR.CFG",
+       "IRQ = 5\r\n"
+      ]
+     ],
+     "copiar": [
+      "IGOR",
+      "CDAUDIO"
+     ],
+     "sistema": []
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "IGOR.EXE",
+     "tam": 9115648,
+     "sha256": "d2dffce947200d4b8c5fb30f80832c177bb93fca5db6c2188007b9f8f2f512bd",
+     "origen": [
+      [
+       "cd",
+       "igor/IGOR.EXE"
+      ],
+      [
+       "instalacion",
+       "IGOR.EXE"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "IGOR.EXE",
+      "d2dffce947200d4b8c5fb30f80832c177bb93fca5db6c2188007b9f8f2f512bd",
+      9115648
+     ]
+    ]
+   }
+  },
+  {
+   "id": "runaway",
+   "nombre": "Runaway: A Road Adventure",
+   "detalle": "Péndulo Studios, 2001 (tres CD, InstallShield)",
+   "anio": 2001,
+   "corto": "RUNAWAY",
+   "portada": "",
+   "etiqueta": "",
+   "sigla": "DM",
+   "carpeta": "RUNAWAY",
+   "programas": [
+    "runaway"
+   ],
+   "dos": false,
+   "necesita_cd": true,
+   "solo_instalada": false,
+   "nota": "Hacen falta los tres CD (valen sus ISO): se hace la instalación completa, unos 2 GB, y después ya no se necesitan.",
+   "despues": [
+    [
+     "bytes",
+     "RESOURCE/RESOURCE.000",
+     "0",
+     "03"
+    ],
+    [
+     "windows",
+     "RUNAWAY.INI",
+     "[GUIDS]\r\nVIDEO={0,0,0,0,0,0,0,0,0,0,0}\r\n"
+    ],
+    [
+     "enlace_cd",
+     "DATAA/DATAACA2.000",
+     "DATAA/DATAACA2.000"
+    ],
+    [
+     "enlace_cd",
+     "DATAA/DATAACA4.000",
+     "DATAA/DATAACA4.000"
+    ],
+    [
+     "enlace_cd",
+     "DATAA/DATAACA6.000",
+     "DATAA/DATAACA6.000"
+    ]
+   ],
+   "discos": [
+    {
+     "rol": "cd",
+     "nombre": "CD 1 de Runaway",
+     "firmas": [
+      [
+       "AUTORUN.INF",
+       "a31a6b92926ff664f16b7c74ab485758c8c3ede741a0ea4e1d038e44cc483ad4",
+       47
+      ],
+      [
+       "LAYOUT.BIN",
+       "a51e9b1d7c5f7c14dd1a28a5bd7eeef72f83531c48e4499329dd0cbad060d96b",
+       453
+      ]
+     ],
+     "instalar": [
+      [
+       "is6",
+       "App Executables",
+       ""
+      ],
+      [
+       "is6",
+       "Resource group",
+       "RESOURCE"
+      ],
+      [
+       "is6",
+       "Dataa group",
+       "DATAA"
+      ],
+      [
+       "is6",
+       "Datav group",
+       "DATAV"
+      ],
+      [
+       "arbol",
+       "RESOURCE",
+       "RESOURCE"
+      ],
+      [
+       "arbol",
+       "DATAA",
+       "DATAA"
+      ],
+      [
+       "arbol",
+       "DATAV",
+       "DATAV"
+      ],
+      [
+       "carpeta",
+       "SAVEGAME"
+      ],
+      [
+       "escribe",
+       "RUNAWAY.INI",
+       "[GUIDS]\r\nVIDEO={0,0,0,0,0,0,0,0,0,0,0}\r\n"
+      ]
+     ],
+     "copiar": [],
+     "sistema": [],
+     "solo_instalar": true
+    },
+    {
+     "rol": "cd2",
+     "nombre": "CD 2 de Runaway",
+     "firmas": [
+      [
+       "DATAV/DATAVE06.002",
+       "fab5fef80b05771cfd96c0f65296d6d9ed301a76c4c1a6e01f5b79843e5e6817",
+       496474
+      ]
+     ],
+     "instalar": [
+      [
+       "arbol",
+       "RESOURCE",
+       "RESOURCE"
+      ],
+      [
+       "arbol",
+       "DATAA",
+       "DATAA"
+      ],
+      [
+       "arbol",
+       "DATAV",
+       "DATAV"
+      ]
+     ],
+     "copiar": [],
+     "sistema": [],
+     "solo_instalar": true
+    },
+    {
+     "rol": "cd3",
+     "nombre": "CD 3 de Runaway",
+     "firmas": [
+      [
+       "DATAV/DATAVH03.001",
+       "5bc838167163b3ce95e9fe17e03abb6a8936973100f14f3b158fab674c1221f7",
+       176640
+      ]
+     ],
+     "instalar": [
+      [
+       "arbol",
+       "RESOURCE",
+       "RESOURCE"
+      ],
+      [
+       "arbol",
+       "DATAA",
+       "DATAA"
+      ],
+      [
+       "arbol",
+       "DATAV",
+       "DATAV"
+      ]
+     ],
+     "copiar": [],
+     "sistema": [],
+     "solo_instalar": true
+    }
+   ],
+   "binarios": [
+    {
+     "nombre": "Runaway.exe",
+     "tam": 1822720,
+     "sha256": "d1a72503f2dd8a57b643dd465c75f7d460f17baf5838c4bc6c11693e0c045f3a",
+     "origen": [
+      [
+       "instalacion",
+       "Runaway.exe"
+      ]
+     ]
+    }
+   ],
+   "instalada": {
+    "firmas": [
+     [
+      "Runaway.exe",
+      "d1a72503f2dd8a57b643dd465c75f7d460f17baf5838c4bc6c11693e0c045f3a",
+      1822720
      ]
     ]
    }

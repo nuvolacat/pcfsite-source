@@ -4,8 +4,9 @@
 juegos**: al abrirla pide la imagen ISO del CD original (o la carpeta con su contenido, o la carpeta del juego ya
 instalado), reconoce qué versión es, prepara la carpeta del juego tal como la dejaba el instalador original y arranca
 el juego nativo. Solo acepta las versiones traducidas (hoy: PC Fútbol 4.0, 5.0, 5.0 Oro, 5.0 y 6.0 de Argentina, 6.0, 6.0 Oro, 7, 7 Plus,
-2000 y 2001; PC Basket 4.5, 6.0 y 6.5; y PC Fútbol Selección Española Eurocopa '96, Mundial '98 —también con la
-Actualización Era Camacho— y Europa 2000); al ampliar la compatibilidad se vuelve a generar `versiones.json` y se publica la app.
+2000 y 2001; PC Basket 4.5, 6.0 y 6.5; PC Fútbol Selección Española Eurocopa '96, Mundial '98 —también con la
+Actualización Era Camacho— y Europa 2000; y, del Catálogo, Los Justicieros, EuroTour Cycling, PC Atletismo 2000, Igor:
+Objetivo Uikokahonia, Hollywood Monsters y Runaway); al ampliar la compatibilidad se vuelve a generar `versiones.json` y se publica la app.
 
 ## La interfaz
 
@@ -58,6 +59,23 @@ firman (y en macOS notarizan) los programas de los juegos que hayan cambiado (`-
 después `empaquetar.sh` hace la app con esa lista; los `.zip` nuevos se suben a una release de programas nueva (el
 `--tag` que se dio, creada con `--latest=false`) y la app a la release de la versión. El nombre de un
 paquete no acaba como el de la app (`-windows-x64.zip`…), que es por donde el actualizador la reconoce.
+
+## Las aventuras de Péndulo: pistas de audio, tres CD y vídeo
+
+- **Igor** (MS-DOS): su música son las pistas de audio del CD. Al leer la imagen (`iso::pistas_audio`, `lanzador/iso.cpp`)
+  la app busca el índice que la acompaña (`.mds` de un `.mdf`, `.cue` de un `.bin` de un solo fichero) y, si hay pistas
+  de audio, deja `CDAUDIO/TOC.TXT` en la carpeta del CD con la ruta de la imagen y dónde empieza cada pista; el juego
+  lee de ahí el sonido crudo (`core/platform/src/cdaudio.cpp`). No se copia nada. Si la imagen se mueve, hay que volver
+  a añadir el juego.
+- **Runaway** (tres CD, InstallShield 6): los tres discos son `solo_instalar` y la instalación es la completa. Lo que
+  el instalador y el configurador originales hacían además de copiar va en `despues` (`versiones.json`): `bytes`
+  (el tipo de instalación, en el primer byte de un fichero de datos), `windows` (`RUNAWAY.INI` en `C:\WINDOWS`) y
+  `enlace_cd` (los ficheros con los que el juego comprueba que el CD está puesto: enlaces duros a los de la
+  instalación en `<id>/iso`; si el sistema de ficheros no los admite, se copian). Los CD 2 y 3 no tienen nada
+  reconocible en la raíz: sus firmas son ficheros elegidos a mano (`firmas=` en `tools/versiones.py`).
+- **Vídeo de Runaway**: `tools/ffmpeg.sh` compila un FFmpeg mínimo y estático (solo MS-MPEG4 v3 y MPEG-1, LGPL) para las
+  cuatro plataformas, en `~/pcfsite-mac/ffmpeg-<arch>` y `~/pcfsite-win/ffmpeg-<arch>`; solo lo enlazan los juegos con
+  `"ffmpeg": true` en su `juego.json`.
 
 ## PC Fútbol 2001: InstallShield y las 13 actualizaciones
 

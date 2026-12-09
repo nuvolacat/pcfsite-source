@@ -6,6 +6,7 @@
   "principal": "Runaway.exe",
   "dlls": [],
   "temporizadores": true,
+  "ffmpeg": true,
   "origen_notas": "los tres CD originales de Dinamic Multimedia (2001), InstallShield 6; instalación completa: RESOURCE, DATAA y DATAV de los tres discos en la carpeta del juego",
   "web": {
     "excluir": [

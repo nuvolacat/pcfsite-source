@@ -128,7 +128,7 @@ void abrir_dialogo(bool carpeta, const std::string &rol, bool para_config = fals
     A.dialogo_config = para_config;
     A.dialogo_mod = para_mod;
     A.pendiente_rol = rol;
-    static const SDL_DialogFileFilter filtros[] = {{"Imágenes de CD (ISO, BIN, IMG, CDR)", "iso;bin;img;cdr;cue"}, {"Todos los ficheros", "*"}};
+    static const SDL_DialogFileFilter filtros[] = {{"Imágenes de CD (ISO, BIN, MDF, IMG, CDR)", "iso;bin;mdf;img;cdr;cue"}, {"Todos los ficheros", "*"}};
     static const SDL_DialogFileFilter filtros_mod[] = {{"Mods (zip, rar, 7z)", "zip;rar;7z"}, {"Todos los ficheros", "*"}};
     if (carpeta) SDL_ShowOpenFolderDialog(dialogo_cb, nullptr, A.win, nullptr, false);
     else if (para_mod) SDL_ShowOpenFileDialog(dialogo_cb, nullptr, A.win, filtros_mod, 2, nullptr, false);
@@ -149,7 +149,10 @@ void apunta_error_montaje(const std::string &salida) {
 std::string carpeta_extraida(const std::string &iso) { return util::dir_base() + "/isos/" + util::nombre_base(iso) + ".cd"; }
 std::string iso_extraida(const std::string &iso) {
     std::string dst = carpeta_extraida(iso), marca = dst + ".ok", sello = std::to_string(util::tam(iso));
-    if (util::es_dir(dst) && util::leer(marca) == sello) return dst;
+    if (util::es_dir(dst) && util::leer(marca) == sello) {
+        iso::pistas_audio(iso, dst);   // (el índice lleva la ruta de la imagen: al día si se ha movido)
+        return dst;
+    }
     if (!iso::reconoce(iso)) return "";
     fase_ocupado("El sistema no ha podido montar " + util::nombre_base(iso) + ": la app la lee directamente y copia su contenido (" +
                  util::humano(util::tam(iso)) + "; puede tardar unos minutos)…");
@@ -162,6 +165,7 @@ std::string iso_extraida(const std::string &iso) {
         util::borrar_arbol(dst);
         return "";
     }
+    iso::pistas_audio(iso, dst);   // un CD con pistas de audio (y su .mds o .cue al lado): el índice, para la música
     util::escribir(marca, sello);
     return dst;
 }

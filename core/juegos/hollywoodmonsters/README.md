@@ -3,7 +3,8 @@
 Aventura gráfica publicada por Dinamic Multimedia. Se traduce la **segunda edición** del CD: el programa de Windows
 `MONSTERS.EXE` (29 de abril de 1999, Visual C++, 640×480 a 8 bits con DirectDraw, DirectSound y temporizadores
 multimedia). La primera edición es de MS-DOS y no se toca. Publicado en la web (`/hollywoodmonsters`, grupo Catálogo)
-el 9 de diciembre de 2026; todavía no está en la app de escritorio.
+el 9 de diciembre de 2026. En la app de escritorio se instala desde la imagen del CD con los guiones del instalador
+(`INST_100.NFO` a `INST_102.NFO`; `app/tools/versiones.py`) y lee las escenas y las voces del CD.
 
 ## La carpeta de trabajo (`~/hm-work`)
 

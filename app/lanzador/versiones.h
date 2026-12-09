@@ -52,6 +52,10 @@ struct Version {
     std::vector<std::string> programas;
     bool dos = false, necesita_cd = true, solo_instalada = false;
     std::vector<Disco> discos;
+    // operaciones para después de instalar (Runaway): «bytes fichero desplazamiento hex» cambia bytes de un fichero de la
+    // instalación; «windows fichero texto» escribe un fichero en C:\WINDOWS; «enlace_cd origen destino» deja en la
+    // carpeta del CD (<id>/iso) un fichero de la instalación sin duplicarlo (enlace duro; si no se puede, copia)
+    std::vector<std::vector<std::string>> despues;
     std::vector<Binario> binarios;
     std::vector<Firma> instalada;   // firmas de una carpeta C:\<carpeta> ya instalada
     Parches parches;                // si no está vacío, hace falta además la carpeta de las actualizaciones (rol "parches")

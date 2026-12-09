@@ -24,6 +24,7 @@ struct Tarea {
     // dos discos (el 7 Plus mezcla los dos como D:) se copia lo que el juego lee. Los que solo sirven para instalar no cuentan
     bool cd_desde_iso() const {
         if (!v || v->discos.empty() || !isos.count(v->discos[0].rol)) return false;
+        if (v->discos[0].solo_instalar) return false;   // ningún disco se lee como D: (Runaway: instalación completa desde sus tres CD)
         for (size_t i = 1; i < v->discos.size(); i++) if (!v->discos[i].solo_instalar) return false;
         return true;
     }

@@ -1,7 +1,9 @@
 // PCF7 — CD de audio para los juegos de MS-DOS (MSCDEX, int 2Fh AH=15h: dos.cpp).
 //
 // Las pistas de audio del CD están en la carpeta del CD como CDAUDIO\TRACKnn.MP3, con su índice en CDAUDIO\TOC.TXT
-// («n inicio sectores [datos]» por pista y «fin sectores»; las saca tools/cd_pistas.py de la imagen del disco). El
+// («n inicio sectores [datos]» por pista y «fin sectores»; las saca tools/cd_pistas.py de la imagen del disco). En la
+// app no se sacan: el índice (lo escribe el lanzador, app/lanzador/iso.cpp) dice qué imagen es («imagen ruta») y
+// dónde empieza cada pista dentro de ella («n inicio sectores @desplazamiento»), y se lee de ahí el sonido crudo. El
 // juego pide tocar un tramo del disco por sectores (1/75 s); aquí se decodifica el MP3 de la pista (minimp3) desde
 // ese punto y suena por un flujo de SDL. La posición que ve el juego va con el reloj.
 #ifdef PCF_DOS
@@ -23,10 +25,13 @@ std::string host_path(const std::string &win);
 
 namespace {
 
-struct Pista { int n; u32 inicio, largo; bool datos; };
+struct Pista { int n; u32 inicio, largo; bool datos; long long foff; };   // foff: dónde empieza en la imagen (-1: en un MP3)
 std::vector<Pista> g_pistas;
 u32 g_fin = 0;
 bool g_toc_leido = false;
+std::string g_imagen;          // la imagen del CD (sectores de 2352 bytes), si las pistas se leen de ella
+FILE *g_cruda = nullptr;       // la pista que suena, leída de la imagen
+u64 g_cruda_faltan = 0;        // bytes que le quedan a esa pista
 
 std::mutex g_mx;
 SDL_AudioStream *g_stream = nullptr;
@@ -53,9 +58,12 @@ void leer_toc() {
         std::string a, d;
         is >> a;
         if (a == "fin") { is >> g_fin; continue; }
-        Pista p{std::atoi(a.c_str()), 0, 0, false};
+        if (a == "imagen") { std::getline(is, g_imagen); while (!g_imagen.empty() && (g_imagen[0] == ' ' || g_imagen[0] == '\t')) g_imagen.erase(0, 1);
+                             while (!g_imagen.empty() && (g_imagen.back() == '\r' || g_imagen.back() == ' ')) g_imagen.pop_back(); continue; }
+        Pista p{std::atoi(a.c_str()), 0, 0, false, -1};
         is >> p.inicio >> p.largo >> d;
         p.datos = d == "datos";
+        if (d.size() > 1 && d[0] == '@') p.foff = std::atoll(d.c_str() + 1);
         if (p.n > 0) g_pistas.push_back(p);
     }
     if (!g_pistas.empty()) plog("CD de audio: %zu pistas, %u:%02u", g_pistas.size(), g_fin / 75 / 60, g_fin / 75 % 60);
@@ -70,7 +78,21 @@ const Pista *pista_de(u32 lba) {
 bool cargar(u32 lba) {
     const Pista *p = pista_de(lba);
     g_mp3.clear(); g_mp3_pos = 0; g_pend.clear(); g_pend_pos = 0; g_pista = 0;
+    if (g_cruda) { std::fclose(g_cruda); g_cruda = nullptr; }
     if (!p || p->datos) return false;
+    if (p->foff >= 0 && !g_imagen.empty()) {   // PCM de 16 bits estéreo a 44.100 Hz, tal como está en el disco
+        g_cruda = std::fopen(g_imagen.c_str(), "rb");
+        if (!g_cruda) { plog_once("cdimg", "CD de audio: no se puede abrir %s", g_imagen.c_str()); return false; }
+        u64 dentro = (u64)(lba - p->inicio) * 2352;
+#ifdef _WIN32
+        _fseeki64(g_cruda, p->foff + (long long)dentro, SEEK_SET);
+#else
+        fseeko(g_cruda, (off_t)(p->foff + (long long)dentro), SEEK_SET);
+#endif
+        g_cruda_faltan = (u64)p->largo * 2352 - dentro;
+        g_pista = p->n;
+        return true;
+    }
     char nom[40];
     std::snprintf(nom, sizeof nom, "D:\\CDAUDIO\\TRACK%02d.MP3", p->n);
     std::ifstream f(host_path(nom), std::ios::binary);
@@ -95,6 +117,16 @@ bool cargar(u32 lba) {
 // más muestras decodificadas en g_pend (con g_mx tomado). false: se acabó la pista
 bool decodificar() {
     short pcm[MINIMP3_MAX_SAMPLES_PER_FRAME];
+    if (g_cruda) {
+        u8 b[4 * 1024];
+        size_t n = g_cruda_faltan ? std::fread(b, 1, (size_t)std::min<u64>(sizeof b, g_cruda_faltan), g_cruda) : 0;
+        n &= ~(size_t)3;
+        if (!n) return false;
+        g_cruda_faltan -= n;
+        g_pend.clear(); g_pend_pos = 0;
+        for (size_t i = 0; i < n; i += 2) g_pend.push_back((i16)(b[i] | b[i + 1] << 8) / 32768.f);
+        return true;
+    }
     while (g_mp3_pos < g_mp3.size()) {
         mp3dec_frame_info_t info;
         int n = mp3dec_decode_frame(&g_dec, g_mp3.data() + g_mp3_pos, (int)std::min<size_t>(g_mp3.size() - g_mp3_pos, 16384), pcm, &info);

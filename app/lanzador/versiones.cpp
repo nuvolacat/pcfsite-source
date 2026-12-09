@@ -107,6 +107,11 @@ bool Versiones::cargar(const std::string &path, std::string &error) {
             disco.base = d["base"].str();
             v.discos.push_back(disco);
         }
+        for (size_t k = 0; k < x["despues"].size(); k++) {
+            std::vector<std::string> op;
+            for (size_t q = 0; q < x["despues"][k].size(); q++) op.push_back(x["despues"][k][q].str());
+            v.despues.push_back(op);
+        }
         for (size_t k = 0; k < x["binarios"].size(); k++) {
             const Json &b = x["binarios"][k];
             Binario bin;

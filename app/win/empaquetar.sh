@@ -31,7 +31,7 @@ for a in $ARCHS; do
   B="$REPO/core/build/win-$a"
   SDL="$W/sdl3-$a"
   [ -f "$SDL/bin/SDL3.dll" ] || { echo "falta SDL3 para $a en $SDL (ejecuta app/win/preparar.sh)"; exit 1; }
-  TC=(-G Ninja -DCMAKE_TOOLCHAIN_FILE="$REPO/core/cmake/mingw.cmake" -DPCF_WIN_ARCH=$a -DPCF_WIN_TOOLS="$W/llvm-mingw" -DPCF_WIN_SDL3="$SDL" -DCMAKE_BUILD_TYPE=Release)
+  TC=(-G Ninja -DCMAKE_TOOLCHAIN_FILE="$REPO/core/cmake/mingw.cmake" -DPCF_WIN_ARCH=$a -DPCF_WIN_TOOLS="$W/llvm-mingw" -DPCF_WIN_SDL3="$SDL" -DCMAKE_BUILD_TYPE=Release -DPCF_FFMPEG_APP="$W/ffmpeg-$a")
   if [ "$COMPILAR" = 1 ]; then
     echo "== $a: lanzador"
     cmake -S app -B "$B/app-lanzador" "${TC[@]}" -DPCF_VERSION="$VERSION" >/dev/null

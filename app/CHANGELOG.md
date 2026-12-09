@@ -3,6 +3,23 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1209.1337 — 9-dic-2026
+
+- **Tres aventuras gráficas de Péndulo Studios, las mismas que ya se pueden jugar en la web:**
+  - **Igor: Objetivo Uikokahonia** (1994; el programa de MS-DOS de la reedición de Dinamic Multimedia de 1998). La
+    música del juego son las pistas de audio del CD: la app las lee de la propia imagen del disco, sin copiarlas, así
+    que hace falta una imagen completa (`.mdf` con su `.mds` al lado, o `.bin` con su `.cue`). Con una ISO, que solo
+    lleva los datos, el juego funciona sin música.
+  - **Hollywood Monsters** (1997; la segunda edición, el programa de Windows).
+  - **Runaway: A Road Adventure** (2001). Hacen falta los tres CD (valen sus ISO): la app hace la instalación completa,
+    unos 2 GB, y después ya no los necesita.
+- El selector de imágenes de CD admite también `.mdf`. Las imágenes que el sistema no monta (las `.mdf` y `.bin`) las
+  lee la app directamente, como hasta ahora.
+- Por dentro: operaciones nuevas para después de instalar (`despues` en `versiones.json`: cambiar bytes de un fichero,
+  escribir en `C:\WINDOWS`, dejar en la carpeta del CD un fichero de la instalación sin duplicarlo), firmas elegidas a
+  mano para discos sin nada reconocible en la raíz, y un FFmpeg estático y recortado para los vídeos de Runaway
+  (`tools/ffmpeg.sh`), que solo enlaza ese juego.
+
 ## 1.26.1208.1359 — 8-dic-2026
 
 - **Los paquetes de programas van en una release aparte de la de la app.** La release de cada versión vuelve a llevar

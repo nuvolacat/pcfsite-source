@@ -46,7 +46,7 @@ C="$APP/Contents"
 SDLD="$W/sdl3-$a"
 [ -f "$SDLD/lib/libSDL3.0.dylib" ] || { echo "falta SDL3 para $a en $SDLD (ejecuta app/mac/preparar.sh)"; exit 1; }
 TC=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=$a -DCMAKE_OSX_DEPLOYMENT_TARGET=$MINIMO
-    -DCMAKE_PREFIX_PATH="$SDLD" -DCMAKE_FIND_FRAMEWORK=NEVER)
+    -DCMAKE_PREFIX_PATH="$SDLD" -DCMAKE_FIND_FRAMEWORK=NEVER -DPCF_FFMPEG_APP="$W/ffmpeg-$a")
 if [ "$COMPILAR" = 1 ]; then
   echo "== $a: lanzador"
   cmake -S app -B "$B/app-lanzador" "${TC[@]}" -DPCF_VERSION="$VERSION" >/dev/null

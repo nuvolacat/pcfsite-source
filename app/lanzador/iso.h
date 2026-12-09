@@ -14,4 +14,8 @@ bool reconoce(const std::string &imagen);
 // saca todo el contenido a `destino` (se crea). `pr` (opcional): hecho/total en bytes y cancelación. false si la
 // imagen no se reconoce, está truncada o falla la escritura; `error` dice por qué.
 bool extraer(const std::string &imagen, const std::string &destino, std::string &error, util::Progreso *pr = nullptr);
+// Las pistas de audio de un CD mixto (Igor: la música): si junto a la imagen está su índice (.mds de un .mdf, .cue de
+// un .bin) y tiene pistas de audio, escribe `destino`/CDAUDIO/TOC.TXT con la ruta de la imagen y dónde empieza cada
+// pista dentro de ella; el juego las lee de la propia imagen (core/platform/src/cdaudio.cpp). false: no hay.
+bool pistas_audio(const std::string &imagen, const std::string &destino);
 }   // namespace iso

@@ -29,6 +29,7 @@ H = os.path.expanduser("~")
 
 # lo que no se saca de juego.json: texto para el usuario (anio, corto, portada —carátula de app/assets/portadas— y etiqueta van en la tarjeta), discos y cómo se
 # instala desde cada uno
+RUNAWAY_INI = "[GUIDS]\r\nVIDEO={0,0,0,0,0,0,0,0,0,0,0}\r\n"   # lo que dejaba el configurador de Runaway sin tarjeta elegida
 VERSIONES = [
     ("pcf4", dict(detalle="versión 4.1 del CD (MS-DOS)", anio=1995, corto="4.0", portada="1995.jpg", necesita_cd=False,
                   discos=[dict(rol="cd", nombre="CD de PC Fútbol 4.0", iso="pcf4-work/iso", instalar=[["arbol", "FILES", ""]])])),
@@ -237,6 +238,37 @@ VERSIONES = [
                                                        ["is6", "Program Executable Files", ""], ["is6", "Data", ""], ["is6", "Manager", "Manager"],
                                                        ["is6", "Models", "Models"], ["is6", "Models2", "Models2"], ["is6", "Sonidos", "Sonidos"]]),
                                         dict(rol="base", nombre="CD de PC Atletismo 2000", iso="atletismo-work/iso", solo_instalar=True, instalar=[])])),
+    # Hollywood Monsters, segunda edición (el programa de Windows): instalador de Dinamic con guiones; las escenas y las
+    # voces (MONSTERS\RESOURCE.A00… y RESOURCE.004) se leen siempre del CD
+    ("hollywoodmonsters", dict(detalle="segunda edición, abril de 1999 (Windows)", anio=1997, corto="HOLLYWOOD MONSTERS", sigla="DM",
+                               discos=[dict(rol="cd", nombre="CD de Hollywood Monsters (segunda edición)", iso="hm-work/cd", instalar="nfo",
+                                            copiar=["MONSTERS"])])),
+    # Igor: Objetivo Uikokahonia (MS-DOS, la reedición de 1998): el guion IGOR.NFO del instalador y el IGOR.CFG que
+    # escribía IRQ.EXE (la interrupción de la tarjeta de sonido; sin él no arranca). Las voces (IGOR\IGOR.DAT) se leen
+    # del CD y la música son sus pistas de audio: hace falta la imagen completa (.mdf con su .mds, o .bin con su .cue)
+    ("igor", dict(detalle="la reedición de Dinamic Multimedia, 1998 (MS-DOS)", anio=1994, corto="IGOR", sigla="DM",
+                  nota="La música del juego son las pistas de audio del CD: para oírla hace falta una imagen completa del disco "
+                       "(.mdf con su .mds al lado, o .bin con su .cue). Con una ISO, que solo lleva los datos, el juego funciona sin música.",
+                  discos=[dict(rol="cd", nombre="CD de Igor: Objetivo Uikokahonia", iso="igor-work/cd",
+                               instalar=[["nfo", "IGOR.NFO"], ["escribe", "IGOR.CFG", "IRQ = 5\r\n"]], copiar=["IGOR", "CDAUDIO"])])),
+    # Runaway: A Road Adventure (tres CD, InstallShield 6): instalación completa. Del CAB del primer disco salen los
+    # programas y los primeros ficheros de cada carpeta; RESOURCE, DATAA y DATAV de los tres discos van enteras a la
+    # instalación. El instalador marcaba el tipo de instalación en el byte 0 de RESOURCE\RESOURCE.000 (3 = completa) y
+    # el configurador dejaba RUNAWAY.INI en la carpeta de Windows. El juego solo comprueba que el CD esté puesto: busca
+    # un fichero testigo de cada disco, que se dejan en la carpeta del CD enlazados a los de la instalación
+    ("runaway", dict(detalle="Péndulo Studios, 2001 (tres CD, InstallShield)", anio=2001, corto="RUNAWAY", sigla="DM",
+                     nota="Hacen falta los tres CD (valen sus ISO): se hace la instalación completa, unos 2 GB, y después ya no se necesitan.",
+                     despues=[["bytes", "RESOURCE/RESOURCE.000", "0", "03"], ["windows", "RUNAWAY.INI", RUNAWAY_INI],
+                              ["enlace_cd", "DATAA/DATAACA2.000", "DATAA/DATAACA2.000"], ["enlace_cd", "DATAA/DATAACA4.000", "DATAA/DATAACA4.000"],
+                              ["enlace_cd", "DATAA/DATAACA6.000", "DATAA/DATAACA6.000"]],
+                     discos=[dict(rol="cd", nombre="CD 1 de Runaway", iso="runaway-work/cd1", solo_instalar=True,
+                                  instalar=[["is6", "App Executables", ""], ["is6", "Resource group", "RESOURCE"], ["is6", "Dataa group", "DATAA"],
+                                            ["is6", "Datav group", "DATAV"], ["arbol", "RESOURCE", "RESOURCE"], ["arbol", "DATAA", "DATAA"],
+                                            ["arbol", "DATAV", "DATAV"], ["carpeta", "SAVEGAME"], ["escribe", "RUNAWAY.INI", RUNAWAY_INI]]),
+                             dict(rol="cd2", nombre="CD 2 de Runaway", iso="runaway-work/cd2", solo_instalar=True, firmas=["DATAV/DATAVE06.002"],
+                                  instalar=[["arbol", "RESOURCE", "RESOURCE"], ["arbol", "DATAA", "DATAA"], ["arbol", "DATAV", "DATAV"]]),
+                             dict(rol="cd3", nombre="CD 3 de Runaway", iso="runaway-work/cd3", solo_instalar=True, firmas=["DATAV/DATAVH03.001"],
+                                  instalar=[["arbol", "RESOURCE", "RESOURCE"], ["arbol", "DATAA", "DATAA"], ["arbol", "DATAV", "DATAV"]])])),
 ]
 NO_SE_INSTALA = {"proquini"}   # programas que la app no lanza (ProQuinielas: el lanzador del juego no lo abre)
 
@@ -373,6 +405,8 @@ def version(jid, cfg):
         v["nota"] = cfg["nota"]
     if omitir:
         v["omitir"] = omitir
+    if cfg.get("despues"):   # operaciones para después de instalar (app/lanzador/versiones.h)
+        v["despues"] = cfg["despues"]
     if cfg.get("extra"):
         v["extra"] = cfg["extra"]
         v["extra_copias"] = cfg.get("extra_copias", [])   # (origen, destino) dentro de la instalación, tras copiar extra
@@ -466,6 +500,7 @@ def version(jid, cfg):
         elif binarios[0]["nombre"].lower() in en_este:
             cand.append(en_este[binarios[0]["nombre"].lower()])
         cand += [n for n in raiz if n.lower() in ("inst_100.nfo", "inst_100.nfc", "install.dat", "layout.bin", "autorun.inf")]
+        cand += d.get("firmas", [])   # discos sin nada reconocible en la raíz (los CD 2 y 3 de Runaway): ficheros que se dicen
         firmas = []
         pre = d["base"] + "/" if d.get("base") else ""   # las firmas van desde la raíz del CD
         for r in cand:

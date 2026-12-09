@@ -49,6 +49,32 @@
    "tag": "programas-261208",
    "tam": 6810450
   },
+  "hollywoodmonsters": {
+   "fichero": "programas-macos-apple-silicon-hollywoodmonsters.zip",
+   "ficheros": [
+    [
+     "hollywoodmonsters",
+     16656016,
+     "67a5130d9cd09bf635fbebab31c98ce416f06e22ac2c4c6ea8acff386d7a1e68"
+    ]
+   ],
+   "sha256": "b8a781880f78fdb319938826708dee45d26fd8c760105d0843ad080760ccea33",
+   "tag": "programas-261209",
+   "tam": 5739249
+  },
+  "igor": {
+   "fichero": "programas-macos-apple-silicon-igor.zip",
+   "ficheros": [
+    [
+     "igor",
+     12295664,
+     "d656caa11cf03b41d2de079adf43d4c4d00e8012718ad7745116af825fde16dd"
+    ]
+   ],
+   "sha256": "2c0d8f4b68cc736710cfd3503907bd6d738f16b9652f3c8f4636217967f106c1",
+   "tag": "programas-261209",
+   "tam": 4207730
+  },
   "justicieros": {
    "fichero": "programas-macos-apple-silicon-justicieros.zip",
    "ficheros": [
@@ -1301,6 +1327,19 @@
    "sha256": "f56091be7b9bc01a03a48a5f52e3fe6c73df916b27e06fe8c48dba1371385a0a",
    "tag": "programas-261208",
    "tam": 33992980
+  },
+  "runaway": {
+   "fichero": "programas-macos-apple-silicon-runaway.zip",
+   "ficheros": [
+    [
+     "runaway",
+     20895760,
+     "df4faef89da46b2397bb6042e1f2b396ab5d43159a68622ebd7bd73a406fe2b8"
+    ]
+   ],
+   "sha256": "d8de1286bda758ccfd4b21309452eddc591f7fc1ca99ed5ba869a5e967b0cb1f",
+   "tag": "programas-261209",
+   "tam": 7286121
   }
  },
  "macos-intel": {
@@ -1352,6 +1391,32 @@
    "sha256": "157f39a816b6d152f67dd13322b6358f3c609fe00bd8ba2c4de0696b720da532",
    "tag": "programas-261208",
    "tam": 8642133
+  },
+  "hollywoodmonsters": {
+   "fichero": "programas-macos-intel-hollywoodmonsters.zip",
+   "ficheros": [
+    [
+     "hollywoodmonsters",
+     15972960,
+     "c3148746090a6d201aefe9aee932ea9264dbfb98d56bdc4fd754649651dbff3d"
+    ]
+   ],
+   "sha256": "09684135833378034ab61b6b41565ad2191f851679a56545d4243dc4df480299",
+   "tag": "programas-261209",
+   "tam": 7145606
+  },
+  "igor": {
+   "fichero": "programas-macos-intel-igor.zip",
+   "ficheros": [
+    [
+     "igor",
+     13537616,
+     "6f840d256419d2f43bf352c42cbcabfbf98dc38365fd6abd4e4ed52bc7663dcf"
+    ]
+   ],
+   "sha256": "46328bab20a59d242778eb2aa345f7ca6e80cdc45a2c06a7e3c5d5ae5ffb8406",
+   "tag": "programas-261209",
+   "tam": 5515060
   },
   "justicieros": {
    "fichero": "programas-macos-intel-justicieros.zip",
@@ -2605,6 +2670,19 @@
    "sha256": "3c124369258c9ff1989a1b838e763a576f4fd2d777d7fa578f38a1e1f4b12a05",
    "tag": "programas-261208",
    "tam": 44285503
+  },
+  "runaway": {
+   "fichero": "programas-macos-intel-runaway.zip",
+   "ficheros": [
+    [
+     "runaway",
+     20549104,
+     "0caa060aa8d510220617cc13b0792309fd4262feed5cec2d8c84f67b6f58b693"
+    ]
+   ],
+   "sha256": "a2686eaa0b88f10002963017660b943406bd8d90e9d47c167def1228d4e2c31e",
+   "tag": "programas-261209",
+   "tam": 8972922
   }
  },
  "windows-arm64": {
@@ -2656,6 +2734,32 @@
    "sha256": "ca2d12afa1f0ec70ec13fa80b84ff5b7db3dc2b653dc31aec0247c3e67784c4c",
    "tag": "programas-261208",
    "tam": 8283840
+  },
+  "hollywoodmonsters": {
+   "fichero": "programas-windows-arm64-hollywoodmonsters.zip",
+   "ficheros": [
+    [
+     "hollywoodmonsters.dll",
+     18057616,
+     "f177df7bfddf44d96062a0ff969637ef4a9607e1a51fbbd05356e68b6969e565"
+    ]
+   ],
+   "sha256": "2460ced99572bfdae7aebfe077d17a313a94ac91b539729512e77b4ece53c859",
+   "tag": "programas-261209",
+   "tam": 6979360
+  },
+  "igor": {
+   "fichero": "programas-windows-arm64-igor.zip",
+   "ficheros": [
+    [
+     "igor.dll",
+     13515664,
+     "5c304104d3fb97ca96290731b9b7dc2a0ce3a919e8c8a4acc153a1d798e939ce"
+    ]
+   ],
+   "sha256": "33a764b9e586fba6c2d389e7a306f0cc5da6c2c46e029831c5ff32bc54f18139",
+   "tag": "programas-261209",
+   "tam": 4800015
   },
   "justicieros": {
    "fichero": "programas-windows-arm64-justicieros.zip",
@@ -3909,6 +4013,19 @@
    "sha256": "da16880d94e30c3d7a958dac9f89f1b7e564db3d0d30aeddd212edbfc2ec92cd",
    "tag": "programas-261208",
    "tam": 39959475
+  },
+  "runaway": {
+   "fichero": "programas-windows-arm64-runaway.zip",
+   "ficheros": [
+    [
+     "runaway.dll",
+     22487952,
+     "ae808897df95289874514eb440eb4bd5af2ba5b319f96d799e348bc5da8f4841"
+    ]
+   ],
+   "sha256": "41eee4056db5e6e4da520f9ff2400fa1fc2a0295eabb95ed0a2631a7ef86f713",
+   "tag": "programas-261209",
+   "tam": 8574429
   }
  },
  "windows-x64": {
@@ -3960,6 +4077,32 @@
    "sha256": "2aaba0155213de55e34c6a754d1e8554250edf1a9efd63a619e706a29fb91b38",
    "tag": "programas-261208",
    "tam": 8363398
+  },
+  "hollywoodmonsters": {
+   "fichero": "programas-windows-x64-hollywoodmonsters.zip",
+   "ficheros": [
+    [
+     "hollywoodmonsters.dll",
+     16325008,
+     "08a5df577945e49c7ae431bd638a3b2decfc6d80b500a090e3de617111d45554"
+    ]
+   ],
+   "sha256": "a8bcbda0f02f06a54fbcfe90c6cb09178bd20cba29db2275fe58a0712096c578",
+   "tag": "programas-261209",
+   "tam": 6916766
+  },
+  "igor": {
+   "fichero": "programas-windows-x64-igor.zip",
+   "ficheros": [
+    [
+     "igor.dll",
+     14117776,
+     "9a571276d9eed09d0e8cb1906dd38561cc6cfdaca7f6d22b872b3f08d9316092"
+    ]
+   ],
+   "sha256": "14d45075b82a920a1b0fe8d7fe600fa1ab5b837e457d21810fa8414a9b1d6792",
+   "tag": "programas-261209",
+   "tam": 5395466
   },
   "justicieros": {
    "fichero": "programas-windows-x64-justicieros.zip",
@@ -5213,6 +5356,19 @@
    "sha256": "2a20d0a6543ec26ea0c29d761ec7d32b6bc006abb90baa651ce0923d1c7813d9",
    "tag": "programas-261208",
    "tam": 41141818
+  },
+  "runaway": {
+   "fichero": "programas-windows-x64-runaway.zip",
+   "ficheros": [
+    [
+     "runaway.dll",
+     20673936,
+     "1b2e8267b9ac17c44b6fd1c0563a2c4b29b0afeed31dc1577eae9a2ee3565ffa"
+    ]
+   ],
+   "sha256": "acc3c80a01101a7ecd5628264f5c635185596a62abbf2edb5f4b09d0dc5edd19",
+   "tag": "programas-261209",
+   "tam": 8664085
   }
  }
 }

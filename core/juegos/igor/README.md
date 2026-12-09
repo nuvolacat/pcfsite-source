@@ -2,7 +2,7 @@
 
 La primera aventura gráfica de Péndulo Studios. Se traduce el programa de MS-DOS del CD que Dinamic Multimedia
 reeditó en 1998 (el número 9 de «La Colección de Videojuegos para PC»): `IGOR.EXE`, 320×200 a 256 colores, con voces
-en castellano y la música en las pistas de audio del disco. Grupo Catálogo, solo en la web (`/igor`).
+en castellano y la música en las pistas de audio del disco. Grupo Catálogo, en la web (`/igor`) y en la app.
 
 ## El programa
 
@@ -56,6 +56,15 @@ extensor de DOS de Borland (`RTM.EXE` y `DPMI16BI.OVL`, que aquí no se ejecutan
 
 - `juego.json`: `web.cd = ["IGOR", "CDAUDIO"]` y `web.excluir` con los programas que no hacen falta.
 - `precarga-caliente.txt`: el índice del CD y las pistas de los logotipos y de la presentación.
+
+## La app
+
+- **Instalación** (`app/tools/versiones.py`): el guion `IGOR.NFO` del CD (el instalador de Dinamic) y el `IGOR.CFG`
+  con `IRQ = 5`.
+- **Música**: no se sacan las pistas. Cuando el lanzador lee la imagen del CD (`.mdf` con su `.mds`, o `.bin` con su
+  `.cue`; `iso::pistas_audio` en `app/lanzador/iso.cpp`) escribe `CDAUDIO\TOC.TXT` con la ruta de la imagen y dónde
+  empieza cada pista, y `cdaudio.cpp` lee de ahí el sonido crudo (16 bits, estéreo, 44.100 Hz). Con una ISO, que solo
+  lleva la pista de datos, el juego funciona sin música (probado).
 
 ## Probado y sin probar
 
