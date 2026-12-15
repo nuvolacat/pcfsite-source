@@ -5,36 +5,36 @@
    "ficheros": [
     [
      "elf",
-     118142416,
-     "da5710d213d10029e11b8f854d51aa7617b5a2b0360763e760a8508087d346d1"
+     118184624,
+     "78f36ebda78f1d155bf6699fb67e1e7578128dfc6348ed2041c807d35eb48dcd"
     ],
     [
      "elf-dbasepre",
-     48348608,
-     "873aabeacbbab5a5427d8749ed9fe407b087d123675903eac7f77f3cca5a464e"
+     48390784,
+     "1f5130d52a2113cd1b3f60c56769af3ef65ee8ea35cc466a23fa19f9a8761fe2"
     ]
    ],
-   "sha256": "7656888614182c83874ef21f790c27bc8212414d9c0549e8fdd608b0d7ff130a",
-   "tag": "programas-261208",
-   "tam": 52298364
+   "sha256": "d01bb6a28bdff90f4b5847d46a13177e6b9a64662f88f529ac3687b0e2c6584f",
+   "tag": "programas-261215",
+   "tam": 52338442
   },
   "elf2000": {
    "fichero": "programas-macos-apple-silicon-elf2000.zip",
    "ficheros": [
     [
      "elf2000",
-     131125856,
-     "bb43852c7305a01c7b058016fbf195db72faf918e2e9234886a6fdf7271e53c8"
+     131168048,
+     "2179ee14459611d00e40f9221a64047deb7e5104eab01b55e0dc274fb30bdb60"
     ],
     [
      "elf2000-dbasewin",
-     48983056,
-     "c9a3e37ff8692f9de496a46a9caec168b01d051c1bc4a72cceb21f0a0e3fb96b"
+     49025248,
+     "243efd334b3a886e2b750cb0ec2a17421958a61543d42dd7d56a7563b9bd4358"
     ]
    ],
-   "sha256": "17ff88c65aab57c2395695e72bf4c8db72f6b7992db1982d151bc1d488150ed8",
-   "tag": "programas-261208",
-   "tam": 56039680
+   "sha256": "a05b64244b00e92022095b3b08463a6be7455281b14b0d14c6656e271fc6eea8",
+   "tag": "programas-261215",
+   "tam": 56079346
   },
   "eurotour": {
    "fichero": "programas-macos-apple-silicon-eurotour.zip",
@@ -382,67 +382,67 @@
    "ficheros": [
     [
      "pccalcio2000eurit",
-     105415440,
-     "8e5b96159ebb7a55f4c9fb1b00a86c7a26f1a42377cfc57514dfda1148f18d21"
+     105457600,
+     "a992d711b3a8760b184a4b13fde34ce635c3c3d9b3f80cce1ed524e78eed0a5c"
     ]
    ],
-   "sha256": "900623f628c6fb1f6ec6640fe2f473fe934214e3c52765f85c4d21e0e6c0ebb0",
-   "tag": "programas-261208",
-   "tam": 32519450
+   "sha256": "013d5cbc07107c460ac213c19eba93df48c474213348945284360755d065f94b",
+   "tag": "programas-261215",
+   "tam": 32543840
   },
   "pccalcio2000it": {
    "fichero": "programas-macos-apple-silicon-pccalcio2000it.zip",
    "ficheros": [
     [
      "pccalcio2000it",
-     128336896,
-     "d855f6c28c24b45b134f3e0e4e157253982421a2d682d826c5c0d196f1e3e234"
+     128395520,
+     "09ae66420447984ae31ee0da66220239db0a76e4818b1b7adceba715ba3447ff"
     ],
     [
      "pccalcio2000it-dbasecal",
-     47566016,
-     "38b6f715ed1a6b9392095219a4aa4b45796c593fd7c357747d6913141743b980"
+     47624592,
+     "48916a4fa852f8c2841b21bcf06b7bb5a79f17a154b3e726e80402bf27e34b0d"
     ]
    ],
-   "sha256": "dfaf50dd882048f095c8567c9659409f6dc334f14b9093b9c3cd80104cf60396",
-   "tag": "programas-261208",
-   "tam": 54804731
+   "sha256": "cae452979179a465c5faafd49147bc8d7f150b358769eec2746355e500216f52",
+   "tag": "programas-261215",
+   "tam": 54853309
   },
   "pccalcio2000plusit": {
    "fichero": "programas-macos-apple-silicon-pccalcio2000plusit.zip",
    "ficheros": [
     [
      "pccalcio2000plusit",
-     204272048,
-     "dfcc80839ee7119595578f4a8312ace49a40e35733879ec3786aa61629b01f31"
+     204314208,
+     "92ceea6ff20a5c282313139587096e2cb161e7fe7697cbe316a6cd46e4b24b96"
     ],
     [
      "pccalcio2000plusit-dbasecal",
-     48667824,
-     "8dcf68fe289d650f774f8b2c7aaf81832a35a61725d5863be6c63ea17ac85392"
+     48726432,
+     "7675520dbc8a95c46bbc7f386f81a8a00f994ff360c9070c62f7f50afdf0e569"
     ]
    ],
-   "sha256": "b7567eeccd4263e14fd73a0acb615405e4ade7613cc4d616195b109e0dc32d4d",
-   "tag": "programas-261208",
-   "tam": 70958968
+   "sha256": "ef51be39d4c2448da649200da7fb4f0b9ee30fd29682aae304c39a5fb28692b7",
+   "tag": "programas-261215",
+   "tam": 71005786
   },
   "pccalcio2001it": {
    "fichero": "programas-macos-apple-silicon-pccalcio2001it.zip",
    "ficheros": [
     [
      "pccalcio2001it",
-     171936864,
-     "8ebf2cba96637ed227455422664f9f91ef9a56d0c5fad4e86cf996e8f2c90416"
+     171995472,
+     "44abd858ad0912b3334e46a99f840319de6899012588a49187955838aa56c113"
     ],
     [
      "pccalcio2001it-dbasecal",
-     55092704,
-     "0950f0a54ff82e82940851ba8902b2da40dca6b601c6918566c1132ffff32608"
+     55151312,
+     "8277f785022a131a04d0b84485fe967274acb904e0eea2b2c447192ebbefdca1"
     ]
    ],
-   "sha256": "cf89cf0b624df17aef331ede981a399857c72387a9519c27410df72e4e410b1b",
-   "tag": "programas-261208",
-   "tam": 69806524
+   "sha256": "dfab658ce60745810e365b23a255d775999391abfc37033eb65ffeaa2afde4ba",
+   "tag": "programas-261215",
+   "tam": 69844317
   },
   "pccalcio4": {
    "fichero": "programas-macos-apple-silicon-pccalcio4.zip",
@@ -661,54 +661,54 @@
    "ficheros": [
     [
      "pcf2000",
-     209980448,
-     "d48b10ce7d30b28f55cf32e99de9389eeb4b8cd6db92cbad3c5131ae48d1e31b"
+     210137744,
+     "877a6c1c5ec4ffe1aa1dcf1ff45feabd15053a0344aff47e099393db6a7afb82"
     ],
     [
      "pcf2000-dbasewin",
      49488336,
-     "d1d16fe22f9281f47898d94686a12405e5ec6dbe498cce3e1c8836521cc61d7f"
+     "e94bee1e8248ebbe5c0adc7adc66bfb1aa64869cf24869e738749d21253a1630"
     ]
    ],
-   "sha256": "52ec653f7d469687dcb73735531facd75f651be3344169e0421e372e4f38d1c2",
-   "tag": "programas-261208",
-   "tam": 72218065
+   "sha256": "1aeb3eaaa5e52ebb197c047131cddda47657b9680b3cfe6437ef11a1f78428cd",
+   "tag": "programas-261215",
+   "tam": 72288041
   },
   "pcf2001": {
    "fichero": "programas-macos-apple-silicon-pcf2001.zip",
    "ficheros": [
     [
      "pcf2001",
-     178506768,
-     "80454d4e0912a9229f0b5771e8ded0d2ac8a62c73ba0b4ddeaf74bedac7f160c"
+     178664080,
+     "0102975b69f084aea957cd2190b3cd4bf152a9e88b6a25e8486b84c8e1b4c39a"
     ],
     [
      "pcf2001-dbasewin",
      54417792,
-     "cf6d9ec23ab32b5e91928b7325ee50af08722409bf7733b9c9dcaf547fa2e30f"
+     "498a6d0622c9eb59e4f4870f1674bf4b5c6379f7cc3131103ab76cbe21d27f69"
     ]
    ],
-   "sha256": "ed264819f9a3638632c41af792d3c9ebcb78e5b9be749de4807f47e07ab11372",
-   "tag": "programas-261208",
-   "tam": 71392699
+   "sha256": "4515737b193f46463eb6eb22577c923f20db168bf516fbd4577fb99ddffba8dc",
+   "tag": "programas-261215",
+   "tam": 71459943
   },
   "pcf2001act": {
    "fichero": "programas-macos-apple-silicon-pcf2001act.zip",
    "ficheros": [
     [
      "pcf2001act",
-     178393520,
-     "ea6692089230bb2b69cc61b59e604fd900da99398af041a62b2583fed3160dff"
+     178567248,
+     "4a015a5567614113cac66e9cb44478e27bfd86cecfd77fb95b05ebea989e2ad0"
     ],
     [
      "pcf2001act-dbasewin",
      54417808,
-     "f6dca03a75a8e8a66cd835fd4b5f232a6103c4ffd258f2cfdb875e34c9a74cdb"
+     "60ebcada0dc68b8097d3066716333af1875707dbc667eeaf879f31998b0478a1"
     ]
    ],
-   "sha256": "f6a66c8dca96d614fc87e6598e4e9bf260049852accba08bc961164de9a0faf8",
-   "tag": "programas-261208",
-   "tam": 71377338
+   "sha256": "d4120b68cacb0e8a55878e49697b46701b994ec8344985f08aec5c3d29ce5282",
+   "tag": "programas-261215",
+   "tam": 71448246
   },
   "pcf4": {
    "fichero": "programas-macos-apple-silicon-pcf4.zip",
@@ -1187,13 +1187,13 @@
    "ficheros": [
     [
      "pcsel2000",
-     113873120,
-     "de0a79fae482a1d063a1b8d0e96f8c53ab0a361803438281d84ce91cbc85a29e"
+     114062768,
+     "14337f6c4373b2c0ce3c1c02c8ae77f67f69cb72ab97c98fad80c4d3edacbb7c"
     ]
    ],
-   "sha256": "a9be4c0038693efebf179d56c584bf3fa0ad7d396790cc98220b9a6817c7cd2d",
-   "tag": "programas-261208",
-   "tam": 34886644
+   "sha256": "b3279560b5bac83c77fb21fda96353d34e8e75432665942e8c59716951803e63",
+   "tag": "programas-261215",
+   "tam": 34955779
   },
   "pcsel96": {
    "fichero": "programas-macos-apple-silicon-pcsel96.zip",
@@ -1348,36 +1348,36 @@
    "ficheros": [
     [
      "elf",
-     112956784,
-     "b8b18bde6b08f29780509b5e44fc9f33b7f48bc935c4447513333626337cb4b1"
+     113004784,
+     "4155ad0b451d48c8daaf2eb3111fe1ba0b5f852cbeb8ce20ff07c5b869fde395"
     ],
     [
      "elf-dbasepre",
-     45613296,
-     "3671bd2e96b81e9e6b3e81c7410892a0b9020d12504edcc0b9898ec14e3828af"
+     45661264,
+     "a060a2bedf252b2c54f92b0e982afe5d0875350624aeb2113fb30def3ee8d366"
     ]
    ],
-   "sha256": "e25b1ecfd99f2d6504245f8cc995b2b15644084bfe6e3212a9308e4abd364761",
-   "tag": "programas-261208",
-   "tam": 68733532
+   "sha256": "96477bece80b76380c0f4f9f676316d60f676274afcee8565508d1af99a3f4b2",
+   "tag": "programas-261215",
+   "tam": 68783412
   },
   "elf2000": {
    "fichero": "programas-macos-intel-elf2000.zip",
    "ficheros": [
     [
      "elf2000",
-     125574608,
-     "c66c3d66363703e1d631730923d41742912b39a43a28bd61add8f709e7c9fe11"
+     125626736,
+     "68615ec78b85216a8acd26b7c7312fcb647f23208a23333a4309e406fae01786"
     ],
     [
      "elf2000-dbasewin",
-     46127552,
-     "f41d50b104976b043e0854a6a1af42e358cad1a2152012ca3f1d9a5463dc388a"
+     46179680,
+     "3e9aaa6dbf0eb3922ee9cc2d8e788c0dcee23531964c3d8cdeb941b2e4abba96"
     ]
    ],
-   "sha256": "84630879bbae9b6332c95263afd9dc44b4eebe93c599aa1196a80fd4cb404465",
-   "tag": "programas-261208",
-   "tam": 74060949
+   "sha256": "62d6d433ed5cd2944853f91f4ba27bd1a9c7acc51e810c11d15bffbe419f2314",
+   "tag": "programas-261215",
+   "tam": 74106312
   },
   "eurotour": {
    "fichero": "programas-macos-intel-eurotour.zip",
@@ -1725,67 +1725,67 @@
    "ficheros": [
     [
      "pccalcio2000eurit",
-     100683232,
-     "3ce533e39fdd326b1d4fb7a7fd1caf444edbb3c3f0cf55d3e97c7f78fb74390b"
+     100735360,
+     "f28f81b4b8732853636424f5981e7ad00813f5e12ae12c37b9acc46c91ddbe1c"
     ]
    ],
-   "sha256": "e5abe55ea2f4c05c521a78d9744c4428434ebe0a97ffcfee1ac1ddb685041508",
-   "tag": "programas-261208",
-   "tam": 43207963
+   "sha256": "cdeb5729a58d575f85f3beb83fec60073fa53ae6fb134d9287f485b1ca1dbff3",
+   "tag": "programas-261215",
+   "tam": 43236688
   },
   "pccalcio2000it": {
    "fichero": "programas-macos-intel-pccalcio2000it.zip",
    "ficheros": [
     [
      "pccalcio2000it",
-     123096016,
-     "a949f94f3b017aba1ea3dd0f2d3eb3e810705252a7e7f112a90a73df330e701e"
+     123148112,
+     "5f84e9d258c13b6cbbd6795264cd036ee30d25b290ca3f7e414ec4f6d4170ca0"
     ],
     [
      "pccalcio2000it-dbasecal",
-     44863264,
-     "3d25114aa498be6b4264de5569814cde8901350101e4f3253c4e096c70460eda"
+     44915408,
+     "00eab8a6169774a42824b5af6ff762b2199fd0c0d1853ff84d73817f69d9efb6"
     ]
    ],
-   "sha256": "8cf251c9969a43410af18402410f1cbff15d721d22ae698f8276ce226d44a408",
-   "tag": "programas-261208",
-   "tam": 72490710
+   "sha256": "fdf3e4791b1ed003a97d068bfa7ceb2424983a7dd137bd3062cf7eca5c852f03",
+   "tag": "programas-261215",
+   "tam": 72539272
   },
   "pccalcio2000plusit": {
    "fichero": "programas-macos-intel-pccalcio2000plusit.zip",
    "ficheros": [
     [
      "pccalcio2000plusit",
-     199517296,
-     "6bc925dff8dd3de34d327e0bd93b6f958983606c0d925157582d7d5188b1eae5"
+     199569392,
+     "8d332eb5d610b1179100395a77bd4448a472933567191a3466d3c0137ab79ad9"
     ],
     [
      "pccalcio2000plusit-dbasecal",
-     45802256,
-     "c99c48e866d8e88a3fd84a0b920cf17b33b538a3e80fc03f3f32a52eca5febe1"
+     45854400,
+     "190baf99624c0481b946d96d86affa64dbd24a4063f07e2e7683efa9674d09f7"
     ]
    ],
-   "sha256": "2011d950aff871b78888e6a52ee587869eba4c911cbd8e3b2842ea3e73c6f78f",
-   "tag": "programas-261208",
-   "tam": 101423308
+   "sha256": "c91df75c6780551995f2eaff2708e74580c5f3e33d6d06bc96d5809d8d0322d0",
+   "tag": "programas-261215",
+   "tam": 101462660
   },
   "pccalcio2001it": {
    "fichero": "programas-macos-intel-pccalcio2001it.zip",
    "ficheros": [
     [
      "pccalcio2001it",
-     164316720,
-     "0caf17a75d64530f1c675ebb2ba3e6d981a09ae096c52ff89012ffc9c607cf51"
+     164372976,
+     "0014016846aedb7eed4f0354d8db1449b926b601d7c639208d7516747a7ddde2"
     ],
     [
      "pccalcio2001it-dbasecal",
-     51773456,
-     "bb80b746db3084b6515ca894fea9b96372662b2980fb984c35df4aed51075e57"
+     51825600,
+     "eb24dd8a968bc07f5fbc4caf83e9d8ea7360f0a4a60098616b075adc01edc56a"
     ]
    ],
-   "sha256": "cc9cc0e8eba54dcbb999e5fe723907a069153196c55758348608157de704d362",
-   "tag": "programas-261208",
-   "tam": 92024804
+   "sha256": "1eb64b19f9c5525973b39322a5eb300676ef5d61b0d30b6377dc5ea0ba86124a",
+   "tag": "programas-261215",
+   "tam": 92066039
   },
   "pccalcio4": {
    "fichero": "programas-macos-intel-pccalcio4.zip",
@@ -2004,54 +2004,54 @@
    "ficheros": [
     [
      "pcf2000",
-     204469520,
-     "2026f97cda9e42b6db92f857894f36ebf9b00dbb6fd0c6e3be69bfd43b71bf6c"
+     204658560,
+     "7fd3f3088d49feef00d3ca83a72de5712846366423b265faf5b9074743f28ed3"
     ],
     [
      "pcf2000-dbasewin",
      46614080,
-     "c97766524da37cd19748aeab95eafc1426e25ea656e6105d8aa996c463a8bf73"
+     "c445b664f5331b4c9baeeca1ccf176a65b175e73e15edc29e5fe575fe9eb4669"
     ]
    ],
-   "sha256": "d94d92b024a6e6e9acf46329b75da2dd630cde1869fc464fea913aacad43d9ca",
-   "tag": "programas-261208",
-   "tam": 103448122
+   "sha256": "a94bc4a655d0e451c8a1adb9ce743db71570f4d7fa8719349456a752275b726a",
+   "tag": "programas-261215",
+   "tam": 103524431
   },
   "pcf2001": {
    "fichero": "programas-macos-intel-pcf2001.zip",
    "ficheros": [
     [
      "pcf2001",
-     170743616,
-     "17d5ee465d2dcd342d30b5aa624506fd31ad60e7a4f50a56720424f7ade18c91"
+     170936768,
+     "c393273aed2f629cd43e7ed78a7b1c5582a11e27328ab6309472051f87ce0713"
     ],
     [
      "pcf2001-dbasewin",
      51114128,
-     "288bac667f004df86dbcb665d95700328b1bc9fc1e7bd779ed0a3c6108b4dfb5"
+     "bc4732ac03de1bdf8bdf800467dcb63ba9d43535e23bafad23ba82e7947f1a8f"
     ]
    ],
-   "sha256": "bd01ce27a9bc6631a2280550cdbd58dbda049f262e63d32f6b2d386c8f8bfecb",
-   "tag": "programas-261208",
-   "tam": 94540788
+   "sha256": "79a14074e49d4468a236ba62ebcbe18d884185b9e72a9fa3c69fb87c0384fb92",
+   "tag": "programas-261215",
+   "tam": 94622128
   },
   "pcf2001act": {
    "fichero": "programas-macos-intel-pcf2001act.zip",
    "ficheros": [
     [
      "pcf2001act",
-     170621488,
-     "dfcdde13e3949dc77ca9a652ac31c54f34787565540364f984b323ea248cda17"
+     170810480,
+     "458034a758eaff4f8a3d9463ec080061788e8f8eaea39e424d7a0b49f4344a49"
     ],
     [
      "pcf2001act-dbasewin",
      51114144,
-     "04a2413bc3fae14e5994dcd33799f8c21ce881e545ea04916dc0e0584830189b"
+     "2aa9c10a2ef2c8a629a177fad066bd64c1de025a2d13da06809232021fec0f8d"
     ]
    ],
-   "sha256": "9f33c4cf61834a8180e02020ee2e991556147ad37e8b1b5047bb751e66496a17",
-   "tag": "programas-261208",
-   "tam": 94484609
+   "sha256": "b0500f1975cafce6583088a2ea9766a8301b81de734411208ffe116bb34e87a9",
+   "tag": "programas-261215",
+   "tam": 94568738
   },
   "pcf4": {
    "fichero": "programas-macos-intel-pcf4.zip",
@@ -2530,13 +2530,13 @@
    "ficheros": [
     [
      "pcsel2000",
-     109051136,
-     "ebc9a299585bd9579a7cb841ad6f763acc02c3e5b86bb7eb1b0afa18c5990fe7"
+     109230880,
+     "35d62be6fffa4355444d94d2a2ba57fd3817c7aa42515647f847d0ff07015cb2"
     ]
    ],
-   "sha256": "0e933121c591b59fb0dff376604ba9980e32f48b066831502b7e6194621c4b48",
-   "tag": "programas-261208",
-   "tam": 46550956
+   "sha256": "02224a485dd58cbd028a163947cc9e30ba21b62051fa85d1da3850be7adf8f13",
+   "tag": "programas-261215",
+   "tam": 46630508
   },
   "pcsel96": {
    "fichero": "programas-macos-intel-pcsel96.zip",
@@ -2691,36 +2691,36 @@
    "ficheros": [
     [
      "elf-dbasepre.dll",
-     50068368,
-     "cf8beff1664daea7d43769a77c65a9253fc294fee6f03e0b745c050fbb7cd739"
+     50107792,
+     "2db9ed6a44960f9d21a498df0c55a25ba2386e688a21a533e2b8cce015cf48c1"
     ],
     [
      "elf.dll",
-     121794960,
-     "2b85e26e6c0e777595f0c69f5c7cb40376407ce72aea9f0d93a8852ab0c64611"
+     121833360,
+     "2adeb725ad57c8301933b282117568be14efa916a721e90cc6408d2e3983cf7c"
     ]
    ],
-   "sha256": "f9f2f67b582e219df9979304d74b97b219a69e0fdebbf0955a80c5904f0537b8",
-   "tag": "programas-261208",
-   "tam": 60993523
+   "sha256": "c9b1bbed23b14ad732bfd1b3dd9f86c8a8f48faabda8fa8fa7e7edb04ec89e5d",
+   "tag": "programas-261215",
+   "tam": 61031998
   },
   "elf2000": {
    "fichero": "programas-windows-arm64-elf2000.zip",
    "ficheros": [
     [
      "elf2000-dbasewin.dll",
-     50684816,
-     "e1f2558f936ad50433df46e77c4d4d95159f50bc3d1c7dc71081d0f09041dad7"
+     50723728,
+     "d529e8997c800e5dc19f0d41cc13b85394b44f464bbcadf74df78d6e30a20f6b"
     ],
     [
      "elf2000.dll",
-     135136144,
-     "0e6c6ebc8774ac8817670ae6065566868cab11b642b8fcfe07cee5e6ecccbf53"
+     135175056,
+     "94d353e908db97f6fbdf936b9450bc4aa7bc47b88ce9f91d64100b2fe8345a49"
     ]
    ],
-   "sha256": "29c9994ff79ddf046d3a6833c186188ff315b65d43c558059711abeb3b156f11",
-   "tag": "programas-261208",
-   "tam": 65180433
+   "sha256": "f9127b13af6bba05a01d78303984296a9c5cac2db380da3cd58e6c98405a41c8",
+   "tag": "programas-261215",
+   "tam": 65213834
   },
   "eurotour": {
    "fichero": "programas-windows-arm64-eurotour.zip",
@@ -3068,67 +3068,67 @@
    "ficheros": [
     [
      "pccalcio2000eurit.dll",
-     108683152,
-     "c8d148ff21d8b981497f8dbba71c0707220b38a532b04320a241cc32a33afe46"
+     108722064,
+     "ac80370317cc00eb82425b526cd8e2ce6c0a96cd6d9fe6b04e8cbbd8323fec95"
     ]
    ],
-   "sha256": "ef4d142cd738f3987a431b5d6c925f1d87d96b4fddb5a405d3eb0549ee2497a6",
-   "tag": "programas-261208",
-   "tam": 37705166
+   "sha256": "504573c6237a18bc0f924f40f4533e2b2adcc40082981a161f2adc7813b8b918",
+   "tag": "programas-261215",
+   "tam": 37723687
   },
   "pccalcio2000it": {
    "fichero": "programas-windows-arm64-pccalcio2000it.zip",
    "ficheros": [
     [
      "pccalcio2000it-dbasecal.dll",
-     49265552,
-     "4f237b395fa5fb331d9d1199fb46957cb1e5154f63637b983f4f4f0660b5cdf9"
+     49305488,
+     "f5ecaf0a1793e51c8796b9882be19356eb5faa0d483405005ee540fe9800807c"
     ],
     [
      "pccalcio2000it.dll",
-     132528528,
-     "4018516c8ac212c8e1e212cec87b26ae2bba3431c6b8a4aab15a7913304c075f"
+     132567440,
+     "9ff14b76b7c4f05760b7ad194235bfb0e18b12b6a571a48dfb10bd3398b36ef4"
     ]
    ],
-   "sha256": "7b647e0b581d5aba936a45689d6dc4438c43356f68a86ce89578472ebfa343c6",
-   "tag": "programas-261208",
-   "tam": 63809470
+   "sha256": "6e42d0fe54a300c50e117c3db75e1e89d83e64c3b3c19a0d72d87f5271dcaf0c",
+   "tag": "programas-261215",
+   "tam": 63849065
   },
   "pccalcio2000plusit": {
    "fichero": "programas-windows-arm64-pccalcio2000plusit.zip",
    "ficheros": [
     [
      "pccalcio2000plusit-dbasecal.dll",
-     50358160,
-     "a25c8520f102411935ccdac8c71768bd15fe081a370b94f05c5abea94687ec2a"
+     50397584,
+     "4f97a86f5d8815fdd5f0a49682e97b92d81b90410751a8a3d91f8a079e3d9e0a"
     ],
     [
      "pccalcio2000plusit.dll",
-     215498640,
-     "acbeb79ed8db39d27b92df59bc114e5c0ced2333659b55a203741f93838abd6a"
+     215537552,
+     "1f47b657a894402ebb9509fb3de1398c2f1f07b87b061afa118d460e5e5beb77"
     ]
    ],
-   "sha256": "727c1c66479e811d0193fad334d7ecdeeec7f9671ea01fdb312123dd74878570",
-   "tag": "programas-261208",
-   "tam": 80674537
+   "sha256": "589733e234e1daf66480eb56152abad1b4e2641fc339118117037b2ac28af764",
+   "tag": "programas-261215",
+   "tam": 80713669
   },
   "pccalcio2001it": {
    "fichero": "programas-windows-arm64-pccalcio2001it.zip",
    "ficheros": [
     [
      "pccalcio2001it-dbasecal.dll",
-     56850320,
-     "98a4be9f42bd12a0639cdc828d7ca74d0b84285ce380246a812d6e9ef4d633c2"
+     56889232,
+     "f3e41d9c78400d246fc159e0e05fea232b638908c779c90333763ba9ef941fe6"
     ],
     [
      "pccalcio2001it.dll",
-     176738192,
-     "d7b649e95b2abcc392d95c0e7703850c18744beb6c2f47592aa3c687e5c65447"
+     176777616,
+     "f210d6789f30f1a83a63a340bdee05ff28b93dd3aa56a96c3d0d7af13cec7410"
     ]
    ],
-   "sha256": "80f7cbf239b6bff6a338b0ccda33a19d52d1e2f6151d09cd70304d30639c8a25",
-   "tag": "programas-261208",
-   "tam": 80745729
+   "sha256": "96fee2ac94a1d6ce4f2781c09b225bbec1761b3038b072c303b12438bd377361",
+   "tag": "programas-261215",
+   "tam": 80780288
   },
   "pccalcio4": {
    "fichero": "programas-windows-arm64-pccalcio4.zip",
@@ -3348,17 +3348,17 @@
     [
      "pcf2000-dbasewin.dll",
      51105168,
-     "f79f83a8dc7b1f00ac60169f67972ffe1859ab55803d70848f6943cfe77084ff"
+     "1e81adc140572c250a5325addf907cba16c0ac0e2fd75a24cc493af23f89de1c"
     ],
     [
      "pcf2000.dll",
-     221283728,
-     "5077aeaeca7656205266b3debd89d2c3a1ff843ca2b363c70e404e08aee806bb"
+     221547408,
+     "804099baec31624df2493103db331f54ac49eb8876943eb84885fbfea5872246"
     ]
    ],
-   "sha256": "9ac418e8d3e2045ffa40532a11f828e6b0f3ab7179e7111a265dc648046ba91f",
-   "tag": "programas-261208",
-   "tam": 81968346
+   "sha256": "fbe26996f779168f648d703ce0a212d050cd8c4aa795c51dc5b25ba5e9d47774",
+   "tag": "programas-261215",
+   "tam": 82085096
   },
   "pcf2001": {
    "fichero": "programas-windows-arm64-pcf2001.zip",
@@ -3366,17 +3366,17 @@
     [
      "pcf2001-dbasewin.dll",
      56069008,
-     "7a4529490af757ca1579d8678b5016d72c87a4c3b4ccc70c80264564f0a3b49e"
+     "9f1492dc1ae976770c88732c1a3d49a90e0c89c6f112f3cd3ed7416edc7b46c8"
     ],
     [
      "pcf2001.dll",
-     183515536,
-     "3f5840e89e6a5d93d4a0ac75fd75a055ef83236b556de1024e06cf39a09bef91"
+     183778704,
+     "9f5e62a4445257ce839944abeb7c09950580a1e1443f53fffb22d0a1ef7a21d5"
     ]
    ],
-   "sha256": "27c60203458cdc76d81a5eaa65507ffe449dba0c21d0e9205717af06e0f049c7",
-   "tag": "programas-261208",
-   "tam": 82592458
+   "sha256": "b70b939d7a01f16da4edc7b4e43939d7a2f67b3f6327430e00aef10579bc7994",
+   "tag": "programas-261215",
+   "tam": 82701228
   },
   "pcf2001act": {
    "fichero": "programas-windows-arm64-pcf2001act.zip",
@@ -3384,17 +3384,17 @@
     [
      "pcf2001act-dbasewin.dll",
      56069520,
-     "1d9cd6a529af73b55c3a0d39eddb8797934ecb632b57715f92131707e9e353e5"
+     "fc6e4edb969104421ff4d9c89fad9f208db76019d434ae7b2cd128ca2c1685c9"
     ],
     [
      "pcf2001act.dll",
-     183391120,
-     "f98c500794097bdd2874073e9f38af9ad0daf1e53532f8e5c8d6ffa033317984"
+     183653776,
+     "3f5e8f84f773be57502188114060d0cf8dfbc3f048339dc287ea3d2aace1c982"
     ]
    ],
-   "sha256": "42fb91d46fb13e1d3b2ad195291038e66c45bd3622b476b3db5b4681942de53d",
-   "tag": "programas-261208",
-   "tam": 82559206
+   "sha256": "eb360da9da0c93840bbfef63458787377fbaa58d47bfb3faf856ef08a3b844cf",
+   "tag": "programas-261215",
+   "tam": 82665935
   },
   "pcf4": {
    "fichero": "programas-windows-arm64-pcf4.zip",
@@ -3873,13 +3873,13 @@
    "ficheros": [
     [
      "pcsel2000.dll",
-     117288848,
-     "22dedc9336d2aecca2366b1fd35a44c407e713445ef7ce188b416e8dff785bde"
+     117545360,
+     "08816a5921b43847d6bb71a6d1f1e03856ed1d094d759683bcfb9d1f05a63afe"
     ]
    ],
-   "sha256": "33a6a3e716258161c83dc89a6bc99776588635588407d0856ac9a977957671c6",
-   "tag": "programas-261208",
-   "tam": 40313678
+   "sha256": "d222d5a0b9ce874b5b09653a363761936c2c2091bdc017a254f580fc81e65b1f",
+   "tag": "programas-261215",
+   "tam": 40420572
   },
   "pcsel96": {
    "fichero": "programas-windows-arm64-pcsel96.zip",
@@ -4034,36 +4034,36 @@
    "ficheros": [
     [
      "elf-dbasepre.dll",
-     44224912,
-     "43d8f3a1b3ff4c2a678b5e9717a2e03406a621ba02f8fabad603ce1b7cb1633b"
+     44269968,
+     "870520a5c1efbebf784711ba5bc1817df8b6ee7439458a9153aa780d11182a61"
     ],
     [
      "elf.dll",
-     106051984,
-     "0a58bc122e4faf1b23a9b2de45653f6002cf0970f8f7a9664af1d86dbb6947ae"
+     106096528,
+     "0de6e24ab2f608c21f27c5d03c88c8cb1336a6dff6fd50655212bbc6e1e4f97d"
     ]
    ],
-   "sha256": "266dece01b27997c64a9361c92536e7f540c2797b7bc22cd05ac3c9630ec80a7",
-   "tag": "programas-261208",
-   "tam": 63310149
+   "sha256": "783af22db3e3e62340ef7636068d9dbbd373f17df4b07f480da441b33b1495f6",
+   "tag": "programas-261215",
+   "tam": 63346923
   },
   "elf2000": {
    "fichero": "programas-windows-x64-elf2000.zip",
    "ficheros": [
     [
      "elf2000-dbasewin.dll",
-     44746128,
-     "da7c5b345b179f4651c14413bf94013f13479cc2a43d5cde43b76fdfd09373be"
+     44790672,
+     "19f580c4364481f85f20a2776cf0b46c78aee32f3bd7dc0065fd52b979a28d1e"
     ],
     [
      "elf2000.dll",
-     117456784,
-     "77f9e28490649ac488add21caebfeaa8a98cac3cbe86b957677554d0317e3e45"
+     117501840,
+     "00673197a33d23eee805052b8b655a0b4287c7b1faf5f370ff321a60b0e5cd93"
     ]
    ],
-   "sha256": "ed72f04aab161815a0f3de8f3151ef4083e6a7e24ba357f391c466710184ef5b",
-   "tag": "programas-261208",
-   "tam": 68020316
+   "sha256": "2688cbca35d94b19d9691cf2030a2c62ce8819966db29f2f55f000530a871b27",
+   "tag": "programas-261215",
+   "tam": 68057458
   },
   "eurotour": {
    "fichero": "programas-windows-x64-eurotour.zip",
@@ -4411,67 +4411,67 @@
    "ficheros": [
     [
      "pccalcio2000eurit.dll",
-     94708624,
-     "61935de843cd56b68a7425ba5ae191485a4a7e3fcf14f76195da4dba26541684"
+     94753680,
+     "e479e6229682ca2fde4e888aa68be67c864fc6dbf2e35a8f9a48ace8241054f2"
     ]
    ],
-   "sha256": "fdddbb0f6244902b31938d67538e568dc8cdbc36f4fe874c0ecbb68f670c8b25",
-   "tag": "programas-261208",
-   "tam": 39551424
+   "sha256": "91188cb4edf05a4a0f7c177b068266b69b182a19a347ecdf1ff1647fec29b82e",
+   "tag": "programas-261215",
+   "tam": 39568951
   },
   "pccalcio2000it": {
    "fichero": "programas-windows-x64-pccalcio2000it.zip",
    "ficheros": [
     [
      "pccalcio2000it-dbasecal.dll",
-     43518352,
-     "10014e49b505d2a5faa913abc69fd0094556915b8c6dc53bb27bea0ca702b7f5"
+     43563408,
+     "c9c301ad16bede9693112485ea2f8ba7401c42d55f8925d5a1c128e49e369edc"
     ],
     [
      "pccalcio2000it.dll",
-     115214736,
-     "a6b0445239f462a777a5b4bf81cb2664718a80b22d39494f34d85fcfd74f520a"
+     115259280,
+     "58383b950819749082cee643f3f3965d8c1533acb01a3cfeb617f1bd68f77903"
     ]
    ],
-   "sha256": "6f43b7a89110e4f87464f116ea553432fbd426bf7d07bd9e53b2c7e4e7dff53e",
-   "tag": "programas-261208",
-   "tam": 66679638
+   "sha256": "60a61f22da160280b09b493eb717240fb34b57f5fd097f25edc8fc3fae538172",
+   "tag": "programas-261215",
+   "tam": 66719985
   },
   "pccalcio2000plusit": {
    "fichero": "programas-windows-x64-pccalcio2000plusit.zip",
    "ficheros": [
     [
      "pccalcio2000plusit-dbasecal.dll",
-     44453776,
-     "1046e1667eadf99d31e38bac405de5a511e0df4d66210375cdcfd8c0bdc69e00"
+     44498320,
+     "4f03ced25e2f66e83b87314184c9fb1cab042615dcc6222203aa8631e00f0be1"
     ],
     [
      "pccalcio2000plusit.dll",
-     182205840,
-     "cdb023b5ef4e1b35c8dcf1f7008286b8f2025f20ebf15f1b1f47553407b6b1ce"
+     182250384,
+     "9401d6a850f2c6d40e37dfba515a701836acd0301ff53c992f75bed6f594ad87"
     ]
    ],
-   "sha256": "de3b2a704c9e9bf78ab67e6fc33b92cc75ccf3f364df471694f6ce4c6524147b",
-   "tag": "programas-261208",
-   "tam": 92107847
+   "sha256": "3182929c60dc6deb021e5048d4ef582fd73d2aebb4470dc4ef6e5259088efdee",
+   "tag": "programas-261215",
+   "tam": 92145263
   },
   "pccalcio2001it": {
    "fichero": "programas-windows-x64-pccalcio2001it.zip",
    "ficheros": [
     [
      "pccalcio2001it-dbasecal.dll",
-     50049936,
-     "75afb265ea1ca10362506eb5eae97200229986117bc335b01f6158966421e658"
+     50094480,
+     "df94ba111e462dcb1577e073d00600b2ca6c0d3f57aaa2537a3696d1c2a62a77"
     ],
     [
      "pccalcio2001it.dll",
-     153675664,
-     "84dee6610414600aca5e0c263b2354c39f433165ae3968c9e96f6e1ffde10acc"
+     153720720,
+     "3f4839ba9887f9abc49a1730dd99277cc062f976e5245ece3ba1f1414cf942a4"
     ]
    ],
-   "sha256": "921ee7cd974da3bb5c9a1c23bdc264f81c84d25029feecb7580b03ef0ed5c489",
-   "tag": "programas-261208",
-   "tam": 84489893
+   "sha256": "51082e466c2fc713f53a5b78a3eb8042937908f9d9ee8c1ccb26cde995f5a7c0",
+   "tag": "programas-261215",
+   "tam": 84527608
   },
   "pccalcio4": {
    "fichero": "programas-windows-x64-pccalcio4.zip",
@@ -4691,17 +4691,17 @@
     [
      "pcf2000-dbasewin.dll",
      45041552,
-     "76b7a98bfefd9e2602e60622a189478e23c8b1ed46c932f58b339d0089a44704"
+     "924a88e0bc43e32f0421e02ef179ebc77dae301a2781da91ebf219918652b993"
     ],
     [
      "pcf2000.dll",
-     186774928,
-     "df38711b8d8dfa13687be1ac317d2c6339cee1c65b8984c4abc2d82358c182d2"
+     187059600,
+     "e5607925f9e6e74555d8b47b759e2c5fe84e350cbbf4f225649ce9a4355e53a8"
     ]
    ],
-   "sha256": "e8e06fc448d2d9fd3c5f6ea48d5c317227f66be5e1ed2a402e66b5b031b66ae6",
-   "tag": "programas-261208",
-   "tam": 93843987
+   "sha256": "cd969b2f576ae5eef6b4e194e031e52690a23dac4da3171f44dc48653fe57dd5",
+   "tag": "programas-261215",
+   "tam": 93959245
   },
   "pcf2001": {
    "fichero": "programas-windows-x64-pcf2001.zip",
@@ -4709,17 +4709,17 @@
     [
      "pcf2001-dbasewin.dll",
      49335184,
-     "641e0cbfe9f6d6cd0212c9da9ac925552f7df60ef2c3e6a907295d5ee3b56110"
+     "55abd11fa75b5db7ccac1093b0b1a9760512e8cef1aa0baf7acf4d7fc5fbdb3e"
     ],
     [
      "pcf2001.dll",
-     159365008,
-     "b97320ba1d33b32f87cadd0810b9ca76cc19d2d3c61cbc8063c995182bab2ce2"
+     159650704,
+     "76793578162d4cd4b68fcffbe3bc65c3f30c6df891dcd5c13066f1582fd71792"
     ]
    ],
-   "sha256": "0e14b13c4f10f901f953039c44c9ff3aaf3a8a34a31709b8b354149da8027251",
-   "tag": "programas-261208",
-   "tam": 86623288
+   "sha256": "3e91190b72356201cc389bccea023e9d0f7037179cdc589cc06c7f4be475e741",
+   "tag": "programas-261215",
+   "tam": 86735726
   },
   "pcf2001act": {
    "fichero": "programas-windows-x64-pcf2001act.zip",
@@ -4727,17 +4727,17 @@
     [
      "pcf2001act-dbasewin.dll",
      49335696,
-     "7fe05b1887fee8e2a5f6fce0ea9b17633ce59bf7aea29d62141f1b00b6561bc0"
+     "1b4a1874b83e08566c92c5bcecc664566374f32eb388148305b43a980ee28f38"
     ],
     [
      "pcf2001act.dll",
-     159266704,
-     "54b39dde184ae88121468634fd011966e2834dbb57cfd369a76735b73d37e8d4"
+     159552912,
+     "2b5d3fb137bbe64f3a62e414dce892d1021a6f08edfc21a88965b88796c7ec4b"
     ]
    ],
-   "sha256": "1cd41c56ab24ccc0fae950a1c84f291a72df5a43bd4b7d67e354658320e55005",
-   "tag": "programas-261208",
-   "tam": 86575114
+   "sha256": "98df5d5201051dcb14f74d4a4ab281b92d0fc031932db581a3b1ce09add52780",
+   "tag": "programas-261215",
+   "tam": 86688462
   },
   "pcf4": {
    "fichero": "programas-windows-x64-pcf4.zip",
@@ -5216,13 +5216,13 @@
    "ficheros": [
     [
      "pcsel2000.dll",
-     102225808,
-     "2a083582629e457b8245a88e7cc6465ed8fcb177380cb1d2f558dc7ad255ba59"
+     102503312,
+     "a67793dc3d46366898709807e3cfcaa9c6591507ee76f5d78fb0a73cc644e355"
     ]
    ],
-   "sha256": "5034dfd79de7fc3e1279233d538ded2ee5254baf712c9da25fd652ed0a0b4dd5",
-   "tag": "programas-261208",
-   "tam": 42484701
+   "sha256": "173e7b847af5946f9b5002ea82f35ad4756c84341a28e95b38a8bb3933eaa320",
+   "tag": "programas-261215",
+   "tam": 42595107
   },
   "pcsel96": {
    "fichero": "programas-windows-x64-pcsel96.zip",

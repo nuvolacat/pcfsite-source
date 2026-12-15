@@ -3,6 +3,16 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1215.1750 — 15-dic-2026
+
+- **Dorsales completos en los partidos en 3D** de PCF 2000, PCF 2001 (y su Actualización 26/27), PC Fútbol Selección
+  Española Europa 2000, PC Calcio 2000 / 2000 Plus / 2000 Europei / 2001 y Euro League Football (ELF y ELF 2000). Los
+  números de la espalda salían aplastados arriba, con una franja negra debajo. La tarjeta 3D simulada decía que solo
+  admitía texturas cuadradas, y el juego metía la del dorsal (128×64) en una de 128×128 con la mitad de abajo negra.
+  Ahora se declara como casi todas las tarjetas de la época, y el dorsal sale entero. Lo encontró tuchi en el foro.
+- Solo cambian los programas de esos diez juegos: la app baja sus paquetes nuevos la próxima vez que se juegue a
+  cualquiera de ellos.
+
 ## 1.26.1209.1337 — 9-dic-2026
 
 - **Tres aventuras gráficas de Péndulo Studios, las mismas que ya se pueden jugar en la web:**

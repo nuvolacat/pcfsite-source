@@ -1684,10 +1684,14 @@ void write_guid(u32 p, const ComGuid &g) { wr32(p, g.a); wr16(p + 4, g.b); wr16(
 void fill_d3d_desc7(u32 p) {
     std::memset(MEM + p, 0, 236);
     wr32(p + 0x00, 0x1 | 0x2 | 0x10 | 0x40 | 0x80 | 0x200 | 0x400 | 0x800 | 0x4000 | 0x10000);   // dwDevCaps
+    // dwTextureCaps (+32) SIN D3DPTEXTURECAPS_SQUAREONLY (0x20), como casi todas las tarjetas de la época: con él,
+    // dcsfx/dcd3d igualan ancho y alto al mayor (f_22a566c en PCF 2001) y el dorsal de 128x64 iba en una de 128x128
+    // con la mitad de abajo negra (franja negra en la espalda y el número aplastado arriba). El rasterizador muestrea
+    // con ancho y alto por separado. Encontrado por tuchi (foro t/526 #4101).
     for (u32 pc : {0x04u, 0x3Cu}) {   // dpcLineCaps, dpcTriCaps (D3DPRIMCAPS, 56 B)
         wr32(p + pc, 56); wr32(p + pc + 4, 0x7F); wr32(p + pc + 8, 0x1 | 0x2 | 0x10 | 0x80 | 0x100 | 0x8000);
         wr32(p + pc + 12, 0xFF); wr32(p + pc + 16, 0x1FFF); wr32(p + pc + 20, 0x1FFF); wr32(p + pc + 24, 0xFF);
-        wr32(p + pc + 28, 0x7FFFF); wr32(p + pc + 32, 0x1 | 0x2 | 0x4 | 0x20 | 0x40); wr32(p + pc + 36, 0x3F);
+        wr32(p + pc + 28, 0x7FFFF); wr32(p + pc + 32, 0x1 | 0x2 | 0x4 | 0x40); wr32(p + pc + 36, 0x3F);
         wr32(p + pc + 40, 0xFF); wr32(p + pc + 44, 0x1F);
     }
     wr32(p + 0x74, 0x400 | 0x100);   // dwDeviceRenderBitDepth: DDBD_16 | DDBD_32
