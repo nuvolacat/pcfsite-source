@@ -15,7 +15,8 @@
 # core/build/mac-<arch>/PCFSite-Source-<versión>-macos-<apple-silicon|intel>.dmg). Firma con la identidad de --firma
 # (o $APP_FIRMA), si no ad hoc («-»: Gatekeeper avisa la primera vez; para no avisar, Developer ID y notarizar).
 # --notarizar (con --dmg y un Developer ID): manda cada .dmg a Apple con la clave de la API de App Store Connect de
-# ~/.appstoreconnect/config (ASC_KEY_PATH, ASC_KEY_ID, ASC_ISSUER_ID; fuera del repo) y le grapa el tíquet.
+# ~/.appstoreconnect/config (ASC_KEY_PATH, ASC_KEY_ID, ASC_ISSUER_ID; fuera del repo) y le grapa el tíquet; antes, lo
+# mismo con la app (sin grapar, fuera del .dmg macOS tiene que preguntar a Apple por internet).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 REPO=$(pwd)
@@ -106,6 +107,17 @@ for exe in "$C/MacOS"/* "$C/Frameworks/libSDL3.0.dylib"; do
   [ "$m" = "$MINIMO" ] || { echo "$exe pide macOS $m (no $MINIMO)"; exit 1; }
 done
 echo "$APP: $a, macOS $MINIMO+, $N paquetes de programas en la lista, $(du -sh "$APP" | cut -f1), versión $VERSION"
+
+# la app también lleva su tíquet grapado: al copiarla a Aplicaciones sale del .dmg y, sin él, macOS tiene que
+# preguntar a Apple por internet; si esa consulta falla dice «Apple no ha podido verificar…» (foro t/526 #4154)
+if [ "$NOTARIZAR" = 1 ] && [ "$FIRMA" != - ]; then
+  ZIPN="$B/notarizar-app.zip"; rm -f "$ZIPN"
+  ditto -c -k --keepParent "$APP" "$ZIPN"
+  ( source ~/.appstoreconnect/config
+    xcrun notarytool submit "$ZIPN" --key "$ASC_KEY_PATH" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" --wait )
+  rm -f "$ZIPN"
+  xcrun stapler staple "$APP"
+fi
 
 if [ "$DMG" = 1 ]; then
   case "$a" in arm64) SUF=apple-silicon ;; x86_64) SUF=intel ;; *) SUF=$a ;; esac
