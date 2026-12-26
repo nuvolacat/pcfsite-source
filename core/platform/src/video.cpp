@@ -16,6 +16,7 @@
 
 #include <cstddef>
 #include <cstdio>
+#include <cstdlib>
 #include <cstdint>
 #include "../third_party/pl_mpeg.h"
 
@@ -25,6 +26,10 @@
 #include <mutex>
 
 u32 ticks_ms();
+
+// PCF7_TRACE_VIDEO: cada método del grafo de vídeo que llama el juego (salvo los de cada fotograma, que se agrupan)
+static const bool g_trace_video = std::getenv("PCF7_TRACE_VIDEO") != nullptr;
+#define VTRACE() do { if (g_trace_video) { static u32 n_ = 0; if (++n_ <= 20 || n_ % 500 == 0) plog("vídeo %s(%x, %x, %x) #%u", __func__, arg(0), arg(1), arg(2), n_); } } while (0)
 
 namespace {
 
@@ -199,7 +204,7 @@ void set_state(Graph &g, int st) {
 // ---------------------------------------------------------------- IUnknown común
 
 Graph *self() { return graph(arg(0)); }
-void m_QueryInterface() {
+void m_QueryInterface() { VTRACE();
     Graph *g = self();
     u32 iid = arg(1), out = arg(2);
     static const std::pair<const ComGuid *, Iface> map[] = {
@@ -212,8 +217,8 @@ void m_QueryInterface() {
     wr32(out, 0);
     RET(E_NOINTERFACE, 3);
 }
-void m_AddRef() { Graph *g = self(); RET(g ? ++g->refs : 1, 1); }
-void m_Release() {
+void m_AddRef() { VTRACE(); Graph *g = self(); RET(g ? ++g->refs : 1, 1); }
+void m_Release() { VTRACE();
     Graph *g = self();
     if (!g) RET(0, 1);
     u32 n = g->refs ? --g->refs : 0;
@@ -240,7 +245,7 @@ void gb_Render() {   // (IPin *de salida): conecta la fuente del juego con su re
     Graph *g = self();
     RET(g && g->music ? dshow_render(g->music, arg(1)) : E_NOTIMPL, 2);
 }
-void gb_RenderFile() {   // (LPCWSTR fichero, LPCWSTR lista)
+void gb_RenderFile() { VTRACE();   // (LPCWSTR fichero, LPCWSTR lista)
     Graph *g = self();
     bool ok;
     { std::lock_guard<std::mutex> lk(g_mx); ok = g && open_file(*g, wstr(arg(1))); }
@@ -249,12 +254,12 @@ void gb_RenderFile() {   // (LPCWSTR fichero, LPCWSTR lista)
 
 // ---------------------------------------------------------------- IMediaControl
 
-void mc_set(int st) { if (Graph *g = self()) { if (g->music) dshow_set_state(g->music, g->state, st); else set_state(*g, st); } RET(S_OK, 1); }
+void mc_set(int st) { VTRACE(); if (Graph *g = self()) { if (g->music) dshow_set_state(g->music, g->state, st); else set_state(*g, st); } RET(S_OK, 1); }
 void mc_Run() { mc_set(2); }
 void mc_Pause() { mc_set(1); }
 void mc_Stop() { mc_set(0); }
-void mc_GetState() { Graph *g = self(); if (arg(2)) wr32(arg(2), g ? (u32)g->state : 0); RET(S_OK, 3); }
-void mc_RenderFile() {   // (BSTR)
+void mc_GetState() { VTRACE(); Graph *g = self(); if (arg(2)) wr32(arg(2), g ? (u32)g->state : 0); RET(S_OK, 3); }
+void mc_RenderFile() { VTRACE();   // (BSTR)
     Graph *g = self();
     bool ok;
     { std::lock_guard<std::mutex> lk(g_mx); ok = g && open_file(*g, wstr(arg(1))); }
@@ -263,8 +268,8 @@ void mc_RenderFile() {   // (BSTR)
 
 // ---------------------------------------------------------------- IMediaEventEx
 
-void me_GetEventHandle() { if (arg(1)) wr32(arg(1), 0); RET(S_OK, 2); }
-void me_GetEvent() {   // (long *code, LONG_PTR *p1, LONG_PTR *p2, long timeout)
+void me_GetEventHandle() { VTRACE(); if (arg(1)) wr32(arg(1), 0); RET(S_OK, 2); }
+void me_GetEvent() { VTRACE();   // (long *code, LONG_PTR *p1, LONG_PTR *p2, long timeout)
     Graph *g = self();
     bool ev;
     { std::lock_guard<std::mutex> lk(g_mx); ev = g && g->event_pending; if (ev) g->event_pending = false; }
@@ -274,7 +279,7 @@ void me_GetEvent() {   // (long *code, LONG_PTR *p1, LONG_PTR *p2, long timeout)
     if (arg(3)) wr32(arg(3), 0);
     RET(S_OK, 5);
 }
-void me_WaitForCompletion() {   // (long timeout, long *code): el juego no la usa con el bucle de mensajes
+void me_WaitForCompletion() { VTRACE();   // (long timeout, long *code): el juego no la usa con el bucle de mensajes
     Graph *g = self();
     u32 timeout = arg(1), until = ticks_ms() + timeout;
     for (;;) {
@@ -286,24 +291,24 @@ void me_WaitForCompletion() {   // (long timeout, long *code): el juego no la us
     RET(S_OK, 3);
 }
 
-void me_SetNotifyWindow() {   // (hwnd, mensaje, lParam): la ventana recibe ese mensaje cuando hay un evento
+void me_SetNotifyWindow() { VTRACE();   // (hwnd, mensaje, lParam): la ventana recibe ese mensaje cuando hay un evento
     if (Graph *g = self()) { std::lock_guard<std::mutex> lk(g_mx); g->notify_hwnd = arg(1); g->notify_msg = arg(2); g->notify_lp = arg(3); }
     RET(S_OK, 4);
 }
 
 // ---------------------------------------------------------------- IVideoWindow
 
-void vw_put_Visible() {
+void vw_put_Visible() { VTRACE();
     Graph *g = self();
     if (g) { std::lock_guard<std::mutex> lk(g_mx); g->visible = arg(1) != 0; if (g_active == g) show(*g, g->visible); }
     RET(S_OK, 2);
 }
-void vw_get_Visible() { Graph *g = self(); wr32(arg(1), g && g->visible ? 0xFFFFFFFFu : 0); RET(S_OK, 2); }
-void vw_put_Owner() { if (Graph *g = self()) { std::lock_guard<std::mutex> lk(g_mx); g->owner = arg(1); place(*g); } RET(S_OK, 2); }
+void vw_get_Visible() { VTRACE(); Graph *g = self(); wr32(arg(1), g && g->visible ? 0xFFFFFFFFu : 0); RET(S_OK, 2); }
+void vw_put_Owner() { VTRACE(); if (Graph *g = self()) { std::lock_guard<std::mutex> lk(g_mx); g->owner = arg(1); place(*g); } RET(S_OK, 2); }
 void vw_get_Owner() { Graph *g = self(); wr32(arg(1), g ? g->owner : 0); RET(S_OK, 2); }
-void vw_put_FullScreenMode() { if (Graph *g = self()) { std::lock_guard<std::mutex> lk(g_mx); g->fullscreen = arg(1) != 0; place(*g); } RET(S_OK, 2); }
+void vw_put_FullScreenMode() { VTRACE(); if (Graph *g = self()) { std::lock_guard<std::mutex> lk(g_mx); g->fullscreen = arg(1) != 0; place(*g); } RET(S_OK, 2); }
 void vw_get_FullScreenMode() { Graph *g = self(); wr32(arg(1), g && g->fullscreen ? 0xFFFFFFFFu : 0); RET(S_OK, 2); }
-void vw_SetWindowPosition() {
+void vw_SetWindowPosition() { VTRACE();
     if (Graph *g = self()) {
         std::lock_guard<std::mutex> lk(g_mx);
         g->x = (i32)arg(1); g->y = (i32)arg(2); g->w = (i32)arg(3); g->h = (i32)arg(4); g->pos_set = true;
@@ -372,10 +377,17 @@ void seek(Graph &g, double t) {
     if (g.audio) SDL_ClearAudioStream(g.audio);
 }
 double duration(Graph *g) { return !g ? 0 : g->music ? dshow_duration(g->music) / 1e7 : g->plm ? plm_get_duration(g->plm) : 0; }
-double position(Graph *g) { return !g ? 0 : g->music ? dshow_position(g->music) / 1e7 : g->t; }
-void mp_get_Duration() { Graph *g = self(); wrd(arg(1), duration(g)); RET(S_OK, 2); }
-void mp_put_CurrentPosition() { if (Graph *g = self()) seek(*g, argd(1)); RET(S_OK, 3); }
-void mp_get_CurrentPosition() { Graph *g = self(); wrd(arg(1), position(g)); RET(S_OK, 2); }
+// Al acabar, la posición es la duración entera, como en DirectShow (al EC_COMPLETE la posición es la de parada). El
+// reloj de pl_mpeg se queda unas décimas antes de la duración de la cabecera (00922.mpg: 12,4 s de 12,8), y Mundial 98
+// espera a que GetCurrentPosition llegue a get_Duration: sin esto, tras el vídeo del PREVIO se quedaba en negro.
+double position(Graph *g) {
+    if (!g) return 0;
+    if (g->music) return dshow_position(g->music) / 1e7;
+    return g->complete ? std::max(g->t, duration(g)) : g->t;
+}
+void mp_get_Duration() { VTRACE(); Graph *g = self(); wrd(arg(1), duration(g)); RET(S_OK, 2); }
+void mp_put_CurrentPosition() { VTRACE(); if (Graph *g = self()) seek(*g, argd(1)); RET(S_OK, 3); }
+void mp_get_CurrentPosition() { VTRACE(); Graph *g = self(); wrd(arg(1), position(g)); RET(S_OK, 2); }
 void mp_get_StopTime() { mp_get_Duration(); }
 void mp_get_Rate() { wrd(arg(1), 1.0); RET(S_OK, 2); }
 void mp_CanSeek() { wr32(arg(1), 0xFFFFFFFFu); RET(S_OK, 2); }
@@ -383,8 +395,8 @@ void mp_CanSeek() { wr32(arg(1), 0xFFFFFFFFu); RET(S_OK, 2); }
 // tiempos de IMediaSeeking en unidades de 100 ns (TIME_FORMAT_MEDIA_TIME)
 void ms_GetCapabilities() { wr32(arg(1), 0x1 | 0x2 | 0x4 | 0x8 | 0x10 | 0x80 | 0x100); RET(S_OK, 2); }
 void ms_GetDuration() { Graph *g = self(); wr64(arg(1), (u64)(duration(g) * 1e7)); RET(S_OK, 2); }
-void ms_GetCurrentPosition() { Graph *g = self(); wr64(arg(1), (u64)(position(g) * 1e7)); RET(S_OK, 2); }
-void ms_SetPositions() {   // (LONGLONG *cur, DWORD flags, LONGLONG *stop, DWORD flags)
+void ms_GetCurrentPosition() { VTRACE(); Graph *g = self(); wr64(arg(1), (u64)(position(g) * 1e7)); RET(S_OK, 2); }
+void ms_SetPositions() { VTRACE();   // (LONGLONG *cur, DWORD flags, LONGLONG *stop, DWORD flags)
     Graph *g = self();
     if (g && arg(1) && (arg(2) & 3)) {
         double t = (double)(i64)rd64(arg(1)) / 1e7;

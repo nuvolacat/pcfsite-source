@@ -109,7 +109,7 @@ Diagnóstico (todo opcional; lo habitual es `PCF7_WATCH` y `PCF7_TRACE_FILES`):
 | `PCF7_MEMWATCH=dir[,val]`, `PCF7_MEMWATCH_VAL`, `PCF7_MEMWATCH_DESDE`, `PCF7_MEMWATCH_REL` | vigilar escrituras en una dirección (absoluta o relativa a `ecx`) |
 | `PCF7_STACKCHECK=1`, `PCF7_SEHCHECK=1` | descuadres de pila por llamada; integridad de la cadena SEH en cada entrada |
 | `PCF7_TRACE_FILES=1` | cada fichero que el juego busca, una vez (para elegir qué publicar y precargar en la web) |
-| `PCF7_TRACE_SEH`, `PCF7_TRACE_COM`, `PCF7_TRACE_REG`, `PCF7_TRACE_GPA`, `PCF7_TRACE_VMEM`, `PCF7_TRACE_KEYS`, `PCF7_TRACE_CURSOR`, `PCF7_TRACE_MSGBOX` | trazas por subsistema (excepciones, COM, registro, `GetProcAddress`, memoria virtual, teclado, cursor, cajas de mensaje) |
+| `PCF7_TRACE_SEH`, `PCF7_TRACE_COM`, `PCF7_TRACE_VIDEO`, `PCF7_TRACE_REG`, `PCF7_TRACE_GPA`, `PCF7_TRACE_VMEM`, `PCF7_TRACE_KEYS`, `PCF7_TRACE_CURSOR`, `PCF7_TRACE_MSGBOX` | trazas por subsistema (excepciones, COM, grafo de vídeo de DirectShow, registro, `GetProcAddress`, memoria virtual, teclado, cursor, cajas de mensaje) |
 | `PCF7_TRACE_AUDIO`, `PCF7_AUDIO_DUMP=fichero`, `PCF7_TRACE_SB`, `PCF7_SB_DUMP=fichero` | DirectSound y Sound Blaster: traza y volcado del PCM mezclado |
 | `PCF7_TRACE_DOS`, `PCF7_TRACE_DOS_DESDE`, `PCF7_VGA_TRAZA`, `PCF7_VGA_TRAZA_DESDE/MAX/TODAS`, `PCF7_VGA_ESTADO` | juegos de DOS: int 21h, puertos de la VGA, estado de la tarjeta |
 | `PCF7_TEXTWATCH=texto`, `PCF7_TEXTLOG=1` | quién dibuja ese texto; cada `TextOut` |
