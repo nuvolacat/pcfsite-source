@@ -23,7 +23,9 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/pcfsite-linux/sdl3
-          key: sdl3-3.4.18-${{ matrix.os }}
+          # la clave acaba en la arquitectura y ninguna es prefijo de otra: si no hay acierto exacto, actions/cache se
+          # queda con la primera clave que EMPIEZA igual («…-ubuntu-24.04» cogía la SDL3 de «…-ubuntu-24.04-arm»)
+          key: sdl3-3.4.18-${{ runner.os }}-${{ runner.arch }}-v2
       - name: SDL3 estática
         run: app/linux/preparar.sh
       - name: lanzador

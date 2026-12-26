@@ -29,6 +29,14 @@ if [ ! -d "$W/SDL3-$SDL3" ]; then
   [ -f "$W/descargas/SDL3-$SDL3.tar.gz" ] || curl -sSL -o "$W/descargas/SDL3-$SDL3.tar.gz" "https://github.com/libsdl-org/SDL/releases/download/release-$SDL3/SDL3-$SDL3.tar.gz"
   tar xzf "$W/descargas/SDL3-$SDL3.tar.gz" -C "$W"
 fi
+# una SDL3 de otra arquitectura (copiada o de una caché) no enlaza: «file in wrong format»; se compila de nuevo
+if [ -f "$W/sdl3/lib/libSDL3.a" ] && command -v objdump >/dev/null; then
+  arq=$(objdump -f "$W/sdl3/lib/libSDL3.a" 2>/dev/null | sed -n "s/^architecture: \([^,]*\).*/\1/p" | head -1)
+  case "$(uname -m):$arq" in
+    x86_64:i386:x86-64|aarch64:aarch64) ;;
+    *) echo "== la SDL3 de $W/sdl3 es de otra arquitectura (${arq:-desconocida}): se compila otra vez"; rm -rf "$W/sdl3" "$W/build-sdl3" ;;
+  esac
+fi
 if [ ! -f "$W/sdl3/lib/libSDL3.a" ]; then
   echo "== SDL3 estática"
   cmake -S "$W/SDL3-$SDL3" -B "$W/build-sdl3" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$W/sdl3" \
