@@ -2,6 +2,7 @@
 // (cuenta por longitud + símbolos ordenados) y lectura bit a bit; lento para lo que es, pero sobra para unos MB.
 #include "inflar.h"
 
+#include <cstddef>
 #include <cstring>
 
 namespace {
@@ -138,7 +139,7 @@ bool Inflador::inflar(const uint8_t *in, size_t n, std::vector<uint8_t> &out, bo
             for (int k = 0; k < len; k++) pon(hist[hist.size() - dist]);
         }
     }
-    out.insert(out.end(), hist.begin() + (ptrdiff_t)inicio, hist.end());
+    out.insert(out.end(), hist.begin() + (std::ptrdiff_t)inicio, hist.end());
     if (hist.size() > 32768) hist.erase(hist.begin(), hist.end() - 32768);
     return true;
 }
