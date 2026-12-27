@@ -151,7 +151,7 @@ def tarjeta_mod(m, juegos):
             f'<div class="cover">{cover}<div class="tags">{etiqueta(m)}</div>{enlinea}</div><span class="lomo" aria-hidden="true"></span>'
             f'<div class="body"><span class="name">{e(m["nombre"])}</span><span class="anio">{m["anio"]}</span>'
             f'<span class="mod-autor">Mod de <b>{e(m["autor"])}</b></span>'
-            f'<span class="mod-base">Sobre {e(base["nombre"])} · {temporada(m).rstrip(" ·")}</span>'
+            f'<span class="mod-base">Sobre {e(base["nombre"].replace("PC Fútbol", "PCF"))} · {temporada(m).rstrip(" ·")}</span>'
             f'<p class="meta resumen">{e(m["resumen"])}</p>'
             f'<span class="mod-jugar">{"Próximamente" if prox else "▶ Jugar"}</span></div></a>')
 
@@ -181,7 +181,7 @@ def ficha_mod(m, juegos, v):
     j = dict(m)
     j["versiones"] = [{"id": m["id"], "nombre": m["nombre"], "jugar": m["jugar"]}] if m.get("jugar") else []
     j["_ruta"] = "/mods/" + m["id"]
-    j["_meta"] = f'{temporada(m)}Mod de {e(m["autor"])} · sobre <a href="/{base["id"]}">{e(base["nombre"])}</a>'
+    j["_meta"] = f'{temporada(m)}Mod de {e(m["autor"])} · sobre <a href="/{base["id"]}">{e(base["nombre"].replace("PC Fútbol", "PCF"))}</a>'
     hilo = f' · <a href="{e(m["hilo"])}">Hilo del mod en el foro</a>' if m.get("hilo") else ""
     j["_tras_juego"] = f'<p class="juego-mods meta"><a href="/mods">← Todos los mods</a>{hilo}</p>'
     return ficha(j, v)
