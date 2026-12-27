@@ -103,6 +103,15 @@ reediciones) y el sorteo del 6.0 y su Oro (sin plaza libre, el original buscaba 
 imitando mejor a Windows. Los inmediatos de lo parcheado no son vivos, sino constantes: así un parche solo pide publicar
 el `.wasm`, sin tocar `mem.bin` (en R2 y en la caché del navegador; cambiarlo obligaría a descargar de nuevo los datos).
 
+## Bucles que esperan a un temporizador (`ceder`)
+
+Los hilos del invitado son cooperativos: solo cambian en las esperas de Windows (`Sleep`, `WaitFor*`, `PeekMessage`
+sin mensajes…). Un bucle que espera a que la rutina de un `timeSetEvent` cambie una variable sin llamar a ninguna no
+termina nunca (en Windows el temporizador lo interrumpe desde otro hilo). `ceder` en `juego.json`
+(`{binario: [[dirección, motivo]]}`) pone `ceder_turno();` (`platform/src/threads.cpp`: suelta el testigo como mucho
+una vez por milisegundo) en esa instrucción, la cabecera del bucle. `tools/bucles_sin_ceder.py` los busca en el EXE con
+el descompilado de Ghidra. Hollywood Monsters: la palanca de las agujas de la mina (foro t/744).
+
 ## Firmas de las APIs (`winapi_sigs.py`)
 
 `platform/gen/winapi_sigs.h` dice, para cada API de Windows, cuántos dwords de argumentos lleva y si es stdcall:

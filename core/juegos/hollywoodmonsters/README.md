@@ -29,6 +29,14 @@ el 9 de diciembre de 2026. En la app de escritorio se instala desde la imagen de
   El búfer de voces es tan corto que la mezcla tiene que avanzar con el reloj y no a tandas del dispositivo
   (`catch_up` en `platform/src/dsound.cpp`): en el navegador, donde la tanda es de casi una décima de segundo, las
   voces sonaban a trompicones.
+- **Bucles que esperan a un temporizador** (foro t/744): unas pocas escenas esperan en un bucle a que la rutina de un
+  `timeSetEvent` cambie una variable (`mov byte ptr [x], 2`) sin llamar a Windows por medio. En Windows el temporizador
+  corre en otro hilo y lo interrumpe; aquí los hilos son cooperativos y el juego se quedaba congelado y sin sonido (los
+  hilos de la música tampoco corrían), en el navegador y en nativo. El caso visto: la palanca de las agujas de la mina
+  (Diamond Creek; `FUN_00467430` espera a `0x566601`, que pone a 2 el temporizador de 20 ms `0x468200`). `ceder` de
+  `juego.json` pone en la cabecera de cada uno de esos bucles un `ceder_turno()` (recomp/README.md). Los bucles salen de
+  `tools/bucles_sin_ceder.py MONSTERS.EXE ~/hm-work/decomp/MONSTERS.EXE`: cinco, de los que solo el de la palanca se ha
+  visto colgarse; los otros cuatro van por si acaso (mismo patrón, escenas sin identificar).
 - **Ratón**: por mensajes de ventana. El selector de acciones del botón derecho recoloca el puntero con
   `SetCursorPos` sobre la acción elegida y pasa a la siguiente cuando el ratón se aparta; las listas de cargar y
   salvar hacen lo mismo en vertical. Necesita que `SetCursorPos` mueva de verdad el puntero que ve el juego
@@ -50,3 +58,10 @@ el 9 de diciembre de 2026. En la app de escritorio se instala desde la imagen de
 Probado: la presentación entera (unos siete minutos, hasta el cartel del título y el secuestro de Sue), el menú de
 Esc, el principio del juego en ventana y el arranque en el navegador (presentación y menú). Sin probar: el resto de
 la aventura, guardar y cargar en el navegador y el selector de acciones en el navegador.
+
+27-dic-2026 (foro t/744, la partida de un usuario en la boca de la mina): «Usar sistema de agujas» y mover las dos
+palancas, en nativo y en el navegador (Chromium sin ventana, con el selector del botón derecho), sin colgarse; después
+sale del panel, Ron anda y la música sigue. Con guion: el selector de acciones se abre con el botón derecho
+mantenido (`rdown`/`rup`) y la acción se elige por la x del puntero entre 20 y 89 (el juego la recorta ahí con
+`SetCursorPos`; 55 = «Usar»). En el panel de las agujas, (90,280) mueve la palanca izquierda, (128,280) la derecha y
+(500,400) sale.

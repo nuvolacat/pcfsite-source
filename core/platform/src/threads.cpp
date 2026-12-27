@@ -179,6 +179,20 @@ void thread_yield() {
 extern bool g_reloj_virtual;   // kernel32.cpp
 extern std::atomic<u32> g_virt_extra;
 
+// «ceder» de juego.json (recomp/build.py, ceder): la cabecera de un bucle que espera a que un temporizador de
+// timeSetEvent cambie una variable, sin llamar a Windows por medio. En Windows el temporizador corre en otro hilo e
+// interrumpe el bucle; aquí solo corre quien tiene el testigo, así que el bucle tiene que soltarlo (Hollywood Monsters:
+// la palanca de las agujas de la mina espera así a su temporizador de 20 ms y se quedaba colgado; foro t/744).
+// Como mucho una vez por milisegundo: el bucle da millones de vueltas por segundo.
+void ceder_turno() {
+    if (g_reloj_virtual) { cooperative_sleep(1); return; }   // el reloj virtual solo avanza durmiendo
+    static u32 ultimo = 0;
+    const u32 ahora = ticks_ms();
+    if (ahora == ultimo) return;
+    ultimo = ahora;
+    thread_yield();
+}
+
 // Sleep(ms): el hilo queda dormido y el testigo pasa a los que pueden correr (antes se lo quedaba esperando 0,5 ms
 // en cada vuelta: con varios hilos dormidos, el que trabajaba casi no avanzaba; grabar una liga tardaba 7 minutos).
 // Si recupera el testigo antes de tiempo es que todos duermen: entonces se espera de verdad, a ratos cortos.

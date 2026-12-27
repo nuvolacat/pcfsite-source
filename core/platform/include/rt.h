@@ -86,6 +86,8 @@ extern u32 eax, ecx, edx, ebx, esp, ebp, esi, edi, CF, ZF, SF, OF, PF, t, DF;
 extern u32 cur_fn; extern u32 fnring[256]; extern u32 fnring_i;
 /* PCF7_WATCH="addr,addr…": registra las primeras entradas en esas funciones (diagnóstico) */
 extern int g_watch; void fn_watch(u32 fn);
+/* «ceder» de juego.json: en esa instrucción (cabecera de un bucle de espera) el turno pasa a los otros hilos, como mucho una vez por ms */
+void ceder_turno(void);
 /* EFLAGS: bits altos (AC, ID) que el código puede alternar con pushfd/popfd; CPUID de un Pentium II */
 extern u32 EFL_HI; void cpuid_emul(void);
 extern u32 w_steps;

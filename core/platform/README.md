@@ -68,6 +68,8 @@ gen/winapi_sigs.h     firmas de las APIs (lo genera recomp/winapi_sigs.py)
 - **Hilos**: cada hilo del invitado es un hilo del host, pero solo el que tiene «el testigo» ejecuta código del juego.
   Las esperas (`WaitForSingleObject`, `WaitForMultipleObjects`, `Sleep`, secciones críticas) hacen
   `cooperative_sleep` y ceden. Un stub de espera que devuelva «listo» sin comprobar nada rompe la lógica del juego.
+  Un bucle del juego que espera a un temporizador sin llamar a Windows no cede nunca: esos se marcan en `ceder` de
+  `juego.json` (`ceder_turno`, ver `recomp/README.md`).
 - **Pantalla**: el framebuffer es memoria del juego (`MEM[fb]`, `display.h`); el hilo del host lo presenta escalado.
   Los juegos de 8 bits pintan índices sobre la paleta; los de DX7, color alto. La ventana puede ir a pantalla completa.
 - **Registro**: `plog("…")` escribe en `<trabajo>/<id>.log` (y en la consola en la web); `plog_once(clave, …)` solo la

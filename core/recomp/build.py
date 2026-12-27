@@ -353,6 +353,20 @@ def trace_entry(codes):
         codes[a] = codes[a].replace("{", "{cur_fn=0x%xu;fnring[fnring_i++&255]=0x%xu;if(g_watch)fn_watch(0x%xu);" % (a, a, a), 1)
 
 
+def ceder(codes):
+    """«ceder» de juego.json, por programa: [dirección, motivo]. La dirección es la primera instrucción de un bucle que
+    espera a que un temporizador de timeSetEvent cambie una variable sin llamar a Windows por medio; ahí se cede el turno
+    a los otros hilos en cada vuelta (ceder_turno, threads.cpp). En Windows el temporizador corre en otro hilo e
+    interrumpe el bucle; aquí los hilos son cooperativos y, sin ceder, el bucle no acaba nunca."""
+    for dir_, _motivo in J.CFG.get("ceder", {}).get(TARGET, []):
+        a = int(dir_, 16)
+        etiqueta = "L_%x:" % a
+        dentro = [f for f, c in codes.items() if etiqueta in c]
+        if len(dentro) != 1:
+            raise SystemExit(f"«ceder» de juego.json: 0x{a:x} no es una instrucción de {TARGET}")
+        codes[dentro[0]] = codes[dentro[0]].replace(etiqueta, etiqueta + " ceder_turno();", 1)
+
+
 def landing_pads(codes, lk):
     """Las funciones que contienen continuaciones de `catch` o cuerpos `__except` se envuelven con una pista de aterrizaje
     para ijmp() (ver rt.h): f_X pasa a ser fb_X y f_X la llama tras registrar la pista."""
@@ -598,6 +612,7 @@ def main():
     patch_eh_prolog(codes, lk)
     patch_regs_salida(codes)
     trace_entry(codes)
+    ceder(codes)
     landing_pads(codes, lk)
     allfn = sorted(codes)
     stubs = sorted(lk.os_funcs)
