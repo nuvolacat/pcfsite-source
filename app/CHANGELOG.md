@@ -3,6 +3,14 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1227.2112 — 27-dic-2026
+
+- **Hollywood Monsters ya no se queda congelado al mover una palanca de las agujas de la mina** (foro t/744). Al
+  animar la palanca, el juego espera en un bucle a que pase un instante sin ceder el turno a nadie, y en la app esa
+  espera no terminaba nunca: imagen congelada y sin sonido. Ahora el juego cede el turno en esa espera y en otras
+  cuatro del mismo tipo que hay en el programa. También está arreglado en la web.
+- Solo cambia el programa de Hollywood Monsters: la app baja su paquete nuevo la próxima vez que se juegue.
+
 ## 1.26.1227.1525 — 27-dic-2026
 
 - **PCF 2001 Remastered 26/27, el mod de FranThebigboss84.** Su MANAGER.EXE cambia código, no solo datos, así que
