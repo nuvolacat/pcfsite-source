@@ -88,7 +88,7 @@ PCF7_HEADLESS=1 PCF7_TIMEOUT=60 PCF7_SHOT=/tmp/s PCF7_SHOT_MS=5000 \
 PCF7_SCRIPT="12000:click:650:418;20000:char:74;21000:key:13:28" build/native-pcf2001/pcf2001
 ```
 
-Pasos del guion (`ms:op:a:b[:c]`, milisegundos desde el arranque): `click`/`rclick`/`move`/`down`/`up x y`,
+Pasos del guion (`ms:op:a:b[:c]`, milisegundos desde el arranque): `click`/`rclick`/`move`/`down`/`up`/`rdown`/`rup x y` (`r`: botón derecho),
 `key vk scan`, `keydown`/`keyup`, `char código`, `shot n`, `wait x y RRGGBB` (espera a que ese píxel tenga ese
 color y desplaza los pasos siguientes), `ifpx x y RRGGBB` (el paso siguiente solo si el píxel tiene ese color),
 `poke dirección valor`. Cada programa puede llevar el suyo (`PCF7_SCRIPT_DBASEWIN`). La versión web se prueba igual con

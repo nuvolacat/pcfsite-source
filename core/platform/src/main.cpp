@@ -194,7 +194,7 @@ void save_shot(const std::string &path) {
     if (s) { SDL_SaveBMP(s, path.c_str()); SDL_DestroySurface(s); }
 }
 
-// Guion de pruebas (PCF7_SCRIPT="ms:op:a:b[:c];…"): click/rclick/move/down/up x y, key vk scan, char c, shot n,
+// Guion de pruebas (PCF7_SCRIPT="ms:op:a:b[:c];…"): click/rclick/move/down/up/rdown/rup x y, key vk scan, char c, shot n,
 // wait x y RRGGBB (espera hasta que ese píxel tenga ese color ±24 y desplaza los pasos siguientes) e
 // ifpx x y RRGGBB (el paso siguiente solo se ejecuta si el píxel tiene ese color).
 struct ScriptStep { u32 at; std::string op; int a = 0, b = 0; u32 c = 0; };
@@ -232,9 +232,9 @@ void run_script_step(const ScriptStep &st) {
         InEvent up{InKind::MouseUp}; up.x = st.a; up.y = st.b; up.button = btn; d.push(up);
     } else if (st.op == "move") {
         InEvent m{InKind::MouseMove}; m.x = st.a; m.y = st.b; d.push(m);
-    } else if (st.op == "down" || st.op == "up") {   // botón izquierdo pulsado o soltado (arrastrar: down, move…, up)
+    } else if (st.op == "down" || st.op == "up" || st.op == "rdown" || st.op == "rup") {   // botón pulsado o soltado (arrastrar: down, move…, up; r = derecho)
         InEvent m{InKind::MouseMove}; m.x = st.a; m.y = st.b; d.push(m);
-        InEvent e{st.op == "down" ? InKind::MouseDown : InKind::MouseUp}; e.x = st.a; e.y = st.b; e.button = 0; d.push(e);
+        InEvent e{st.op == "down" || st.op == "rdown" ? InKind::MouseDown : InKind::MouseUp}; e.x = st.a; e.y = st.b; e.button = st.op[0] == 'r' ? 1 : 0; d.push(e);
     } else if (st.op == "key") {
         key_event(true, (u32)st.a, (u32)st.b, false, false);
         key_event(false, (u32)st.a, (u32)st.b, false, false);
