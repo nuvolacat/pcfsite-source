@@ -657,6 +657,9 @@ const Version *edicion_del_mod(const std::string &dir, const Version &v, const V
     std::string sueltos;
     for (const auto &b : bins) {
         if (es_de(v, b)) continue;
+        bool propio = false;   // el EXE de un mod con programa propio (versiones.json «mods_programa») es de esta edición
+        for (const ModPrograma &mp : v.mods_programa) if (util::minusculas(mp.fichero) == b.first && mp.tam == b.second) propio = true;
+        if (propio) continue;
         bool alguna = false;
         for (const Version &x : vs.lista) if (&x != &v && x.id != v.id && es_de(x, b)) { votos[&x]++; alguna = true; }
         if (alguna) continue;
