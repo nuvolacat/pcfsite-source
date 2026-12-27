@@ -9,8 +9,11 @@
 # FIRMA_SELLO: servidor de sello de tiempo RFC 3161 (por defecto el de Certum).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+# FIRMA_PREVIA=1: el .exe y SDL3.dll ya vienen firmados (p. ej. con ~/firma-win/firmar-win en otra máquina): solo rehace el zip
+if [ -z "${FIRMA_PREVIA:-}" ]; then
 : "${FIRMA_SSH:?falta FIRMA_SSH (la máquina Windows que firma)}"
 : "${FIRMA_HUELLA:?falta FIRMA_HUELLA (huella SHA-1 del certificado)}"
+fi
 SELLO="${FIRMA_SELLO:-http://time.certum.pl}"
 ARCHS="${*:-x86_64 aarch64}"
 VERSION=$(cat app/VERSION)
@@ -20,6 +23,7 @@ for a in $ARCHS; do
   [ -d "$D" ] || { echo "no está $D: ejecuta antes app/win/empaquetar.sh"; exit 1; }
   # por scp (la consola de OpenSSH en Windows es PowerShell, que no pasa bien binarios por una tubería) y sin espacios
   # en las rutas: el lanzador va como lanzador.exe
+  if [ -z "${FIRMA_PREVIA:-}" ]; then
   T=$(mktemp -d); mkdir "$T/f"
   cp "$D/PCFSite - Source.exe" "$T/f/lanzador.exe"; cp "$D/SDL3.dll" "$T/f/"
   echo "== $a: subiendo"
@@ -42,6 +46,7 @@ EOF
   scp -q "$FIRMA_SSH:C:/pcfsite-firma/lanzador.exe" "$FIRMA_SSH:C:/pcfsite-firma/SDL3.dll" "$T/f/"
   cp "$T/f/lanzador.exe" "$D/PCFSite - Source.exe"; cp "$T/f/SDL3.dll" "$D/"
   rm -rf "$T"
+  fi
   case "$a" in x86_64) SUF=x64 ;; aarch64) SUF=arm64 ;; *) SUF=$a ;; esac
   Z="$(pwd)/$B/PCFSite-Source-$VERSION-windows-$SUF.zip"
   cp app/win/LEEME.txt "$D/LEEME.txt"

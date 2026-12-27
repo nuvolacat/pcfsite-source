@@ -9,8 +9,11 @@
 # La firma se hace en una máquina Windows con el certificado y signtool, por SSH (como app/win/firmar.sh).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+# FIRMA_PREVIA=1: las DLL ya vienen firmadas (p. ej. con ~/firma-win/firmar-win en otra máquina): no se firma aquí
+if [ -z "${FIRMA_PREVIA:-}" ]; then
 : "${FIRMA_SSH:?falta FIRMA_SSH (la máquina Windows que firma)}"
 : "${FIRMA_HUELLA:?falta FIRMA_HUELLA (huella SHA-1 del certificado)}"
+fi
 SELLO="${FIRMA_SELLO:-http://time.certum.pl}"
 TAG=""; SOLO=""; ARCHS=""
 while [ $# -gt 0 ]; do
@@ -36,6 +39,7 @@ for a in $ARCHS; do
     done
   done
   [ "$n" -gt 0 ] || { echo "$a: no hay DLL de «$SOLO» en $B/app-<id>"; exit 1; }
+  if [ -z "${FIRMA_PREVIA:-}" ]; then
   echo "== $a: subiendo $n DLL"
   ssh "$FIRMA_SSH" "powershell -NoProfile -Command \"Remove-Item -Recurse -Force $REMOTO -ErrorAction SilentlyContinue; New-Item -ItemType Directory $REMOTO | Out-Null\""
   scp -q -r "$T/programas" "$FIRMA_SSH:C:/pcfsite-firma/"
@@ -56,6 +60,7 @@ EOF
   scp -q -r "$FIRMA_SSH:C:/pcfsite-firma/programas" "$T/"
   m=$(ls "$T/programas" | wc -l)
   [ "$m" -eq "$n" ] || { echo "han vuelto $m DLL de $n"; exit 1; }
+  fi
   cp "$T/programas/"*.dll "$F/"
   rm -rf "$T"
   case "$a" in x86_64) PLAT=windows-x64 ;; aarch64) PLAT=windows-arm64 ;; esac
