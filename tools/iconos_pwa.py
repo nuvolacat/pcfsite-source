@@ -35,6 +35,7 @@ JUEGOS = {
     "pcf2000": ("game/PCF2000/manager.exe", "PC Fútbol 2000"),
     "pcf2001": ("game/PCF2001/manager.exe", "PC Fútbol 2001"),
     "pcf2001act": ("game/PCF2001/manager.exe", "PC Fútbol 2001 26/27"),
+    "pcf2001fran": ("game/PCF2001/manager.exe", "PCF 2001 Remastered"),
     "pcf2000base": ("game/PCF2000/manager.exe", "PC Fútbol 2000 base"),
     "pcbasket45": ("game/BASKET4/basket4.ico", "PC Basket 4.5"),
     "pcbasket6": ("game/PCB6/MANAGER.EXE", "PC Basket 6.0"),

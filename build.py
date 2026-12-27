@@ -4,7 +4,7 @@
   python3 build.py            → dist/ listo para publicar
   python3 -m http.server -d dist 8000   → vista previa en http://localhost:8000/
 
-Páginas: portada (/), ficha de cada juego (/<id>), /como-funciona, /diario y /condiciones. La barra, las secciones y el pie los
+Páginas: portada (/), ficha de cada juego (/<id>), los mods (/mods y /mods/<id>), /como-funciona, /diario y /condiciones. La barra, las secciones y el pie los
 pinta site/topbar.js (generado aquí desde topbar.src.js), igual que en las demás zonas de pcfsite.com.
 """
 import datetime
@@ -141,6 +141,52 @@ def tarjeta(j):
             f'<p class="meta resumen">{e(j["resumen"])}</p></div></a>')
 
 
+def tarjeta_mod(m, juegos):
+    """La tarjeta de un mod en /mods: como la de un juego, con su autor y el juego sobre el que va."""
+    base = next(j for j in juegos if j["id"] == m["base"])
+    prox = m["estado"] == "proximamente"
+    cover = f'<img class="shot" src="{captura(m.get("portada_de", m["id"]), m["portada"])}" alt="" loading="lazy">'
+    enlinea = "" if prox else '<span class="enlinea" title="Jugadores en línea ahora"><i></i><b>0</b></span>'
+    return (f'<a class="card-g card-mod blueprint{" prox" if prox else ""}" href="/mods/{m["id"]}" data-ids="{e(m["id"])}" style="--lomo:{LOMOS.get(base["anio"], "#5d6166")}">{CORNERS}'
+            f'<div class="cover">{cover}<div class="tags">{etiqueta(m)}</div>{enlinea}</div><span class="lomo" aria-hidden="true"></span>'
+            f'<div class="body"><span class="name">{e(m["nombre"])}</span><span class="anio">{m["anio"]}</span>'
+            f'<span class="mod-autor">Mod de <b>{e(m["autor"])}</b></span>'
+            f'<span class="mod-base">Sobre {e(base["nombre"])} · {temporada(m).rstrip(" ·")}</span>'
+            f'<p class="meta resumen">{e(m["resumen"])}</p>'
+            f'<span class="mod-jugar">{"Próximamente" if prox else "▶ Jugar"}</span></div></a>')
+
+
+def mods_pagina(datos, v):
+    """/mods: los mods de la comunidad que se juegan aquí, cada uno con su traducción y sus partidas aparte."""
+    juegos, mods = datos["juegos"], datos.get("mods", [])
+    cuerpo = f"""
+<div class="ficha-head"><h1>Mods</h1><span class="meta">De la comunidad · con permiso de sus autores</span></div>
+<p class="ficha-intro">Actualizaciones y remodelaciones hechas por la comunidad sobre los juegos originales, listas para
+jugar en el navegador. Cada mod tiene su propia traducción del programa y sus partidas van aparte de las del juego
+original. Si quieres ver aquí el tuyo, cuéntalo en el <a href="https://foro.pcfsite.com/">foro</a>.</p>
+<section class="cat cat-juegos" id="g-mods">
+  <div class="cat-head"><h2>Disponibles</h2><span class="cnt">{len(mods)} en el proyecto</span></div>
+  <div class="grid">{"".join(tarjeta_mod(m, juegos) for m in mods)}</div>
+</section>
+<p class="aviso-cd">Los mods son obra de sus autores, que los comparten gratis; aquí solo se ha traducido su programa
+para que funcionen sin instalar nada. Los juegos originales siguen en la <a href="/">portada</a>.</p>
+"""
+    return pagina("/mods", "Mods · source.pcfsite.com",
+                  "Mods de la comunidad para los PC Fútbol clásicos, jugables en el navegador.", cuerpo, None, v)
+
+
+def ficha_mod(m, juegos, v):
+    """La ficha de un mod (/mods/<id>): la plantilla de la de un juego, con el autor, el juego base y su hilo."""
+    base = next(j for j in juegos if j["id"] == m["base"])
+    j = dict(m)
+    j["versiones"] = [{"id": m["id"], "nombre": m["nombre"], "jugar": m["jugar"]}] if m.get("jugar") else []
+    j["_ruta"] = "/mods/" + m["id"]
+    j["_meta"] = f'{temporada(m)}Mod de {e(m["autor"])} · sobre <a href="/{base["id"]}">{e(base["nombre"])}</a>'
+    hilo = f' · <a href="{e(m["hilo"])}">Hilo del mod en el foro</a>' if m.get("hilo") else ""
+    j["_tras_juego"] = f'<p class="juego-mods meta"><a href="/mods">← Todos los mods</a>{hilo}</p>'
+    return ficha(j, v)
+
+
 def temporada(j):
     """«Temporada 98/99 · » delante del año; los juegos que no son de una temporada (Catálogo) no la llevan."""
     return f'Temporada {e(j["temporada"])} · ' if j.get("temporada") else ""
@@ -271,7 +317,7 @@ def portada_col(juegos, datos):
   </div>
 </section>
 <div class="sc-cifras solo-col">{cifras}<a class="sc-btn2" href="{APP_URL}">Descargar la app</a></div>
-<nav class="sc-chips solo-col" aria-label="Apartados"><a href="#g-{GRUPOS[0][0]}" aria-current="true">Todos · {len(juegos)}</a>{chips}</nav>
+<nav class="sc-chips solo-col" aria-label="Apartados"><a href="#g-{GRUPOS[0][0]}" aria-current="true">Todos · {len(juegos)}</a>{chips}{f'<a href="/mods">Mods · {len(datos["mods"])}</a>' if datos.get("mods") else ""}</nav>
 """
 
 
@@ -283,6 +329,16 @@ def como_col():
   <div><b>03 · Comprobar</b><span>Guiones automáticos y capturas, comparando con el original, hasta que todo funciona igual.</span></div>
 </section>
 """
+
+
+def mods_portada(datos):
+    mods = datos.get("mods", [])
+    if not mods:
+        return ""
+    nombres = ", ".join(e(m["nombre"]) for m in mods[:3])
+    return (f'<section class="mas-juegos mas-mods" id="g-mods">\n  <div><b>Mods de la comunidad</b><span>{nombres}{"…" if len(mods) > 3 else ""}: '
+            f'actualizaciones hechas por la comunidad, jugables en el navegador.</span></div>\n'
+            f'  <a class="btn btn-secondary" href="/mods">Ver los mods · {len(mods)} →</a>\n</section>')
 
 
 def portada(datos, v):
@@ -309,6 +365,7 @@ def portada(datos, v):
 
 {portada_col(juegos, datos)}
 {"".join(grupo(t, [j for j in juegos if j.get("grupo", "espana") == g], g) for g, t in GRUPOS)}
+{mods_portada(datos)}
 <section class="mas-juegos">
   <div><b>¿Buscas más juegos?</b><span>Algunos juegos que no han pasado a Source siguen en el catálogo antiguo,
   emulados en el navegador, hasta el 1 de enero de 2027.</span></div>
@@ -362,7 +419,7 @@ def ficha(j, v):
     tag = etiqueta(j)
     fondo = f'<div class="ficha-fondo" style="background-image:url(\'{captura(j["id"], j["fondo"])}?v={v}\')" aria-hidden="true"></div>' if j.get("fondo") else ""
     partes = [f"""{fondo}
-<div class="ficha-head"><h1>{e(j["nombre"])}</h1>{tag}<span class="meta">{temporada(j)}{j["anio"]} · Dinamic Multimedia</span></div>
+<div class="ficha-head"><h1>{e(j["nombre"])}</h1>{tag}<span class="meta">{j.get("_meta") or f'{temporada(j)}{j["anio"]} · Dinamic Multimedia'}</span></div>
 <p class="ficha-intro">{e(j["resumen"])}</p>"""]
     jugables = [x for x in j.get("versiones", []) if x.get("jugar")]
     if jugables:
@@ -378,7 +435,7 @@ def ficha(j, v):
 <section class="juego" id="jugar">
   {f'<div class="juego-versiones" role="group" aria-label="Versión">{vers}</div>' if len(j["versiones"]) > 1 else ""}
   <div class="juego-marco blueprint" data-juego="{ini["jugar"]}" data-partidas="{ini["jugar"]}partidas.js" data-nombre="{ini["id"]}">{CORNERS}
-    <img class="juego-poster" src="{captura(j["id"], j["portada"])}" alt="">
+    <img class="juego-poster" src="{captura(j.get("portada_de", j["id"]), j["portada"])}" alt="">
     <button class="btn btn-primary blueprint juego-boton" type="button">{CORNERS}Jugar a <span class="juego-nombre">{e(ini["nombre"])}</span></button>
   </div>
   <div class="juego-pie"><span class="meta">Hace falta la cuenta de pcfsite · Ordenador con Chrome, Edge, Firefox o Safari recientes · 2 GB de memoria libre</span>
@@ -392,6 +449,7 @@ def ficha(j, v):
     en el servidor: así las recuperas desde cualquier ordenador. No se garantiza que se conserven: si una partida te
     importa, descarga tu copia (<a href="/condiciones">condiciones</a>).{
     de_juegos(j)}</p>
+  {j.get("_tras_juego", "")}
 </section>""")
     if j.get("capturas"):
         figs = "".join(f'<figure><img src="{captura(j["id"], c["id"])}" alt="{e(c["texto"])}" loading="lazy" data-visor>'
@@ -418,7 +476,7 @@ def ficha(j, v):
         partes.append('<p class="aviso-cd">Todavía no hay trabajo publicado de este juego. Sigue el avance en el '
                       '<a href="https://foro.pcfsite.com/">foro</a>.</p>')
     img = f"/pcf/img/og/{j['id']}.jpg"
-    return pagina("/" + j["id"], f'{j["nombre"]} · source.pcfsite.com', j["resumen"], "".join(partes), img, v, (j["id"], j["nombre"]))
+    return pagina(j.get("_ruta", "/" + j["id"]), f'{j["nombre"]} · source.pcfsite.com', j["resumen"], "".join(partes), img, v, (j["id"], j["nombre"]))
 
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -469,7 +527,20 @@ def main():
     paginas = {"index.html": portada(datos, v), "diario.html": diario(datos, v), "como-funciona.html": como_funciona(v),
                "condiciones.html": condiciones(v)}
     os.makedirs(os.path.join(DIST, "og"), exist_ok=True)
+    mods = datos.get("mods", [])
+    if mods:
+        paginas["mods.html"] = mods_pagina(datos, v)
+        os.makedirs(os.path.join(DIST, "mods"), exist_ok=True)
+    for m in mods:
+        paginas[f'mods/{m["id"]}.html'] = ficha_mod(m, datos["juegos"], v)
+        if m.get("jugar"):   # /jugar/<id>/ al compartirlo, como las versiones de un juego
+            paginas[f'og/{m["id"]}.html'] = pagina(m["jugar"], f'{m["nombre"]} · source.pcfsite.com', m["resumen"], "",
+                                                   f'/pcf/img/og/{m["id"]}.jpg', v)
     for j in datos["juegos"]:
+        suyos = [m for m in mods if m["base"] == j["id"]]
+        if suyos:   # los mods de este juego, bajo el marco: se juegan en /mods
+            j = dict(j, _tras_juego='<p class="juego-mods meta">Mods de este juego: ' + " · ".join(
+                f'<a href="/mods/{m["id"]}">{e(m["nombre"])}</a> (de {e(m["autor"])})' for m in suyos) + "</p>")
         paginas[j["id"] + ".html"] = ficha(j, v)
         for x in j.get("versiones", []):   # /jugar/<id>/ al compartirlo (nginx da esta página a los rastreadores)
             if x.get("jugar"):

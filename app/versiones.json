@@ -2456,6 +2456,13 @@
      "fichero": "manager.exe",
      "sha256": "6b43e587d4ee3b09955fb85a1f67ff34ea436c8a2bcebea2a887e4ce9cc7764c",
      "tam": 7991296
+    },
+    {
+     "programa": "pcf2001fran",
+     "nombre": "Remastered 26/27",
+     "fichero": "manager.exe",
+     "sha256": "53a3f5665167e76917c5b39baf7c205cf3315a22650b06619a8b100c6a46baa6",
+     "tam": 8007680
     }
    ]
   },

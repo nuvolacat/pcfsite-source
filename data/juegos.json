@@ -2581,8 +2581,7 @@
         "En el navegador (WebAssembly), con los datos en datos.pcfsite.com"
       ],
       "notas": [
-        "Instalación completa del CD más las 13 actualizaciones, en el orden de su nombre (PCFACT01 a 04, PCFPATCH, PCFACT05 a 12).",
-        "La «Actualización 26/27 (mod)» es la instalación del 3.6 con el mod de Fernandiyol encima (su manager.exe, DBDAT y gráficos), con su propia traducción del programa."
+        "Instalación completa del CD más las 13 actualizaciones, en el orden de su nombre (PCFACT01 a 04, PCFPATCH, PCFACT05 a 12)."
       ],
       "hitos": [
         {
@@ -2600,6 +2599,10 @@
         {
           "fecha": "2026-11-01",
           "texto": "La «Actualización 26/27» de Fernandiyol (temporada 2026/27, descarga libre en el foro) se juega también aquí: arriba se elige entre el 2001 original (3.6) y el mod. Su manager.exe cambia código, no solo datos, así que tiene su propia traducción; sus 47.000 gráficos sueltos se piden a medida que el juego los usa. Las partidas de cada versión van aparte."
+        },
+        {
+          "fecha": "2026-12-27",
+          "texto": "Los mods de la comunidad pasan a su propio apartado, /mods: la «Actualización 26/27» de Fernandiyol deja de elegirse arriba y se juega allí, con las mismas partidas."
         }
       ],
       "versiones": [
@@ -2607,11 +2610,6 @@
           "id": "pcf2001",
           "nombre": "PC Fútbol 2001 (3.6)",
           "jugar": "/jugar/pcf2001/"
-        },
-        {
-          "id": "pcf2001act",
-          "nombre": "Actualización 26/27 (mod)",
-          "jugar": "/jugar/pcf2001act/"
         }
       ]
     },
@@ -3582,6 +3580,119 @@
         {
           "fecha": "2026-12-08",
           "texto": "La pantalla de resultados salía en negro tras cada etapa: al no haber bibliotecas propias, la memoria del juego empezaba por debajo de su pila y acababa pisándola. Con la memoria en su sitio, clasificaciones y simulador en 3D funcionan, también en el navegador."
+        }
+      ]
+    }
+  ],
+  "mods": [
+    {
+      "id": "pcf2001fran",
+      "nombre": "PC Fútbol 2001 Remastered 26/27",
+      "autor": "FranThebigboss84",
+      "base": "pcf2001",
+      "temporada": "26/27",
+      "anio": 2026,
+      "estado": "en-curso",
+      "estado_texto": "En curso",
+      "resumen": "El PC Fútbol 2001 puesto al día por FranThebigboss84: temporada 2026/27 con ascensos y descensos, plantillas, escudos y equipaciones actualizados, y una interfaz rehecha de arriba abajo (menús, fondos, botones y copas). Se juega en el navegador, sin instalar nada.",
+      "portada": "principal",
+      "hilo": "https://foro.pcfsite.com/t/746",
+      "jugar": "/jugar/pcf2001fran/",
+      "capturas": [
+        {
+          "id": "principal",
+          "texto": "Menú principal del mod"
+        },
+        {
+          "id": "equipo",
+          "texto": "Elección de equipo, temporada 2026/27"
+        },
+        {
+          "id": "comienzo-liga",
+          "texto": "Comienzo de liga"
+        },
+        {
+          "id": "oficina",
+          "texto": "La oficina, rehecha"
+        },
+        {
+          "id": "tipo-partido",
+          "texto": "Tipo de partido"
+        },
+        {
+          "id": "partido-resultado",
+          "texto": "Primera jornada de liga en modo resultado"
+        }
+      ],
+      "funciona": [
+        "Menú principal, Euromanager, elección de equipo y pretemporada",
+        "Oficina y partidos en modo resultado: torneos de verano, liga y competiciones europeas",
+        "Grabar y cargar partida",
+        "La música y los gráficos del mod: 53.000 fotos, escudos y estadios, que se piden a medida que el juego los usa"
+      ],
+      "pendiente": [
+        "Partido en 3D y Base de datos, por comprobar con este mod",
+        "Soporte en la app de escritorio"
+      ],
+      "notas": [
+        "Es la instalación del PC Fútbol 2001 (3.6) con el mod encima. Su manager.exe cambia código, no solo datos, así que tiene su propia traducción del programa.",
+        "Las partidas del mod van aparte de las del 2001 original y de las de otros mods.",
+        "Mod de FranThebigboss84, publicado aquí con su permiso."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-12-27",
+          "texto": "Llega «PC Fútbol 2001 Remastered 26/27», de FranThebigboss84, el primer mod del apartado nuevo. Su programa es el del 3.6 con código añadido en el relleno de dos binarios (manager.exe y gfxwin.dll) y una sección nueva de nombres de competiciones; traducido a la primera y jugado hasta la primera jornada de liga."
+        }
+      ]
+    },
+    {
+      "id": "pcf2001act",
+      "nombre": "PC Fútbol 2001 · Actualización 26/27",
+      "autor": "Fernandiyol",
+      "base": "pcf2001",
+      "temporada": "26/27",
+      "anio": 2026,
+      "estado": "completado",
+      "estado_texto": "Completado",
+      "resumen": "La «Actualización 26/27» de Fernandiyol para el PC Fútbol 2001: plantillas, equipos y calendarios de la temporada 2026/27 sobre el juego original, con un menú principal rediseñado. Se juega en el navegador, sin instalar nada.",
+      "portada": "principal",
+      "hilo": "https://foro.pcfsite.com/t/588",
+      "jugar": "/jugar/pcf2001act/",
+      "funciona": [
+        "Menú, Euromanager, ofertas, pretemporada, oficina y partido",
+        "Sus 47.000 gráficos sueltos se piden a medida que el juego los usa"
+      ],
+      "notas": [
+        "Es la instalación del PC Fútbol 2001 (3.6) con el mod de Fernandiyol encima (su manager.exe, DBDAT y gráficos), con su propia traducción del programa.",
+        "Las partidas son las mismas de siempre: no cambian al pasar el mod a este apartado."
+      ],
+      "hitos": [
+        {
+          "fecha": "2026-11-01",
+          "texto": "La «Actualización 26/27» de Fernandiyol (temporada 2026/27, descarga libre en el foro) se juega aquí. Su manager.exe cambia código, no solo datos, así que tiene su propia traducción; sus 47.000 gráficos sueltos se piden a medida que el juego los usa."
+        },
+        {
+          "fecha": "2026-12-27",
+          "texto": "Pasa de la ficha del PC Fútbol 2001 al apartado de mods, con las mismas partidas."
+        }
+      ],
+      "capturas": [
+        {
+          "id": "principal",
+          "texto": "Menú principal del mod"
+        },
+        {
+          "id": "equipo",
+          "texto": "Elección de equipo: la Primera División 2026/27"
+        },
+        {
+          "id": "alineacion",
+          "texto": "Alineación con la plantilla actual"
+        },
+        {
+          "id": "oficina",
+          "texto": "La oficina, en pretemporada"
         }
       ]
     }

@@ -48,8 +48,10 @@ std::string lower_base_name(std::string s) {
 }
 
 struct MODINFO { const char *name; u32 base, size, entry, tls_dir; int is_dll, is_static; int deps[16]; };
+}
 extern "C" const MODINFO MODS[];
 extern "C" const unsigned NMODS;
+namespace {
 std::vector<ModName> &translated() {
     static std::vector<ModName> v = [] {
         std::vector<ModName> r;
@@ -68,7 +70,9 @@ std::vector<ModName> &translated() {
 // DirectX 8 (Runaway): mira qué DirectX hay con LoadLibrary de DINPUT.DLL (y GetProcAddress de DirectInputCreateA) y
 // de D3D8.DLL, como la muestra GetDXVersion de Microsoft. De momento solo para ese juego: los PC Fútbol que prueban
 // DINPUT.DLL con LoadLibrary se han validado sin ella.
+}
 extern "C" const char JUEGO_ID[];
+namespace {
 ModName MODNAMES_DX8[] = {
     {"dinput.dll", 0x7EA00000, "C:\\WINDOWS\\SYSTEM\\DINPUT.DLL"},
     {"d3d8.dll", 0x7EB00000, "C:\\WINDOWS\\SYSTEM\\D3D8.DLL"},

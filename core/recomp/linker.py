@@ -357,8 +357,9 @@ class Module:
 
 
 def _lista_funciones(nombre):
-    """juegos/<id>/funciones/<binario>.txt: las funciones de Ghidra guardadas en el repo (tools/funciones.py)."""
-    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "juegos", J.ID, "funciones")
+    """juegos/<id>/funciones/<binario>.txt: las funciones de Ghidra guardadas en el repo (tools/funciones.py).
+    Con «funciones_de» en juego.json, las de ese otro juego (un mod sobre el mismo EXE no repite 74.000 líneas)."""
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "juegos", J.CFG.get("funciones_de", J.ID), "funciones")
     if os.path.isdir(d):
         for f in os.listdir(d):
             if f.lower() == nombre.lower() + ".txt":

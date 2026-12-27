@@ -18,6 +18,7 @@
     function cur(re) { return re.test(path) ? ' aria-current="page"' : ""; }
     var secs = '<nav class="secciones" aria-label="Secciones">'
       + '<a href="/"' + cur(/^\/(index\.html)?$/) + '>Juegos</a>'
+      + '<a href="/mods"' + cur(/^\/mods(\/|\.html|$)/) + '>Mods</a>'
       + '<a href="/como-funciona"' + cur(/^\/como-funciona/) + '>Cómo funciona</a>'
       + '<a href="/diario"' + cur(/^\/diario/) + '>Diario</a>'
       + "</nav>";

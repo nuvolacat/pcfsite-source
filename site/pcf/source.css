@@ -133,3 +133,14 @@
 .mas-juegos{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:0 0 40px;padding:16px 20px;border:1px solid var(--color-divider);font-size:14px;line-height:1.5}
 .mas-juegos b{display:block;font-size:16px;margin-bottom:2px}
 .mas-juegos span{opacity:.75}
+/* mods (/mods y /mods/<id>): las tarjetas y fichas de los juegos, con el autor y el juego base. Los selectores
+   llevan .cat-juegos para valer también con el diseño Coleccionista (/_tema), que pone el cuerpo de la tarjeta en fila */
+#g-mods .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cat-juegos .card-g.card-mod .body{flex-wrap:wrap;row-gap:3px}
+.card-mod .mod-autor,.card-mod .mod-base{flex:0 0 100%;font-size:13.5px;line-height:1.35}
+.card-mod .mod-base{color:color-mix(in srgb,var(--color-text) 62%,transparent)}
+.card-mod .mod-jugar{flex:0 0 100%;margin-top:auto;padding-top:8px;font:600 13px/1 var(--font-heading);letter-spacing:.04em;text-transform:uppercase;color:var(--color-accent)}
+.card-mod.prox .mod-jugar{opacity:.6}
+.juego-mods{width:min(100%,calc(78vh * 4 / 3));margin:10px auto 0;font-size:14px}
+.ficha-head .meta a{color:inherit}
+.mas-mods{border-left:3px solid var(--color-accent)}

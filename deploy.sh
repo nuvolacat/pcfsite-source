@@ -17,6 +17,7 @@ JUEGOS_WEB=("pcf7|build/web|PC Fútbol 7" "pcf7plus|build/web-pcf7plus|PC Fútbo
             "pcf2000|build/web-pcf2000|PC Fútbol 2000|manager"
             "pcf2001|build/web-pcf2001|PC Fútbol 2001|manager"
             "pcf2001act|build/web-pcf2001act|PC Fútbol 2001 · Actualización 26/27|manager"
+            "pcf2001fran|build/web-pcf2001fran|PC Fútbol 2001 Remastered 26/27|manager"
             "pcf2000base|build/web-pcf2000base|PC Fútbol 2000 (base)|manager"
             "pcbasket45|build/web-pcbasket45|PC Basket 4.5|basket4"
             "pcbasket6|build/web-pcbasket6|PC Basket 6.0|manager"
