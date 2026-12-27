@@ -3,6 +3,19 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1227.1525 — 27-dic-2026
+
+- **PCF 2001 Remastered 26/27, el mod de FranThebigboss84.** Su MANAGER.EXE cambia código, no solo datos, así que
+  tiene su propia traducción, como la Actualización 26/27 de Fernandiyol. Se importa como cualquier mod en PCF 2001
+  (el ZIP del autor), y la app lo reconoce y lo juega con su programa, con todos sus cambios. En la web está en el
+  apartado nuevo de mods, source.pcfsite.com/mods.
+- Al importar un mod de estos, la app ya no dice a la vez que se juega con su propia traducción y que su MANAGER.EXE
+  «no se aplicará».
+- **Mundial '98 y Era Camacho: con PREVIO ya no se queda la pantalla en negro tras el vídeo del estadio.** Al acabar
+  un vídeo, la posición que daba la app se quedaba unas décimas antes del final y el juego esperaba para siempre.
+- Solo cambian los programas de esos tres juegos: la app baja sus paquetes nuevos la próxima vez que se juegue a
+  cualquiera de ellos.
+
 ## 1.26.1215.1750 — 15-dic-2026
 
 - **Dorsales completos en los partidos en 3D** de PCF 2000, PCF 2001 (y su Actualización 26/27), PC Fútbol Selección

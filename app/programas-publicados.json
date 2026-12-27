@@ -710,6 +710,24 @@
    "tag": "programas-261215",
    "tam": 71448246
   },
+  "pcf2001fran": {
+   "fichero": "programas-macos-apple-silicon-pcf2001fran.zip",
+   "ficheros": [
+    [
+     "pcf2001fran",
+     178830096,
+     "05dd8e855edfdaf73c3577d910b7b2fd8e65bf85f5aa5ef17521c3252d26ec14"
+    ],
+    [
+     "pcf2001fran-dbasewin",
+     54627552,
+     "d4a62df7e6c7247c0cdf375c26063a3a6d2838eb948f2ffdc5e794a4d9632849"
+    ]
+   ],
+   "sha256": "8051e6d0207aedc465f125f346d6c8cd15eee993da21d4497059048b991efee3",
+   "tag": "programas-261227",
+   "tam": 71602977
+  },
   "pcf4": {
    "fichero": "programas-macos-apple-silicon-pcf4.zip",
    "ficheros": [
@@ -1233,46 +1251,46 @@
    "ficheros": [
     [
      "pcsel98",
-     47151360,
-     "ee5536b4b04a1669d68f5b13b599f0150106b00f1061daaeffc1b23b1a93b2a2"
+     47324528,
+     "6415ef106dd25cc88558cabfb0fc10a12ffb6986c4d5a041b0e0cbda891adfa7"
     ],
     [
      "pcsel98-dbasesel",
-     30738464,
-     "a9fcfd6fe24e3e14f8d3c28774ac451138d499f9aa613f344e3423439423fa6b"
+     30911632,
+     "8cb247062fbde9421b9158fe8cb2289e136e7ac887775d689446924929aed591"
     ],
     [
      "pcsel98-infosurf",
-     31958544,
-     "e2c8c0be9906a037c3ce0219f4ae7a84afd36a583c9cab1681700f7fbafc27ed"
+     32131760,
+     "6cf548a2d1d25748c75f08981e53bf51e4b7fb855e16124eb97bd92de26d5833"
     ]
    ],
-   "sha256": "3869ebc7a85283f6ec582a21df79c467cb334f96d748a3b14a81fb0ba9bbe1a0",
-   "tag": "programas-261208",
-   "tam": 35933805
+   "sha256": "f59010c25c003a287a0f544c65f74ba3b21c4a5bc0ee895af79d110d707d140e",
+   "tag": "programas-261227",
+   "tam": 36143373
   },
   "pcsel98act": {
    "fichero": "programas-macos-apple-silicon-pcsel98act.zip",
    "ficheros": [
     [
      "pcsel98act",
-     47151360,
-     "07951795b054c4db315e84c3d2ac291cbc0f4e988b7949a5f1f2a812ec46c798"
+     47324528,
+     "784ae844c529b5e465fef6473a79433482f781398d2a4681142d15d9239c2294"
     ],
     [
      "pcsel98act-dbasesel",
-     30738480,
-     "b51da09ca82697dbf19fea16fe3b1a52baed7bfaf4d89857829416b1995995d8"
+     30911648,
+     "54c16c3c6dbe212b4ee5c39a1a275c2dd28d870c9158a0d3e94bcd27bdd5132c"
     ],
     [
      "pcsel98act-infosurf",
-     31958560,
-     "7e05acd6cd98a3c96a4128df5b44b49bbf3d09885a5cd44f344db7539a01ac9c"
+     32131776,
+     "d1cd6410823c004368d3b33d229427603c613457840b9ed0a350cc1eea2dfd61"
     ]
    ],
-   "sha256": "8f95d4d46ad10f8215c13ee22e8f626e2cb6c5585f44a53dd96e3a4384133580",
-   "tag": "programas-261208",
-   "tam": 35933950
+   "sha256": "62ebc6b161d94ac82d4add83178eb595be7c8566cd0542cc986a9ababb6d3483",
+   "tag": "programas-261227",
+   "tam": 36143519
   },
   "premiermanager97": {
    "fichero": "programas-macos-apple-silicon-premiermanager97.zip",
@@ -2053,6 +2071,24 @@
    "tag": "programas-261215",
    "tam": 94568738
   },
+  "pcf2001fran": {
+   "fichero": "programas-macos-intel-pcf2001fran.zip",
+   "ficheros": [
+    [
+     "pcf2001fran",
+     171076112,
+     "6a8655a093028c11b2077c0de81752dc78bca82b6a3edea059ead75533634c64"
+    ],
+    [
+     "pcf2001fran-dbasewin",
+     51341280,
+     "ab20f35f146290d12233aec3b025073dddd77dd59c284b61a8394ac647b7a7c9"
+    ]
+   ],
+   "sha256": "046c63edfd0a7b339d697b5b9846a38531f977f43b787247b2891736715b7477",
+   "tag": "programas-261227",
+   "tam": 94775302
+  },
   "pcf4": {
    "fichero": "programas-macos-intel-pcf4.zip",
    "ficheros": [
@@ -2576,46 +2612,46 @@
    "ficheros": [
     [
      "pcsel98",
-     45375536,
-     "7179b4e10add2a54e275d5bbf0525b72973ea3ee7ef3d453f0eca981a4f293df"
+     45564832,
+     "27e3803b4b5123bb93421bec001f74fa33d1e0c79c4f1832bfac825e2648cdb8"
     ],
     [
      "pcsel98-dbasesel",
-     28828592,
-     "5066a8efc622b9b197639060c467f986767864425182b658e8dabb8ba39e81fa"
+     29021952,
+     "2fb028b9782c79664db9cf6637bf30df01b99f88ce1bcb0dc43b99ea6717abb3"
     ],
     [
      "pcsel98-infosurf",
-     29948608,
-     "f71923ea044043037b3088d15d8eec1ab5a189773ec9bdeb43d9e7898f80fbaf"
+     30137872,
+     "616d7df5d384d5266d0a50c6362fe119523d729bed32cd55c8b2d93007f1f48a"
     ]
    ],
-   "sha256": "c800551776bb09d90756febc3f1caad6d57bc4fe7fcafcb135d97293a268d9e2",
-   "tag": "programas-261208",
-   "tam": 45805579
+   "sha256": "f331621e97ba1e35013a3e540092d3680b80ca588fd25e2d0413a08f1f9458ac",
+   "tag": "programas-261227",
+   "tam": 46045294
   },
   "pcsel98act": {
    "fichero": "programas-macos-intel-pcsel98act.zip",
    "ficheros": [
     [
      "pcsel98act",
-     45375536,
-     "67b6435a1393949641fb2e3989601980c1be7fcc6d75537375e9f7197e50089b"
+     45564832,
+     "58c3fefafed5da03e9f0b94ffdb698348d5eec6174c84727be4f2d6892ddbd76"
     ],
     [
      "pcsel98act-dbasesel",
-     28828608,
-     "22eef2e348ac84353290d6578be122b356b95cc1cf26702d9a443f6e55418c2b"
+     29021968,
+     "aca5f4a172c60e1e7e96efc0b9f46bb66e976f36ed843d26a7612e53bc95bd48"
     ],
     [
      "pcsel98act-infosurf",
-     29948624,
-     "5e47818a068000c3d53a4b41029f8ad8ab4eeb8f2918a74d22bee4a3f64b6cbc"
+     30137888,
+     "98c98075574531fca7e693b8c9f7afe6b4c970f56e7a013ef4936bffa178403b"
     ]
    ],
-   "sha256": "9ed11f27c4e62b11d5e1a203d05202933f5492b11800666b4e67ebdbfccf1541",
-   "tag": "programas-261208",
-   "tam": 45805663
+   "sha256": "d3cfce173c61e4991101de5426b20899c7ba716af811a0e2e50f9b1f98087384",
+   "tag": "programas-261227",
+   "tam": 46045477
   },
   "premiermanager97": {
    "fichero": "programas-macos-intel-premiermanager97.zip",
@@ -3396,6 +3432,24 @@
    "tag": "programas-261215",
    "tam": 82665935
   },
+  "pcf2001fran": {
+   "fichero": "programas-windows-arm64-pcf2001fran.zip",
+   "ficheros": [
+    [
+     "pcf2001fran-dbasewin.dll",
+     56376704,
+     "1c4dad85735a8c6b4d0c6e6b0af89a75ec79a0e050bb4986cc8df01c06c53d22"
+    ],
+    [
+     "pcf2001fran.dll",
+     183959424,
+     "4fb8bcdcb9b245c3aac88f75f568c3a7131eec3e5f21d40a433d7d0f26ba0f0a"
+    ]
+   ],
+   "sha256": "a9b3af2f01673944d7e70b22cb30541b249339c08671e313e1f4f44b2633368a",
+   "tag": "programas-261227",
+   "tam": 82892675
+  },
   "pcf4": {
    "fichero": "programas-windows-arm64-pcf4.zip",
    "ficheros": [
@@ -3919,46 +3973,46 @@
    "ficheros": [
     [
      "pcsel98-dbasesel.dll",
-     32140176,
-     "47c1b2e101d1cd5b6429f187337ef3157eabaea6dfb1b5c34345a643c37ea1ab"
+     32403840,
+     "7c20c372b4b1c343be98ee4b3c470ee35c2ca224cba76c59928fa7be2009ddd0"
     ],
     [
      "pcsel98-infosurf.dll",
-     33336720,
-     "ed101e35b7acc24722ea1e77cc5ec2bf4e91b6374233ccdfddf274d26691beab"
+     33600384,
+     "e7bb30a2bda181c65d69429f5eb8cb5cefb517959acfd8679c35862023aa0b48"
     ],
     [
      "pcsel98.dll",
-     49305488,
-     "5cf45d25cfc41e614bef846506da3e960db5f0233c90ced983a2c09c18e3aa77"
+     49569664,
+     "df032643ac9a19d6f25062eba606a0dc2ea26573853596104202de6ad0bccdb9"
     ]
    ],
-   "sha256": "707067716741e886558bf92e21ab54ca4235fba7b7dbfadc927a0f889e15dcdb",
-   "tag": "programas-261208",
-   "tam": 42580524
+   "sha256": "fd43fb18da30ce1d49fa32f0ca0135a98d8a150a4ca9ae3701962132ef06d29c",
+   "tag": "programas-261227",
+   "tam": 42892683
   },
   "pcsel98act": {
    "fichero": "programas-windows-arm64-pcsel98act.zip",
    "ficheros": [
     [
      "pcsel98act-dbasesel.dll",
-     32140176,
-     "734aff29daba2634ef1686de69ffb127c21b375aca5a383bb3bc4b96c7644567"
+     32403840,
+     "2818cc7cd0475a8eee80061219b26cffe5624510f3d25ca8f41688750fe04944"
     ],
     [
      "pcsel98act-infosurf.dll",
-     33336720,
-     "3706328370f774ed8cf1d93cc5e36536c10ed6c60883195997eb95e731ae471b"
+     33600384,
+     "9260e5db542bba83633704f290017d3347bf521786774faea6871ebfb66e35e6"
     ],
     [
      "pcsel98act.dll",
-     49305488,
-     "e70c8c5ea39224aef55fc15221c83445f9153bb1fcc3deff1fc817b441fdb0d0"
+     49569664,
+     "a05fee8af71d88d6ffbbe78defddbb636f1b89b3e76991de31e4311e2bd6456c"
     ]
    ],
-   "sha256": "d471d41344a90d701f26b7b2983cfab10a0d7db1388689aa0cc80250b265ee9e",
-   "tag": "programas-261208",
-   "tam": 42580753
+   "sha256": "5477ec1e5b0f93138d47d3f7c90afc86eca68dc3bdf0c1384916101b89a6aa76",
+   "tag": "programas-261227",
+   "tam": 42892656
   },
   "premiermanager97": {
    "fichero": "programas-windows-arm64-premiermanager97.zip",
@@ -4739,6 +4793,24 @@
    "tag": "programas-261215",
    "tam": 86688462
   },
+  "pcf2001fran": {
+   "fichero": "programas-windows-x64-pcf2001fran.zip",
+   "ficheros": [
+    [
+     "pcf2001fran-dbasewin.dll",
+     49658752,
+     "e74cd7999b064c796e284dcbe546d21d20abbb8edf6c3d18352e2de079565548"
+    ],
+    [
+     "pcf2001fran.dll",
+     159786368,
+     "1816354207239e8213517fadeb57ffcc9890294f3fd68196a521290c8c410cc2"
+    ]
+   ],
+   "sha256": "597be94406d3cd81a3466acabe502661c510b4f9f1027e88cba43ce1a42501c2",
+   "tag": "programas-261227",
+   "tam": 86925489
+  },
   "pcf4": {
    "fichero": "programas-windows-x64-pcf4.zip",
    "ficheros": [
@@ -5262,46 +5334,46 @@
    "ficheros": [
     [
      "pcsel98-dbasesel.dll",
-     28430224,
-     "07741fa5c2d51275698671dc3ab5bf2d475eda38a1b2226b83dec4f36cc6e5e9"
+     28714880,
+     "10adcac70b3b90d22caee6fb602162c7db4402b257e7558ac76c4e354d88e8fc"
     ],
     [
      "pcsel98-infosurf.dll",
-     29452688,
-     "11d57e924f468924fc589e48d3d9a3e521f47602f2651d075d054fd1a3748e8a"
+     29737344,
+     "0c9b376d44918afc2fea7779d1b768aa60d3c42649d85b3cdfb95681855022ae"
     ],
     [
      "pcsel98.dll",
-     43566480,
-     "edcc49bc0b9482918a01a46a218c668fc8cb20969f87d86e46fed6cb6901eddb"
+     43850624,
+     "0cd51c01114c340d1dc44951e80e8ae049908e31a8346d11c82d3bb215d685ed"
     ]
    ],
-   "sha256": "015d0c7d2a6a0e1fc8edf43cff65e3dbb74974ecf07e40560aee51b240ee3272",
-   "tag": "programas-261208",
-   "tam": 43049160
+   "sha256": "cc46536442fa2bb5f53e5037a9307c39548037bcbb758752e7311bcbccb28a27",
+   "tag": "programas-261227",
+   "tam": 43382213
   },
   "pcsel98act": {
    "fichero": "programas-windows-x64-pcsel98act.zip",
    "ficheros": [
     [
      "pcsel98act-dbasesel.dll",
-     28430224,
-     "b96fb3b650cc16482dce525780dd4c00680f70df3e17d920ac28822328861bef"
+     28714880,
+     "00950fc3f6777d2e5caca9af36e71eb6b42cad46d34938f85e8f970c6f1f9ab5"
     ],
     [
      "pcsel98act-infosurf.dll",
-     29452688,
-     "20f607b01b9146d2301602c7526b096d3248b971f9a7b3a86e88761a70818d0a"
+     29737344,
+     "37bcac2ee824e802da232050d1c21e1a5d33b03b69503fedba91d47fc8345b78"
     ],
     [
      "pcsel98act.dll",
-     43566480,
-     "30dc2ebe95854c292d1ed36c2434733947246f5e07ef73d5f8c176d6ab0098fe"
+     43850624,
+     "615bcfb4feb1f02f301dce6509c887d61663e2a1d665945f130b2fddd2439278"
     ]
    ],
-   "sha256": "e1a15fa887ffc916de834f437ca12ff992692e4a130ad5812236f2777da9bc20",
-   "tag": "programas-261208",
-   "tam": 43049663
+   "sha256": "f693964fb59f77394a016e734aecb83736c86a62af144a2e9a58369452bbfa72",
+   "tag": "programas-261227",
+   "tam": 43382774
   },
   "premiermanager97": {
    "fichero": "programas-windows-x64-premiermanager97.zip",
