@@ -1,6 +1,6 @@
 {
   "id": "pcf2001fran",
-  "nombre": "PC Fútbol 2001 Remastered 26/27",
+  "nombre": "PCF 2001 Remastered 26/27",
   "carpeta": "PCF2001",
   "trabajo": "~/pcf2001fran-work",
   "principal": "manager.exe",
@@ -94,7 +94,7 @@
     "MSVCRT.DLL": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7",
     "utils.dll": "11b9eb2fd977ae672cd80b2cf41fd7df64596dd54e6d05fad257ffc4c378d2c7"
   },
-  "mod_notas": "Mod «PC Fútbol 2001 Remastered 26/27» de FranThebigboss84 (temporada 2026/27, foro t/746) sobre el 2001 3.6. manager.exe (8.007.680 B): el del 3.6 con el mismo esquema que pcf2001act (años del código 2000/2001 → 2026/2027, tablas de equipos, código nuevo en el relleno de .text: 0xa684c3 por un jmp desde 0x4c552a, y las funciones por puntero 0xa688c3, 0xa68923, 0xa68963, 0xa689a3, 0xa68a03, 0xa68a43, 0xa68cc3…0xa68d13 y 0xa68fe0, en unresolved.txt) más una sección de solo datos «.names» (0xbd3000, nombres de competiciones) que se carga como cualquier otra. gfxwin.dll: 28 B cambiados, una guarda de puntero nulo en el relleno de su .text (0x100bc100, con la DLL en 0x2070000: 0x212c100, en unresolved.txt), de ahí «texto_relleno» también para gfxwin.dll. DBDAT nuevo (eq/jug/ent/est00022.fdi, paises.22), GRAFICOS.PAK, SFX.DAT y SFX/Musicas (una sola pista), y gráficos en carpetas sueltas (DBDAT/minifoto con 53.491 fotos, miniesc, nanoesc, ridiesc, ESTADIOS, aniband, banderas, miniband y graficos/). No se publican del ZIP del autor: Save/ (sus partidas), DBDAT/minifoto.rar, Thumbs.db/desktop.ini ni la carpeta graficos/Comps con la «ñ» mal codificada (duplicada). «funciones_de»: las listas de funciones son las de pcf2001act (mismo EXE de partida).",
+  "mod_notas": "Mod «PCF 2001 Remastered 26/27» de FranThebigboss84 (temporada 2026/27, foro t/746) sobre el 2001 3.6. manager.exe (8.007.680 B): el del 3.6 con el mismo esquema que pcf2001act (años del código 2000/2001 → 2026/2027, tablas de equipos, código nuevo en el relleno de .text: 0xa684c3 por un jmp desde 0x4c552a, y las funciones por puntero 0xa688c3, 0xa68923, 0xa68963, 0xa689a3, 0xa68a03, 0xa68a43, 0xa68cc3…0xa68d13 y 0xa68fe0, en unresolved.txt) más una sección de solo datos «.names» (0xbd3000, nombres de competiciones) que se carga como cualquier otra. gfxwin.dll: 28 B cambiados, una guarda de puntero nulo en el relleno de su .text (0x100bc100, con la DLL en 0x2070000: 0x212c100, en unresolved.txt), de ahí «texto_relleno» también para gfxwin.dll. DBDAT nuevo (eq/jug/ent/est00022.fdi, paises.22), GRAFICOS.PAK, SFX.DAT y SFX/Musicas (una sola pista), y gráficos en carpetas sueltas (DBDAT/minifoto con 53.491 fotos, miniesc, nanoesc, ridiesc, ESTADIOS, aniband, banderas, miniband y graficos/). No se publican del ZIP del autor: Save/ (sus partidas), DBDAT/minifoto.rar, Thumbs.db/desktop.ini ni la carpeta graficos/Comps con la «ñ» mal codificada (duplicada). «funciones_de»: las listas de funciones son las de pcf2001act (mismo EXE de partida).",
   "texto_relleno": [
     "manager.exe",
     "gfxwin.dll"

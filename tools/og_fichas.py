@@ -33,7 +33,7 @@ def main():
                 tarjeta(x["id"], kicker, x["nombre"] if x["nombre"].startswith("PC") else f'{j["nombre"]} · {x["nombre"]}', j["resumen"], foto=captura(j))
     for m in datos.get("mods", []):   # los mods (/mods/<id> y su /jugar/<id>/): autor y juego base de antetítulo
         base = next(j for j in juegos if j["id"] == m["base"])
-        tarjeta(m["id"], f'Mod de {m["autor"]} · {base["nombre"]}', m["nombre"], m["resumen"],
+        tarjeta(m["id"], f'Mod de {m["autor"]} · {base["nombre"].replace("PC Fútbol", "PCF")}', m["nombre"], m["resumen"],
                 foto=os.path.join(PCF, "img", "capturas", m.get("portada_de", m["id"]), m["portada"] + ".jpg"))
     hitos = sorted(((h["fecha"], j, h) for j in juegos for h in j.get("hitos", [])), key=lambda t: t[0])
     _, j, h = hitos[-1]

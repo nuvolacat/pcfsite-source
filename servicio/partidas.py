@@ -65,7 +65,7 @@ NOMBRES = {"igor": "Igor: Objetivo Uikokahonia", "runaway": "Runaway: A Road Adv
            "pcf5arg": "PC Fútbol 5.0 Apertura 97", "pcf6arg": "PC Fútbol 6.0 Apertura 98", "pcf6": "PC Fútbol 6.0",
            "pcf6oro": "PC Fútbol 6.0 Edición de Oro", "pcf7": "PC Fútbol 7", "pcf7plus": "PC Fútbol 7 Plus",
            "pcf2000": "PC Fútbol 2000", "pcf2001": "PC Fútbol 2001",
-           "pcf2001act": "PC Fútbol 2001 · Actualización 26/27", "pcf2001fran": "PC Fútbol 2001 Remastered 26/27", "pcbasket45": "PC Basket 4.5", "pcbasket6": "PC Basket 6.0",
+           "pcf2001act": "PC Fútbol 2001 · Actualización 26/27", "pcf2001fran": "PCF 2001 Remastered 26/27", "pcbasket45": "PC Basket 4.5", "pcbasket6": "PC Basket 6.0",
            "pcbasket65": "PC Basket 6.5", "pcsel96": "PC Selección Española · Eurocopa '96",
            "pcsel98": "PC Fútbol Selección Española · Mundial '98", "pcsel2000": "PC Fútbol Selección Española · Europa 2000",
            "pcsel98act": "PC Fútbol Selección Española · Mundial '98 · Era Camacho",

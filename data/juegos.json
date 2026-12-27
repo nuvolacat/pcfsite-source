@@ -3587,14 +3587,14 @@
   "mods": [
     {
       "id": "pcf2001fran",
-      "nombre": "PC Fútbol 2001 Remastered 26/27",
+      "nombre": "PCF 2001 Remastered 26/27",
       "autor": "FranThebigboss84",
       "base": "pcf2001",
       "temporada": "26/27",
       "anio": 2026,
       "estado": "en-curso",
       "estado_texto": "En curso",
-      "resumen": "El PC Fútbol 2001 puesto al día por FranThebigboss84: temporada 2026/27 con ascensos y descensos, plantillas, escudos y equipaciones actualizados, y una interfaz rehecha de arriba abajo (menús, fondos, botones y copas). Se juega en el navegador, sin instalar nada.",
+      "resumen": "El PCF 2001 puesto al día por FranThebigboss84: temporada 2026/27 con ascensos y descensos, plantillas, escudos y equipaciones actualizados, y una interfaz rehecha de arriba abajo (menús, fondos, botones y copas). Se juega en el navegador, sin instalar nada.",
       "portada": "principal",
       "hilo": "https://foro.pcfsite.com/t/746",
       "jugar": "/jugar/pcf2001fran/",
@@ -3635,27 +3635,27 @@
         "Soporte en la app de escritorio"
       ],
       "notas": [
-        "Es la instalación del PC Fútbol 2001 (3.6) con el mod encima. Su manager.exe cambia código, no solo datos, así que tiene su propia traducción del programa.",
+        "Es la instalación del PCF 2001 (3.6) con el mod encima. Su manager.exe cambia código, no solo datos, así que tiene su propia traducción del programa.",
         "Las partidas del mod van aparte de las del 2001 original y de las de otros mods.",
         "Mod de FranThebigboss84, publicado aquí con su permiso."
       ],
       "hitos": [
         {
           "fecha": "2026-12-27",
-          "texto": "Llega «PC Fútbol 2001 Remastered 26/27», de FranThebigboss84, el primer mod del apartado nuevo. Su programa es el del 3.6 con código añadido en el relleno de dos binarios (manager.exe y gfxwin.dll) y una sección nueva de nombres de competiciones; traducido a la primera y jugado hasta la primera jornada de liga."
+          "texto": "Llega «PCF 2001 Remastered 26/27», de FranThebigboss84, el primer mod del apartado nuevo. Su programa es el del 3.6 con código añadido en el relleno de dos binarios (manager.exe y gfxwin.dll) y una sección nueva de nombres de competiciones; traducido a la primera y jugado hasta la primera jornada de liga."
         }
       ]
     },
     {
       "id": "pcf2001act",
-      "nombre": "PC Fútbol 2001 · Actualización 26/27",
+      "nombre": "PCF 2001 · Actualización 26/27",
       "autor": "Fernandiyol",
       "base": "pcf2001",
       "temporada": "26/27",
       "anio": 2026,
       "estado": "completado",
       "estado_texto": "Completado",
-      "resumen": "La «Actualización 26/27» de Fernandiyol para el PC Fútbol 2001: plantillas, equipos y calendarios de la temporada 2026/27 sobre el juego original, con un menú principal rediseñado. Se juega en el navegador, sin instalar nada.",
+      "resumen": "La «Actualización 26/27» de Fernandiyol para el PCF 2001: plantillas, equipos y calendarios de la temporada 2026/27 sobre el juego original, con un menú principal rediseñado. Se juega en el navegador, sin instalar nada.",
       "portada": "principal",
       "hilo": "https://foro.pcfsite.com/t/588",
       "jugar": "/jugar/pcf2001act/",
@@ -3664,7 +3664,7 @@
         "Sus 47.000 gráficos sueltos se piden a medida que el juego los usa"
       ],
       "notas": [
-        "Es la instalación del PC Fútbol 2001 (3.6) con el mod de Fernandiyol encima (su manager.exe, DBDAT y gráficos), con su propia traducción del programa.",
+        "Es la instalación del PCF 2001 (3.6) con el mod de Fernandiyol encima (su manager.exe, DBDAT y gráficos), con su propia traducción del programa.",
         "Las partidas son las mismas de siempre: no cambian al pasar el mod a este apartado."
       ],
       "hitos": [
@@ -3674,7 +3674,7 @@
         },
         {
           "fecha": "2026-12-27",
-          "texto": "Pasa de la ficha del PC Fútbol 2001 al apartado de mods, con las mismas partidas."
+          "texto": "Pasa de la ficha del PCF 2001 al apartado de mods, con las mismas partidas."
         }
       ],
       "capturas": [

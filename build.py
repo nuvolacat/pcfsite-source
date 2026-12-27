@@ -172,7 +172,7 @@ original. Si quieres ver aquí el tuyo, cuéntalo en el <a href="https://foro.pc
 para que funcionen sin instalar nada. Los juegos originales siguen en la <a href="/">portada</a>.</p>
 """
     return pagina("/mods", "Mods · source.pcfsite.com",
-                  "Mods de la comunidad para los PC Fútbol clásicos, jugables en el navegador.", cuerpo, None, v)
+                  "Mods de la comunidad para el catálogo de Dinamic Multimedia, jugables en el navegador.", cuerpo, None, v)
 
 
 def ficha_mod(m, juegos, v):
