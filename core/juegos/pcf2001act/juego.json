@@ -46,6 +46,15 @@
       "0x02460000"
     ]
   ],
+  "parches": {
+    "manager.exe": [
+      [
+        "0x4928f2",
+        "31ed896e04896e14896e18896e1c6bc39c051a04000089066bc3f6058200000031c983ff027302b10583ff04720231c0894608894e109090909090909090909090909090909090",
+        "ofertas de televisión (0x492710): con un equipo de categoría 7, 8 o 9 (media por debajo de 56, casi toda la 2ª B) el original no ponía el importe por todos los derechos y la oferta salía con lo que hubiera en la memoria (en la app, miles de millones; foro post 4471). Ahora esas categorías parten de 350, 250 y 150 mill. (1050 - 100 x categoría; las 0-6 siguen en 5000 … 500) y el resto del tramo es el de antes, reescrito más corto: primas por partido de copa 130 - 10 x categoría, el byte 0x1c a 0 (0x1d-0x1f se escriben después). Mismos bytes que el arreglo de Houdini"
+      ]
+    ]
+  },
   "programas": {
     "dbasewin.exe": {}
   },

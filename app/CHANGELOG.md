@@ -3,6 +3,16 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## Próxima versión (sin número todavía)
+
+- **PCF 2001: ofertas de televisión con cifras absurdas en 2ª B** (foro, post 4471). Con un equipo de poca media (casi
+  toda la 2ª B) el juego original no fijaba el importe «por todos los derechos», y la oferta salía con lo que hubiera
+  en la memoria: miles de millones que luego entraban en la caja. Ahora esos equipos reciben ofertas de 350, 250 o
+  150 millones según su media, y los de más categoría, las mismas de siempre. También en la Actualización 26/27 y en
+  la web.
+- Solo cambian los programas de PCF 2001 y de su Actualización 26/27: la app baja sus paquetes nuevos la próxima vez
+  que se juegue a cualquiera de ellos.
+
 ## 1.26.1227.2112 — 27-dic-2026
 
 - **Hollywood Monsters ya no se queda congelado al mover una palanca de las agujas de la mina** (foro t/744). Al
