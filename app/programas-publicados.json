@@ -679,36 +679,36 @@
    "ficheros": [
     [
      "pcf2001",
-     178664080,
-     "0102975b69f084aea957cd2190b3cd4bf152a9e88b6a25e8486b84c8e1b4c39a"
+     178861216,
+     "8d4652c34a7fe41431c57dcb7e3922e1db5ec4c71414737b8e163900735d05f0"
     ],
     [
      "pcf2001-dbasewin",
-     54417792,
-     "498a6d0622c9eb59e4f4870f1674bf4b5c6379f7cc3131103ab76cbe21d27f69"
+     54627520,
+     "1818cb4cbecd7482456b8f7463cd6ec8b2b837b33253779ab943dcb1fb3d13b7"
     ]
    ],
-   "sha256": "4515737b193f46463eb6eb22577c923f20db168bf516fbd4577fb99ddffba8dc",
-   "tag": "programas-261215",
-   "tam": 71459943
+   "sha256": "1a7fdb695c77dd0a3abb3b138dc1bf96e9a822af2ce88b95ab2ccb5d9580fb07",
+   "tag": "programas-261228",
+   "tam": 71609903
   },
   "pcf2001act": {
    "fichero": "programas-macos-apple-silicon-pcf2001act.zip",
    "ficheros": [
     [
      "pcf2001act",
-     178567248,
-     "4a015a5567614113cac66e9cb44478e27bfd86cecfd77fb95b05ebea989e2ad0"
+     178747984,
+     "5a6eb83e0065294e8c90e68af98bf8b89bc38d9234e7a7d456e07f6eb214e1a1"
     ],
     [
      "pcf2001act-dbasewin",
-     54417808,
-     "60ebcada0dc68b8097d3066716333af1875707dbc667eeaf879f31998b0478a1"
+     54627536,
+     "b49ccbf704fde97b1e04735b80f1400aa6c0ab72710609ade0c54aeb7d906f70"
     ]
    ],
-   "sha256": "d4120b68cacb0e8a55878e49697b46701b994ec8344985f08aec5c3d29ce5282",
-   "tag": "programas-261215",
-   "tam": 71448246
+   "sha256": "038dd3bba12041c3ec8937c95d7a79a2d00bb76e02750cd4c01b9a3bc269eddf",
+   "tag": "programas-261228",
+   "tam": 71584453
   },
   "pcf2001fran": {
    "fichero": "programas-macos-apple-silicon-pcf2001fran.zip",
@@ -2040,36 +2040,36 @@
    "ficheros": [
     [
      "pcf2001",
-     170936768,
-     "c393273aed2f629cd43e7ed78a7b1c5582a11e27328ab6309472051f87ce0713"
+     171115680,
+     "2ea68a6d6f867e92c786c2f5567905114b0cf60467423a220e443a893a43f5b1"
     ],
     [
      "pcf2001-dbasewin",
-     51114128,
-     "bc4732ac03de1bdf8bdf800467dcb63ba9d43535e23bafad23ba82e7947f1a8f"
+     51341312,
+     "67f3c093bcb335dc4fed5c8e0c85d37afbd05cb04c8ba24315424c66203f5c73"
     ]
    ],
-   "sha256": "79a14074e49d4468a236ba62ebcbe18d884185b9e72a9fa3c69fb87c0384fb92",
-   "tag": "programas-261215",
-   "tam": 94622128
+   "sha256": "acf07cb78b1e8a2e4cb1528e544747114e98177a38d341c03985d8ea6e93975d",
+   "tag": "programas-261228",
+   "tam": 94799385
   },
   "pcf2001act": {
    "fichero": "programas-macos-intel-pcf2001act.zip",
    "ficheros": [
     [
      "pcf2001act",
-     170810480,
-     "458034a758eaff4f8a3d9463ec080061788e8f8eaea39e424d7a0b49f4344a49"
+     170989440,
+     "a9fd2fa6d278f2ab84c3e3e029beba934104df32345b00d2d6a4eacbed176b57"
     ],
     [
      "pcf2001act-dbasewin",
-     51114144,
-     "2aa9c10a2ef2c8a629a177fad066bd64c1de025a2d13da06809232021fec0f8d"
+     51341328,
+     "6ada1b6891791cdc4e449223a92923c012cdd434c3565fc9a032ddf45f7df941"
     ]
    ],
-   "sha256": "b0500f1975cafce6583088a2ea9766a8301b81de734411208ffe116bb34e87a9",
-   "tag": "programas-261215",
-   "tam": 94568738
+   "sha256": "a5cd002da7feb7ca8243400d8e6386734514c2fcdeded2ad218020758d499b9c",
+   "tag": "programas-261228",
+   "tam": 94747703
   },
   "pcf2001fran": {
    "fichero": "programas-macos-intel-pcf2001fran.zip",
@@ -3401,36 +3401,36 @@
    "ficheros": [
     [
      "pcf2001-dbasewin.dll",
-     56069008,
-     "9f1492dc1ae976770c88732c1a3d49a90e0c89c6f112f3cd3ed7416edc7b46c8"
+     56375680,
+     "159b88b13f9ff828cf2a7f74b20131930ddf5625fc95e4894aae4588b4e8f768"
     ],
     [
      "pcf2001.dll",
-     183778704,
-     "9f5e62a4445257ce839944abeb7c09950580a1e1443f53fffb22d0a1ef7a21d5"
+     183979904,
+     "00126e80d4df2f03bfed09692d67cd9fa500dc4987b06190c84bf263d00cbf36"
     ]
    ],
-   "sha256": "b70b939d7a01f16da4edc7b4e43939d7a2f67b3f6327430e00aef10579bc7994",
-   "tag": "programas-261215",
-   "tam": 82701228
+   "sha256": "4bd52c6d384105aca5d7969c45ac76a01497d625e4e56a10d9f8e0bc0a4452da",
+   "tag": "programas-261228",
+   "tam": 82916877
   },
   "pcf2001act": {
    "fichero": "programas-windows-arm64-pcf2001act.zip",
    "ficheros": [
     [
      "pcf2001act-dbasewin.dll",
-     56069520,
-     "fc6e4edb969104421ff4d9c89fad9f208db76019d434ae7b2cd128ca2c1685c9"
+     56375680,
+     "7931fe2f5f1ad6f3b228c98a13740d9ce49961829eb3e8270106674e5be7aace"
     ],
     [
      "pcf2001act.dll",
-     183653776,
-     "3f5e8f84f773be57502188114060d0cf8dfbc3f048339dc287ea3d2aace1c982"
+     183851904,
+     "1a42206308f97202f5d43ec261ada9821058bfb2213f71c3b6edb3befb3b9ee7"
     ]
    ],
-   "sha256": "eb360da9da0c93840bbfef63458787377fbaa58d47bfb3faf856ef08a3b844cf",
-   "tag": "programas-261215",
-   "tam": 82665935
+   "sha256": "442eeb2fe45709a1e546110e5830a86885b850b50722754380e41daec932962b",
+   "tag": "programas-261228",
+   "tam": 82880226
   },
   "pcf2001fran": {
    "fichero": "programas-windows-arm64-pcf2001fran.zip",
@@ -4762,36 +4762,36 @@
    "ficheros": [
     [
      "pcf2001-dbasewin.dll",
-     49335184,
-     "55abd11fa75b5db7ccac1093b0b1a9760512e8cef1aa0baf7acf4d7fc5fbdb3e"
+     49657728,
+     "3061a8008934b726bda4ef74f3cb200fa6ee65f6d5b50c6768b45597131b391e"
     ],
     [
      "pcf2001.dll",
-     159650704,
-     "76793578162d4cd4b68fcffbe3bc65c3f30c6df891dcd5c13066f1582fd71792"
+     159813504,
+     "836f6b96fcdbac1fb778a60cd09fec2dcdd5cb0e986bc4591f81306950d2b0d9"
     ]
    ],
-   "sha256": "3e91190b72356201cc389bccea023e9d0f7037179cdc589cc06c7f4be475e741",
-   "tag": "programas-261215",
-   "tam": 86735726
+   "sha256": "c4b2e4c3c44768ffdd614ac85846c919c70861f42e677ac3eff6e84e62681eef",
+   "tag": "programas-261228",
+   "tam": 86950541
   },
   "pcf2001act": {
    "fichero": "programas-windows-x64-pcf2001act.zip",
    "ficheros": [
     [
      "pcf2001act-dbasewin.dll",
-     49335696,
-     "1b4a1874b83e08566c92c5bcecc664566374f32eb388148305b43a980ee28f38"
+     49657728,
+     "95c631441bd8a4287f78adf71743217f2152d2990685e054b6c901ccf93b02e4"
     ],
     [
      "pcf2001act.dll",
-     159552912,
-     "2b5d3fb137bbe64f3a62e414dce892d1021a6f08edfc21a88965b88796c7ec4b"
+     159713664,
+     "be1dfa6a7ae1aba701af9012c6bcf54c18e70fcce38976f0fa52c94e449147fd"
     ]
    ],
-   "sha256": "98df5d5201051dcb14f74d4a4ab281b92d0fc031932db581a3b1ce09add52780",
-   "tag": "programas-261215",
-   "tam": 86688462
+   "sha256": "ee627ad9937af24f1d507c73a149959f0909ab8a8faa12e369d55a58723ff639",
+   "tag": "programas-261228",
+   "tam": 86904268
   },
   "pcf2001fran": {
    "fichero": "programas-windows-x64-pcf2001fran.zip",

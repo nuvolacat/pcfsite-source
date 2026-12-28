@@ -3,7 +3,7 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
-## Próxima versión (sin número todavía)
+## 1.26.1228.1631 — 28-dic-2026
 
 - **PCF 2001: ofertas de televisión con cifras absurdas en 2ª B** (foro, post 4471). Con un equipo de poca media (casi
   toda la 2ª B) el juego original no fijaba el importe «por todos los derechos», y la oferta salía con lo que hubiera
