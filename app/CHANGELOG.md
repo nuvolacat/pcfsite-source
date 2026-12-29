@@ -3,6 +3,15 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1229.1411 — 29-dic-2026
+
+- **Hollywood Monsters ya no se queda congelado al dar el cambiazo de la varita zahorí al minero** (foro t/744, post
+  4566). Era el mismo fallo que el de la palanca: una espera del juego que en la app no cedía el turno a nadie y no
+  terminaba nunca. Esta vez no se arregla espera por espera: todos los bucles del programa ceden el turno como mucho
+  una vez por milisegundo, igual que en Windows, así que las demás esperas de este tipo quedan cubiertas también.
+  También está arreglado en la web.
+- Solo cambia el programa de Hollywood Monsters: la app baja su paquete nuevo la próxima vez que se juegue.
+
 ## 1.26.1228.1631 — 28-dic-2026
 
 - **PCF 2001: ofertas de televisión con cifras absurdas en 2ª B** (foro, post 4471). Con un equipo de poca media (casi

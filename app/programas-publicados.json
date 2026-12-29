@@ -54,13 +54,13 @@
    "ficheros": [
     [
      "hollywoodmonsters",
-     16656112,
-     "163e246771a44df9280933aa71d3d2019ce5a99bd575571354380c452f4e8c88"
+     16738288,
+     "ac78e07f84892cac5bce437d4f41c0327e54525421f74f3fc21f95e18e49f133"
     ]
    ],
-   "sha256": "228cc19597f79af374516646853793b70d9c56d21057972465ce3581d52f6026",
-   "tag": "programas-261227",
-   "tam": 5741014
+   "sha256": "312433d726dfc2c2632c53c29e39c098225dc1d22b22ef064e4ea016dd5f8ded",
+   "tag": "programas-261229",
+   "tam": 5788622
   },
   "igor": {
    "fichero": "programas-macos-apple-silicon-igor.zip",
@@ -1415,13 +1415,13 @@
    "ficheros": [
     [
      "hollywoodmonsters",
-     15982656,
-     "3bda783f88d8d48ffaaaaabfee57b971380029ce24ebd0d8e8e64b1619f0f92b"
+     16081856,
+     "b93677707d128db4ae7d43ff8a029af69ebfb40bf1260c236d556568c9d2e595"
     ]
    ],
-   "sha256": "68820fbeaffa94cee7715bffa78460101f3d3f4cec872f53d4696b3c504f9120",
-   "tag": "programas-261227",
-   "tam": 7149833
+   "sha256": "c2e9ec6f8469f5271d3f9f99a9cd4308ea996ddc7b333a11ec10a39480412d89",
+   "tag": "programas-261229",
+   "tam": 7212692
   },
   "igor": {
    "fichero": "programas-macos-intel-igor.zip",
@@ -2776,13 +2776,13 @@
    "ficheros": [
     [
      "hollywoodmonsters.dll",
-     18065792,
-     "aa1fafb422a0310eb8887355b0d514a2bf81d35589d7b241c7038adb7715386b"
+     18151296,
+     "f43014fab839eede1ef0a1086a9f80a29d64e8928dab209e5812d8ec5d1b5173"
     ]
    ],
-   "sha256": "e9e276515befdbd11024e5a067dc6d6030b723e122d24ccf96ae9c71c21edd7c",
-   "tag": "programas-261227",
-   "tam": 6981359
+   "sha256": "c55cb0da9eba2d696516692aef252b159a317ac875dd4d58d11e2b156620f0a3",
+   "tag": "programas-261229",
+   "tam": 7031472
   },
   "igor": {
    "fichero": "programas-windows-arm64-igor.zip",
@@ -4137,13 +4137,13 @@
    "ficheros": [
     [
      "hollywoodmonsters.dll",
-     16332160,
-     "9cd20a19427e3661d8ea47874c5b287913a5e768d99d0e29f174809e4bb1ba8d"
+     16435584,
+     "59d13357e87e74bb9224b24a1e5461f638641f383f395863843795ea44016a0a"
     ]
    ],
-   "sha256": "30b8da53f1f1637eb12280e1a6535b837b78e39e5e4bd1555362ffefab624371",
-   "tag": "programas-261227",
-   "tam": 6919381
+   "sha256": "981a8b0345f0a0be0cb170fa335c6ef5fa19bcd85578d4a0b8efae2269e8e4cc",
+   "tag": "programas-261229",
+   "tam": 6988353
   },
   "igor": {
    "fichero": "programas-windows-x64-igor.zip",
