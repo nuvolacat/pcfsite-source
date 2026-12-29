@@ -193,6 +193,19 @@ void ceder_turno() {
     thread_yield();
 }
 
+// «ceder_bucles» de juego.json (recomp/lift.py, CEDER_BUCLE de rt.h): la versión general de lo anterior. Cada 1024
+// saltos hacia atrás de cualquier bucle del juego se pasa por aquí y, como mucho una vez por milisegundo, el testigo
+// va a los demás hilos. En Windows el planificador interrumpe cualquier bucle; aquí, sin esto, un bucle que espera a
+// que otro hilo (un temporizador, un hilo de sonido) cambie algo no termina nunca, y la lista de «ceder» solo cubre los
+// que se han encontrado (Hollywood Monsters, foro t/744). Con el reloj virtual no duerme: el tiempo ya avanza solo.
+void ceder_bucle() {
+    static u32 ultimo = 0;
+    const u32 ahora = ticks_ms();
+    if (ahora == ultimo) return;
+    ultimo = ahora;
+    thread_yield();
+}
+
 // Sleep(ms): el hilo queda dormido y el testigo pasa a los que pueden correr (antes se lo quedaba esperando 0,5 ms
 // en cada vuelta: con varios hilos dormidos, el que trabajaba casi no avanzaba; grabar una liga tardaba 7 minutos).
 // Si recupera el testigo antes de tiempo es que todos duermen: entonces se espera de verdad, a ratos cortos.

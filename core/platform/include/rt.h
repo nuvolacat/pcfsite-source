@@ -88,6 +88,11 @@ extern u32 cur_fn; extern u32 fnring[256]; extern u32 fnring_i;
 extern int g_watch; void fn_watch(u32 fn);
 /* «ceder» de juego.json: en esa instrucción (cabecera de un bucle de espera) el turno pasa a los otros hilos, como mucho una vez por ms */
 void ceder_turno(void);
+/* «ceder_bucles» de juego.json: cada 1024 saltos hacia atrás (w_steps ya los cuenta) el hilo suelta el testigo, como
+   mucho una vez por ms (ceder_bucle, threads.cpp). Es lo que en Windows hace el planificador al interrumpir un bucle:
+   así ningún bucle que espera a otro hilo (temporizadores, sonido) se queda dando vueltas para siempre */
+void ceder_bucle(void);
+#define CEDER_BUCLE() do { if (__builtin_expect((w_steps & 0x3FFu) == 0u, 0)) ceder_bucle(); } while (0)
 /* EFLAGS: bits altos (AC, ID) que el código puede alternar con pushfd/popfd; CPUID de un Pentium II */
 extern u32 EFL_HI; void cpuid_emul(void);
 extern u32 w_steps;

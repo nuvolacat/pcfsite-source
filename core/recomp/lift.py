@@ -51,6 +51,9 @@ SEG = {X86_REG_ES, X86_REG_CS, X86_REG_SS, X86_REG_DS, X86_REG_FS, X86_REG_GS}
 # registros de segmento de verdad (ver _dos_ins). Los juegos de Windows no cambian.
 import juego as _J  # noqa: E402
 DOS = bool(_J.CFG.get("dos"))
+# «ceder_bucles» de juego.json: en todos los saltos hacia atrás (los bucles) el hilo suelta el testigo de vez en cuando,
+# como si Windows lo interrumpiera (ver CEDER_BUCLE en rt.h y ceder_bucle en threads.cpp)
+CEDER_BUCLES = bool(_J.CFG.get("ceder_bucles"))
 _SREG = {X86_REG_ES: 0, X86_REG_CS: 1, X86_REG_SS: 2, X86_REG_DS: 3, X86_REG_FS: 4, X86_REG_GS: 5}
 
 CC = {"e": "ZF", "z": "ZF", "ne": "!ZF", "nz": "!ZF",
@@ -1316,6 +1319,8 @@ def _emit(va, insns, pe_path, head):
         text = re.sub(r"(?<!_ret0; )\bijmp\(", "g_ret_expected = _ret0; ijmp(", text)
     if DOS:   # IRQ pendientes (temporizador, teclado…): se atienden en los saltos hacia atrás de los bucles
         text = text.replace("js_dbg(0xD7F9u,cur_fn,w_steps); goto", "js_dbg(0xD7F9u,cur_fn,w_steps); DOS_POLL(); goto")
+    if CEDER_BUCLES and not DOS:
+        text = text.replace("js_dbg(0xD7F9u,cur_fn,w_steps); goto", "js_dbg(0xD7F9u,cur_fn,w_steps); CEDER_BUCLE(); goto")
     labels = set(re.findall(r"^  L_([0-9a-f]+):", text, re.M))
     text = re.sub(r"goto L_([0-9a-f]+);", lambda mm: mm.group(0) if mm.group(1) in labels
                   else "{ js_dbg(0xBADEu, 0x%su, 0); return; }" % mm.group(1), text)

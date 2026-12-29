@@ -37,6 +37,11 @@ el 9 de diciembre de 2026. En la app de escritorio se instala desde la imagen de
   `juego.json` pone en la cabecera de cada uno de esos bucles un `ceder_turno()` (recomp/README.md). Los bucles salen de
   `tools/bucles_sin_ceder.py MONSTERS.EXE ~/hm-work/decomp/MONSTERS.EXE`: cinco, de los que solo el de la palanca se ha
   visto colgarse; los otros cuatro van por si acaso (mismo patrón, escenas sin identificar).
+  29-dic-2026 (foro t/744, post 4566): el cambiazo de la varita zahorí al minero (Karl Hecker, dentro de la mina) se
+  quedaba igual, congelado y sin sonido: el código de `0x46fcb3` pone un temporizador de 40 ms (`0x470840`) y espera
+  en `0x46fce3` a que ponga `0x565f43` a 2. La herramienta no lo vio (Ghidra no lo tiene como función y llama a
+  `timeSetEvent` por registro); un barrido lineal del EXE da cientos de bucles candidatos. Desde entonces el juego
+  lleva `ceder_bucles` (todos los bucles ceden; recomp/README.md), que cubre este y los que no se han encontrado.
 - **Ratón**: por mensajes de ventana. El selector de acciones del botón derecho recoloca el puntero con
   `SetCursorPos` sobre la acción elegida y pasa a la siguiente cuando el ratón se aparta; las listas de cargar y
   salvar hacen lo mismo en vertical. Necesita que `SetCursorPos` mueva de verdad el puntero que ve el juego
@@ -65,3 +70,12 @@ sale del panel, Ron anda y la música sigue. Con guion: el selector de acciones 
 mantenido (`rdown`/`rup`) y la acción se elige por la x del puntero entre 20 y 89 (el juego la recorta ahí con
 `SetCursorPos`; 55 = «Usar»). En el panel de las agujas, (90,280) mueve la palanca izquierda, (128,280) la derecha y
 (500,400) sale.
+
+29-dic-2026 (foro t/744, post 4566), con `ceder_bucles`: el cambiazo de la varita en nativo y en el navegador sigue
+con la escena (el minero se pone a picar, Ron habla, hay sonido); sin el arreglo se congela. La palanca, otra vez en
+los dos. Para llegar: con la palanca izquierda arriba y la derecha en el centro, «Usar vagoneta» lleva al minero;
+el inventario sale con el puntero en la última línea (y = 479); la acción se elige allí (Usar en x = 320, y = 312) y
+la varita del minero solo es un punto activo unos segundos de cada ciclo de su animación, a la izquierda (400,200).
+En el navegador, antes de cada destino hay que pasar el puntero por x = 0 (el juego lo recoloca con `SetCursorPos`).
+Sin probar: el libro de Frankenstein (no se llegó: el calcetín de la caja no se deja coger, «No creo que sea una buena
+idea»), aunque si es otro bucle de espera, `ceder_bucles` lo cubre igual.

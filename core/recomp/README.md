@@ -112,6 +112,15 @@ termina nunca (en Windows el temporizador lo interrumpe desde otro hilo). `ceder
 una vez por milisegundo) en esa instrucción, la cabecera del bucle. `tools/bucles_sin_ceder.py` los busca en el EXE con
 el descompilado de Ghidra. Hollywood Monsters: la palanca de las agujas de la mina (foro t/744).
 
+La lista no basta: la herramienta solo ve lo que Ghidra reconoce como función y las llamadas a `timeSetEvent` que salen
+en el descompilado, y hay bucles fuera de los dos (Hollywood Monsters, el cambiazo de la varita del minero: el código
+de `0x46fcb3` no está en `functions.tsv` y llama a `timeSetEvent` con `mov esi, [IAT]; call esi`). Por eso existe
+**`ceder_bucles`** (`true` en `juego.json`): `lift.py` añade `CEDER_BUCLE()` (`platform/include/rt.h`) a **todos** los
+saltos hacia atrás, junto al contador `w_steps` que ya llevaban; cada 1024 vueltas llama a `ceder_bucle()`
+(`threads.cpp`), que suelta el testigo como mucho una vez por milisegundo. Es lo que hace el planificador de Windows
+con cualquier bucle, así que no cambia lo que el juego ve; el coste es una comparación por vuelta. Solo para los juegos
+que lo piden (hoy Hollywood Monsters); `ceder` sigue valiendo para marcar un bucle concreto.
+
 ## Firmas de las APIs (`winapi_sigs.py`)
 
 `platform/gen/winapi_sigs.h` dice, para cada API de Windows, cuántos dwords de argumentos lleva y si es stdcall:

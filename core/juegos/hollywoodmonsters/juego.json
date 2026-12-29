@@ -6,6 +6,7 @@
   "principal": "MONSTERS.EXE",
   "dlls": [],
   "temporizadores": true,
+  "ceder_bucles": true,
   "ceder": {
     "monsters.exe": [
       ["0x46765e", "la palanca de las agujas de la mina (FUN_00467430) espera a que su temporizador de 20 ms (0x468200) ponga 0x566601 a 2; probado (foro t/744)"],
