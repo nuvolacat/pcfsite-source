@@ -1,5 +1,5 @@
 // lanzador — extractor de ficheros .zip (los mods suelen venir así): directorio central, entradas sin comprimir o con
-// deflate (inflar.h), nombres en UTF-8 o CP437/CP1252. Sin zip64 ni cifrado.
+// deflate (inflar.h), nombres en UTF-8 o CP437/CP1252, también zip64 (más de 65.535 entradas). Sin cifrado.
 #pragma once
 #include <cstdint>
 #include <string>
