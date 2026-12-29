@@ -3,6 +3,15 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1229.1925 — 29-dic-2026
+
+- **Los mods muy grandes ya se importan enteros** (foro t/753, Lobogris278). Un mod con más de 65.535 ficheros (el de
+  PCF 2000 de la temporada 26/27 trae más de 85.000, casi todos fotos) se importaba a medias y sin avisar: Source
+  solo leía los primeros 65.535 y se perdía el resto. En ese mod lo que se quedaba fuera era justo el ejecutable de
+  la Extensión con las divisiones, y el juego salía con las de fábrica. Ahora se lee el formato de los .zip grandes
+  (zip64) y entra todo.
+- Solo cambia la app: los programas de los juegos son los mismos y no hay que bajar nada más.
+
 ## 1.26.1229.1411 — 29-dic-2026
 
 - **Hollywood Monsters ya no se queda congelado al dar el cambiazo de la varita zahorí al minero** (foro t/744, post
