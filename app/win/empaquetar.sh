@@ -47,6 +47,11 @@ for a in $ARCHS; do
   rm -rf "$D"
   mkdir -p "$D/fonts" "$D/assets" "$D/extra"
   [ -f "$B/app-lanzador/lanzador.exe" ] || { echo "no está $B/app-lanzador/lanzador.exe"; exit 1; }
+  # el lanzador lleva su versión compilada dentro (-DPCF_VERSION): si no es la del paquete (p. ej. compilado en otra
+  # pasada y empaquetado luego con --sin-compilar y otra VERSION), la app se cree vieja y ofrece la actualización
+  # una y otra vez (foro t/497, 1.26.1230.1054)
+  LANZ_V=$(strings -a "$B/app-lanzador/lanzador.exe" | grep -oE '^1\.[0-9]{2}\.[0-9]{4}\.[0-9]{4}$' | sort -u | tr '\n' ' ')
+  [ "$LANZ_V" = "$VERSION " ] || { echo "el lanzador de $a dice «$LANZ_V» y el paquete es $VERSION: compílalo con VERSION=$VERSION (sin --sin-compilar)"; exit 1; }
   cp "$B/app-lanzador/lanzador.exe" "$D/PCFSite - Source.exe"
   # cada programa traducido es una DLL (el único .exe es el lanzador, que las carga con --programa), pero NO van en el
   # paquete (con todas pasaba de los 2 GB que admite una release de GitHub): van en paquetes por juego, que la app baja
