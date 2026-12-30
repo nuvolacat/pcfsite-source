@@ -32,8 +32,13 @@ con GitHub. Si se compila en una pasada (sin `VERSION=`, coge la hora) y se empa
 t/497). Por eso:
 - los tres `empaquetar.sh` se paran si el lanzador no lleva `VERSION` (`tools/version_grabada.sh`);
 - `win/firmar.sh` y `mac/empaquetar.sh --dmg` abren el zip/dmg final y lo comprueban (`tools/comprobar_publicacion.sh`);
-- antes de `gh release create` (y después, con lo bajado de GitHub):
-  `app/tools/comprobar_publicacion.sh <V> core/build/*/PCFSite-Source-<V>-*.{zip,dmg}`. Si dice NO PUBLICAR, no se publica.
+- **la release de la app se publica SOLO con `app/publicar.sh`**, nunca con `gh release create` a mano. Antes de subir
+  comprueba que están los cuatro paquetes de `app/VERSION`, que cada uno lleva dentro esa versión
+  (`tools/comprobar_publicacion.sh`), que los dmg están notarizados y los exe/DLL de los zip firmados, que hay entrada en
+  `CHANGELOG.md` (las notas), que el commit está en `origin/main`, que la release no existe y que cada paquete de
+  programas de `programas-publicados.json` está en su release con su SHA-256. Si algo falla, no sube nada. Después baja
+  lo publicado, lo compara con lo local, lo vuelve a comprobar por dentro y mira que sea la última.
+  `--seco` hace todas las comprobaciones sin subir; `--comprobar-publicada` repasa una release ya publicada.
   Y siempre `VERSION=<V>` fija para TODAS las pasadas de Mac y Windows de una misma release.
 
 **Actualizaciones** (`lanzador/actualizar.cpp`): al abrir, en un hilo, `curl` (el de macOS y el de Windows 10 1803 o
@@ -67,7 +72,7 @@ Un paquete que no cambia no se rehace ni se vuelve a subir: sigue apuntando a la
 queda apuntado en `app/programas-publicados.json` (versionado). Para publicar: `mac/paquetes.sh` y `win/paquetes.sh`
 firman (y en macOS notarizan) los programas de los juegos que hayan cambiado (`--solo`), hacen sus `.zip` y la lista;
 después `empaquetar.sh` hace la app con esa lista; los `.zip` nuevos se suben a una release de programas nueva (el
-`--tag` que se dio, creada con `--latest=false`) y la app a la release de la versión. El nombre de un
+`--tag` que se dio, creada con `--latest=false`) y la app a la release de la versión (con `app/publicar.sh`). El nombre de un
 paquete no acaba como el de la app (`-windows-x64.zip`…), que es por donde el actualizador la reconoce.
 
 ## Las aventuras de Péndulo: pistas de audio, tres CD y vídeo
