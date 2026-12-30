@@ -46,6 +46,7 @@ D="$B/PCFSite - Source"
 rm -rf "$D"
 mkdir -p "$D/fonts" "$D/assets" "$D/extra"
 [ -f "$B/app-lanzador/lanzador" ] || { echo "no está $B/app-lanzador/lanzador"; exit 1; }
+app/tools/version_grabada.sh "$B/app-lanzador/lanzador" "$VERSION"   # (foro t/497: si no, la app ofrece la actualización en bucle)
 cp "$B/app-lanzador/lanzador" "$D/pcfsite-source"
 N=0
 for j in $JUEGOS; do

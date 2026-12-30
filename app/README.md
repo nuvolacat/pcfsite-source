@@ -26,6 +26,16 @@ ya preparados no se mueven y se siguen listando). «Acerca de» lleva la comunid
 lleva su entrada en `CHANGELOG.md` (si se vuelve a empaquetar sin publicar, la entrada va con la versión que de verdad
 se distribuyó).
 
+**La versión grabada tiene que ser la del paquete.** El lanzador lleva la versión compilada dentro y con ella se compara
+con GitHub. Si se compila en una pasada (sin `VERSION=`, coge la hora) y se empaqueta luego con otra `VERSION` y
+`--sin-compilar`, la app se cree vieja y ofrece la actualización en bucle (pasó en Windows con la 1.26.1230.1054, foro
+t/497). Por eso:
+- los tres `empaquetar.sh` se paran si el lanzador no lleva `VERSION` (`tools/version_grabada.sh`);
+- `win/firmar.sh` y `mac/empaquetar.sh --dmg` abren el zip/dmg final y lo comprueban (`tools/comprobar_publicacion.sh`);
+- antes de `gh release create` (y después, con lo bajado de GitHub):
+  `app/tools/comprobar_publicacion.sh <V> core/build/*/PCFSite-Source-<V>-*.{zip,dmg}`. Si dice NO PUBLICAR, no se publica.
+  Y siempre `VERSION=<V>` fija para TODAS las pasadas de Mac y Windows de una misma release.
+
 **Actualizaciones** (`lanzador/actualizar.cpp`): al abrir, en un hilo, `curl` (el de macOS y el de Windows 10 1803 o
 posterior) pide `api.github.com/repos/nuvolacat/pcfsite-source/releases/latest`; si su `tag_name` es más nuevo que la
 versión de la app, el diálogo ACTUALIZAR lo propone. Al aceptar se baja el paquete de la plataforma (por el final del

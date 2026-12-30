@@ -52,5 +52,6 @@ EOF
   cp app/win/LEEME.txt "$D/LEEME.txt"
   rm -f "$Z"
   (cd "$B" && zip -qr "$Z" "PCFSite - Source")
+  app/tools/comprobar_publicacion.sh "$VERSION" "$Z" || exit 1   # el exe del zip con la versión del paquete (t/497)
   echo "$(basename "$Z"): firmado ($(du -sh "$Z" | cut -f1))"
 done

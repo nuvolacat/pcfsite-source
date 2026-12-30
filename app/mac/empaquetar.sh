@@ -63,6 +63,7 @@ rm -rf "$APP"
 mkdir -p "$C/MacOS" "$C/Resources/fonts" "$C/Frameworks" "$C/Resources/extra"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@MINIMO@/$MINIMO/g" app/mac/Info.plist > "$C/Info.plist"
 printf 'APPL????' > "$C/PkgInfo"
+app/tools/version_grabada.sh "$B/app-lanzador/lanzador" "$VERSION"   # (foro t/497: si no, la app ofrece la actualización en bucle)
 cp "$B/app-lanzador/lanzador" "$C/MacOS/"
 # los programas de los juegos NO van dentro (con todos, el paquete pasaba de los 2 GB que admite una release de GitHub):
 # van en paquetes por juego, que la app baja cuando hacen falta (app/mac/paquetes.sh, app/tools/paquetes.py); aquí solo
@@ -172,6 +173,7 @@ OSA
     xcrun stapler staple "$DMGF"
     spctl -a -t open --context context:primary-signature -v "$DMGF"
   fi
+  app/tools/comprobar_publicacion.sh "$VERSION" "$DMGF" || exit 1   # el lanzador del dmg con la versión del paquete (t/497)
   echo "$DMGF: $(du -sh "$DMGF" | cut -f1)"
 fi
 done
