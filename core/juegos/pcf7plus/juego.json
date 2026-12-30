@@ -62,6 +62,26 @@
         "0x82a920",
         "8b54241485d20f843a54c8ff817a10de260000e9ba53c8ff",
         "convocatorias tras cada partido (0x4af950 recorre todos los jugadores de la base y busca el club de cada uno con 0x4ce2c0): si el club no existe la búsqueda da NULL y el original lo usa igual en 0x4afce7; en Windows se cierra en el «Análisis en proceso», aquí leía basura de la página 0. Ahora 0x4afce7 salta a código nuevo en el hueco del final de .text (0x82a920): si el club no existe el jugador no es convocable (foro #667, mario666; mismo arreglo que el MANAGER.EXE de los mods del editor)"
+      ],
+      [
+        "0x5127c3",
+        "909090909090",
+        "semanas de las ligas inglesas (0x5127b0, la misma para las cinco divisiones): para contar los sábados de la temporada el original avanza la fecha de la primera jornada hasta la última y luego arma la lista de semanas desde esa fecha, ya al final de la temporada. Todas las fechas caían en la «Semana 1», la jornada en curso de los clubes ingleses era siempre 0 y por eso nunca les llegaban ofertas de TV (0x4bb54c exige jornada 1-18; foro t/724, p/4628). Mismo arreglo que el «Arreglo del calendario inglés» del MANAGER.EXE de los mods del editor (rehacer la lista siempre, también la que traen guardada las partidas empezadas)"
+      ],
+      [
+        "0x512980",
+        "e97b84310090",
+        "semanas de las ligas inglesas (0x5127b0, la misma para las cinco divisiones): para contar los sábados de la temporada el original avanza la fecha de la primera jornada hasta la última y luego arma la lista de semanas desde esa fecha, ya al final de la temporada. Todas las fechas caían en la «Semana 1», la jornada en curso de los clubes ingleses era siempre 0 y por eso nunca les llegaban ofertas de TV (0x4bb54c exige jornada 1-18; foro t/724, p/4628). Mismo arreglo que el «Arreglo del calendario inglés» del MANAGER.EXE de los mods del editor (salta a código nuevo en el hueco del final de .text)"
+      ],
+      [
+        "0x5129d4",
+        "83fb00909090",
+        "semanas de las ligas inglesas (0x5127b0, la misma para las cinco divisiones): para contar los sábados de la temporada el original avanza la fecha de la primera jornada hasta la última y luego arma la lista de semanas desde esa fecha, ya al final de la temporada. Todas las fechas caían en la «Semana 1», la jornada en curso de los clubes ingleses era siempre 0 y por eso nunca les llegaban ofertas de TV (0x4bb54c exige jornada 1-18; foro t/724, p/4628). Mismo arreglo que el «Arreglo del calendario inglés» del MANAGER.EXE de los mods del editor (la lista empieza en el primer sábado, no comparar con la variable global 0x8bdbec)"
+      ],
+      [
+        "0x82ae00",
+        "8b86080c000085c07e228d04c5000000002b86080c00005389c38d4c24148d54242052e8680aecff4b75ef5b8b8e100c0000e94f7bceff",
+        "semanas de las ligas inglesas (0x5127b0, la misma para las cinco divisiones): para contar los sábados de la temporada el original avanza la fecha de la primera jornada hasta la última y luego arma la lista de semanas desde esa fecha, ya al final de la temporada. Todas las fechas caían en la «Semana 1», la jornada en curso de los clubes ingleses era siempre 0 y por eso nunca les llegaban ofertas de TV (0x4bb54c exige jornada 1-18; foro t/724, p/4628). Mismo arreglo que el «Arreglo del calendario inglés» del MANAGER.EXE de los mods del editor (código nuevo: devuelve la fecha 7 días por cada sábado contado, al principio de la temporada, y sigue en 0x512986)"
       ]
     ]
   },

@@ -3,6 +3,18 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1230.1054 — 30-dic-2026
+
+- **PCF 7 Plus: las ligas inglesas ya pasan de la «Semana 1» y llegan las ofertas de TV** (foro t/724, Jmmas). En
+  Euro PCFútbol, la Premier y las demás divisiones inglesas marcaban «Semana 1» toda la temporada, y a los clubes
+  ingleses no les llegaba ninguna oferta por los derechos de televisión. Era un fallo del propio juego, no de los mods:
+  al preparar las semanas de la temporada inglesa el juego las contaba bien, pero empezaba la lista desde el final de
+  la temporada en vez de desde el principio. Ahora la semana avanza (con el Arsenal: Semana 16 el 20 de noviembre,
+  Semana 24 a mediados de enero) y las ofertas de TV llegan desde las primeras jornadas. Es el mismo arreglo que el
+  «Arreglo del calendario inglés» de Houdini.
+- Cambia el programa del PCF 7 Plus (se baja solo la próxima vez que se juegue) y la app. El PCF 7 normal no tenía
+  este fallo.
+
 ## 1.26.1229.2337 — 29-dic-2026
 
 - **PCF 2001 Remastered 26/27, el mod de FranThebigboss84, ya se juega entero en la app** (foro t/746, Palulu). La app

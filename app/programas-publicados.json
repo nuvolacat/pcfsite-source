@@ -980,33 +980,33 @@
    "ficheros": [
     [
      "pcf7plus",
-     97701360,
-     "dbbc3967a33111120310539c0efc6783660d44fc06eda245419ff7c4a297b0b5"
+     97909120,
+     "3c414dfe089a0c88ccf9a48a7ea37dea5877b79e7a15197833cb1095cf34069b"
     ],
     [
      "pcf7plus-actwin",
-     28541856,
-     "a023bc8e16a9f2462d51e0b3bba5ca809a62f209991fa4ecae91b39668c1e60c"
+     28735264,
+     "0014a2e246d217a8e8e5b19f57cdddb23adccd544118fceea4839cc3d60e2c4c"
     ],
     [
      "pcf7plus-dbasewin",
-     36375568,
-     "74b9fdd29454dce67ccdcc0981daa61245f225c9af19f6cdb48af66c186ded5c"
+     36634624,
+     "5b412747b620a4ef4ccd9fc563edd5d99308a16851901e32ece78eb1fee94229"
     ],
     [
      "pcf7plus-infosurf",
-     29273120,
-     "2c6cbcf3f027e7976ca5970f54bfe6b02c5324c1f7ae214e701a8408dae5bff3"
+     29466640,
+     "9b320a6836377d078068c33f51b45d095a96ad69398ac8339d88c825e70a6257"
     ],
     [
      "pcf7plus-playvid",
-     23788624,
-     "a24bf83a0923bd9e82da69366450f57c3b5484430eda25b16cd73a6813430102"
+     23982032,
+     "469247040392034c79b6fd30fe58ec8a4de918b8b8d1bb7461e40803b98e2b10"
     ]
    ],
-   "sha256": "5bdd084eb2ea88565387068599b1f9a6b21e7df2b91f4ccb89f2e42e370ffb2f",
-   "tag": "programas-261208",
-   "tam": 69105147
+   "sha256": "5b814bffc8b68b3ce3208ed9889226aa20b77f630f81b05581f60bf021eff72a",
+   "tag": "programas-261230",
+   "tam": 69484953
   },
   "pcfpatch": {
    "fichero": "programas-macos-apple-silicon-pcfpatch.zip",
@@ -2341,33 +2341,33 @@
    "ficheros": [
     [
      "pcf7plus",
-     94268832,
-     "1b54b6177ed0d0bfe1c0f958669430e95e71320ba60bfea50719b260cb3cdb38"
+     94489680,
+     "e45c4c07d42a3e56b21e5462d8a27e96e81cfcaeaf01ed8c45c1e7a94acbf0e5"
     ],
     [
      "pcf7plus-actwin",
-     26750064,
-     "fb8f42b8a8215952c76645024c5a213b9f3b4e295d259a267ae3597828b71a7b"
+     26965008,
+     "4a27c7e6e4db6bda95c03e9152101a9a10978d564df2aa0d5116cc62a6891204"
     ],
     [
      "pcf7plus-dbasewin",
-     34369616,
-     "aac9b0112bfbd8fbf5d12888dc692f703775ebd501bf504d3479e5c7d7e632dc"
+     34638224,
+     "ef5495f11adb88d9eddc5ce2965afba069cabd2e663544514c1d850a473fe4fb"
     ],
     [
      "pcf7plus-infosurf",
-     27403056,
-     "62eed81f9d8b7b65f63792009e25fbb821fdf38cfe02b891f64903f483315bc2"
+     27618128,
+     "0f4b6844b2ee7d7dfda3af0f51926a5b121342bcc0097fab8ad5453bdf0c6edd"
     ],
     [
      "pcf7plus-playvid",
-     22195904,
-     "2701c6f786718321ff2beaa1d4c49a61eb277416abdffb3c3870f4124be2ef24"
+     22410832,
+     "e953a1c4b44cae00c39124bade71be1f886f55e7887d65ab1134abe15b68e7a9"
     ]
    ],
-   "sha256": "accf4fd1ee224d282dc29902b79df72f2d582ff0074f357e2ec962dd90eed504",
-   "tag": "programas-261208",
-   "tam": 89520803
+   "sha256": "b28bda0f95d697a4394e7e9ae1a392b074546baaa70577cc7da4ff96f40b2937",
+   "tag": "programas-261230",
+   "tam": 90005461
   },
   "pcfpatch": {
    "fichero": "programas-macos-intel-pcfpatch.zip",
@@ -3702,33 +3702,33 @@
    "ficheros": [
     [
      "pcf7plus-actwin.dll",
-     29881232,
-     "fdb861f186e080175419ea4f88a9de0823f300d429f59bb68e3ab80d89a2427b"
+     30169984,
+     "312e56eaace8180ba7d89842d9432096a2a860f8c357c149a1d0136fe23a269f"
     ],
     [
      "pcf7plus-dbasewin.dll",
-     37967760,
-     "b40874339e8c3a48b615bb2a032e7ae70388aff7bd52e4a9b1e3e55bc9f03869"
+     38312832,
+     "7d53853ba9968e77fbc1779fc9ff09a88b7ba79810ee201b0378d16a3065fe19"
     ],
     [
      "pcf7plus-infosurf.dll",
-     30601616,
-     "38810f1d81c97dcac886285a0e835dfca64676b8722348de2fbdaca9d202c2d6"
+     30891392,
+     "982d7ab7df43a555700b083084c425e2cc747d9286be47c6a84e85c7628c33ec"
     ],
     [
      "pcf7plus-playvid.dll",
-     25075600,
-     "115a012e22c3fd3f391d9c1e384f325b5ccc04e9c272f4edcee33f5261d5a6f8"
+     25362816,
+     "01ec37e59f80a62dfa0d0cb0058debbd2e59b090e66b4a94387bcab71128dfd2"
     ],
     [
      "pcf7plus.dll",
-     101345680,
-     "0a0f4543e44aa0770762bfc154b51432c6ed4b7f49be20783298e7bae7ecd7cf"
+     101643136,
+     "b1e4ee3a1ff3d2eeceeb46c5a0c747433b3ae66a6373f899e924df45d458349f"
     ]
    ],
-   "sha256": "a49e180a5bdbff695402167b4229fb19aab4fe4f750d63fd0882c92804830c16",
-   "tag": "programas-261208",
-   "tam": 81326547
+   "sha256": "c86d97a9abe8fef6b5b684810ee739621372a59281050234852ff2ea2d203e83",
+   "tag": "programas-261230",
+   "tam": 81940525
   },
   "pcfpatch": {
    "fichero": "programas-windows-arm64-pcfpatch.zip",
@@ -5063,33 +5063,33 @@
    "ficheros": [
     [
      "pcf7plus-actwin.dll",
-     26522000,
-     "ba45f69684fe7d55eae5fac9a478bdc7ffa951c37aa1b412cca0f5238cc52023"
+     26831744,
+     "dad90c48d3a02751b114c04435d3bb4299fa867583fcbfd2d81625cd17f5d841"
     ],
     [
      "pcf7plus-dbasewin.dll",
-     33465232,
-     "54a3125a243cd919b215d301f973b42459c05004a5b64f6ea989f7939d9bc153"
+     33821056,
+     "bd2eb68d23cd29abbfe2b094e351f7a80ce7c362ac6dc7be6aca759ff80c6e8d"
     ],
     [
      "pcf7plus-infosurf.dll",
-     27136912,
-     "661027bdced0e19cd3350c1b74c06904042ee36ebcbe9c910ee9b88d6b9cec48"
+     27445632,
+     "e9e7c42b1e2a29a270d4f6ea2cdcbd180c7f8d29d2c6cc295c1293fc2fd942f2"
     ],
     [
      "pcf7plus-playvid.dll",
-     22282640,
-     "ffd60d5bb0be14b424f814229ea19ccc602d902b1ecc1d03d080c703affbe23d"
+     22590336,
+     "221059fc7989d46253ed31b602f2d2c4b97f56293e0c16c9225308338f8db090"
     ],
     [
      "pcf7plus.dll",
-     88240016,
-     "39a083f67df037d9e192e08bcde3423c4b5db68d7c6a4b6841e40ae63032d577"
+     88556416,
+     "13241ffb6a0a2ab3135bd88f55f8d845592c23c5d78d2b585d2ef52edff2afc1"
     ]
    ],
-   "sha256": "dc854dced12139857e42afaf9b2d6f156235c4ee2a3af5a3f265952973cd03ac",
-   "tag": "programas-261208",
-   "tam": 83576265
+   "sha256": "85a064c787042c2ac0cebc071a40c1307fc05281ec8b6ef69e310e5cced12469",
+   "tag": "programas-261230",
+   "tam": 84222689
   },
   "pcfpatch": {
    "fichero": "programas-windows-x64-pcfpatch.zip",
