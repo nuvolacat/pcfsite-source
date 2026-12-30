@@ -54,7 +54,8 @@ bool copiar_arbol(const std::string &src, const std::string &dst, Progreso *pr =
 bool escribir_sustituyendo(const std::string &dst, const char *datos, size_t n, Progreso *pr = nullptr);
 
 // ejecuta un programa (sin shell, sin ventana de consola) y recoge su salida; devuelve el código de salida (-1 si no se pudo lanzar)
-int ejecutar(const std::vector<std::string> &argv, std::string &salida);
+// entrada: un fichero que el programa lee por la entrada estándar, por un tubo (no se puede saltar adelante y atrás)
+int ejecutar(const std::vector<std::string> &argv, std::string &salida, const std::string &entrada = "");
 // un proceso hijo que sigue corriendo (el juego): lanzar y preguntar si ha terminado
 struct Proceso { intptr_t h = 0; int pid = 0; bool activo() const { return pid != 0; } };
 bool lanzar(const std::string &exe, const std::vector<std::string> &args, Proceso &p);

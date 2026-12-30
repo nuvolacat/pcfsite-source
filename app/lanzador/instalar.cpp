@@ -616,6 +616,15 @@ std::string raiz_del_mod(const std::string &dir, const Instalado &i, const std::
     return cur;
 }
 
+// ¿hay en dir algo que también esté en la carpeta del juego instalado (DBDAT, manager.exe…)?
+bool tiene_del_juego(const std::string &dir, const Instalado &i, const std::string &carpeta_juego) {
+    std::vector<std::string> arriba;
+    for (const std::string &n : util::listar(i.carpeta + "/game/" + carpeta_juego)) arriba.push_back(util::minusculas(n));
+    for (const std::string &n : util::listar(dir))
+        if (std::find(arriba.begin(), arriba.end(), util::minusculas(n)) != arriba.end()) return true;
+    return false;
+}
+
 // fallos: los que no se han podido copiar (y en primer_fallo, el primero)
 int copia_mod(const std::string &src, const std::string &dst, int &binarios, int &fallos, std::string &primer_fallo) {
     int n = 0;
@@ -695,14 +704,29 @@ bool importar_mod(const Instalado &i, const Versiones &vs, const std::string &ru
             util::mkdirs(tmp);
             std::string salida;
             int rc = -1;
-            std::vector<std::vector<std::string>> ordenes = {{"tar", "-xf", ruta, "-C", tmp}};
+            std::string tar = "tar";
 #ifdef _WIN32   // el de Windows (System32), no otro tar que haya en el PATH (Git, MSYS…), que no abre rar
-            if (const char *sr = getenv("SystemRoot")) ordenes = {{std::string(sr) + "\\System32\\tar.exe", "-xf", ruta, "-C", tmp}};
+            if (const char *sr = getenv("SystemRoot")) tar = std::string(sr) + "\\System32\\tar.exe";
 #endif
 #ifdef __linux__
-            ordenes = {{"bsdtar", "-xf", ruta, "-C", tmp}, {"7z", "x", "-y", "-o" + tmp, ruta}, {"unrar", "x", "-y", ruta, tmp + "/"}, {"tar", "-xf", ruta, "-C", tmp}};
+            tar = "bsdtar";
 #endif
-            for (const auto &o : ordenes) { salida.clear(); if ((rc = util::ejecutar(o, salida)) == 0) break; }
+            // un .rar va al tar por la entrada estándar: con el fichero, libarchive puede tomarlo por el último .zip que
+            // lleve dentro sin comprimir (el .rar de PCF 2001 Remastered salía como su parche de pantalla, 5 ficheros);
+            // por un tubo solo ve el principio, que es el del .rar
+            std::vector<std::pair<std::vector<std::string>, std::string>> ordenes;   // (orden, fichero por la entrada)
+            if (util::termina_en(util::minusculas(ruta), ".rar")) ordenes.push_back({{tar, "-xf", "-", "-C", tmp}, ruta});
+            ordenes.push_back({{tar, "-xf", ruta, "-C", tmp}, ""});
+#ifdef __linux__
+            ordenes.push_back({{"7z", "x", "-y", "-o" + tmp, ruta}, ""});
+            ordenes.push_back({{"unrar", "x", "-y", ruta, tmp + "/"}, ""});
+            ordenes.push_back({{"tar", "-xf", ruta, "-C", tmp}, ""});
+#endif
+            for (const auto &o : ordenes) {
+                salida.clear();
+                if ((rc = util::ejecutar(o.first, salida, o.second)) == 0) break;
+                util::borrar_arbol(tmp); util::mkdirs(tmp);   // (lo que haya sacado a medias, fuera)
+            }
             if (rc != 0) {
                 util::borrar_arbol(tmp);
                 error = "no se puede descomprimir " + util::nombre_base(ruta) + (salida.empty() ? "" : ": " + salida.substr(0, 200));
@@ -715,6 +739,23 @@ bool importar_mod(const Instalado &i, const Versiones &vs, const std::string &ru
         origen = tmp;
     }
     std::string raiz = raiz_del_mod(origen, i, carpeta_juego), dst = dir_mods(i) + "/" + nombre;
+    // un paquete con el mod en un .zip de dentro (y al lado un instalador, un LEEME, un parche de pantalla…, como el de
+    // PCF 2001 Remastered): se importa ese zip, el más grande de los que traigan ficheros del juego
+    std::string de_dentro;
+    if (!tiene_del_juego(raiz, i, carpeta_juego)) {
+        std::vector<std::pair<uint64_t, std::string>> zips;
+        for (const std::string &n : util::listar(raiz))
+            if (!util::es_dir(raiz + "/" + n) && util::termina_en(util::minusculas(n), ".zip")) zips.push_back({util::tam(raiz + "/" + n), n});
+        std::sort(zips.begin(), zips.end(), [](const auto &a, const auto &b) { return a.first > b.first; });
+        for (const auto &z : zips) {
+            std::string t2 = tmp + "/.zip-de-dentro", e2;
+            util::borrar_arbol(t2);
+            if (!zip_extraer(raiz + "/" + z.second, t2, e2)) { util::borrar_arbol(t2); continue; }
+            std::string r2 = raiz_del_mod(t2, i, carpeta_juego);
+            if (tiene_del_juego(r2, i, carpeta_juego)) { raiz = r2; de_dentro = z.second; break; }
+            util::borrar_arbol(t2);
+        }
+    }
     int binarios = 0, fallos = 0;
     std::string primer_fallo;
     int n = copia_mod(raiz, dst, binarios, fallos, primer_fallo);
@@ -754,6 +795,7 @@ bool importar_mod(const Instalado &i, const Versiones &vs, const std::string &ru
             }
         }
     if (!aviso.empty()) error += (error.empty() ? "" : "; ") + aviso;
+    if (!de_dentro.empty()) error = "del paquete se ha importado " + de_dentro + ", que es el mod" + (error.empty() ? "" : "; ") + error;
     return true;
 }
 

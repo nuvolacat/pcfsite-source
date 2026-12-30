@@ -27,6 +27,10 @@
 #include <cstring>
 #include <ctime>
 #include <fstream>
+#include <thread>
+#include <csignal>
+#include <cerrno>
+#include <pthread.h>
 #include <strings.h>
 
 #ifndef _WIN32
@@ -281,27 +285,45 @@ static std::string linea_ordenes(const std::vector<std::string> &argv) {
     return s;
 }
 
-int ejecutar(const std::vector<std::string> &argv, std::string &salida) {
+int ejecutar(const std::vector<std::string> &argv, std::string &salida, const std::string &entrada) {
     salida.clear();
     SECURITY_ATTRIBUTES sa{sizeof sa, nullptr, TRUE};
-    HANDLE rd = nullptr, wr = nullptr;
+    HANDLE rd = nullptr, wr = nullptr, in_rd = nullptr, in_wr = nullptr;
     if (!CreatePipe(&rd, &wr, &sa, 0)) return -1;
     SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
+    if (!entrada.empty()) {
+        if (!CreatePipe(&in_rd, &in_wr, &sa, 0)) { CloseHandle(rd); CloseHandle(wr); return -1; }
+        SetHandleInformation(in_wr, HANDLE_FLAG_INHERIT, 0);
+    }
     STARTUPINFOA si{};
     si.cb = sizeof si;
     si.dwFlags = STARTF_USESTDHANDLES;
     si.hStdOutput = wr; si.hStdError = wr;
-    si.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
+    si.hStdInput = entrada.empty() ? GetStdHandle(STD_INPUT_HANDLE) : in_rd;
     PROCESS_INFORMATION pi{};
     std::string cmd = linea_ordenes(argv);
     std::vector<char> buf(cmd.begin(), cmd.end()); buf.push_back(0);
     BOOL ok = CreateProcessA(nullptr, buf.data(), nullptr, nullptr, TRUE, CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi);
     CloseHandle(wr);
-    if (!ok) { CloseHandle(rd); return -1; }
+    if (in_rd) CloseHandle(in_rd);
+    if (!ok) { CloseHandle(rd); if (in_wr) CloseHandle(in_wr); return -1; }
+    std::thread escritor;
+    if (in_wr)
+        escritor = std::thread([in_wr, entrada] {
+            std::ifstream in(entrada, std::ios::binary);
+            std::vector<char> b(1 << 16);
+            while (in) {
+                in.read(b.data(), (std::streamsize)b.size());
+                DWORD n = (DWORD)in.gcount(), escrito = 0;
+                if (n == 0 || !WriteFile(in_wr, b.data(), n, &escrito, nullptr)) break;   // (si el programa ya ha cerrado)
+            }
+            CloseHandle(in_wr);
+        });
     char tmp[4096];
     DWORD n = 0;
     while (ReadFile(rd, tmp, sizeof tmp, &n, nullptr) && n > 0) salida.append(tmp, n);
     CloseHandle(rd);
+    if (escritor.joinable()) escritor.join();
     WaitForSingleObject(pi.hProcess, INFINITE);
     DWORD rc = (DWORD)-1;
     GetExitCodeProcess(pi.hProcess, &rc);
@@ -342,19 +364,28 @@ std::string exe_propio() {
 }
 std::vector<std::string> orden_programa(const std::string &nombre) { return {exe_propio(), "--programa", nombre}; }
 #else
-int ejecutar(const std::vector<std::string> &argv, std::string &salida) {
+int ejecutar(const std::vector<std::string> &argv, std::string &salida, const std::string &entrada) {
     salida.clear();
-    int tubo[2];
+    int tubo[2], ent[2] = {-1, -1};
     if (pipe(tubo) != 0) return -1;
     // el original del tubo, cerrado al ejecutar: si no, fuseiso (que se queda en segundo plano) lo hereda, el read de
     // abajo no ve nunca el final y la app se cuelga (issue #1)
     fcntl(tubo[0], F_SETFD, FD_CLOEXEC);
     fcntl(tubo[1], F_SETFD, FD_CLOEXEC);
+    if (!entrada.empty()) {
+        if (pipe(ent) != 0) { close(tubo[0]); close(tubo[1]); return -1; }
+        fcntl(ent[0], F_SETFD, FD_CLOEXEC);
+        fcntl(ent[1], F_SETFD, FD_CLOEXEC);
+#ifdef F_SETNOSIGPIPE
+        fcntl(ent[1], F_SETNOSIGPIPE, 1);   // macOS: si el programa cierra antes, write da error y no mata la app
+#endif
+    }
     posix_spawn_file_actions_t fa;
     posix_spawn_file_actions_init(&fa);
     posix_spawn_file_actions_adddup2(&fa, tubo[1], 1);
     posix_spawn_file_actions_adddup2(&fa, tubo[1], 2);
     posix_spawn_file_actions_addclose(&fa, tubo[0]);
+    if (ent[0] >= 0) posix_spawn_file_actions_adddup2(&fa, ent[0], 0);
     std::vector<char *> av;
     for (const std::string &a : argv) av.push_back((char *)a.c_str());
     av.push_back(nullptr);
@@ -362,11 +393,39 @@ int ejecutar(const std::vector<std::string> &argv, std::string &salida) {
     int rc = posix_spawnp(&pid, av[0], &fa, nullptr, av.data(), environ);
     posix_spawn_file_actions_destroy(&fa);
     close(tubo[1]);
-    if (rc != 0) { close(tubo[0]); return -1; }
+    if (ent[0] >= 0) close(ent[0]);
+    if (rc != 0) { close(tubo[0]); if (ent[1] >= 0) close(ent[1]); return -1; }
+    std::thread escritor;
+    if (ent[1] >= 0)
+        escritor = std::thread([fd = ent[1], entrada] {
+#ifndef F_SETNOSIGPIPE
+            sigset_t s;   // Linux: SIGPIPE solo para este hilo, bloqueada (write da EPIPE)
+            sigemptyset(&s); sigaddset(&s, SIGPIPE);
+            pthread_sigmask(SIG_BLOCK, &s, nullptr);
+#endif
+            std::ifstream in(entrada, std::ios::binary);
+            std::vector<char> b(1 << 16);
+            while (in) {
+                in.read(b.data(), (std::streamsize)b.size());
+                size_t n = (size_t)in.gcount(), hecho = 0;
+                while (hecho < n) {
+                    ssize_t w = write(fd, b.data() + hecho, n - hecho);
+                    if (w <= 0) { if (w < 0 && errno == EINTR) continue; n = 0; break; }
+                    hecho += (size_t)w;
+                }
+                if (n == 0) break;
+            }
+            close(fd);
+#ifndef F_SETNOSIGPIPE
+            struct timespec cero = {0, 0};   // la SIGPIPE que haya quedado pendiente en este hilo, fuera
+            while (sigtimedwait(&s, nullptr, &cero) > 0) {}
+#endif
+        });
     char buf[4096];
     ssize_t n;
     while ((n = read(tubo[0], buf, sizeof buf)) > 0) salida.append(buf, (size_t)n);
     close(tubo[0]);
+    if (escritor.joinable()) escritor.join();
     int st = 0;
     waitpid(pid, &st, 0);
     return WIFEXITED(st) ? WEXITSTATUS(st) : -1;

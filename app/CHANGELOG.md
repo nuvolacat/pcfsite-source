@@ -3,6 +3,19 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.26.1229.2337 — 29-dic-2026
+
+- **PCF 2001 Remastered 26/27, el mod de FranThebigboss84, ya se juega entero en la app** (foro t/746, Palulu). La app
+  lo reconocía al importarlo, pero al jugar arrancaba el programa del PCF 2001 normal: se veían sus gráficos y sus
+  plantillas, pero no sus cambios en el juego (la temporada empezaba en el año 2000). Ahora arranca su propia
+  traducción, con todos sus cambios. Con la Actualización 26/27 de Fernandiyol ya funcionaba y sigue igual.
+- **El paquete del autor se importa tal cual.** El .rar de la Remastered lleva dentro el mod en un .zip
+  (PCF2001_Mod.zip), junto a un instalador para Windows y un parche de pantalla. Antes la app se quedaba solo con el
+  parche de pantalla; ahora importa el .zip del mod y lo dice al terminar. También vale importar directamente
+  PCF2001_Mod.zip.
+- Solo cambia la app: los programas de los juegos son los mismos (el de la Remastered se baja la primera vez que se
+  juega con el mod).
+
 ## 1.26.1229.1925 — 29-dic-2026
 
 - **Los mods muy grandes ya se importan enteros** (foro t/753, Lobogris278). Un mod con más de 65.535 ficheros (el de

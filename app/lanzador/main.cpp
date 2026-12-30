@@ -625,12 +625,14 @@ std::string programa_de(const Instalado &i) {
     const Version *v = A.versiones.por_id(i.id);
     if (!v || v->mods_programa.empty()) return i.id;
     for (const std::string &dir : mods_activos(i)) {
+        bool trae = false;   // ¿trae este mod el EXE principal? (todas las entradas: hay más de un mod con programa propio)
         for (const ModPrograma &mp : v->mods_programa) {
             std::string f = util::resolver(dir, mp.fichero);
             if (f.empty()) continue;
+            trae = true;
             if (util::tam(f) == mp.tam && util::sha256_fichero(f) == mp.sha256) return mp.programa;
-            return i.id;   // el EXE que manda es otro
         }
+        if (trae) return i.id;   // el EXE que manda es otro
     }
     return i.id;
 }
