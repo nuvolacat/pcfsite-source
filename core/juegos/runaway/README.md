@@ -30,6 +30,10 @@ los tres CD (ver «La app» más abajo).
   escribe la buena justo antes de abrirlo (sale de la tabla de `DATAVC00.001`) y la vuelve a cifrar al cerrarlo. Esas
   escrituras son parches «volátiles»: solo en memoria, y `amstream.cpp` lee a través de ellos. Reproduce con
   `AMMultiMediaStream`: `SetPositions(actual, final)` en fotogramas y `Update` de la muestra hasta llegar al final.
+  Después de cada `Update` lee la posición y repite el vídeo hasta que llega a la parada. En `DATAVB03.001` (Brian deja
+  la peluca en la cama del hospital, 76 fotogramas) la parada es 76, uno más que el último fotograma: con el último en
+  pantalla, la posición tiene que dar ya la parada, como en DirectShow; si da 75, el juego pide el 75 sin fin y la
+  imagen se congela (foro t/526, p/4732). Es el único vídeo con la parada fuera del fichero.
 - **Sonido**: ocho hilos de voces y música, cada uno esperando los eventos de `IDirectSoundNotify` para rellenar su
   búfer, más un hilo de temporizador (`temporizadores` en `juego.json`; sin él, «Recursos insuficientes»).
 - **Manejo**: botón izquierdo actúa, botón derecho cambia la acción del cursor (mirar / coger o usar), Esc abre el

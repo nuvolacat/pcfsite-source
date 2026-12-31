@@ -291,9 +291,19 @@ void sa_GetSurface() {   // (IDirectDrawSurface**, RECT*)
 
 // ---------------------------------------------------------------- IMediaSeeking (en fotogramas)
 
+// La posición que ve el juego. Con el último fotograma del fichero en pantalla y la parada más allá, el flujo ya está
+// en su final, como en DirectShow: Runaway espera en DATAVB03.001 (76 fotogramas, del 0 al 75; Brian deja la peluca
+// en la cama del hospital) a que la posición llegue a su parada, 76. Si se queda en 75, el juego vuelve a pedir el
+// fotograma 75 una y otra vez y la imagen se congela (foro t/526, p/4732).
+i64 posicion(const Player &p) {
+    if (p.cur < 0) return 0;
+    if (p.exactos && p.cur >= p.frames - 1 && p.parada > p.cur) return p.parada;
+    return p.cur;
+}
+
 void wr64(u32 a, i64 v) { if (a) { wr32(a, (u32)v); wr32(a + 4, (u32)((u64)v >> 32)); } }
 void sk_GetDuration() { wr64(arg(1), self()->frames); RET(S_OK, 2); }
-void sk_GetCurrentPosition() { Player *p = self(); wr64(arg(1), p->cur < 0 ? 0 : p->cur); RET(S_OK, 2); }
+void sk_GetCurrentPosition() { wr64(arg(1), posicion(*self())); RET(S_OK, 2); }
 void sk_SetPositions() {   // (LONGLONG *actual, flags, LONGLONG *fin, flags)
     Player *p = self();
     if (arg(1) && (arg(2) & 3)) {
@@ -309,7 +319,7 @@ void sk_SetPositions() {   // (LONGLONG *actual, flags, LONGLONG *fin, flags)
     }
     RET(S_OK, 5);
 }
-void sk_GetPositions() { Player *p = self(); wr64(arg(1), p->cur < 0 ? 0 : p->cur); wr64(arg(2), p->frames); RET(S_OK, 3); }
+void sk_GetPositions() { Player *p = self(); wr64(arg(1), posicion(*p)); wr64(arg(2), p->frames); RET(S_OK, 3); }
 void sk_GetAvailable() { wr64(arg(1), 0); wr64(arg(2), self()->frames); RET(S_OK, 3); }
 
 void init_vtables() {
