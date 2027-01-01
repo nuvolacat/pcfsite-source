@@ -1351,13 +1351,13 @@
    "ficheros": [
     [
      "runaway",
-     20895760,
-     "df4faef89da46b2397bb6042e1f2b396ab5d43159a68622ebd7bd73a406fe2b8"
+     20895936,
+     "7941e0a66913d16852b6ca98dfd116eb5275bb7036ff96e984c12c2d3f2cc5f7"
     ]
    ],
-   "sha256": "d8de1286bda758ccfd4b21309452eddc591f7fc1ca99ed5ba869a5e967b0cb1f",
-   "tag": "programas-261209",
-   "tam": 7286121
+   "sha256": "cc20e802d6ba8cc2ebeac7e1f7232bda31105736a57cc8e1512f902bd55e7246",
+   "tag": "programas-270101",
+   "tam": 7288435
   }
  },
  "macos-intel": {
@@ -2712,13 +2712,13 @@
    "ficheros": [
     [
      "runaway",
-     20549104,
-     "0caa060aa8d510220617cc13b0792309fd4262feed5cec2d8c84f67b6f58b693"
+     20558896,
+     "74d4bf1cb41afebcf07033a880c6013136c2e33b66031f3888092f48a6a13806"
     ]
    ],
-   "sha256": "a2686eaa0b88f10002963017660b943406bd8d90e9d47c167def1228d4e2c31e",
-   "tag": "programas-261209",
-   "tam": 8972922
+   "sha256": "897fa68e7b0ffe6f5ea699ca5e20102c1132c102de1088ae0731a06d35eb7297",
+   "tag": "programas-270101",
+   "tam": 8974820
   }
  },
  "windows-arm64": {
@@ -4073,13 +4073,13 @@
    "ficheros": [
     [
      "runaway.dll",
-     22487952,
-     "ae808897df95289874514eb440eb4bd5af2ba5b319f96d799e348bc5da8f4841"
+     22496128,
+     "f2e9eb4292c3d5a9f8d6b4c750d631e06d368bed658dad0a90438d0d4973d0a1"
     ]
    ],
-   "sha256": "41eee4056db5e6e4da520f9ff2400fa1fc2a0295eabb95ed0a2631a7ef86f713",
-   "tag": "programas-261209",
-   "tam": 8574429
+   "sha256": "198d621c77669c61027b7a6229b46a2d1def9da7594be34a3da11dfe25fae335",
+   "tag": "programas-270101",
+   "tam": 8578867
   }
  },
  "windows-x64": {
@@ -5434,13 +5434,13 @@
    "ficheros": [
     [
      "runaway.dll",
-     20673936,
-     "1b2e8267b9ac17c44b6fd1c0563a2c4b29b0afeed31dc1577eae9a2ee3565ffa"
+     20681600,
+     "bce35de3c5cce979fbea1bd8f28d7a9c970f26a050c186630b4f4e97e7965b11"
     ]
    ],
-   "sha256": "acc3c80a01101a7ecd5628264f5c635185596a62abbf2edb5f4b09d0dc5edd19",
-   "tag": "programas-261209",
-   "tam": 8664085
+   "sha256": "e3afdbedfc2bc63f9f5f2128506b4b913ba4b518693c4071a00af4b3e0283dbe",
+   "tag": "programas-270101",
+   "tam": 8666930
   }
  }
 }

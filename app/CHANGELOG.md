@@ -3,6 +3,15 @@
 Versión = `1.AA.MMDD.HHMM` con la hora real del empaquetado (`app/mac/empaquetar.sh`, el mismo esquema que pcfsite.com).
 Cada entrada lleva la versión que **de verdad se distribuyó**; dos empaquetados en el mismo minuto van en una sola entrada.
 
+## 1.27.0101.0854 — 1-ene-2027
+
+- **Runaway ya no se queda congelado cuando Brian deja la cabeza con la peluca rubia en la cama del hospital** (foro
+  t/526, edotunpas). Ese vídeo se paraba en su última imagen y el juego no seguía. Era un detalle del juego original:
+  espera a que el vídeo llegue a una imagen más de las que tiene, y en Windows no se notaba porque allí el vídeo
+  termina de otra forma. Ahora el vídeo acaba y la partida sigue. Los demás vídeos del juego no cambian.
+- Cambia el programa de Runaway (se baja solo la próxima vez que se juegue) y la app. En la web ya está arreglado
+  desde la 1.27.0101.0836.
+
 ## 1.26.1230.1054 — 30-dic-2026
 
 - **PCF 7 Plus: las ligas inglesas ya pasan de la «Semana 1» y llegan las ofertas de TV** (foro t/724, Jmmas). En
