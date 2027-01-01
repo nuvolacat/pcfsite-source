@@ -7,7 +7,7 @@ transparente. El ejecutable se lee de los datos del juego (datos.pcfsite.com/<id
 El PC Fútbol 4.0 es de MS-DOS y su ejecutable no trae icono: lleva el del PC Fútbol 2000.
 
 Sale en site/pcf/pwa/: <id>-180.png (apple-touch-icon), <id>-192.png, <id>-512.png y <id>.webmanifest (nombre corto:
-«PC Fútbol» y su versión). Lo enlazan la página del juego (core/web/index.html, deploy.sh pone el id) y la ficha.
+«PCF» y su versión). Lo enlazan la página del juego (core/web/index.html, deploy.sh pone el id) y la ficha.
 
     python3 tools/iconos_pwa.py            # necesita pefile y Pillow (pip install pefile pillow)
 """
@@ -23,20 +23,20 @@ DATOS = "https://datos.pcfsite.com"
 # id del juego en /jugar/<id>/ → (programa principal dentro de sus datos, nombre para la pantalla de inicio); con
 # «otro:ruta», el de los datos de otro juego
 JUEGOS = {
-    "pcf4": ("pcf2000:game/PCF2000/manager.exe", "PC Fútbol 4.0"),   # MS-DOS, sin icono: el del 2000
-    "pcf5": ("game/FUTBOL5/MANAGER.EXE", "PC Fútbol 5.0"),
-    "pcf5oro": ("game/FUTBOL5/MANAGER.EXE", "PC Fútbol 5.0 Oro"),
-    "pcf5arg": ("game/APERTURA97/MANAGARG.EXE", "PC Fútbol 5.0 Apertura 97"),
-    "pcf6": ("game/FUTBOL6/MANAGER.EXE", "PC Fútbol 6.0"),
-    "pcf6oro": ("game/FUTBOL6/MANAGER.EXE", "PC Fútbol 6.0 Oro"),
-    "pcf6arg": ("game/APERTURA98/MANAGARG.EXE", "PC Fútbol 6.0 Apertura 98"),
-    "pcf7": ("game/FUTBOL7/MANAGER.EXE", "PC Fútbol 7"),
-    "pcf7plus": ("game/FUTBOL7/MANAGER.EXE", "PC Fútbol 7 Plus"),
-    "pcf2000": ("game/PCF2000/manager.exe", "PC Fútbol 2000"),
-    "pcf2001": ("game/PCF2001/manager.exe", "PC Fútbol 2001"),
-    "pcf2001act": ("game/PCF2001/manager.exe", "PC Fútbol 2001 26/27"),
+    "pcf4": ("pcf2000:game/PCF2000/manager.exe", "PCF 4.0"),   # MS-DOS, sin icono: el del 2000
+    "pcf5": ("game/FUTBOL5/MANAGER.EXE", "PCF 5.0"),
+    "pcf5oro": ("game/FUTBOL5/MANAGER.EXE", "PCF 5.0 Oro"),
+    "pcf5arg": ("game/APERTURA97/MANAGARG.EXE", "PCF 5.0 Apertura 97"),
+    "pcf6": ("game/FUTBOL6/MANAGER.EXE", "PCF 6.0"),
+    "pcf6oro": ("game/FUTBOL6/MANAGER.EXE", "PCF 6.0 Oro"),
+    "pcf6arg": ("game/APERTURA98/MANAGARG.EXE", "PCF 6.0 Apertura 98"),
+    "pcf7": ("game/FUTBOL7/MANAGER.EXE", "PCF 7"),
+    "pcf7plus": ("game/FUTBOL7/MANAGER.EXE", "PCF 7 Plus"),
+    "pcf2000": ("game/PCF2000/manager.exe", "PCF 2000"),
+    "pcf2001": ("game/PCF2001/manager.exe", "PCF 2001"),
+    "pcf2001act": ("game/PCF2001/manager.exe", "PCF 2001 26/27"),
     "pcf2001fran": ("game/PCF2001/manager.exe", "PCF 2001 Remastered"),
-    "pcf2000base": ("game/PCF2000/manager.exe", "PC Fútbol 2000 base"),
+    "pcf2000base": ("game/PCF2000/manager.exe", "PCF 2000 base"),
     "pcbasket45": ("game/BASKET4/basket4.ico", "PC Basket 4.5"),
     "pcbasket6": ("game/PCB6/MANAGER.EXE", "PC Basket 6.0"),
     "pcbasket65": ("game/PCB6/MANAGER.EXE", "PC Basket 6.5"),
@@ -60,7 +60,7 @@ JUEGOS = {
     "pcpremier6": ("game/PREMIER6/PREMIER6.ICO", "PC Premier 6.0"),
     "pcfrance": ("game/PCFRANCE/FUT5WIN.ICO", "PC France 5.0"),
     "pcriver": ("game/PCRIVER/PCRV2000.ICO", "PC River"),
-    "pcf4arg": ("game/FUTBOL4A/FUTBOL4A.ICO", "PC Fútbol 4.0 Apertura 96"),
+    "pcf4arg": ("game/FUTBOL4A/FUTBOL4A.ICO", "PCF 4.0 Apertura 96"),
     "pccalcio4it": ("pccalcio6it:game/CALCIO6/CALCIO6.ICO", "PC Calcio 4.0 (Italia)"),   # MS-DOS, sin icono: el del 6.0
     "pccalcio5it": ("game/CALCIO5/MANAGER.EXE", "PC Calcio 5.0 (Italia)"),
     "pccalcio6it": ("game/CALCIO6/CALCIO6.ICO", "PC Calcio 6.0 (Italia)"),
